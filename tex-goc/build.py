@@ -20,6 +20,13 @@ FILES = [
  ('Trac_nghiem_so_dac_trung_ghep_nhom_de2_Toan11.tex', 11, 'Mẫu số liệu ghép nhóm', 'Số đặc trưng mẫu ghép nhóm – Đề 2', 'co-ban'),
  ('On_tap_vecto_toa_do_khong_gian_Toan12.tex', 12, 'Vectơ và tọa độ trong không gian', 'Ôn tập Vectơ & Tọa độ không gian', 'co-ban'),
  ('On_tap_vecto_khong_gian_nang_cao_Toan12.tex', 12, 'Vectơ và tọa độ trong không gian', 'Vectơ & Tọa độ không gian – nâng cao', 'nang-cao'),
+ ('De_GK1_HTK_2025_2026_Toan10.tex', 10, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Huỳnh Thúc Kháng (2025 – 2026)', 'de-thi'),
+ ('De_GK1_HTK_2024_2025_Toan10.tex', 10, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Huỳnh Thúc Kháng (2024 – 2025)', 'de-thi'),
+ ('Chuyen_de_GK1_menh_de_Toan10.tex', 10, 'Mệnh đề', 'Chuyên đề ôn tập giữa kì I – Mệnh đề', 'co-ban'),
+ ('Chuyen_de_GK1_tap_hop_Toan10.tex', 10, 'Tập hợp', 'Chuyên đề ôn tập giữa kì I – Tập hợp', 'co-ban'),
+ ('Chuyen_de_GK1_tap_hop_mo_rong_Toan10.tex', 10, 'Tập hợp', 'Tập hợp – luyện tập trắc nghiệm mở rộng', 'co-ban'),
+ ('Chuyen_de_GK1_bpt_bac_nhat_hai_an_Toan10.tex', 10, 'Bất phương trình bậc nhất hai ẩn', 'Chuyên đề ôn tập giữa kì I – Bất phương trình bậc nhất hai ẩn', 'co-ban'),
+ ('Ung_dung_tich_phan_VDC_Toan12.tex', 12, 'Ứng dụng tích phân', 'Ứng dụng tích phân tính diện tích, thể tích – Vận dụng cao', 'nang-cao'),
 ]
 
 CKI_TOPIC = {
@@ -38,7 +45,7 @@ CKI_LEVEL = {'tn': ['NB','NB','NB','TH','TH','NB','NB','TH','NB','NB','NB','TH']
 
 # ---------------- TikZ -> SVG ----------------
 PRE = r'''\documentclass[border=4pt]{standalone}
-\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows.meta}\usepackage{pgfplots}\pgfplotsset{compat=1.18}
 \tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
 \newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
 \begin{document}
@@ -53,7 +60,18 @@ def tikz_svg(code):
         subprocess.run(['xelatex', '-interaction=nonstopmode', '-output-directory', FIG, d + '.tex'], capture_output=True)
         if os.path.exists(d + '.pdf'):
             subprocess.run(['pdftocairo', '-svg', d + '.pdf', d + '.svg'], capture_output=True)
-    if os.path.exists(d + '.svg'):
+    if os.path.exists(d + '.svg') and os.path.getsize(d + '.svg') > 250000 and os.path.exists(d + '.pdf'):
+        # hình có tô gạch (pattern) làm SVG rất nặng -> dùng ảnh PNG nét cao
+        if not os.path.exists(d + '.png'):
+            subprocess.run(['pdftoppm', '-r', '220', '-png', '-singlefile', d + '.pdf', d], capture_output=True)
+            try:
+                from PIL import Image
+                im = Image.open(d + '.png').convert('RGB').quantize(colors=64)
+                im.save(d + '.png', optimize=True)
+            except Exception:
+                pass
+        figcache[h] = 'data:image/png;base64,' + base64.b64encode(open(d + '.png', 'rb').read()).decode()
+    elif os.path.exists(d + '.svg'):
         svg = open(d + '.svg').read()
         svg = re.sub(r'<\?xml[^>]*\?>', '', svg).strip()
         uri = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
@@ -62,6 +80,23 @@ def tikz_svg(code):
         figcache[h] = None
         print('FIG FAIL', h, file=sys.stderr)
     return figcache[h]
+
+# ---------------- ảnh chèn bằng \includegraphics{attach/...} ----------------
+ATT = os.path.join(SRC, 'attach')
+def attach_uri(path):
+    base = os.path.splitext(os.path.basename(path.strip()))[0]
+    for ext, mime in (('.svg', 'image/svg+xml'), ('.jpg', 'image/jpeg'), ('.png', 'image/png')):
+        f = os.path.join(ATT, base + ext)
+        if os.path.exists(f):
+            data = open(f, 'rb').read()
+            if ext == '.svg': data = re.sub(rb'<\?xml[^>]*\?>', b'', data).strip()
+            return f'data:{mime};base64,' + base64.b64encode(data).decode()
+    pdf = os.path.join(ATT, base + '.pdf')
+    if os.path.exists(pdf):
+        subprocess.run(['pdftocairo', '-svg', pdf, os.path.join(ATT, base + '.svg')], capture_output=True)
+        if os.path.exists(os.path.join(ATT, base + '.svg')): return attach_uri(path)
+    print('IMG MISSING', path, file=sys.stderr)
+    return None
 
 # ---------------- LaTeX -> HTML ----------------
 def esc(s):
@@ -125,12 +160,16 @@ def block_html(s):
     s = s.strip()
     out = []
     pos = 0
-    pat = re.compile(r'\\begin\{(center|tikzpicture|tabular|enumerate)\}')
+    pat = re.compile(r'\\begin\{(center|tikzpicture|tabular|enumerate)\}|\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}')
     while True:
         m = pat.search(s, pos)
         if not m:
             out.append(inline(s[pos:])); break
         out.append(inline(s[pos:m.start()]))
+        if m.group(2) is not None:
+            uri = attach_uri(m.group(2))
+            out.append(f'<figure class="fg"><img alt="Hình vẽ" src="{uri}"></figure>' if uri else '<div class="fgx">[Hình ảnh]</div>')
+            pos = m.end(); continue
         env = m.group(1)
         # find matching end (handle nesting of same env)
         depth, j = 0, m.start()
@@ -182,6 +221,10 @@ def parse_item(raw, sec):
     q = {}
     ds_ans = re.findall(r'\\yitem\{.*?\}\s*%\s*(Đ|S)\b', raw)
     clean = strip_comments(raw)
+    gsol = None
+    if '\\textbf{Lời giải.}' in clean and ('\\begin{tn}' in clean or '\\begin{dsaibang}' in clean or '\\dapan' in clean):
+        clean, gsol = clean.split('\\textbf{Lời giải.}', 1)
+        gsol = gsol.strip()
     if '\\begin{tn}' in clean:
         m = re.search(r'\\begin\{tn\}(\((\d)\))?(.*?)\\end\{tn\}', clean, re.S)
         stem = clean[:m.start()]
@@ -208,10 +251,12 @@ def parse_item(raw, sec):
             a, b = clean.split('\\textbf{Lời giải.}', 1)
             clean, sol = a, b
         q.update(type='tl', stem_tex=clean.strip(), sol_tex=sol.strip() if sol else None)
+    if gsol: q['sol_tex'] = gsol
     return q
 
 def header_type(line):
     L = line
+    if 'PHẦN IV' in L or ('PHẦN' in L and re.search(r'tự luận', L, re.I)): return 'tl'
     if 'PHẦN III' in L: return 'tln'
     if 'PHẦN II' in L and ('đúng sai' in L): return 'ds'
     if 'PHẦN II' in L and 'TỰ LUẬN' in L: return 'tl'
@@ -391,6 +436,11 @@ def build():
                                 q['sub'] = ('Phương sai, độ lệch chuẩn' if ('phương sai' in lo or 'độ lệch chuẩn' in lo) else 'Mốt' if 'mốt' in lo else 'Tứ phân vị' if ('tứ phân vị' in lo or 'q_' in lo) else 'Trung vị' if 'trung vị' in lo else 'Số trung bình' if 'trung bình' in lo else 'Ý nghĩa, so sánh, biểu đồ')
                         if q['sub'].lower().startswith('phần a'): q['sub'] = 'Tọa độ của vectơ'
                         if q['sub'].lower().startswith('phần b'): q['sub'] = 'Tích vô hướng'
+                        # nhãn riêng cho từng câu:  %@ NB | tên dạng
+                        tg = re.search(r'%@\s*(NB|TH|VD|VDC)\b\s*(?:\|\s*([^\n]+))?', it)
+                        if tg:
+                            q['level'] = tg.group(1)
+                            if tg.group(2): q['sub'] = tg.group(2).strip()
                         # dependency "ở Câu N"
                         dm = re.search(r'(?:ở|của)\s+Câu\s+(\d+)', q['stem_tex'])
                         q['dep'] = f'{eid}-{sec}{dm.group(1)}' if dm else None
@@ -420,7 +470,10 @@ def build():
 
 if __name__ == '__main__':
     exams, questions = build()
-    json.dump({'exams': exams, 'questions': questions}, open('../data.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    from phanloai import classify
+    meta, miss, ngen = classify(exams, questions)
+    print('phân loại: tạo', ngen, 'đề theo bài/mức độ; câu chưa gắn bài:', len(miss), miss[:8])
+    json.dump({'exams': exams, 'questions': questions, **meta}, open('../data.json', 'w', encoding='utf-8'), ensure_ascii=False)
     from collections import Counter
     print(len(exams), 'exams', len(questions), 'questions')
     print(Counter(q['type'] for q in questions))

@@ -33,6 +33,22 @@ Kiểu trình bày giống preamble LaTeX của thầy:
 - Preamble chỉ dùng font Latin Modern có sẵn trong TeX Live/MiKTeX (đã thay Arial và Segoe UI Light), chỉ cần thêm gói fontawesome5.
 - Bản preamble gốc: `tex-goc/preamble_mau.tex`. Muốn sửa preamble trên web thì sửa hằng `TEXPRE` trong `assets/app.js`.
 
+## Phân loại đề
+- **Đề thi các trường** (menu Đề thi, và Thi thử → Thi thử đề các trường): Toán 9/10/11/12 → kỳ thi (giữa kì 1, học kì 1, giữa kì 2, học kì 2, khảo sát chất lượng) → trường → năm học. Riêng **Đề thi thử**: → trường → giai đoạn (giữa kì 1, học kì 1, giữa kì 2, học kì 2, khảo sát chất lượng; lớp 9 thêm "Thi thử vào lớp 10", lớp 12 thêm "Thi thử THPT Quốc gia") → năm học.
+- **Đề phân dạng** (menu Đề thi, và Thi thử → Luyện đề phân dạng): Toán 9/10/11/12 → chương → bài (theo SGK Kết nối tri thức) hoặc "Ôn tập chương" → mức độ (nhận biết, thông hiểu, vận dụng, vận dụng cao, tổng hợp).
+- Trong file đề có thể ghi mức độ và dạng cho từng câu bằng dòng chú thích `%@ TH | Tên dạng` ngay sau `\item`.
+- Mọi thứ nằm trong `tex-goc/phanloai.py`: danh sách chương/bài, trường, năm học, kỳ thi (THI_*), chỗ đặt từng đề gốc (PLACE) và quy tắc gắn câu hỏi vào bài (`bai_of`). Sửa xong chạy lại `python3 build.py` trong `tex-goc/`.
+- Các đề "Bài n. … – Nhận biết/Thông hiểu/Vận dụng" được tách tự động từ các file đề gốc theo bài và mức độ của từng câu. Đề gốc nằm ở mức "Tổng hợp các mức độ".
+
+## Làm bài có tự luận
+- Đề có phần tự luận: khi làm bài, phần tự luận hiện ở cuối trang để học sinh làm ra giấy, không có ô điền và không chấm.
+- Điểm chỉ tính phần trắc nghiệm, đúng sai, trả lời ngắn và hiển thị trên thang tối đa của các phần đó (ví dụ 6,5/7).
+- Sau khi nộp bài có nút "Xem lời giải tham khảo" cho phần tự luận (nếu đề có lời giải). Đề chỉ có tự luận vẫn làm được, không chấm điểm.
+
+## Hình ảnh trong đề
+- Đề có thể chèn ảnh bằng `\includegraphics{attach/ten-anh.pdf}` (hoặc .jpg/.png). Ảnh đặt trong `tex-goc/attach/`; `build.py` tự chuyển PDF sang SVG.
+- Hình TikZ có tô gạch được tự chuyển sang ảnh PNG để trang nhẹ.
+
 ## Menu và đường dẫn
 - Đề thi: `#de-thi` · `#cau-hoi`
 - Thi thử: `#thi-on-tap` · `#thi-phan-dang` · `#lich-su` · `#xep-hang` · `#lam-bai`

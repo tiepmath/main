@@ -1,0 +1,277 @@
+%===================================================================
+% ĐỀ KIỂM TRA GIỮA HỌC KÌ I - TOÁN 10 - THPT HUỲNH THÚC KHÁNG (NGHỆ AN)
+% Năm học 2025-2026 - Mã đề 111 - Thời gian 90 phút
+% Phần I: 16 TN | Phần II: 2 Đúng/Sai | Phần III: 2 TLN | Phần IV: 4 Tự luận
+% Ghi chú chỉnh sửa so với bản gốc:
+%   - Câu II.1 ý b): đổi phát biểu thành "Hình vẽ trên biểu diễn tập hợp A" cho khớp đáp án Sai.
+%   - Câu II.1 ý c): A ∩ B = [4;5) là phát biểu ĐÚNG (bản gốc ghi Sai).
+%   - Câu IV.2: thay ảnh ô tô bằng hình vẽ TikZ.
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 16. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Hệ thức lượng trong tam giác
+	Trong tam giác $ABC$ bất kì với $BC=a$, $AC=b$, $AB=c$. Công thức nào sau đây \textbf{đúng}?
+	\begin{tn}(2)
+		\task $\cos A=\dfrac{b^2+c^2-a^2}{2ab}$
+		\task $\cos A=\dfrac{a^2+b^2-c^2}{2ab}$
+		\task $\cos A=\dfrac{b^2+c^2-a^2}{2ac}$
+		\task $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$
+	\end{tn}
+
+	\item %@ NB | Mệnh đề chứa biến, kí hiệu “với mọi”, “tồn tại”
+	Trong các mệnh đề sau, mệnh đề nào đúng?
+	\begin{tn}
+		\task $\forall x\in\mathbb{R},\ x\ge 0$
+		\task $\forall x\in\mathbb{N},\ x\ge 0$
+		\task $\forall x\in\mathbb{Q},\ x\ge 0$
+		\task $\forall x\in\mathbb{Z},\ x\ge 0$
+	\end{tn}
+
+	\item %@ TH | Tổng và hiệu hai vectơ
+	Tính tổng $\overrightarrow{MN}+\overrightarrow{PQ}+\overrightarrow{NP}+\overrightarrow{QN}$.
+	\begin{tn}
+		\task $\overrightarrow{MR}$
+		\task $\overrightarrow{MP}$
+		\task $\overrightarrow{PR}$
+		\task $\overrightarrow{MN}$
+	\end{tn}
+
+	\item %@ NB | Bất phương trình bậc nhất hai ẩn
+	Bất phương trình nào sau đây \textbf{không} là bất phương trình bậc nhất hai ẩn?
+	\begin{tn}
+		\task $3(x+6)\ge y-2$
+		\task $x^2>y-6$
+		\task $x+y-3\le 0$
+		\task $2(x-y)\le 3(x+1)$
+	\end{tn}
+
+	\item %@ TH | Hệ bất phương trình bậc nhất hai ẩn
+	Phần không gạch chéo trong hình vẽ dưới đây (không chứa biên) biểu diễn miền nghiệm của hệ bất phương trình nào trong các hệ bất phương trình sau?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.6]
+			\draw[gray!30, step=1] (-3,-3) grid (4,5);
+			\draw[-latex, thick] (-3,0) -- (4,0) node[below] {$x$};
+			\draw[-latex, thick] (0,-3) -- (0,5) node[left] {$y$};
+			\node[below left] at (0,0) {$O$};
+			\draw[line width=0.8pt, domain=-1:3] plot (\x, {3 - 2*\x});
+			\draw[line width=0.8pt, domain=-3:4] plot (\x, {\x + 1});
+			\fill[pattern=north west lines, pattern color=gray!70] (-3,5) -- (-1,5) -- (3,-3) -- (-3,-3) -- cycle;
+			\fill[pattern=north east lines, pattern color=gray!70] (-3,-2) -- (-3,5) -- (4,5) -- cycle;
+			\draw (1,0.1) -- (1,-0.1) node[below] {$1$};
+			\draw (0.1,2) -- (-0.1,2) node[left] {$2$};
+			\draw (0.1,4) -- (-0.1,4) node[left] {$4$};
+			\draw (0.1,-2) -- (-0.1,-2) node[left] {$-2$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $\begin{cases} 2x+y>3 \\ x-y>-1 \end{cases}$
+		\task $\begin{cases} 2x+y<3 \\ x-y<-1 \end{cases}$
+		\task $\begin{cases} 2x+y<3 \\ x-y>-1 \end{cases}$
+		\task $\begin{cases} 2x+y>3 \\ x-y<-1 \end{cases}$
+	\end{tn}
+
+	\item %@ VD | Tổng và hiệu hai vectơ
+	Cho lục giác đều $ABCDEF$ cạnh $a$ có tâm $O$. Tính $\left|\overrightarrow{AB}+\overrightarrow{FE}\right|$.
+	\begin{tn}
+		\task $\dfrac{a\sqrt3}{2}$
+		\task $a\sqrt2$
+		\task $a\sqrt3$
+		\task $a$
+	\end{tn}
+
+	\item %@ NB | Tập hợp và cách cho tập hợp
+	Cho tập hợp $A=\{x\in\mathbb{N}\mid -2<x<2\}$. Tập $A$ được viết dưới dạng liệt kê các phần tử là
+	\begin{tn}(2)
+		\task $A=\{0;1\}$
+		\task $A=\{-1;0;1\}$
+		\task $A=\{-2;-1;0;1;2\}$
+		\task $A=\{0;1;2\}$
+	\end{tn}
+
+	\item %@ TH | Khái niệm vectơ
+	Cho ba điểm $A$, $B$, $C$ cùng nằm trên một đường thẳng. Các vectơ $\overrightarrow{AB}$, $\overrightarrow{BC}$ cùng hướng khi và chỉ khi
+	\begin{tn}(2)
+		\task điểm $C$ nằm ngoài đoạn $AB$
+		\task điểm $A$ thuộc đoạn $BC$
+		\task điểm $B$ thuộc đoạn $AC$
+		\task điểm $A$ nằm ngoài đoạn $BC$
+	\end{tn}
+
+	\item %@ NB | Khái niệm mệnh đề
+	Trong các câu sau, câu nào \textbf{không phải} là mệnh đề?
+	\begin{tn}(1)
+		\task Hình thoi có hai đường chéo vuông góc với nhau.
+		\task Băng Cốc là thủ đô của Myanmar.
+		\task $8$ là số chính phương.
+		\task Buồn ngủ quá!
+	\end{tn}
+
+	\item %@ TH | Giá trị lượng giác
+	Cho $\sin\alpha=\dfrac13$ và $90^\circ<\alpha<180^\circ$. Khi đó
+	\begin{tn}
+		\task $\cos\alpha=\dfrac23$
+		\task $\cos\alpha=-\dfrac23$
+		\task $\cos\alpha=\dfrac{2\sqrt2}{3}$
+		\task $\cos\alpha=-\dfrac{2\sqrt2}{3}$
+	\end{tn}
+
+	\item %@ TH | Hệ bất phương trình bậc nhất hai ẩn
+	Cặp số nào dưới đây \textbf{không} là nghiệm của hệ bất phương trình $\begin{cases} x+2y>3 \\ 2x-y\le 1 \end{cases}$?
+	\begin{tn}
+		\task $(-1;3)$
+		\task $(1;2)$
+		\task $(1;1)$
+		\task $(0;2)$
+	\end{tn}
+
+	\item %@ NB | Các phép toán trên tập hợp (liệt kê)
+	Biểu đồ Ven dưới đây (phần tô đậm) thể hiện cho phép toán nào?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\begin{scope}
+				\clip (0,0) circle (1.2cm);
+				\fill[gray!50] (1.5,0) circle (1.2cm);
+			\end{scope}
+			\draw (0,0) circle (1.2cm);
+			\draw (1.5,0) circle (1.2cm);
+			\node at (-1.45,-1) {$S$};
+			\node at (2.95,-1) {$T$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $S\setminus T$
+		\task $S\cup T$
+		\task $S\cap T$
+		\task $C_S T$
+	\end{tn}
+
+	\item %@ TH | Hệ thức lượng trong tam giác
+	Tam giác $ABC$ có $\widehat B=30^\circ$, $\widehat C=45^\circ$ và $AB=5$. Tính độ dài cạnh $AC$.
+	\begin{tn}
+		\task $AC=\dfrac{5\sqrt2}{2}$
+		\task $AC=\dfrac{5\sqrt6}{2}$
+		\task $AC=5\sqrt2$
+		\task $AC=\dfrac{5\sqrt3}{2}$
+	\end{tn}
+
+	\item %@ NB | Giá trị lượng giác
+	Cho $0^\circ<\alpha<180^\circ$, $\alpha\ne 90^\circ$. Trong các đẳng thức sau đây, đẳng thức nào \textbf{đúng}?
+	\begin{tn}(2)
+		\task $\tan(180^\circ-\alpha)=\tan\alpha$
+		\task $\cot(180^\circ-\alpha)=-\cot\alpha$
+		\task $\cos(180^\circ-\alpha)=\cos\alpha$
+		\task $\sin(180^\circ-\alpha)=-\sin\alpha$
+	\end{tn}
+
+	\item %@ NB | Hệ thức lượng trong tam giác
+	Trong tam giác $ABC$ bất kì với $BC=a$, $AC=b$, $AB=c$ và $S$ là diện tích tam giác $ABC$. Khẳng định nào sau đây đúng?
+	\begin{tn}
+		\task $S=\dfrac12 bc\sin B$
+		\task $S=\dfrac12 bc\sin C$
+		\task $S=\dfrac12 bc\sin A$
+		\task $S=\dfrac12 ac\sin A$
+	\end{tn}
+
+	\item %@ TH | Khái niệm vectơ
+	Cho tứ giác $ABCD$. Có bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là các đỉnh của tứ giác?
+	\begin{tn}
+		\task $4$
+		\task $10$
+		\task $12$
+		\task $6$
+	\end{tn}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Khoảng, đoạn, nửa khoảng và phép toán trên ℝ
+	Cho các tập hợp $A=\{x\in\mathbb{R}\mid -3\le x<5\}$, $B=\{x\in\mathbb{R}\mid x\ge 4\}$ và hình vẽ sau:
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9]
+			\draw[-latex, thick] (-4,0) -- (4,0);
+			\foreach \x in {-3.8,-3.5,...,-2.1} \draw[red!70!black, thick] (\x-0.1,-0.15) -- (\x+0.1,0.15);
+			\foreach \x in {3.1,3.4,...,3.8} \draw[red!70!black, thick] (\x-0.1,-0.15) -- (\x+0.1,0.15);
+			\node at (-2,0) {\textbf{[}};
+			\node at (3,0) {\textbf{)}};
+			\node[below=5pt] at (-2,0) {$-2$};
+			\node[below=5pt] at (3,0) {$3$};
+		\end{tikzpicture}
+	\end{center}
+	Khi đó:
+	\begin{dsaibang}
+		\yitem{$A=[-3;5)$.} % Đ
+		\yitem{Hình vẽ trên (phần không bị gạch) biểu diễn tập hợp $A$ trên trục số.} % S
+		\yitem{$A\cap B=[4;5)$.} % Đ
+		\yitem{$C_{\mathbb{R}}B=(-\infty;-4)$.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.} a) Đúng. b) Sai: hình vẽ biểu diễn $[-2;3)$, không phải $A=[-3;5)$. c) Đúng: $A\cap B=[4;5)$. d) Sai: $C_{\mathbb{R}}B=(-\infty;4)$.
+
+	\item %@ VD | Hệ thức lượng trong tam giác
+	Cho tam giác $ABC$ có $AB=a$, $BC=a\sqrt5$ và $\widehat{BAC}=135^\circ$. Gọi $R$ là bán kính đường tròn ngoại tiếp tam giác. Các mệnh đề sau đúng hay sai?
+	\begin{dsaibang}
+		\yitem{$R=\dfrac{a\sqrt{10}}{2}$.} % Đ
+		\yitem{$\cos A=\dfrac{AB^2+BC^2-AC^2}{2AB\cdot BC}$.} % S
+		\yitem{$AC<a\sqrt3$.} % Đ
+		\yitem{$S_{\Delta ABC}=a^2$.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.} a) $R=\dfrac{BC}{2\sin A}=\dfrac{a\sqrt5}{\sqrt2}=\dfrac{a\sqrt{10}}{2}$: Đúng. b) Đúng phải là $\cos A=\dfrac{AB^2+AC^2-BC^2}{2AB\cdot AC}$: Sai. c) $5a^2=a^2+AC^2+\sqrt2\,a\cdot AC\Rightarrow AC=a\sqrt2<a\sqrt3$: Đúng. d) $S=\dfrac12\cdot a\cdot a\sqrt2\cdot\sin135^\circ=\dfrac{a^2}{2}$: Sai.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 2.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Tổng và hiệu hai vectơ
+	Cho hình vuông $ABCD$ có cạnh bằng $1$. Tính $\left|\overrightarrow{AB}+\overrightarrow{AC}\right|$ (kết quả làm tròn đến hàng phần trăm).
+	\dapan{2,24}
+
+	\item %@ VD | Hệ bất phương trình bậc nhất hai ẩn
+	Tìm giá trị lớn nhất của biểu thức $F=x-3y+1$ trên miền xác định bởi hệ $\begin{cases} 2x-y\le 4 \\ y-x\le 1 \\ x+y\ge 2 \end{cases}$.
+	\dapan{3}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN IV. Tự luận.} Thí sinh trình bày từ câu 1 đến câu 4.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Khoảng, đoạn, nửa khoảng và phép toán trên ℝ
+	Cho $A=(-3;+\infty)$, $B=[-5;1]$. Tìm $A\cap B$, $A\cup B$, $C_{\mathbb{R}}A$.
+
+	\textbf{Lời giải.} $A\cap B=(-3;1]$; $A\cup B=[-5;+\infty)$; $C_{\mathbb{R}}A=(-\infty;-3]$.
+
+	\item %@ VD | Hệ thức lượng trong tam giác
+	Hai chiếc xe cùng xuất phát ở vị trí $A$, đi theo hai hướng tạo với nhau một góc $60^\circ$. Xe thứ nhất chạy với tốc độ $50$ km/h, xe thứ hai chạy với tốc độ $40$ km/h. Hỏi sau $1{,}5$ giờ thì khoảng cách giữa hai xe là bao nhiêu ki-lô-mét (làm tròn đến hàng phần trăm)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,>=stealth]
+			\coordinate (A) at (0,0); \coordinate (B) at (4.5,0); \coordinate (C) at (60:3.6);
+			\draw[thick,->] (A) -- (B); \draw[thick,->] (A) -- (C); \draw[dashed] (B) -- (C);
+			\draw (0.6,0) arc (0:60:0.6); \node at (30:0.95) {\small $60^\circ$};
+			\node[below] at (2.25,0) {\small $75$ km}; \node[left] at (60:1.8) {\small $60$ km};
+			\fill (A) circle (1.5pt) node[below left] {$A$}; \fill (B) circle (1.5pt) node[below right] {$B$}; \fill (C) circle (1.5pt) node[above] {$C$};
+		\end{tikzpicture}
+	\end{center}
+
+	\textbf{Lời giải.} Sau $1{,}5$ giờ, xe thứ nhất đi được $AB=50\cdot1{,}5=75$ km, xe thứ hai đi được $AC=40\cdot1{,}5=60$ km. Theo định lí côsin: $BC^2=75^2+60^2-2\cdot75\cdot60\cdot\cos60^\circ=4725$, suy ra $BC=15\sqrt{21}\approx 68{,}74$ km.
+
+	\item %@ VD | Bất phương trình bậc nhất hai ẩn
+	Bạn An có $30\,000$ đồng để đi mua vở và bút. Vở có giá $6\,000$ đồng một quyển, bút có giá $8\,000$ đồng một chiếc. Hỏi bạn An có thể mua tối đa bao nhiêu chiếc bút sao cho mua được cả hai loại?
+
+	\textbf{Lời giải.} Gọi $x$, $y$ lần lượt là số quyển vở và số chiếc bút ($x,y\in\mathbb{N}$, $x\ge1$, $y\ge1$). Ta có $6x+8y\le 30\Leftrightarrow 3x+4y\le 15$. Vì $x\ge1$ nên $4y\le 12$, tức $y\le 3$; với $x=1$, $y=3$ thỏa mãn. Vậy An mua được tối đa $3$ chiếc bút.
+
+	\item %@ VDC | Tổng và hiệu hai vectơ
+	Cho tam giác đều $ABC$ có cạnh bằng $1$. Điểm $M$ thay đổi nhưng luôn thỏa mãn $\left|\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}\right|=2$. Tính giá trị nhỏ nhất của $\left|\overrightarrow{MC}\right|$.
+
+	\textbf{Lời giải.} Lấy điểm $D$ sao cho $\overrightarrow{DA}+\overrightarrow{DB}-\overrightarrow{DC}=\vec 0$, tức $\overrightarrow{CD}=\overrightarrow{CA}+\overrightarrow{CB}$ ($CADB$ là hình bình hành, hình thoi cạnh $1$). Khi đó $\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}=\overrightarrow{MD}$ nên $MD=2$: $M$ thuộc đường tròn tâm $D$ bán kính $2$. Ta có $CD=2\cdot\dfrac{\sqrt3}{2}=\sqrt3<2$ nên $C$ nằm trong đường tròn, suy ra $MC\ge MD-CD=2-\sqrt3$. Vậy giá trị nhỏ nhất của $\left|\overrightarrow{MC}\right|$ là $2-\sqrt3$.
+
+\end{enumerate}
+
+% ĐÁP ÁN TRẮC NGHIỆM:
+% 1D 2B 3D 4B 5A 6C 7A 8C 9D 10D 11C 12C 13A 14B 15C 16C
