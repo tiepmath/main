@@ -6,10 +6,12 @@ os.makedirs(FIG, exist_ok=True)
 
 FILES = [
  ('De_Duong_tron_Toan9.tex', 9, 'Đường tròn', 'Ôn tập Đường tròn – Học kì I', 'co-ban'),
+ ('De_Duong_tron_de2_Toan9.tex', 9, 'Đường tròn', 'Ôn tập Đường tròn – Học kì I (Đề số 2)', 'co-ban'),
  ('De_on_tap_CKI_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề ôn tập cuối HK I', 'de-thi'),
  ('Loi_giai_tu_luan_vecto_Toan10.tex', 10, 'Vectơ và tọa độ trong mặt phẳng', 'Tự luận Vectơ & Tọa độ – có lời giải', 'loi-giai'),
  ('Trac_nghiem_menh_de_Toan10.tex', 10, 'Mệnh đề và tập hợp', 'Trắc nghiệm Mệnh đề', 'co-ban'),
  ('Trac_nghiem_tap_hop_Toan10.tex', 10, 'Mệnh đề và tập hợp', 'Trắc nghiệm Tập hợp và các phép toán', 'co-ban'),
+ ('Trac_nghiem_vecto_Toan10.tex', 10, 'Vectơ', 'Trắc nghiệm Vectơ – luyện tập cơ bản', 'co-ban'),
  ('Trac_nghiem_do_phan_tan_Toan10.tex', 10, 'Số đặc trưng đo độ phân tán', 'Trắc nghiệm độ phân tán – đa dạng', 'co-ban'),
  ('Trac_nghiem_do_phan_tan_co_ban_Toan10.tex', 10, 'Số đặc trưng đo độ phân tán', 'Trắc nghiệm độ phân tán – cơ bản', 'co-ban'),
  ('Trac_nghiem_gioi_han_day_so_Toan11.tex', 11, 'Giới hạn dãy số', 'Trắc nghiệm Giới hạn dãy số', 'co-ban'),
@@ -30,6 +32,8 @@ NB_MD = {1,2,3,4,6,7,9,10,11,13,16,17,19,22,26}
 NB_TH = {1,2,3,5,9,10,11,12,13,14,15,20,21,22,26,31,35,36}
 LEVOV = {'Trac_nghiem_menh_de_Toan10.tex': lambda n: 'NB' if n in NB_MD else 'TH',
          'Trac_nghiem_tap_hop_Toan10.tex': lambda n: 'NB' if n in NB_TH else ('VD' if n in (30, 39, 40) else 'TH')}
+NB_VT = {1,2,3,4,5,9,10,11,12,13,18,19,20,25,26,28,33,35}
+LEVOV['Trac_nghiem_vecto_Toan10.tex'] = lambda n: 'NB' if n in NB_VT else ('VD' if n in (8, 32, 40) else 'TH')
 CKI_LEVEL = {'tn': ['NB','NB','NB','TH','TH','NB','NB','TH','NB','NB','NB','TH'], 'ds': ['TH']*4, 'tln': ['TH','VD','VD','VD','VD','VD']}
 
 # ---------------- TikZ -> SVG ----------------
@@ -375,7 +379,8 @@ def build():
                             q['topic'] = topic
                             q['sub'] = kw_topic(topic, q['stem_tex']) or cur_sub or topic
                             if fname.startswith('De_Duong_tron') and q['type'] == 'tn':
-                                q['sub'] = 'Mở đầu về đường tròn' if num_q <= 6 else ('Vị trí tương đối của đường thẳng và đường tròn' if num_q <= 13 else 'Độ dài cung, diện tích hình quạt, hình vành khuyên')
+                                _c1, _c2 = (5, 12) if 'de2' in fname else (6, 13)
+                                q['sub'] = 'Mở đầu về đường tròn' if num_q <= _c1 else ('Vị trí tương đối của đường thẳng và đường tròn' if num_q <= _c2 else 'Độ dài cung, diện tích hình quạt, hình vành khuyên')
                             if fname.startswith('De_Duong_tron') and q['type'] == 'tl':
                                 q['sub'] = ['Mở đầu về đường tròn','Mở đầu về đường tròn','Mở đầu về đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Độ dài cung, diện tích hình quạt, hình vành khuyên','Độ dài cung, diện tích hình quạt, hình vành khuyên','Độ dài cung, diện tích hình quạt, hình vành khuyên','Vị trí tương đối của đường thẳng và đường tròn'][num_q-1]
                             q['level'] = LEVOV[fname](num_q) if fname in LEVOV else level_guess(q, kind, n, len(items))

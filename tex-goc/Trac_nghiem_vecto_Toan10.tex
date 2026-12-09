@@ -1,0 +1,350 @@
+%===================================================================
+% TRẮC NGHIỆM: VECTƠ - TOÁN 10 (40 câu) - ôn luyện cơ bản
+% Mức độ: Nhận biết - Thông hiểu - Vận dụng thấp
+% Đáp án ở cuối file
+%===================================================================
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	%---------------- KHÁI NIỆM VECTƠ ----------------
+	\item Vectơ có điểm đầu là $A$, điểm cuối là $B$ được kí hiệu là
+	\begin{tn}
+		\task $\overrightarrow{BA}$
+		\task $AB$
+		\task $\overrightarrow{AB}$
+		\task $|AB|$
+	\end{tn}
+
+	\item Độ dài của vectơ $\overrightarrow{AB}$ là
+	\begin{tn}(2)
+		\task độ dài đoạn thẳng $AB$
+		\task tọa độ của điểm $B$
+		\task tổng độ dài hai đoạn $OA$ và $OB$
+		\task luôn bằng $1$
+	\end{tn}
+
+	\item Vectơ-không là vectơ
+	\begin{tn}(2)
+		\task có độ dài bằng $1$
+		\task có điểm đầu và điểm cuối trùng nhau
+		\task có giá song song với trục hoành
+		\task có điểm đầu là gốc tọa độ
+	\end{tn}
+
+	\item Hai vectơ khác vectơ-không được gọi là cùng phương nếu
+	\begin{tn}(2)
+		\task chúng có cùng độ dài
+		\task chúng có chung điểm đầu
+		\task giá của chúng song song hoặc trùng nhau
+		\task giá của chúng vuông góc với nhau
+	\end{tn}
+
+	\item Cho hình bình hành $ABCD$. Vectơ nào sau đây bằng vectơ $\overrightarrow{AD}$?
+	\begin{tn}
+		\task $\overrightarrow{CB}$
+		\task $\overrightarrow{DA}$
+		\task $\overrightarrow{AC}$
+		\task $\overrightarrow{BC}$
+	\end{tn}
+
+	\item Cho ba điểm phân biệt $A$, $B$, $C$ thẳng hàng, trong đó $B$ nằm giữa $A$ và $C$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{AB}$ và $\overrightarrow{AC}$ cùng hướng
+		\task $\overrightarrow{AB}$ và $\overrightarrow{BC}$ ngược hướng
+		\task $\overrightarrow{BA}$ và $\overrightarrow{BC}$ cùng hướng
+		\task $\overrightarrow{AB}=\overrightarrow{BC}$
+	\end{tn}
+
+	\item Cho hình vuông $ABCD$ có cạnh bằng $3$. Độ dài của vectơ $\overrightarrow{AC}$ là
+	\begin{tn}
+		\task $3$
+		\task $6$
+		\task $9$
+		\task $3\sqrt2$
+	\end{tn}
+
+	\item Cho lục giác đều $ABCDEF$ tâm $O$ (như hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,line join=round]
+			\foreach \p/\a in {A/0,B/60,C/120,D/180,E/240,F/300} \coordinate (\p) at (\a:1.6);
+			\coordinate (O) at (0,0);
+			\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+			\draw[dashed] (A)--(D) (B)--(E) (C)--(F);
+			\foreach \p/\v in {A/right,B/above right,C/above left,D/left,E/below left,F/below right,O/below} \fill (\p) circle (1.2pt) node[\v]{$\p$};
+		\end{tikzpicture}
+	\end{center}
+	Số vectơ khác $\overrightarrow{OA}$, bằng vectơ $\overrightarrow{OA}$ và có điểm đầu, điểm cuối là các điểm $A$, $B$, $C$, $D$, $E$, $F$, $O$ là
+	\begin{tn}
+		\task $2$
+		\task $3$
+		\task $4$
+		\task $6$
+	\end{tn}
+
+	%---------------- TỔNG VÀ HIỆU HAI VECTƠ ----------------
+	\item Với ba điểm $A$, $B$, $C$ bất kì, ta có
+	\begin{tn}(2)
+		\task $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$
+		\task $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{CA}$
+		\task $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{BC}$
+		\task $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{BA}$
+	\end{tn}
+
+	\item Cho hình bình hành $ABCD$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{BD}$
+		\task $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{CA}$
+		\task $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{DB}$
+		\task $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$
+	\end{tn}
+
+	\item Với ba điểm $A$, $B$, $C$ bất kì, hiệu $\overrightarrow{AB}-\overrightarrow{AC}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{BC}$
+		\task $\overrightarrow{CB}$
+		\task $\overrightarrow{CA}$
+		\task $\overrightarrow{AB}$
+	\end{tn}
+
+	\item Cho $I$ là trung điểm của đoạn thẳng $AB$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{IA}=\overrightarrow{IB}$
+		\task $\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{AB}$
+		\task $\overrightarrow{IA}+\overrightarrow{IB}=\vec 0$
+		\task $\overrightarrow{AI}+\overrightarrow{BI}=\overrightarrow{AB}$
+	\end{tn}
+
+	\item Cho tam giác $ABC$ có trọng tâm $G$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$
+		\task $\overrightarrow{GA}+\overrightarrow{GB}=\overrightarrow{GC}$
+		\task $\overrightarrow{AG}+\overrightarrow{BG}+\overrightarrow{CG}=\overrightarrow{AB}$
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=3\overrightarrow{AG}$
+	\end{tn}
+
+	\item Cho bốn điểm $M$, $N$, $P$, $Q$ bất kì. Tổng $\overrightarrow{MN}+\overrightarrow{PQ}+\overrightarrow{NP}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{MP}$
+		\task $\overrightarrow{NQ}$
+		\task $\vec 0$
+		\task $\overrightarrow{MQ}$
+	\end{tn}
+
+	\item Cho hình vuông $ABCD$ cạnh $a$. Độ dài của vectơ $\overrightarrow{AB}+\overrightarrow{AD}$ bằng
+	\begin{tn}
+		\task $2a$
+		\task $a\sqrt2$
+		\task $a$
+		\task $\dfrac{a\sqrt2}{2}$
+	\end{tn}
+
+	\item Cho tam giác đều $ABC$ cạnh $a$. Độ dài của vectơ $\overrightarrow{AB}-\overrightarrow{AC}$ bằng
+	\begin{tn}
+		\task $a$
+		\task $2a$
+		\task $a\sqrt3$
+		\task $0$
+	\end{tn}
+
+	\item Cho hình bình hành $ABCD$ có tâm $O$. Tổng $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}+\overrightarrow{OD}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{AC}$
+		\task $2\overrightarrow{AB}$
+		\task $\vec 0$
+		\task $\overrightarrow{BD}$
+	\end{tn}
+
+	%---------------- TÍCH CỦA VECTƠ VỚI MỘT SỐ ----------------
+	\item Cho vectơ $\vec a\ne\vec 0$ và $\vec b=2\vec a$. Khẳng định nào sau đây đúng?
+	\begin{tn}(1)
+		\task $\vec b$ ngược hướng với $\vec a$ và $|\vec b|=2|\vec a|$
+		\task $\vec b$ cùng hướng với $\vec a$ và $|\vec b|=2|\vec a|$
+		\task $\vec b$ cùng hướng với $\vec a$ và $|\vec b|=\dfrac12|\vec a|$
+		\task $\vec b$ vuông góc với $\vec a$
+	\end{tn}
+
+	\item Cho vectơ $\vec a\ne\vec 0$ và $\vec b=-3\vec a$. Khẳng định nào sau đây đúng?
+	\begin{tn}(1)
+		\task $\vec b$ cùng hướng với $\vec a$ và $|\vec b|=3|\vec a|$
+		\task $\vec b$ ngược hướng với $\vec a$ và $|\vec b|=-3|\vec a|$
+		\task $\vec b$ ngược hướng với $\vec a$ và $|\vec b|=3|\vec a|$
+		\task $\vec b$ cùng hướng với $\vec a$ và $|\vec b|=\dfrac13|\vec a|$
+	\end{tn}
+
+	\item Cho $M$ là trung điểm của đoạn thẳng $AB$. Với điểm $O$ bất kì, ta có
+	\begin{tn}(2)
+		\task $\overrightarrow{OA}+\overrightarrow{OB}=\overrightarrow{OM}$
+		\task $\overrightarrow{OA}+\overrightarrow{OB}=\dfrac12\overrightarrow{OM}$
+		\task $\overrightarrow{OA}+\overrightarrow{OB}=3\overrightarrow{OM}$
+		\task $\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{OM}$
+	\end{tn}
+
+	\item Cho tam giác $ABC$ có trọng tâm $G$ và $M$ là trung điểm của $BC$. Khẳng định nào sau đây đúng?
+	\begin{tn}
+		\task $\overrightarrow{AG}=\dfrac23\overrightarrow{AM}$
+		\task $\overrightarrow{AG}=\dfrac12\overrightarrow{AM}$
+		\task $\overrightarrow{AG}=\dfrac13\overrightarrow{AM}$
+		\task $\overrightarrow{AG}=\dfrac32\overrightarrow{AM}$
+	\end{tn}
+
+	\item Cho điểm $M$ thuộc đoạn thẳng $AB$ sao cho $MA=2MB$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{MA}=2\overrightarrow{MB}$
+		\task $\overrightarrow{MB}=-2\overrightarrow{MA}$
+		\task $\overrightarrow{MA}=-2\overrightarrow{MB}$
+		\task $\overrightarrow{AM}=2\overrightarrow{AB}$
+	\end{tn}
+
+	\item Với hai vectơ $\vec a$, $\vec b$ bất kì, vectơ $2\left(\vec a+\vec b\right)-\vec a$ bằng
+	\begin{tn}
+		\task $\vec a+2\vec b$
+		\task $3\vec a+2\vec b$
+		\task $\vec a+\vec b$
+		\task $2\vec b$
+	\end{tn}
+
+	\item Cho vectơ $\vec a$ có $|\vec a|=3$. Độ dài của vectơ $-2\vec a$ bằng
+	\begin{tn}
+		\task $-6$
+		\task $1$
+		\task $5$
+		\task $6$
+	\end{tn}
+
+	%---------------- TỌA ĐỘ CỦA VECTƠ ----------------
+	\item Trong mặt phẳng $Oxy$, cho $\vec u=3\vec i-4\vec j$. Tọa độ của vectơ $\vec u$ là
+	\begin{tn}
+		\task $(3;4)$
+		\task $(3;-4)$
+		\task $(-4;3)$
+		\task $(-3;4)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho hai điểm $A(1;3)$ và $B(4;-1)$. Tọa độ của vectơ $\overrightarrow{AB}$ là
+	\begin{tn}
+		\task $(5;2)$
+		\task $(-3;4)$
+		\task $(3;-4)$
+		\task $(3;4)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho hai điểm $A(1;3)$ và $B(4;-1)$. Độ dài đoạn thẳng $AB$ bằng
+	\begin{tn}
+		\task $5$
+		\task $25$
+		\task $7$
+		\task $\sqrt7$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho $\vec a=(2;-1)$ và $\vec b=(-3;4)$. Tọa độ của vectơ $\vec a+\vec b$ là
+	\begin{tn}
+		\task $(5;-5)$
+		\task $(-1;5)$
+		\task $(-6;-4)$
+		\task $(-1;3)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho $\vec a=(2;-1)$ và $\vec b=(-3;4)$. Tọa độ của vectơ $3\vec a-\vec b$ là
+	\begin{tn}
+		\task $(3;1)$
+		\task $(9;-7)$
+		\task $(9;1)$
+		\task $(3;-7)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho hai điểm $A(2;5)$ và $B(-4;1)$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là
+	\begin{tn}
+		\task $(-2;6)$
+		\task $(3;2)$
+		\task $(-1;3)$
+		\task $(-6;-4)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(3;-1)$, $C(-1;5)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là
+	\begin{tn}
+		\task $(3;6)$
+		\task $\left(\dfrac32;3\right)$
+		\task $(2;1)$
+		\task $(1;2)$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho hai vectơ $\vec a=(2;m)$ và $\vec b=(4;6)$. Giá trị của $m$ để hai vectơ $\vec a$, $\vec b$ cùng phương là
+	\begin{tn}
+		\task $3$
+		\task $12$
+		\task $-3$
+		\task $\dfrac43$
+	\end{tn}
+
+	%---------------- TÍCH VÔ HƯỚNG CỦA HAI VECTƠ ----------------
+	\item Cho hai vectơ $\vec a$, $\vec b$ khác $\vec 0$. Tích vô hướng $\vec a\cdot\vec b$ được tính bởi công thức
+	\begin{tn}(2)
+		\task $\vec a\cdot\vec b=|\vec a|\cdot|\vec b|$
+		\task $\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\sin\left(\vec a,\vec b\right)$
+		\task $\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\cos\left(\vec a,\vec b\right)$
+		\task $\vec a\cdot\vec b=|\vec a|+|\vec b|$
+	\end{tn}
+
+	\item Cho hai vectơ $\vec a$, $\vec b$ có $|\vec a|=2$, $|\vec b|=5$ và $\left(\vec a,\vec b\right)=60^\circ$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $10$
+		\task $5\sqrt3$
+		\task $-5$
+		\task $5$
+	\end{tn}
+
+	\item Hai vectơ $\vec a$, $\vec b$ khác $\vec 0$ vuông góc với nhau khi và chỉ khi
+	\begin{tn}
+		\task $\vec a\cdot\vec b=0$
+		\task $\vec a\cdot\vec b=1$
+		\task $|\vec a|=|\vec b|$
+		\task $\vec a\cdot\vec b=-1$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho $\vec a=(1;2)$ và $\vec b=(3;-1)$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $5$
+		\task $1$
+		\task $-1$
+		\task $7$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho $\vec a=(3;4)$. Giá trị của $\vec a\cdot\vec a$ bằng
+	\begin{tn}
+		\task $5$
+		\task $7$
+		\task $25$
+		\task $12$
+	\end{tn}
+
+	\item Cho tam giác đều $ABC$ có cạnh bằng $2$. Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}$ bằng
+	\begin{tn}
+		\task $4$
+		\task $2\sqrt3$
+		\task $-2$
+		\task $2$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, góc giữa hai vectơ $\vec a=(1;1)$ và $\vec b=(2;0)$ bằng
+	\begin{tn}
+		\task $30^\circ$
+		\task $45^\circ$
+		\task $60^\circ$
+		\task $90^\circ$
+	\end{tn}
+
+	\item Trong mặt phẳng $Oxy$, cho $\vec a=(m;2)$ và $\vec b=(4;-6)$. Giá trị của $m$ để $\vec a\perp\vec b$ là
+	\begin{tn}
+		\task $-3$
+		\task $\dfrac43$
+		\task $3$
+		\task $-\dfrac43$
+	\end{tn}
+
+\end{enumerate}
+
+% ĐÁP ÁN
+% 1C  2A  3B  4C  5D  6A  7D  8B  9A  10D
+% 11B 12C 13A 14D 15B 16A 17C 18B 19C 20D
+% 21A 22C 23A 24D 25B 26C 27A 28D 29B 30C
+% 31D 32A 33C 34D 35A 36B 37C 38D 39B 40C

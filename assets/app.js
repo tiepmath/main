@@ -1,4 +1,3 @@
-/* Tiệp Math – app.js */
 {
 const V=document.getElementById('view');
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -224,15 +223,15 @@ function vExam(id){
   const ids=e.sections.flatMap(s=>s.qs).filter(x=>Q[x]);
   V.innerHTML=`<section class="band"><div class="wrap">
    <div class="bar2"><a class="btn sm" href="#de-thi">← Ngân hàng đề</a><label pathLength="1" class="sw"><input type="checkbox" id="sa"> Hiện đáp án</label><span style="flex:1"></span>
-    <button class="btn sm red" id="etake">Làm bài này</button><button class="btn sm" id="ea">Đưa cả đề vào đề đang soạn</button><button class="btn sm" id="ec">Sao chép LaTeX</button>${dl?'<button class="btn sm pr" id="ed">Tải file .tex</button>':''}</div>
+    <button class="btn sm red" id="etake">Làm bài này</button><button class="btn sm" id="ea">Đưa cả đề vào đề đang soạn</button><label class="sw" title="Chèn sẵn preamble, header, footer để biên dịch thẳng bằng XeLaTeX"><input type="checkbox" class="xpre" ${texPre()?'checked':''}> Kèm preamble</label><button class="btn sm" id="ec">Sao chép LaTeX</button>${dl?'<button class="btn sm pr" id="ed">Tải file .tex</button>':''}</div>
    <div class="paper" id="pp"><div class="xh"><h2>${esc(e.title)}</h2><p>Môn Toán · Lớp ${e.grade} · ${esc(e.topic)} · ${ids.length} câu</p></div>
    ${e.sections.map(s=>`<div pathLength="1" class="sec">${esc(s.title)}</div>`+s.qs.filter(x=>Q[x]).map(x=>qHTML(Q[x],{num:Q[x].num,tags:false,add:true})).join('')).join('')}
    <div pathLength="1" class="sec">Bảng đáp án</div>${keyTable(ids.map(x=>({q:Q[x],num:Q[x].num})))}</div></div></section>`;
   $('#sa').onchange=ev=>$('#pp').classList.toggle('show',ev.target.checked);
   $('#ea').onclick=()=>{let n=0;ids.forEach(x=>{if(!C.ids.includes(x)){C.ids.push(x);n++}});saveC();$$('.add',V).forEach(b=>b.classList.add('in'));flyTo($('#ea'));toast(`Đã thêm ${n} câu vào đề đang soạn`)};
-  const tex=e.tex||examTex({title:e.title,ids,shuffle:false},0);
+  const tex=()=>texPre()?texDoc(examTex({title:e.title,ids,shuffle:false},0,true),{L:e.title,R:'Toán '+e.grade}):(e.tex||examTex({title:e.title,ids,shuffle:false},0));bindPre();
   $('#etake').onclick=()=>{const its=examItems(e);if(!its.length){toast('Đề này chỉ có câu tự luận');return}const go=()=>startAttempt(e.title,its,{exam:e.id,grade:e.grade});if(A&&!A.submitted&&A.items?.length){modal('Đang có bài làm dở','Bắt đầu đề mới sẽ bỏ bài đang làm dở.',[['Tiếp tục bài cũ','',()=>location.hash='lam-bai'],['Làm đề này','red',go]])}else go()};
-  $('#ec').onclick=()=>copy(tex);if($('#ed'))$('#ed').onclick=()=>save(e.id+'.tex',tex);
+  $('#ec').onclick=()=>copy(tex());if($('#ed'))$('#ed').onclick=()=>save(e.id+'.tex',tex());
 }
 function keyTable(items){const g={};items.forEach(it=>{(g[it.q.type]=g[it.q.type]||[]).push(it)});
   return ORDER.filter(k=>g[k]&&k!=='tl').map(k=>`<div style="margin-top:10px"><b style="font-size:14px">${TYPES[k]}</b><div pathLength="1" class="scroll" style="overflow-x:auto"><table class="keyt"><tr><th>Câu</th>${g[k].map(it=>`<th>${it.num}</th>`).join('')}</tr><tr><th>Đáp án</th>${g[k].map(it=>`<td>${k==='tn'?'ABCD'[it.ans??it.q.ans]??'?':k==='ds'?(it.q.ans||[]).join(''):esc(it.q.ans??'?')}</td>`).join('')}</tr></table></div></div>`).join('')}
@@ -296,7 +295,8 @@ function vComp(){
     <div class="box"><h3>Thứ tự câu</h3><ol class="ord" id="ord">${C.ids.map((id,i)=>{const q=Q[id];return `<li draggable="true" data-id="${esc(id)}"><span class="tag">${TYPES[q.type]}</span><span class="t">${esc((q.stem_tex||'').replace(/\\[a-zA-Z]+|[{}$]/g,'').slice(0,80))}</span><button class="x" data-rm="${esc(id)}" aria-label="Bỏ câu">×</button></li>`}).join('')}</ol></div>
     <div class="box"><h3>Trộn đề</h3><label pathLength="1" class="sw"><input type="checkbox" id="csh" ${C.shuffle?'checked':''}> Trộn phương án A–D</label>
      <div class="fld" style="margin-top:8px"><label class="lbl" for="cv">Số mã đề</label><select class="inp" id="cv">${[1,2,3,4,6,8].map(n=>`<option ${C.versions===n?'selected':''}>${n}</option>`).join('')}</select></div>
-     <div class="acts"><button class="btn red" id="ctry">Làm thử đề này</button><button class="btn" id="cgr">Tạo đáp án để chấm thi</button><button class="btn pr" id="csave">Lưu vào Đề của tôi</button><button class="btn" id="ccopy">Sao chép LaTeX tất cả mã đề</button>${dl?'<button class="btn" id="cdl">Tải file .tex</button>':''}<button class="btn" id="cclr" style="color:var(--pen)">Xóa đề đang soạn</button></div></div>
+     <div class="acts"><button class="btn red" id="ctry">Làm thử đề này</button><button class="btn" id="cgr">Tạo đáp án để chấm thi</button><button class="btn pr" id="csave">Lưu vào Đề của tôi</button><label class="sw" title="Chèn sẵn preamble, header, footer để biên dịch thẳng bằng XeLaTeX"><input type="checkbox" class="xpre" ${texPre()?'checked':''}> Kèm preamble (XeLaTeX)</label><button class="btn" id="ccopy">Sao chép LaTeX tất cả mã đề</button>${dl?'<button class="btn" id="cdl">Tải file .tex</button>':''}<button class="btn" id="cclr" style="color:var(--pen)">Xóa đề đang soạn</button></div></div>
+    ${pdfBox()}
    </aside><div><div class="bar2"><div class="vers" id="vers"></div><span style="flex:1"></span><label pathLength="1" class="sw"><input type="checkbox" id="cans"> Hiện đáp án</label></div><div class="paper" id="cp"></div></div></div>`
    :`<div class="empty st"><h2 style="font-size:26px;color:var(--ink)">Đề đang soạn còn trống</h2><p>Vào ngân hàng câu hỏi để chọn từng câu, hoặc để hệ thống sinh đề theo ma trận.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn pr" href="#cau-hoi">Chọn câu hỏi</a><a class="btn" href="#ma-tran">Sinh đề theo ma trận</a></div></div>`}</div></section>`;
   if(!C.ids.length)return;
@@ -313,9 +313,10 @@ function vComp(){
   $('#csh').onchange=e=>{C.shuffle=e.target.checked;saveC();prev()};
   $('#cv').onchange=e=>{C.versions=+e.target.value;C.ver=0;saveC();prev()};
   $('#cans').onchange=e=>$('#cp').classList.toggle('show',e.target.checked);
-  $('#ccopy').onclick=()=>copy(allVersionsTex());if($('#cdl'))$('#cdl').onclick=()=>save(slug(C.title)+'.tex',allVersionsTex());
+  bindPre();const ctex=()=>{const b=allVersionsTex(texPre());return texPre()?texDoc(b,{L:C.pdfL||C.title,R:C.pdfR||('Toán '+gradeGuess()).trim()}):b};$('#ccopy').onclick=()=>copy(ctex());if($('#cdl'))$('#cdl').onclick=()=>save(slug(C.title)+'.tex',ctex());
   $('#cclr').onclick=()=>{if($('#cclr').dataset.sure){C.ids=[];saveC();render()}else{$('#cclr').dataset.sure=1;$('#cclr').textContent='Bấm lần nữa để xóa hẳn'}};
   $('#csave').onclick=saveExam;
+  bindPdfBox();
   $('#ctry').onclick=()=>{const items=compItems(C.versions>1?C.ver+1:0);if(!items.length){toast('Đề chỉ có câu tự luận');return}startAttempt(C.title+(C.versions>1?' – Mã '+(101+C.ver):''),items)};
   $('#cgr').onclick=()=>{location.hash='cham-thi';setTimeout(()=>$('#gfc')?.click(),500)};
   let dragId=null;$$('#ord li').forEach(li=>{li.ondragstart=()=>{dragId=li.dataset.id;li.classList.add('drag')};li.ondragend=()=>{li.classList.remove('drag');$$('#ord li').forEach(x=>x.classList.remove('over'))};
@@ -325,16 +326,16 @@ function vComp(){
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'de';
 
 /* ---------- LaTeX export ---------- */
-function examTex(meta,v){
+function examTex(meta,v,pre){
   const its=version(meta.ids,v,meta.shuffle);const L=[];const vs=v>0?` -- Mã đề ${100+v}`:'';
-  L.push('%===================================================================',`% ${meta.title}${vs}`,'% Xuất từ Kho Đề Toán','%===================================================================','',
+  L.push('%===================================================================',`% ${meta.title}${vs}`,'% Xuất từ Tiệp Math','%===================================================================','',
    '\\begin{center}',(meta.school?`\t{\\bfseries ${meta.school}}\\\\`:'')+`\t{\\large\\bfseries ${meta.title.toUpperCase()}}\\\\`,`\t\\textit{Môn ${meta.subject||'Toán'} -- Thời gian làm bài: ${meta.time||''}}${v>0?`\\\\\n\t\\textbf{Mã đề ${100+v}}`:''}`,'\\end{center}','');
   const head={tn:'\\noindent\\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Mỗi câu hỏi thí sinh chỉ chọn một phương án.',ds:'\\noindent\\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.',tln:'\\noindent\\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}',tl:'\\noindent\\textbf{PHẦN IV. Tự luận.}'};
   const key=[];
-  ORDER.forEach(t=>{const g=its.filter(i=>i.q.type===t);if(!g.length)return;L.push(head[t],'','\\begin{enumerate}[label=\\textbf{Câu \\arabic*.},leftmargin=*]','');
+  ORDER.forEach(t=>{const g=its.filter(i=>i.q.type===t);if(!g.length)return;L.push(head[t],'',pre?'\\begin{enumerate}':'\\begin{enumerate}[label=\\textbf{Câu \\arabic*.},leftmargin=*]','');
     g.forEach(i=>{const q=i.q,st=(i.stem_tex||q.stem_tex).trim();L.push('\t\\item '+st.replace(/\n/g,'\n\t'));
       if(t==='tn'){L.push(`\t\\begin{tn}${q.cols&&q.cols!==4?'('+q.cols+')':''}`);i.opts_tex.forEach(o=>L.push('\t\t\\task '+o.replace(/\n/g,'\n\t\t')));L.push('\t\\end{tn}');key.push(i.num+'ABCD'[i.ans])}
-      if(t==='ds'){L.push('\t\\begin{dsaibang}');q.opts_tex.forEach((o,k)=>L.push(`\t\t\\yitem{${o}} % ${(q.ans||[])[k]||''}`));L.push('\t\\end{dsaibang}')}
+      if(t==='ds'){L.push('\t\\par\\begin{dsaibang}');q.opts_tex.forEach((o,k)=>L.push(`\t\t\\yitem{${o}} % ${(q.ans||[])[k]||''}`));L.push('\t\\end{dsaibang}')}
       if(t==='tln'){L.push('\t\\dapan')}
       if(t==='tl'&&q.sol_tex){L.push('\t% Lời giải: '+q.sol_tex.replace(/\n/g,'\n\t% '))}
       L.push('')});
@@ -344,7 +345,170 @@ function examTex(meta,v){
   const ds=its.filter(i=>i.q.type==='ds');if(ds.length){L.push('% PHẦN II:');L.push('% '+ds.map(i=>`Câu ${i.num}: ${(i.q.ans||[]).join(' ')}`).join(' | '))}
   const tl=its.filter(i=>i.q.type==='tln');if(tl.length){L.push('% PHẦN III:');L.push('% '+tl.map(i=>`${i.num}) ${i.q.ans??''}`).join(' | '))}
   return L.join('\n')+'\n'}
-function allVersionsTex(){const n=C.versions;return Array.from({length:n},(_,v)=>examTex(C,n>1?v+1:0)).join('\n\\newpage\n\n')}
+function allVersionsTex(pre){const n=C.versions;return Array.from({length:n},(_,v)=>examTex(C,n>1?v+1:0,pre)).join(pre?'\n\\newpage\\setcounter{page}{1}\n\n':'\n\\newpage\n\n')}
+const texPre=()=>LS.get('texpre',true)!==false;
+function bindPre(){$$('.xpre').forEach(x=>x.onchange=()=>{LS.set('texpre',x.checked);$$('.xpre').forEach(y=>y.checked=x.checked);toast(x.checked?'Mã LaTeX sẽ kèm preamble, biên dịch bằng XeLaTeX':'Mã LaTeX chỉ gồm phần nội dung đề')})}
+const texEsc=s=>String(s||'').replace(/[\\{}]/g,c=>c==='\\'?'\\textbackslash{}':'\\'+c).replace(/[&%$#_]/g,c=>'\\'+c).replace(/~/g,'\\textasciitilde{}').replace(/\^/g,'\\textasciicircum{}');
+function texDoc(body,o){const T=LS.get('teacher',{});
+  const f={L:texEsc(o.L||''),R:texEsc(o.R||'Toán'),GV:texEsc(T.name||'Nguyễn Đức Tiệp'),SDT:texEsc(T.phone||'0928 968 909')};
+  return TEXPRE.replace(/@@(L|R|GV|SDT)@@/g,(_,k)=>f[k])+'\n\\begin{document}\n\n'+body+'\n\\end{document}\n'}
+const TEXPRE=String.raw`% ===== Preamble của thầy Tiệp — biên dịch bằng XeLaTeX =====
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tkz-tab}
+\usepackage{fontawesome5}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+%\setmainfont{Times New Roman}
+
+%\usepackage{newtxtext}
+%\usepackage{newtxmath}
+\usepackage{fancyhdr}
+\usepackage{lastpage} % Để tự động lấy tổng số trang
+\usepackage{array}
+\usepackage{float}
+\usepackage{tasks}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{arrows}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc, patterns, arrows.meta}
+\geometry{
+	a4paper,
+	total={170mm,257mm},
+	left=20mm,
+	top=20mm,
+}
+
+% Font gốc của LaTeX (Latin Modern), có sẵn trong TeX Live/MiKTeX
+\newfontfamily\answerfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\newfontfamily\headerfontfamily{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+
+\newcommand{\fontheader}{\headerfontfamily}
+
+% Định nghĩa môi trường tn
+\NewTasksEnvironment[
+label=\textcolor{violet}{\answerfont\Alph*.},
+label-width=2em,
+item-indent=2.5em
+]{tn}[\task](4)
+
+\NewTasksEnvironment[
+label=\textcolor{blue!60!black}{\fontheader \textbf{\alph*)}},
+label-width=1.5em,
+label-format={\bfseries},
+item-indent=2em
+]{dsai}[\task](1) % Mặc định chia 4 cột (có thể chỉnh thành 1, 2, 4)
+
+
+\newcounter{dsaictr}
+\newenvironment{dsaibang}{%
+	\setcounter{dsaictr}{0}%
+	\renewcommand{\arraystretch}{1.35}%
+	\setlength{\tabcolsep}{4pt}% Co hẹp khoảng cách viền để tối ưu diện tích chữ
+	\noindent
+	\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{0.76\linewidth}|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{1.1cm}|}
+		\hline
+		\textbf{STT} & \textbf{Phát biểu} & \textbf{Đúng} & \textbf{Sai} \\ \hline
+	}{%
+	\end{tabular}%
+	\par\vspace{0.2cm}%
+}
+
+\newcommand{\yitem}[1]{%
+	\stepcounter{dsaictr}%
+	\textbf{\alph{dsaictr})} & #1 & & \\ \hline
+}
+
+\newcommand{\dapan}{%
+	\hfill\textbf{\color{violet!80!black}KQ:}\,\,%
+	\begin{tikzpicture}[baseline=0.25em, scale=0.45]
+		\draw[step=1cm, black, thin] (0,0) grid (4,1);
+	\end{tikzpicture}%
+}
+
+\setlist[enumerate,1]{
+	label=\textcolor{violet}{\sffamily\bfseries\textbf{Câu \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*% Khoảng cách giữa các câu hỏi lớn với nhau
+}
+
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\usepackage{tcolorbox}    % Thư viện tạo khối bo góc màu đỏ ở header/footer
+
+% -------------------------------------------------------------
+% ĐỊNH NGHĨA MÀU SẮC ĐỎ THƯƠNG HIỆU
+% -------------------------------------------------------------
+\definecolor{maincolor}{RGB}{195, 35, 45}    % Đỏ vừa (chủ đạo)
+\definecolor{subcolor}{RGB}{110, 90, 90}     % Xám nâu nhạt (phụ)
+\definecolor{lightbg}{RGB}{253, 242, 242}   % Nền đỏ nhạt
+
+% Cấu hình fancyhdr
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch Header/Footer mặc định
+
+% --- CẤU HÌNH HEADER ---
+\fancyhead[L]{%
+	\begin{tikzpicture}[baseline=(current bounding box.south)]
+		\node[inner sep=0pt, outer sep=0pt] (text) {%
+			\large%
+			\color{violet}\faBookOpen\ \fontheader{@@L@@}
+			\textbf{\color{violet}\leftmark} % Số chương màu tối sang trọng
+		};
+		% Họa tiết gạch chân đôi cách điệu phía dưới chữ
+	\end{tikzpicture}%
+}
+\fancyhead[R]{\faGraduationCap\ \fontheader{@@R@@}}
+
+\newcommand{\vt}[1]{\overrightarrow{#1}}
+
+% Đường kẻ Header màu xanh lá cây
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\color{violet}\hrule width\headwidth height\headrulewidth}
+
+% --- CẤU HÌNH FOOTER ---
+% Đánh số trang dạng khối màu xanh lá bo góc
+\fancyfoot[L]{%
+	\begin{tikzpicture}[baseline=(current bounding box.center)]
+		\node[fill=violet, text=white, font=\bfseries\small, inner sep=4pt, minimum width=24pt, minimum height=16pt, rounded corners=3pt] {\thepage};
+	\end{tikzpicture}%
+}
+
+% Thông tin GV & SĐT bên phải
+\fancyfoot[R]{%
+	\begin{tikzpicture}[baseline=(current bounding box.center)]
+		\node[
+		fill=lightbg, 
+		draw=maincolor!40, 
+		line width=0.5pt, 
+		rounded corners=4pt, 
+		inner sep=4pt, 
+		inner xsep=8pt
+		] {%
+			\small%
+			\color{violet}\faUserTie\ GV: \textbf{\color{violet}@@GV@@}%
+			\quad\textcolor{violet!30}{\textbar}\quad%
+			\color{violet}\faPhone*\ \textbf{\color{violet}@@SDT@@}%
+		};
+	\end{tikzpicture}%
+}
+
+% Đường kẻ Footer nhạt
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\color{maincolor!25}\hrule width\headwidth height\footrulewidth}
+% Tăng khoảng cách margin header/footer tránh đè chữ
+\setlength{\headheight}{15pt}
+
+% ----- Macro dùng trong một số câu hình học -----
+\tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
+\providecommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
+`;
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Đã sao chép mã LaTeX')}catch(e){showCode(t)}}
 function showCode(t){const w=document.createElement('div');w.className='shuf';w.style.background='color-mix(in srgb,var(--bg) 92%,transparent)';w.innerHTML=`<div class="box" style="width:min(900px,94vw)"><h3>Mã LaTeX</h3><p class="cnt">Trình duyệt chặn sao chép tự động. Bấm vào ô rồi chọn tất cả để sao chép.</p><textarea class="inp" style="min-height:50vh">${esc(t)}</textarea><button class="btn pr" style="margin-top:10px">Đóng</button></div>`;document.body.appendChild(w);w.querySelector('button').onclick=()=>w.remove();w.querySelector('textarea').select()}
 async function save(name,data){if(!dl)return copy(data);try{await dl.save({filename:name,data});toast('Đã gửi file '+name)}catch(e){toast('Chưa tải được file, đã mở mã để sao chép');showCode(data)}}
@@ -683,6 +847,104 @@ function vGrade(){
     m.onclick=ev=>{const d=ev.target.closest('[data-e]');if(d){const e=es.find(x=>x.id===d.dataset.e);const its=examItems(e).map(it=>({q:Q[it.id],ans:Q[it.id].ans}));const k=keyFromItems(e.title,its);G.keys.push(k);G.cur=k.id;G.tab='mark';saveG();m.remove();vGrade();toast('Đã tạo đáp án từ đề '+e.title)}else if(ev.target===m||ev.target.tagName==='BUTTON')m.remove()}};
   if($('#gfc'))$('#gfc').onclick=()=>{const n=C.versions;for(let v=0;v<n;v++){const its=version(C.ids,n>1?v+1:0,C.shuffle).filter(i=>i.q.type!=='tl');G.keys.push(keyFromItems(n>1?'Mã '+(101+v):C.title,its))}G.cur=G.keys[G.keys.length-n].id;G.tab='mark';saveG();vGrade();toast(`Đã tạo ${n} mã đề từ đề đang soạn`)};
 }
+
+/* ---------- PDF EXPORT ---------- */
+const LIBS={};
+function loadLib(src){if(!LIBS[src])LIBS[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete LIBS[src];no(new Error('lib'))};document.head.appendChild(s)});return LIBS[src]}
+const PDFICON='<svg class="pdfi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c0182f" stroke-width="2.4"/><path d="M26 2v10h10" fill="#fde8eb" stroke="#c0182f" stroke-width="2.4" stroke-linejoin="round"/><rect x="0" y="24" width="30" height="14" rx="3" fill="#c0182f"/><text x="15" y="34.5" text-anchor="middle" font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="800" font-size="10" fill="#fff">PDF</text></svg>';
+let lastPDF=null;
+function gradeGuess(){const c={};C.ids.forEach(id=>{const g=Q[id]?.grade;if(g)c[g]=(c[g]||0)+1});const g=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return g?g[0]:''}
+function pdfBox(){const T=LS.get('teacher',{});return `<div class="box pdfbox"><h3 style="display:flex;align-items:center;gap:10px">${PDFICON}Xuất file PDF</h3>
+  <div class="fld"><label class="lbl" for="ph1">Đầu trang bên trái (tên bài học)</label><input class="inp" id="ph1" value="${esc(C.pdfL||C.title)}"></div>
+  <div class="fld"><label class="lbl" for="ph2">Đầu trang bên phải</label><input class="inp" id="ph2" value="${esc(C.pdfR||('Toán '+gradeGuess()).trim())}"></div>
+  <div class="row2"><div class="fld"><label class="lbl" for="pgv">Họ tên giáo viên</label><input class="inp" id="pgv" value="${esc(T.name??'Nguyễn Đức Tiệp')}" placeholder="Nguyễn Văn A"></div><div class="fld"><label class="lbl" for="psd">Số điện thoại</label><input class="inp" id="psd" value="${esc(T.phone??'0928 968 909')}" inputmode="tel" placeholder="09xx xxx xxx"></div></div>
+  <label class="sw"><input type="checkbox" id="pkey" ${C.pdfKey!==false?'checked':''}> Kèm bảng đáp án ở trang cuối</label>
+  <button class="btn red" id="pmk" style="width:100%;margin-top:8px">Tạo file PDF</button><div id="pres"></div></div>`}
+function bindPdfBox(){const sv=()=>{C.pdfL=$('#ph1').value;C.pdfR=$('#ph2').value;C.pdfKey=$('#pkey').checked;saveC();LS.set('teacher',{name:$('#pgv').value.trim(),phone:$('#psd').value.trim()})};
+  ['ph1','ph2','pgv','psd','pkey'].forEach(i=>$('#'+i).onchange=sv);
+  $('#pmk').onclick=async()=>{sv();try{await makePDF()}catch(e){hideProg();toast('Chưa tạo được PDF. Kiểm tra kết nối mạng rồi thử lại.')}};
+  if(lastPDF)showPdfResult()}
+function prog(msg,pct){let w=$('#pdfprog');if(!w){w=document.createElement('div');w.id='pdfprog';w.className='modal';w.style.background='var(--bg)';w.innerHTML=`<div class="box" style="text-align:center">${PDFICON.replace('class="pdfi"','class="pdfi big"')}<h3 id="ppm" style="margin-top:12px"></h3><div class="bar" style="max-width:none"><i id="ppb"></i></div></div>`;document.body.appendChild(w)}$('#ppm').textContent=msg;$('#ppb').style.width=pct+'%'}
+function hideProg(){$('#pdfprog')?.remove()}
+function pdfQ(i){const q=prep(i.q),opts=i.opts||q.opts,st=i.stem||q.stem;let b='';
+  if(q.type==='tn')b=`<ol class="po c${q.cols||4}">${opts.map((t,k)=>`<li><b>${'ABCD'[k]}.</b><span>${t}</span></li>`).join('')}</ol>`;
+  else if(q.type==='ds')b=`<table class="dst"><colgroup><col style="width:44px"><col><col style="width:50px"><col style="width:50px"></colgroup><tr><th>STT</th><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>${q.opts.map((t,k)=>`<tr><td>${'abcd'[k]})</td><td>${t}</td><td></td><td></td></tr>`).join('')}</table>`;
+  else if(q.type==='tln')b=`<div class="kq"><b>KQ:</b><span><i></i><i></i><i></i><i></i></span></div>`;
+  return `<article class="q"><span class="pn">Câu ${i.num}.</span><div class="qs">${st}</div>${b}</article>`}
+const PDFHEAD={tn:['PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',' Mỗi câu hỏi thí sinh chỉ chọn một phương án.'],ds:['PHẦN II. Câu trắc nghiệm đúng sai.',' Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.'],tln:['PHẦN III. Câu trắc nghiệm trả lời ngắn.',''],tl:['PHẦN IV. Tự luận.','']};
+/* canvas icons in the preamble's style (book, cap, user, phone) */
+function icoBook(g,x,y,s){g.save();g.translate(x,y);g.scale(s/24,s/24);g.lineWidth=2;g.lineJoin='round';g.beginPath();g.moveTo(12,6);g.bezierCurveTo(9,4,5,4,2,5);g.lineTo(2,19);g.bezierCurveTo(5,18,9,18,12,20);g.bezierCurveTo(15,18,19,18,22,19);g.lineTo(22,5);g.bezierCurveTo(19,4,15,4,12,6);g.closePath();g.fill();g.strokeStyle='#fff';g.beginPath();g.moveTo(12,7);g.lineTo(12,19);g.stroke();g.restore()}
+function icoCap(g,x,y,s){g.save();g.translate(x,y);g.scale(s/24,s/24);g.beginPath();g.moveTo(12,3);g.lineTo(23,8.5);g.lineTo(12,14);g.lineTo(1,8.5);g.closePath();g.fill();g.beginPath();g.moveTo(5.5,11);g.lineTo(5.5,16);g.bezierCurveTo(8,19,16,19,18.5,16);g.lineTo(18.5,11);g.lineTo(12,14.4);g.closePath();g.fill();g.fillRect(21,8.5,1.4,7.5);g.beginPath();g.arc(21.7,17,1.5,0,7);g.fill();g.restore()}
+function icoUser(g,x,y,s){g.save();g.translate(x,y);g.scale(s/24,s/24);g.beginPath();g.arc(12,7,4.6,0,7);g.fill();g.beginPath();g.moveTo(3,23);g.bezierCurveTo(3,15.5,7,13.5,12,13.5);g.bezierCurveTo(17,13.5,21,15.5,21,23);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(11,14);g.lineTo(13,14);g.lineTo(13.6,20);g.lineTo(12,22);g.lineTo(10.4,20);g.closePath();g.fill();g.restore()}
+function icoPhone(g,x,y,s){g.save();g.translate(x,y);g.scale(s/24,s/24);g.beginPath();g.moveTo(6.6,2);g.lineTo(9.6,8.4);g.lineTo(7.6,10.2);g.bezierCurveTo(9,13.2,10.8,15,13.8,16.4);g.lineTo(15.6,14.4);g.lineTo(22,17.4);g.lineTo(21,21);g.bezierCurveTo(11,22,2,13,3,3);g.closePath();g.fill();g.restore()}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+async function makePDF(){
+  const T=LS.get('teacher',{});const n=C.versions,v=n>1?C.ver+1:0;const its=version(C.ids,v,C.shuffle);
+  prog('Đang tải công cụ tạo PDF…',5);
+  await Promise.all([loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+  prog('Đang dàn trang đề…',15);
+  const W=688,PX=170/688,H=Math.floor(253/PX);
+  const box=document.createElement('div');box.className='pdfdoc';box.style.cssText=`position:absolute;left:0;top:0;z-index:-1;width:${W}px;`;const sy=scrollY;scrollTo(0,0);
+  box.innerHTML=`<div class="pt">${C.school?`<div class="sc">${esc(C.school)}</div>`:''}<h2>${esc(C.title)}</h2><i>Môn ${esc(C.subject||'Toán')}${C.time?' — Thời gian làm bài: '+esc(C.time):''}</i>${n>1?`<br><span class="md">Mã đề ${100+v}</span>`:''}<p class="hs">Họ và tên: ................................................................. Lớp: ............. Số báo danh: .............</p></div>`+
+    ORDER.filter(t=>its.some(i=>i.q.type===t)).map(t=>`<div class="sec">${PDFHEAD[t][0]}<small>${PDFHEAD[t][1]}</small></div>`+its.filter(i=>i.q.type===t).map(pdfQ).join('')).join('')+
+    ($('#pkey').checked?`<div class="pg-break"></div><div class="keyblk"><div class="sec">Bảng đáp án</div>${keyTable(its)}</div>`:'')+`<div class="endmark">— HẾT —</div>`;
+  document.body.appendChild(box);
+  try{
+    if(window.MathJax?.typesetPromise)await MathJax.typesetPromise([box]);
+    await Promise.all([...box.querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):0));
+    try{await document.fonts.ready;await Promise.all(['400 24px "LM Roman"','700 24px "LM Roman"','italic 400 24px "LM Roman"','400 24px "LM Sans"','700 24px "LM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}
+    const top0=box.getBoundingClientRect().top;const total=box.scrollHeight;
+    const cand=[];$$('.q',box).forEach(q=>{const p=q.previousElementSibling;const el=p&&p.classList.contains('sec')?p:q;cand.push(el.getBoundingClientRect().top-top0)});
+    const forced=$$('.pg-break',box).map(x=>x.getBoundingClientRect().top-top0);
+    const breaks=[0];let s0=0;
+    while(s0<total-4){let lim=s0+H;const f=forced.find(y=>y>s0+20&&y<lim);if(f){breaks.push(f);s0=f;continue}if(lim>=total){breaks.push(total);break}
+      const ok=cand.filter(y=>y>s0+H*0.35&&y<=lim);const cut=ok.length?Math.max(...ok):lim;breaks.push(cut);s0=cut}
+    prog('Đang chụp các trang…',35);
+    const svgs=$$('svg',box).map(x=>x.getBoundingClientRect());
+    const cv=await html2canvas(box,{scale:2,backgroundColor:'#ffffff',logging:false,windowWidth:1200,onclone:doc=>{const b2=doc.querySelector('.pdfdoc');if(!b2)return;b2.style.zIndex='0';[...b2.querySelectorAll('svg')].forEach((x,i)=>{const r=svgs[i];if(r&&r.width){x.setAttribute('width',r.width+'px');x.setAttribute('height',r.height+'px')}})}});
+    prog('Đang ghép file PDF…',75);
+    const S=2,PW=Math.round(210/PX*S),PH=Math.round(297/PX*S),mm=x=>x/PX*S;
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});const pages=[];
+    const np=breaks.length-1;
+    for(let k=0;k<np;k++){const a=breaks[k],b=breaks[k+1];const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,PW,PH);
+      g.drawImage(cv,0,a*S,cv.width,(b-a)*S,mm(20),mm(23),mm(170),(b-a)*S);
+      const fit=(t,w)=>{t=String(t||'');if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+      const VI='#800080',SANS='"LM Sans", sans-serif';g.textBaseline='alphabetic';
+      /* header: book + lesson (light) | cap + Toán N, violet rule */
+      const R=$('#ph2').value.trim()||'Toán',Ly=mm(16.4);g.fillStyle=VI;g.font=`400 ${mm(4.5)}px ${SANS}`;
+      const rw=g.measureText(R).width;g.textAlign='right';g.fillText(R,mm(190),Ly);g.textAlign='left';icoCap(g,mm(190)-rw-mm(6.3),Ly-mm(4.2),mm(5));
+      icoBook(g,mm(20),Ly-mm(4),mm(5));g.fillText(fit($('#ph1').value.trim(),mm(170)-rw-mm(22)),mm(26.6),Ly);
+      g.fillRect(mm(20),mm(18.6),mm(170),mm(.3));
+      /* footer: rule, page badge, teacher box */
+      g.fillStyle='rgba(195,35,45,.25)';g.fillRect(mm(20),mm(281.2),mm(170),mm(.15));
+      const fy=mm(288);g.fillStyle=VI;rrect(g,mm(20),fy-mm(3),mm(8.6),mm(5.8),mm(1.1));g.fill();
+      g.fillStyle='#fff';g.font=`700 ${mm(3.1)}px ${SANS}`;g.textAlign='center';g.fillText(String(k+1),mm(24.3),fy+mm(1.1));g.textAlign='left';
+      const nm=T.name||'Nguyễn Đức Tiệp',ph=T.phone||'0928 968 909';
+      const fR=`400 ${mm(3.15)}px ${SANS}`,fB=`700 ${mm(3.15)}px ${SANS}`;const ic=mm(3.6),gp=mm(1.4),sep=mm(4.2);
+      g.font=fR;const wG=g.measureText('GV: ').width;g.font=fB;const wN=g.measureText(nm).width,wP=g.measureText(ph).width;g.font=fR;const wS=g.measureText('|').width;
+      const inner=ic+gp+wG+wN+sep*2+wS+ic+gp+wP,bw=inner+mm(5.6),bx=mm(190)-bw,bh=mm(6.4),by=fy-mm(3.3);
+      g.fillStyle='#fdf2f2';rrect(g,bx,by,bw,bh,mm(1.4));g.fill();g.strokeStyle='rgba(195,35,45,.4)';g.lineWidth=mm(.18);g.stroke();
+      let x=bx+mm(2.8),ty=fy+mm(1.05);g.fillStyle=VI;icoUser(g,x,fy-mm(2.1),ic);x+=ic+gp;g.font=fR;g.fillText('GV: ',x,ty);x+=wG;g.font=fB;g.fillText(nm,x,ty);x+=wN+sep;
+      g.fillStyle='rgba(128,0,128,.3)';g.font=fR;g.fillText('|',x,ty);x+=wS+sep;g.fillStyle=VI;icoPhone(g,x,fy-mm(2.05),ic);x+=ic+gp;g.font=fB;g.fillText(ph,x,ty);
+      const url=c.toDataURL('image/jpeg',0.9);pages.push(url);if(k)pdf.addPage();pdf.addImage(url,'JPEG',0,0,210,297,undefined,'FAST');prog(`Đang ghép trang ${k+1}/${np}…`,75+Math.round(22*(k+1)/np))}
+    const blob=pdf.output('blob');lastPDF={blob,pages,name:slug(C.title)+(n>1?'_ma'+(100+v):'')+'.pdf'};
+  } finally{box.remove();scrollTo(0,sy)}
+  hideProg();showPdfResult();toast('Đã tạo xong file PDF');}
+function showPdfResult(){const r=$('#pres');if(!r||!lastPDF)return;const kb=lastPDF.blob.size/1024;
+  r.innerHTML=`<div class="pdfres">${PDFICON}<div><b>${esc(lastPDF.name)}</b><span>${lastPDF.pages.length} trang · ${kb>1024?(kb/1024).toFixed(1)+' MB':Math.round(kb)+' KB'}</span></div></div><div class="row2" style="margin-top:8px"><button class="btn pr" id="pdl">Tải về máy</button><button class="btn" id="pvw">Xem trực tiếp</button></div>`;
+  $('#pdl').onclick=downloadPDF;$('#pvw').onclick=viewPDF}
+async function downloadPDF(){if(!lastPDF)return;if(dl){try{await dl.save({filename:lastPDF.name,data:lastPDF.blob});toast('Đã gửi file '+lastPDF.name)}catch(e){toast(e&&e.code==='declined'?'Bạn đã hủy tải file':'Chưa tải được file, thử lại sau')}return}
+  const u=URL.createObjectURL(lastPDF.blob);const a=document.createElement('a');a.href=u;a.download=lastPDF.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function viewPDF(){if(!lastPDF)return;let k=0,z=1;const m=document.createElement('div');m.className='pv-modal';
+  m.innerHTML=`<div class="pv-bar">${PDFICON}<b>${esc(lastPDF.name)}</b><span style="flex:1"></span><button class="ib" id="vzo" aria-label="Thu nhỏ">−</button><button class="ib" id="vzi" aria-label="Phóng to">+</button><span id="vpg" class="cnt" style="color:#fff;min-width:84px;text-align:center"></span><button class="ib" id="vpv" aria-label="Trang trước">‹</button><button class="ib" id="vnx" aria-label="Trang sau">›</button><button class="btn sm red" id="vdl">Tải về</button>${!dl?'<button class="btn sm" id="vtab">Mở tab mới</button>':''}<button class="ib" id="vcl" aria-label="Đóng">×</button></div><div class="pv-pages" id="vpp">${lastPDF.pages.map((u,i)=>`<img src="${u}" alt="Trang ${i+1}" data-i="${i}">`).join('')}</div>`;
+  document.body.appendChild(m);const pp=$('#vpp',m);
+  const upd=()=>{$('#vpg',m).textContent=`Trang ${k+1}/${lastPDF.pages.length}`;pp.style.setProperty('--z',z)};upd();
+  const go=i=>{k=Math.max(0,Math.min(lastPDF.pages.length-1,i));pp.children[k].scrollIntoView({behavior:'smooth',block:'start'});upd()};
+  pp.onscroll=()=>{const imgs=[...pp.children];const t=pp.scrollTop+pp.clientHeight*0.3;let i=0;imgs.forEach((im,j)=>{if(im.offsetTop<=t)i=j});if(i!==k){k=i;upd()}};
+  $('#vpv',m).onclick=()=>go(k-1);$('#vnx',m).onclick=()=>go(k+1);$('#vzi',m).onclick=()=>{z=Math.min(2,z+.15);upd()};$('#vzo',m).onclick=()=>{z=Math.max(.5,z-.15);upd()};
+  $('#vdl',m).onclick=downloadPDF;if($('#vtab',m))$('#vtab',m).onclick=()=>window.open(URL.createObjectURL(lastPDF.blob),'_blank');
+  const close=()=>{m.classList.add('out');setTimeout(()=>m.remove(),220);removeEventListener('keydown',kd)};$('#vcl',m).onclick=close;
+  const kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)};addEventListener('keydown',kd)}
 
 /* ---------- boot ---------- */
 async function boot(){
