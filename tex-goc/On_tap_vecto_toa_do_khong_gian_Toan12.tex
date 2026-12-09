@@ -1,0 +1,418 @@
+%===================================================================
+% ĐỀ ÔN TẬP: VECTƠ VÀ HỆ TỌA ĐỘ TRONG KHÔNG GIAN - TOÁN 12
+% Phần I: 30 câu TN | Phần II: 10 câu Đúng/Sai | Phần III: 10 câu TLN
+% Mức độ: Nhận biết - Thông hiểu - Vận dụng thấp
+% Đáp án ở cuối file (Đúng/Sai ghi chú % Đ, % S sau mỗi \yitem)
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 30. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	%================ VECTƠ TRONG KHÔNG GIAN ================
+	\item Cho hình hộp $ABCD.A'B'C'D'$ (như hình vẽ). Vectơ nào sau đây bằng vectơ $\overrightarrow{AB}$?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,line join=round]
+			\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,1); \coordinate (D) at (1.2,1);
+			\coordinate (A1) at (0,2.2); \coordinate (B1) at (3,2.2); \coordinate (C1) at (4.2,3.2); \coordinate (D1) at (1.2,3.2);
+			\draw (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle; \draw (A1)--(B1)--(C1) (B)--(B1);
+			\draw[dashed] (A)--(D)--(C) (D)--(D1);
+			\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above left] at (D) {$D$};
+			\node[left] at (A1) {$A'$}; \node[below right] at (B1) {$B'$}; \node[above right] at (C1) {$C'$}; \node[above left] at (D1) {$D'$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $\overrightarrow{C'D'}$
+		\task $\overrightarrow{BA}$
+		\task $\overrightarrow{D'C'}$
+		\task $\overrightarrow{A'D'}$
+	\end{tn}
+
+	\item Cho hình hộp $ABCD.A'B'C'D'$. Tổng $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{AC}$
+		\task $\overrightarrow{AC'}$
+		\task $\overrightarrow{AB'}$
+		\task $\overrightarrow{AD'}$
+	\end{tn}
+
+	\item Cho tứ diện $ABCD$. Tổng $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{AC}$
+		\task $\overrightarrow{BD}$
+		\task $\vec 0$
+		\task $\overrightarrow{AD}$
+	\end{tn}
+
+	\item Cho hình hộp $ABCD.A'B'C'D'$. Hiệu $\overrightarrow{AB}-\overrightarrow{AD}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{DB}$
+		\task $\overrightarrow{BD}$
+		\task $\overrightarrow{AC}$
+		\task $\overrightarrow{CA}$
+	\end{tn}
+
+	\item Cho tứ diện $ABCD$ có $G$ là trọng tâm. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{AB}$
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=4\overrightarrow{AG}$
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec 0$
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\overrightarrow{GA}$
+	\end{tn}
+
+	\item Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{MN}=\dfrac12\left(\overrightarrow{AB}+\overrightarrow{CD}\right)$
+		\task $\overrightarrow{MN}=\overrightarrow{AD}+\overrightarrow{BC}$
+		\task $\overrightarrow{MN}=\dfrac12\left(\overrightarrow{AC}-\overrightarrow{BD}\right)$
+		\task $\overrightarrow{MN}=\dfrac12\left(\overrightarrow{AD}+\overrightarrow{BC}\right)$
+	\end{tn}
+
+	\item Cho hai vectơ $\vec a$, $\vec b$ thỏa mãn $|\vec a|=2$, $|\vec b|=3$ và $\left(\vec a,\vec b\right)=120^\circ$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $3$
+		\task $-3$
+		\task $3\sqrt3$
+		\task $-6$
+	\end{tn}
+
+	\item Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{A'C'}$ bằng
+	\begin{tn}
+		\task $a^2\sqrt2$
+		\task $0$
+		\task $a^2$
+		\task $\dfrac{a^2}{2}$
+	\end{tn}
+
+	\item Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{C'A'}$ bằng
+	\begin{tn}
+		\task $45^\circ$
+		\task $90^\circ$
+		\task $60^\circ$
+		\task $135^\circ$
+	\end{tn}
+
+	\item Cho tứ diện đều $ABCD$ có cạnh bằng $a$. Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}$ bằng
+	\begin{tn}
+		\task $\dfrac{a^2}{2}$
+		\task $a^2$
+		\task $\dfrac{a^2\sqrt3}{2}$
+		\task $0$
+	\end{tn}
+
+	\item Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Độ dài của vectơ $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}$ bằng
+	\begin{tn}
+		\task $3a$
+		\task $a\sqrt2$
+		\task $a\sqrt3$
+		\task $a$
+	\end{tn}
+
+	%================ TỌA ĐỘ CỦA VECTƠ ================
+	\item Trong không gian $Oxyz$, cho $\vec u=2\vec i-3\vec j+\vec k$. Tọa độ của vectơ $\vec u$ là
+	\begin{tn}
+		\task $(2;3;1)$
+		\task $(2;-3;1)$
+		\task $(-3;2;1)$
+		\task $(2;-3;0)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec a=(1;2;-3)$ và $\vec b=(2;0;1)$. Tọa độ của vectơ $\vec a+\vec b$ là
+	\begin{tn}
+		\task $(3;2;-2)$
+		\task $(-1;2;-4)$
+		\task $(3;2;4)$
+		\task $(2;0;-3)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec a=(1;2;-3)$ và $\vec b=(2;0;1)$. Tọa độ của vectơ $2\vec a-\vec b$ là
+	\begin{tn}
+		\task $(0;4;-5)$
+		\task $(3;4;-5)$
+		\task $(0;4;-7)$
+		\task $(4;4;-6)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec a=(1;2;-3)$ và $\vec b=(2;0;1)$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $1$
+		\task $-3$
+		\task $5$
+		\task $-1$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, độ dài của vectơ $\vec a=(2;-1;2)$ bằng
+	\begin{tn}
+		\task $9$
+		\task $3$
+		\task $\sqrt5$
+		\task $5$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, góc giữa hai vectơ $\vec a=(1;0;1)$ và $\vec b=(0;1;1)$ bằng
+	\begin{tn}
+		\task $60^\circ$
+		\task $30^\circ$
+		\task $45^\circ$
+		\task $120^\circ$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec a=(m;1;2)$ và $\vec b=(1;-2;m)$. Giá trị của $m$ để $\vec a\perp\vec b$ là
+	\begin{tn}
+		\task $-\dfrac23$
+		\task $2$
+		\task $\dfrac23$
+		\task $\dfrac32$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec a=(1;-2;3)$ và $\vec b=(2;m;n)$. Biết $\vec a$ và $\vec b$ cùng phương. Giá trị của $m+n$ là
+	\begin{tn}
+		\task $-2$
+		\task $10$
+		\task $-10$
+		\task $2$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho $\vec u=(x+1;2;y)$ và $\vec v=(3;z;-1)$. Biết $\vec u=\vec v$. Giá trị của $x+y+z$ là
+	\begin{tn}
+		\task $1$
+		\task $3$
+		\task $5$
+		\task $2$
+	\end{tn}
+
+	%================ TỌA ĐỘ CỦA ĐIỂM ================
+	\item Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(1;2;3)$ lên mặt phẳng $(Oxy)$ là điểm
+	\begin{tn}
+		\task $(1;2;0)$
+		\task $(0;0;3)$
+		\task $(1;0;3)$
+		\task $(0;2;3)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$ và $B(3;0;3)$. Tọa độ của vectơ $\overrightarrow{AB}$ là
+	\begin{tn}
+		\task $(4;2;2)$
+		\task $(-2;2;-4)$
+		\task $(2;-2;4)$
+		\task $(2;2;4)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$ và $B(3;0;3)$. Độ dài đoạn thẳng $AB$ bằng
+	\begin{tn}
+		\task $\sqrt{12}$
+		\task $24$
+		\task $2\sqrt3$
+		\task $2\sqrt6$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;-1)$ và $B(3;0;3)$. Tọa độ trung điểm $I$ của đoạn thẳng $AB$ là
+	\begin{tn}
+		\task $(4;2;2)$
+		\task $(2;1;1)$
+		\task $(1;-1;2)$
+		\task $(1;1;2)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;2;3)$, $B(-1;0;2)$, $C(3;1;-2)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là
+	\begin{tn}
+		\task $(1;1;1)$
+		\task $(3;3;3)$
+		\task $\left(1;1;\dfrac32\right)$
+		\task $(2;1;1)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;0;1)$, $B(2;1;2)$, $C(4;3;1)$. Tọa độ điểm $D$ để $ABCD$ là hình bình hành là
+	\begin{tn}
+		\task $(5;4;0)$
+		\task $(-1;-2;2)$
+		\task $(3;2;0)$
+		\task $(1;-2;0)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$ và $B(2;0;1)$. Tọa độ điểm $M$ thỏa mãn $\overrightarrow{MA}=2\overrightarrow{MB}$ là
+	\begin{tn}
+		\task $\left(\dfrac53;\dfrac23;\dfrac53\right)$
+		\task $(0;4;5)$
+		\task $(-3;2;1)$
+		\task $(3;-2;-1)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;2;3)$, $B(2;4;5)$, $C(3;m;7)$. Giá trị của $m$ để ba điểm $A$, $B$, $C$ thẳng hàng là
+	\begin{tn}
+		\task $4$
+		\task $6$
+		\task $8$
+		\task $2$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$ và $B(3;0;1)$. Điểm $M$ thuộc trục $Ox$ sao cho $MA=MB$ có tọa độ là
+	\begin{tn}
+		\task $(1;0;0)$
+		\task $(2;0;0)$
+		\task $(-1;0;0)$
+		\task $(-2;0;0)$
+	\end{tn}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;1;1)$, $B(2;2;1)$, $C(m;0;1)$. Giá trị của $m$ để tam giác $ABC$ vuông tại $A$ là
+	\begin{tn}
+		\task $2$
+		\task $0$
+		\task $1$
+		\task $-1$
+	\end{tn}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 10. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item Cho hình hộp $ABCD.A'B'C'D'$.
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}=\overrightarrow{D'C'}$.} % Đ
+		\yitem{$\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\overrightarrow{AC'}$.} % Đ
+		\yitem{$\overrightarrow{AB}+\overrightarrow{AA'}=\overrightarrow{AC}$.} % S
+		\yitem{$\overrightarrow{BD'}=\overrightarrow{AD}-\overrightarrow{AB}+\overrightarrow{AA'}$.} % Đ
+	\end{dsaibang}
+
+	\item Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.85,line join=round]
+			\coordinate (A) at (0,0); \coordinate (B) at (2.8,0); \coordinate (C) at (3.9,1.1); \coordinate (D) at (1.1,1.1);
+			\coordinate (A1) at (0,2.8); \coordinate (B1) at (2.8,2.8); \coordinate (C1) at (3.9,3.9); \coordinate (D1) at (1.1,3.9);
+			\draw (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle; \draw (A1)--(B1)--(C1) (B)--(B1);
+			\draw[dashed] (A)--(D)--(C) (D)--(D1);
+			\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above left] at (D) {$D$};
+			\node[left] at (A1) {$A'$}; \node[below right] at (B1) {$B'$}; \node[above right] at (C1) {$C'$}; \node[above left] at (D1) {$D'$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}\cdot\overrightarrow{AD}=0$.} % Đ
+		\yitem{$\overrightarrow{AB}\cdot\overrightarrow{AC}=a^2\sqrt2$.} % S
+		\yitem{Góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{B'D'}$ bằng $135^\circ$.} % Đ
+		\yitem{$\overrightarrow{AC'}\cdot\overrightarrow{BD}=0$.} % Đ
+	\end{dsaibang}
+
+	\item Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm tam giác $BCD$ và $M$ là trung điểm của $CD$.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,line join=round]
+			\coordinate (A) at (1.6,3); \coordinate (B) at (0,0); \coordinate (C) at (2.4,-0.7); \coordinate (D) at (3.8,0.5);
+			\coordinate (M) at (3.1,-0.1); \coordinate (G) at (2.067,-0.067);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C);
+			\draw[dashed] (B)--(D) (B)--(M) (A)--(G);
+			\node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
+			\node[below right] at (M) {$M$}; \fill (G) circle (1.2pt) node[below]{$G$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=3\overrightarrow{AG}$.} % Đ
+		\yitem{$\overrightarrow{BM}=\overrightarrow{BC}+\overrightarrow{BD}$.} % S
+		\yitem{$\overrightarrow{AM}=\dfrac12\left(\overrightarrow{AC}+\overrightarrow{AD}\right)$.} % Đ
+		\yitem{Nếu $ABCD$ là tứ diện đều cạnh $a$ thì $\overrightarrow{AB}\cdot\overrightarrow{CD}=\dfrac{a^2}{2}$.} % S
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho hai vectơ $\vec a=(2;1;-2)$ và $\vec b=(1;-3;0)$.
+	\begin{dsaibang}
+		\yitem{$|\vec a|=3$.} % Đ
+		\yitem{$\vec a+2\vec b=(4;-5;-2)$.} % Đ
+		\yitem{$\vec a\cdot\vec b=5$.} % S
+		\yitem{Góc giữa hai vectơ $\vec a$ và $\vec b$ là góc tù.} % Đ
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho hai vectơ $\vec u=(1;-1;2)$ và $\vec v=(m;2;-4)$.
+	\begin{dsaibang}
+		\yitem{Khi $m=2$ thì hai vectơ $\vec u$ và $\vec v$ cùng phương.} % S
+		\yitem{Hai vectơ $\vec u$ và $\vec v$ vuông góc với nhau khi $m=10$.} % Đ
+		\yitem{Khi $m=1$ thì $\vec u\cdot\vec v=-9$.} % Đ
+		\yitem{Có giá trị của $m$ để $\vec u=\vec v$.} % S
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;2;3)$, $B(3;0;1)$, $C(2;4;-1)$.
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}=(2;-2;-2)$.} % Đ
+		\yitem{Trung điểm của đoạn thẳng $BC$ là điểm $(5;4;0)$.} % S
+		\yitem{Tứ giác $ABCD$ là hình bình hành khi $D(0;6;1)$.} % Đ
+		\yitem{$AB=AC$.} % S
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;0;1)$, $B(2;1;1)$, $C(2;-1;1)$.
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.} % Đ
+		\yitem{$AB=AC=\sqrt2$.} % Đ
+		\yitem{Tam giác $ABC$ là tam giác đều.} % S
+		\yitem{Diện tích tam giác $ABC$ bằng $2$.} % S
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(2;1;-1)$, $B(0;3;1)$, $C(1;-1;2)$.
+	\begin{dsaibang}
+		\yitem{Điểm $M$ thỏa mãn $\overrightarrow{MA}+\overrightarrow{MB}=\vec 0$ có tọa độ $(1;2;0)$.} % Đ
+		\yitem{Điểm $N$ thỏa mãn $\overrightarrow{NA}=2\overrightarrow{NB}$ có tọa độ $(-1;4;2)$.} % S
+		\yitem{Điểm $P$ thỏa mãn $\overrightarrow{AP}=\overrightarrow{BC}$ có tọa độ $(3;-3;0)$.} % Đ
+		\yitem{Điểm $Q$ thỏa mãn $\overrightarrow{QA}+\overrightarrow{QB}+\overrightarrow{QC}=\vec 0$ có tọa độ $(1;1;1)$.} % S
+	\end{dsaibang}
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;2;-1)$, $B(2;3;1)$, $C(m;4;n)$.
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}=(1;1;2)$.} % Đ
+		\yitem{Ba điểm $A$, $B$, $C$ thẳng hàng khi $m=3$ và $n=3$.} % Đ
+		\yitem{Khi $m=3$, $n=3$ thì $B$ là trung điểm của đoạn thẳng $AC$.} % Đ
+		\yitem{Điểm $M$ thuộc trục $Oy$ sao cho $MA=MB$ là $M(0;-4;0)$.} % S
+	\end{dsaibang}
+
+	\item Một vật đặt trong hệ trục tọa độ $Oxyz$ chịu tác dụng đồng thời của ba lực $\vec{F_1}=(1;2;3)$, $\vec{F_2}=(2;-1;1)$, $\vec{F_3}=(-1;1;2)$ (đơn vị: N).
+	\begin{dsaibang}
+		\yitem{Hợp lực tác dụng lên vật là $\vec F=\vec{F_1}+\vec{F_2}+\vec{F_3}=(2;2;6)$.} % Đ
+		\yitem{Độ lớn của hợp lực (làm tròn đến hàng phần trăm) là $6{,}63$ N.} % Đ
+		\yitem{Hai lực $\vec{F_1}$ và $\vec{F_2}$ có phương vuông góc với nhau.} % S
+		\yitem{Hợp lực $\vec F$ làm vật dịch chuyển theo vectơ $\vec d=(1;0;1)$ (đơn vị: m) thì công sinh ra là $A=\vec F\cdot\vec d=8$ J.} % Đ
+	\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 10.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $2$. Tính tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC'}$.
+	\dapan
+
+	\item Cho tứ diện đều $ABCD$ có cạnh bằng $\sqrt6$. Tính độ dài của vectơ $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}$.
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho hai vectơ $\vec a=(1;2;-2)$ và $\vec b=(3;0;4)$. Tính số đo góc giữa hai vectơ $\vec a$ và $\vec b$ (đơn vị: độ, làm tròn kết quả đến hàng đơn vị).
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;-2;3)$, $B(3;0;-1)$, $C(2;5;1)$. Gọi $G(a;b;c)$ là trọng tâm tam giác $ABC$. Tính $a+b+c$.
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;1;0)$, $B(2;3;1)$, $C(4;0;2)$. Gọi $D(a;b;c)$ là điểm sao cho $ABCD$ là hình bình hành. Tính $a+b+c$.
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$ và $B(-1;0;7)$. Điểm $M(0;0;c)$ thuộc trục $Oz$ thỏa mãn $MA=MB$. Tìm $c$.
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(2;-1;3)$, $B(4;1;1)$, $C(m;5;n)$. Biết ba điểm $A$, $B$, $C$ thẳng hàng. Tính $m+n$.
+	\dapan
+
+	\item Trong không gian $Oxyz$, cho ba điểm $A(1;0;2)$, $B(2;1;3)$, $C(m;2;1)$. Tìm $m$ để tam giác $ABC$ vuông tại $B$.
+	\dapan
+
+	\item Trong không gian $Oxyz$ (đơn vị trên mỗi trục là kilômét), một máy bay không người lái đang ở vị trí $A(2;3;1)$ bay thẳng đến vị trí $B(5;7;13)$. Tính quãng đường máy bay đã bay (đơn vị: km).
+	\dapan
+
+	\item Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), một lực $\vec F=(3;2;-1)$ (đơn vị: N) làm một vật dịch chuyển thẳng từ điểm $A(1;0;2)$ đến điểm $B(4;2;5)$. Tính công $A=\vec F\cdot\overrightarrow{AB}$ của lực $\vec F$ (đơn vị: J).
+	\dapan
+
+\end{enumerate}
+
+% ===================== ĐÁP ÁN =====================
+% PHẦN I:
+% 1C  2B  3D  4A  5C  6D  7B  8C  9D  10A
+% 11C 12B 13A 14C 15D 16B 17A 18C 19D 20B
+% 21A 22C 23D 24B 25A 26C 27D 28B 29C 30A
+% PHẦN II:
+% Câu 1: Đ Đ S Đ | Câu 2: Đ S Đ Đ | Câu 3: Đ S Đ S | Câu 4: Đ Đ S Đ | Câu 5: S Đ Đ S
+% Câu 6: Đ S Đ S | Câu 7: Đ Đ S S | Câu 8: Đ S Đ S | Câu 9: Đ Đ Đ S | Câu 10: Đ Đ S Đ
+% PHẦN III:
+% 1) 4 | 2) 6 | 3) 109 | 4) 4 | 5) 2 | 6) 4,5 | 7) 5 | 8) 3 | 9) 13 | 10) 10

@@ -1,0 +1,369 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tasks}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
+% Ký hiệu góc vuông: \goc{đỉnh}{điểm trên cạnh 1}{điểm trên cạnh 2}
+\newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
+
+% Môi trường trắc nghiệm: \begin{tn}(4) ... \task ... \end{tn}
+\NewTasksEnvironment[label=\textbf{\Alph*.},label-width=1.6em,column-sep=1em]{tn}[\task](4)
+
+\begin{document}
+
+\begin{center}
+	{\Large\bfseries ĐỀ ÔN TẬP: ĐƯỜNG TRÒN -- TOÁN 9 (HỌC KÌ I)}\\[4pt]
+	\textit{Mở đầu về đường tròn -- Vị trí tương đối của đường thẳng và đường tròn --\\
+		Độ dài cung tròn -- Diện tích hình quạt tròn, hình vành khuyên}
+\end{center}
+
+\section*{PHẦN I. TRẮC NGHIỆM (20 câu)}
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*,itemsep=4pt]
+
+\item Tập hợp các điểm cách điểm $O$ cố định một khoảng bằng $3$ cm là
+\begin{tn}(2)
+	\task đường tròn tâm $O$ bán kính $3$ cm
+	\task hình tròn tâm $O$ bán kính $3$ cm
+	\task đường tròn tâm $O$ bán kính $6$ cm
+	\task đoạn thẳng có độ dài $3$ cm
+\end{tn}
+
+\item Cho đường tròn $(O;5\text{ cm})$ và điểm $M$ với $OM=4$ cm. Khi đó điểm $M$
+\begin{tn}(2)
+	\task nằm trên đường tròn
+	\task nằm bên trong đường tròn
+	\task nằm bên ngoài đường tròn
+	\task trùng với tâm $O$
+\end{tn}
+
+\item Tâm đối xứng của một đường tròn là
+\begin{tn}(2)
+	\task trung điểm của một bán kính
+	\task một điểm bất kì trên đường tròn
+	\task tâm của đường tròn đó
+	\task đường tròn không có tâm đối xứng
+\end{tn}
+
+\item Đường tròn có bao nhiêu trục đối xứng?
+\begin{tn}
+	\task $1$
+	\task $2$
+	\task $4$
+	\task Vô số
+\end{tn}
+
+\item Dây lớn nhất của đường tròn có bán kính $6$ cm có độ dài là
+\begin{tn}
+	\task $6$ cm
+	\task $3$ cm
+	\task $12$ cm
+	\task $36$ cm
+\end{tn}
+
+\item Đường tròn đi qua ba đỉnh của một tam giác vuông có cạnh huyền bằng $10$ cm thì có bán kính bằng
+\begin{tn}
+	\task $5$ cm
+	\task $10$ cm
+	\task $20$ cm
+	\task $2{,}5$ cm
+\end{tn}
+
+\item Gọi $d$ là khoảng cách từ tâm $O$ đến đường thẳng $a$. Đường thẳng $a$ tiếp xúc với đường tròn $(O;R)$ khi và chỉ khi
+\begin{tn}
+	\task $d<R$
+	\task $d>R$
+	\task $d=2R$
+	\task $d=R$
+\end{tn}
+
+\item Cho đường tròn $(O;6\text{ cm})$ và đường thẳng $a$ cách $O$ một khoảng $4$ cm. Số điểm chung của $a$ và $(O)$ là
+\begin{tn}
+	\task $0$
+	\task $2$
+	\task $1$
+	\task $3$
+\end{tn}
+
+\item Cho đường tròn $(O;5\text{ cm})$ và đường thẳng $a$ cách $O$ một khoảng $7$ cm. Vị trí tương đối của $a$ và $(O)$ là
+\begin{tn}(2)
+	\task cắt nhau
+	\task tiếp xúc nhau
+	\task không giao nhau
+	\task không xác định được
+\end{tn}
+
+\item Đường thẳng $a$ đi qua điểm $A$ thuộc đường tròn $(O)$ là tiếp tuyến của $(O)$ khi
+\begin{tn}(2)
+	\task $a\perp OA$ tại $A$
+	\task $a\parallel OA$
+	\task $a$ đi qua $O$
+	\task $a$ tạo với $OA$ góc $45^\circ$
+\end{tn}
+
+\item Từ điểm $M$ nằm ngoài đường tròn $(O)$ kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là các tiếp điểm). Khẳng định nào sau đây \textbf{đúng}?
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (M) at (2.5,0);
+\coordinate (A) at (66.42:1); \coordinate (B) at (-66.42:1);
+\draw (O) circle (1);
+\draw (M)--(A)--(O)--(B)--(M); \draw[dashed] (O)--(M);
+\goc{A}{O}{M} \goc{B}{O}{M}
+\foreach \p/\v in {O/left,M/right,A/above,B/below} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+\begin{tn}(2)
+	\task $MA=OA$
+	\task $MO\perp MA$
+	\task $AB=OM$
+	\task $MA=MB$
+\end{tn}
+
+\item Cho đường tròn $(O;3\text{ cm})$ và điểm $M$ với $OM=5$ cm. Kẻ tiếp tuyến $MA$ ($A$ là tiếp điểm). Độ dài $MA$ là
+\begin{tn}
+	\task $2$ cm
+	\task $4$ cm
+	\task $8$ cm
+	\task $\sqrt{34}$ cm
+\end{tn}
+
+\item Đường thẳng $a$ cách tâm $O$ của đường tròn $(O;5\text{ cm})$ một khoảng $3$ cm và cắt $(O)$ tại hai điểm $A$, $B$. Độ dài dây $AB$ là
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (H) at (0,-0.75);
+\coordinate (A) at (-1,-0.75); \coordinate (B) at (1,-0.75);
+\draw (O) circle (1.25);
+\draw (-1.8,-0.75)--(1.8,-0.75) node[right]{$a$};
+\draw (O)--(A) node[midway,above left]{\small $5$}; \draw[dashed] (O)--(H) node[midway,right]{\small $3$};
+\goc{H}{O}{B}
+\foreach \p/\v in {O/above,A/below left,B/below right,H/below} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{tn}
+	\task $4$ cm
+	\task $6$ cm
+	\task $8$ cm
+	\task $10$ cm
+\end{tn}
+
+\item Độ dài $\ell$ của cung tròn $n^\circ$ trên đường tròn bán kính $R$ được tính theo công thức
+\begin{tn}
+	\task $\ell=\dfrac{\pi R n}{180}$
+	\task $\ell=\dfrac{\pi R n}{360}$
+	\task $\ell=\dfrac{\pi R^2 n}{180}$
+	\task $\ell=\dfrac{\pi R^2 n}{360}$
+\end{tn}
+
+\item Độ dài cung $60^\circ$ của đường tròn bán kính $6$ cm là
+\begin{tn}
+	\task $\pi$ cm
+	\task $3\pi$ cm
+	\task $6\pi$ cm
+	\task $2\pi$ cm
+\end{tn}
+
+\item Diện tích $S$ của hình quạt tròn bán kính $R$, ứng với cung $n^\circ$ là
+\begin{tn}
+	\task $S=\dfrac{\pi R n}{180}$
+	\task $S=\dfrac{\pi R^2 n}{360}$
+	\task $S=\dfrac{\pi R^2 n}{180}$
+	\task $S=\dfrac{\pi R n}{360}$
+\end{tn}
+
+\item Diện tích hình quạt tròn bán kính $4$ cm, ứng với cung $90^\circ$ là
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\fill[gray!25] (0,0)--(1.4,0) arc (0:90:1.4)--cycle;
+\draw (0,0) circle (1.4);
+\draw (1.4,0)--(0,0)--(0,1.4); \goc{0,0}{1,0}{0,1}
+\node[below] at (0.7,0) {\small $4$ cm};
+\node[diem,label=below left:$O$] at (0,0) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{tn}
+	\task $4\pi$ cm$^2$
+	\task $2\pi$ cm$^2$
+	\task $8\pi$ cm$^2$
+	\task $16\pi$ cm$^2$
+\end{tn}
+
+\item Diện tích hình vành khuyên giới hạn bởi hai đường tròn đồng tâm $(O;5\text{ cm})$ và $(O;3\text{ cm})$ là
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\fill[gray!25,even odd rule] (0,0) circle (1.25) (0,0) circle (0.75);
+\draw (0,0) circle (1.25) (0,0) circle (0.75);
+\draw (0,0)--(1.25,0) node[midway,below,xshift=6pt]{\small $5$};
+\draw (0,0)--(120:0.75) node[midway,left]{\small $3$};
+\node[diem,label=below:$O$] at (0,0) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{tn}
+	\task $4\pi$ cm$^2$
+	\task $34\pi$ cm$^2$
+	\task $16\pi$ cm$^2$
+	\task $2\pi$ cm$^2$
+\end{tn}
+
+\item Hình quạt tròn có bán kính $R$ và độ dài cung $\ell$ thì có diện tích là
+\begin{tn}
+	\task $S=\ell R$
+	\task $S=\dfrac{\ell R}{2}$
+	\task $S=2\ell R$
+	\task $S=\dfrac{\ell R^2}{2}$
+\end{tn}
+
+\item Một cung tròn có độ dài $3\pi$ cm trên đường tròn bán kính $9$ cm. Số đo của cung đó là
+\begin{tn}
+	\task $30^\circ$
+	\task $45^\circ$
+	\task $90^\circ$
+	\task $60^\circ$
+\end{tn}
+
+\end{enumerate}
+
+\section*{PHẦN II. TỰ LUẬN (10 câu)}
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*,itemsep=6pt]
+
+\item Cho đường tròn $(O;5\text{ cm})$.
+\begin{enumerate}[label=\alph*)]
+	\item Xác định vị trí của các điểm $A$, $B$, $C$ đối với $(O)$, biết $OA=3$ cm, $OB=5$ cm, $OC=7$ cm.
+	\item Xác định vị trí tương đối của $(O)$ với các đường thẳng $d_1$, $d_2$, $d_3$ lần lượt cách $O$ các khoảng $3$ cm, $5$ cm, $6$ cm.
+\end{enumerate}
+
+\item Cho tam giác $ABC$ vuông tại $A$ có $AB=6$ cm, $AC=8$ cm.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (B) at (-1.5,0); \coordinate (C) at (1.5,0); \coordinate (A) at (-0.42,1.44);
+\draw (O) circle (1.5); \draw (A)--(B)--(C)--cycle; \draw[dashed] (O)--(A);
+\goc{A}{B}{C}
+\foreach \p/\v in {O/below,A/above,B/left,C/right} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+	\item Chứng minh rằng ba điểm $A$, $B$, $C$ cùng thuộc một đường tròn. Xác định tâm và tính bán kính của đường tròn đó.
+	\item Tính chu vi và diện tích của hình tròn đó.
+\end{enumerate}
+
+\item Cho đường tròn $(O;R)$ và dây $AB$ không đi qua tâm. Gọi $H$ là trung điểm của $AB$.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (H) at (0,-1.2);
+\coordinate (A) at (-1.6,-1.2); \coordinate (B) at (1.6,-1.2);
+\draw (O) circle (2); \draw (A)--(B); \draw (O)--(H); \draw[dashed] (O)--(A) (O)--(B);
+\goc{H}{O}{B}
+\foreach \p/\v in {O/above,A/below left,B/below right,H/below} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+	\item Chứng minh $OH\perp AB$.
+	\item Cho $R=10$ cm, $AB=16$ cm. Tính $OH$.
+	\item Với số liệu ở câu b), xác định vị trí tương đối của đường thẳng $AB$ và đường tròn $(O;6\text{ cm})$.
+\end{enumerate}
+
+\item Cho đường tròn $(O;13\text{ cm})$ và đường thẳng $a$ cách tâm $O$ một khoảng $5$ cm.
+\begin{enumerate}[label=\alph*)]
+	\item Xác định vị trí tương đối của đường thẳng $a$ và đường tròn $(O)$.
+	\item Gọi $A$, $B$ là giao điểm của $a$ và $(O)$. Tính độ dài đoạn $AB$.
+\end{enumerate}
+
+\item Cho đường tròn $(O;6\text{ cm})$ và điểm $A$ sao cho $OA=10$ cm. Từ $A$ kẻ hai tiếp tuyến $AB$, $AC$ với $(O)$ ($B$, $C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (A) at (3.5,0);
+\coordinate (B) at (53.13:2.1); \coordinate (C) at (-53.13:2.1); \coordinate (H) at (1.26,0);
+\draw (O) circle (2.1);
+\draw (O)--(A) (A)--(B)--(O)--(C)--(A) (B)--(C);
+\goc{B}{O}{A} \goc{C}{O}{A} \goc{H}{A}{B}
+\foreach \p/\v in {O/left,A/right,B/above,C/below,H/below right} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+	\item Tính độ dài $AB$.
+	\item Chứng minh $OA\perp BC$ tại $H$.
+	\item Tính độ dài $BH$ và $BC$.
+\end{enumerate}
+
+\item Cho tam giác $ABC$ có $AB=3$ cm, $AC=4$ cm, $BC=5$ cm. Vẽ đường tròn $(B;BA)$. Chứng minh rằng $AC$ là tiếp tuyến của đường tròn $(B;BA)$.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (A) at (0,0); \coordinate (B) at (0,1.5); \coordinate (C) at (2,0);
+\draw (B) circle (1.5); \draw (A)--(B)--(C)--cycle;
+\node[left] at ($(A)!0.5!(B)$) {\small $3$}; \node[below] at ($(A)!0.5!(C)$) {\small $4$}; \node[above right] at ($(B)!0.5!(C)$) {\small $5$};
+\foreach \p/\v in {A/below,B/above left,C/right} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+
+\item (Lấy $\pi\approx 3{,}14$)
+\begin{enumerate}[label=\alph*)]
+	\item Tính độ dài cung $120^\circ$ của đường tròn bán kính $9$ cm.
+	\item Một cung tròn có độ dài $5\pi$ cm trên đường tròn bán kính $15$ cm. Tính số đo của cung đó.
+	\item Một bánh xe có đường kính $70$ cm lăn trên mặt đường được $100$ vòng. Tính quãng đường bánh xe đã đi được (đơn vị mét).
+\end{enumerate}
+
+\item
+\begin{enumerate}[label=\alph*)]
+	\item Tính diện tích hình quạt tròn bán kính $6$ cm, ứng với cung $45^\circ$.
+	\item Một hình quạt tròn bán kính $6$ cm có diện tích $12\pi$ cm$^2$. Tính số đo cung và độ dài cung của hình quạt đó.
+\end{enumerate}
+
+\item Cho hai đường tròn đồng tâm $(O;10\text{ cm})$ và $(O;6\text{ cm})$.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (H) at (0,-1.2);
+\coordinate (A) at (-1.6,-1.2); \coordinate (B) at (1.6,-1.2);
+\fill[gray!20,even odd rule] (O) circle (2) (O) circle (1.2);
+\draw (O) circle (2) (O) circle (1.2);
+\draw (A)--(B) (O)--(H); \draw[dashed] (O)--(A);
+\goc{H}{O}{B}
+\foreach \p/\v in {O/above,A/below left,B/below right,H/below} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+	\item Tính diện tích hình vành khuyên giới hạn bởi hai đường tròn trên.
+	\item Dây $AB$ của đường tròn lớn tiếp xúc với đường tròn nhỏ tại $H$. Tính độ dài $AB$.
+	\item Chứng minh rằng diện tích hình vành khuyên bằng $\dfrac{\pi\cdot AB^2}{4}$.
+\end{enumerate}
+
+\item Cho nửa đường tròn $(O;R)$ đường kính $AB$. Kẻ các tiếp tuyến $Ax$, $By$ cùng phía với nửa đường tròn. Lấy điểm $M$ thuộc nửa đường tròn ($M$ khác $A$, $B$). Tiếp tuyến tại $M$ cắt $Ax$, $By$ lần lượt tại $C$ và $D$.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\coordinate (O) at (0,0); \coordinate (A) at (-2,0); \coordinate (B) at (2,0);
+\coordinate (M) at (120:2); \coordinate (C) at (-2,1.155); \coordinate (D) at (2,3.464);
+\draw (2,0) arc (0:180:2); \draw (A)--(B);
+\draw (A)--(-2,3.9) node[above]{$x$}; \draw (B)--(2,3.9) node[above]{$y$};
+\draw (C)--(D); \draw (C)--(O)--(D); \draw[dashed] (O)--(M);
+\goc{A}{B}{C} \goc{B}{A}{D} \goc{M}{O}{D}
+\foreach \p/\v in {O/below,A/below,B/below,M/above,C/left,D/right} \node[diem,label=\v:$\p$] at (\p) {};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+	\item Chứng minh $CD=AC+BD$.
+	\item Chứng minh $\widehat{COD}=90^\circ$.
+	\item Chứng minh $AC\cdot BD=R^2$.
+	\item Cho $R=6$ cm và $\widehat{AOM}=60^\circ$. Tính độ dài cung nhỏ $AM$ và diện tích hình quạt tròn $OAM$.
+\end{enumerate}
+
+\end{enumerate}
+
+% ĐÁP ÁN TRẮC NGHIỆM:
+% 1A 2B 3C 4D 5C 6A 7D 8B 9C 10A
+% 11D 12B 13C 14A 15D 16B 17A 18C 19B 20D
+
+\end{document}

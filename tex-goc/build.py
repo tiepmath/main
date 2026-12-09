@@ -1,0 +1,426 @@
+import re, json, os, subprocess, hashlib, base64, sys
+
+SRC = '.'
+FIG = './fig'
+os.makedirs(FIG, exist_ok=True)
+
+FILES = [
+ ('De_Duong_tron_Toan9.tex', 9, 'Đường tròn', 'Ôn tập Đường tròn – Học kì I', 'co-ban'),
+ ('De_on_tap_CKI_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề ôn tập cuối HK I', 'de-thi'),
+ ('Loi_giai_tu_luan_vecto_Toan10.tex', 10, 'Vectơ và tọa độ trong mặt phẳng', 'Tự luận Vectơ & Tọa độ – có lời giải', 'loi-giai'),
+ ('Trac_nghiem_menh_de_Toan10.tex', 10, 'Mệnh đề và tập hợp', 'Trắc nghiệm Mệnh đề', 'co-ban'),
+ ('Trac_nghiem_tap_hop_Toan10.tex', 10, 'Mệnh đề và tập hợp', 'Trắc nghiệm Tập hợp và các phép toán', 'co-ban'),
+ ('Trac_nghiem_do_phan_tan_Toan10.tex', 10, 'Số đặc trưng đo độ phân tán', 'Trắc nghiệm độ phân tán – đa dạng', 'co-ban'),
+ ('Trac_nghiem_do_phan_tan_co_ban_Toan10.tex', 10, 'Số đặc trưng đo độ phân tán', 'Trắc nghiệm độ phân tán – cơ bản', 'co-ban'),
+ ('Trac_nghiem_gioi_han_day_so_Toan11.tex', 11, 'Giới hạn dãy số', 'Trắc nghiệm Giới hạn dãy số', 'co-ban'),
+ ('Trac_nghiem_gioi_han_day_so_nang_cao_Toan11.tex', 11, 'Giới hạn dãy số', 'Giới hạn dãy số – nâng cao', 'nang-cao'),
+ ('Trac_nghiem_mau_so_lieu_ghep_nhom_Toan11.tex', 11, 'Mẫu số liệu ghép nhóm', 'Mẫu số liệu ghép nhóm – Bài 1 & 2', 'co-ban'),
+ ('Trac_nghiem_so_dac_trung_ghep_nhom_de2_Toan11.tex', 11, 'Mẫu số liệu ghép nhóm', 'Số đặc trưng mẫu ghép nhóm – Đề 2', 'co-ban'),
+ ('On_tap_vecto_toa_do_khong_gian_Toan12.tex', 12, 'Vectơ và tọa độ trong không gian', 'Ôn tập Vectơ & Tọa độ không gian', 'co-ban'),
+ ('On_tap_vecto_khong_gian_nang_cao_Toan12.tex', 12, 'Vectơ và tọa độ trong không gian', 'Vectơ & Tọa độ không gian – nâng cao', 'nang-cao'),
+]
+
+CKI_TOPIC = {
+ 'tn': ['Mệnh đề', 'Giá trị lượng giác', 'Vectơ', 'Vectơ', 'Vectơ', 'Tọa độ vectơ', 'Tích vô hướng', 'Tích vô hướng',
+        'Số gần đúng và sai số', 'Số gần đúng và sai số', 'Số đặc trưng đo xu thế trung tâm', 'Số đặc trưng đo độ phân tán'],
+ 'ds': ['Hệ bất phương trình bậc nhất hai ẩn', 'Vectơ', 'Tọa độ vectơ', 'Số đặc trưng đo độ phân tán'],
+ 'tln': ['Tập hợp', 'Hệ bất phương trình bậc nhất hai ẩn', 'Hệ thức lượng trong tam giác', 'Vectơ', 'Tọa độ vectơ', 'Số đặc trưng đo độ phân tán'],
+}
+NB_MD = {1,2,3,4,6,7,9,10,11,13,16,17,19,22,26}
+NB_TH = {1,2,3,5,9,10,11,12,13,14,15,20,21,22,26,31,35,36}
+LEVOV = {'Trac_nghiem_menh_de_Toan10.tex': lambda n: 'NB' if n in NB_MD else 'TH',
+         'Trac_nghiem_tap_hop_Toan10.tex': lambda n: 'NB' if n in NB_TH else ('VD' if n in (30, 39, 40) else 'TH')}
+CKI_LEVEL = {'tn': ['NB','NB','NB','TH','TH','NB','NB','TH','NB','NB','NB','TH'], 'ds': ['TH']*4, 'tln': ['TH','VD','VD','VD','VD','VD']}
+
+# ---------------- TikZ -> SVG ----------------
+PRE = r'''\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc}
+\tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
+\newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
+\begin{document}
+'''
+figcache = {}
+def tikz_svg(code):
+    h = hashlib.md5(code.encode()).hexdigest()[:10]
+    if h in figcache: return figcache[h]
+    d = f'{FIG}/{h}'
+    if not os.path.exists(d + '.svg'):
+        open(d + '.tex', 'w').write(PRE + code + '\n\\end{document}\n')
+        subprocess.run(['xelatex', '-interaction=nonstopmode', '-output-directory', FIG, d + '.tex'], capture_output=True)
+        if os.path.exists(d + '.pdf'):
+            subprocess.run(['pdftocairo', '-svg', d + '.pdf', d + '.svg'], capture_output=True)
+    if os.path.exists(d + '.svg'):
+        svg = open(d + '.svg').read()
+        svg = re.sub(r'<\?xml[^>]*\?>', '', svg).strip()
+        uri = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+        figcache[h] = uri
+    else:
+        figcache[h] = None
+        print('FIG FAIL', h, file=sys.stderr)
+    return figcache[h]
+
+# ---------------- LaTeX -> HTML ----------------
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+def find_braced(s, i):
+    # s[i] == '{' ; return index after matching }
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == '{': depth += 1
+        elif s[j] == '}':
+            depth -= 1
+            if depth == 0: return j
+    return len(s) - 1
+
+def tabular_html(body):
+    body = re.sub(r'\\hline', '', body)
+    rows = [r.strip() for r in re.split(r'\\\\', body) if r.strip()]
+    out = []
+    for r in rows:
+        cells = [inline(c.strip()) for c in split_amp(r)]
+        out.append('<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>')
+    return '<div class="tbw"><table class="tb">' + ''.join(out) + '</table></div>'
+
+def split_amp(r):
+    parts, depth, cur, inmath = [], 0, '', False
+    for ch in r:
+        if ch == '$': inmath = not inmath
+        if ch == '{': depth += 1
+        if ch == '}': depth -= 1
+        if ch == '&' and depth == 0 and not inmath:
+            parts.append(cur); cur = ''
+        else: cur += ch
+    parts.append(cur)
+    return parts
+
+def text_cmds(s):
+    # s already escaped; convert text-mode commands, leave math alone
+    out, i = [], 0
+    pieces = re.split(r'(\$\$.*?\$\$|\$.*?\$|\\\[.*?\\\])', s, flags=re.S)
+    for k, p in enumerate(pieces):
+        if k % 2 == 1:
+            out.append(p); continue
+        p = re.sub(r'\\textbf\{([^{}]*)\}', r'<b>\1</b>', p)
+        p = re.sub(r'\\textit\{([^{}]*)\}', r'<i>\1</i>', p)
+        p = re.sub(r'\\emph\{([^{}]*)\}', r'<i>\1</i>', p)
+        p = p.replace('\\ldots{}', '…').replace('\\ldots', '…').replace('\\dots', '…')
+        p = p.replace('---', '—').replace('--', '–').replace('\\%', '%').replace('~', '&nbsp;')
+        p = re.sub(r'\\(noindent|hfill|centering|par|medskip|smallskip|bigskip|newpage)\b', ' ', p)
+        p = p.replace('\\\\', '<br>').replace("``", '“').replace("''", '”')
+        p = re.sub(r'\\(small|large|Large|normalsize|bfseries|itshape)\b', '', p)
+        p = p.replace('{', '').replace('}', '')
+        out.append(p)
+    return ''.join(out)
+
+def inline(s):
+    return text_cmds(esc(s))
+
+def block_html(s):
+    """convert a block of latex (stem) to html"""
+    s = s.strip()
+    out = []
+    pos = 0
+    pat = re.compile(r'\\begin\{(center|tikzpicture|tabular|enumerate)\}')
+    while True:
+        m = pat.search(s, pos)
+        if not m:
+            out.append(inline(s[pos:])); break
+        out.append(inline(s[pos:m.start()]))
+        env = m.group(1)
+        # find matching end (handle nesting of same env)
+        depth, j = 0, m.start()
+        rx = re.compile(r'\\(begin|end)\{' + env + r'\}')
+        for mm in rx.finditer(s, m.start()):
+            depth += 1 if mm.group(1) == 'begin' else -1
+            if depth == 0:
+                end = mm.end(); inner = s[m.end():mm.start()]; break
+        else:
+            end = len(s); inner = s[m.end():]
+        if env == 'center':
+            out.append('<div class="ctr">' + block_html(inner) + '</div>')
+        elif env == 'tikzpicture':
+            code = s[m.start():end]
+            uri = tikz_svg(code)
+            out.append(f'<figure class="fg"><img alt="Hình vẽ" src="{uri}"></figure>' if uri else '<div class="fgx">[Hình vẽ TikZ]</div>')
+        elif env == 'tabular':
+            inner2 = re.sub(r'^\{[^}]*\}', '', inner.strip(), count=1)
+            out.append(tabular_html(inner2))
+        elif env == 'enumerate':
+            inner2 = re.sub(r'^\[[^\]]*\]', '', inner.strip(), count=1)
+            items = [x for x in re.split(r'\\item\b', inner2)][1:]
+            out.append('<ol class="sub">' + ''.join('<li>' + block_html(x) + '</li>' for x in items) + '</ol>')
+        pos = end
+    h = ''.join(out)
+    h = re.sub(r'(\s*\n\s*){2,}', '<br>', h)
+    return h.strip()
+
+# ---------------- structure parsing ----------------
+def split_items(body):
+    """split enumerate body into top-level items (raw text)"""
+    items, depth, cur, started = [], 0, [], False
+    tok = re.compile(r'\\begin\{enumerate\}|\\end\{enumerate\}|\\item\b')
+    pos = 0
+    for m in tok.finditer(body):
+        t = m.group(0)
+        if t == '\\begin{enumerate}': depth += 1
+        elif t == '\\end{enumerate}': depth -= 1
+        elif depth == 0:
+            if started: items.append(body[pos:m.start()])
+            started = True; pos = m.end()
+    if started: items.append(body[pos:])
+    return items
+
+def strip_comments(s):
+    return re.sub(r'(?<!\\)%.*', '', s)
+
+def parse_item(raw, sec):
+    q = {}
+    ds_ans = re.findall(r'\\yitem\{.*?\}\s*%\s*(Đ|S)\b', raw)
+    clean = strip_comments(raw)
+    if '\\begin{tn}' in clean:
+        m = re.search(r'\\begin\{tn\}(\((\d)\))?(.*?)\\end\{tn\}', clean, re.S)
+        stem = clean[:m.start()]
+        cols = int(m.group(2)) if m.group(2) else 4
+        opts = [o.strip() for o in re.split(r'\\task\b', m.group(3))[1:]]
+        q.update(type='tn', stem_tex=stem.strip(), opts_tex=opts, cols=cols)
+    elif '\\begin{dsaibang}' in clean:
+        m = re.search(r'\\begin\{dsaibang\}(.*?)\\end\{dsaibang\}', clean, re.S)
+        stem = clean[:m.start()]
+        st = []
+        body = m.group(1); i = 0
+        while True:
+            k = body.find('\\yitem{', i)
+            if k < 0: break
+            e = find_braced(body, k + 6)
+            st.append(body[k + 7:e].strip()); i = e + 1
+        q.update(type='ds', stem_tex=stem.strip(), opts_tex=st, ans=ds_ans if len(ds_ans) == len(st) else None)
+    elif '\\dapan' in clean:
+        m = re.search(r'\\dapan(\{([^}]*)\})?', clean)
+        q.update(type='tln', stem_tex=clean[:m.start()].strip(), ans=(m.group(2) if m.group(1) else None))
+    else:
+        sol = None
+        if '\\textbf{Lời giải.}' in clean:
+            a, b = clean.split('\\textbf{Lời giải.}', 1)
+            clean, sol = a, b
+        q.update(type='tl', stem_tex=clean.strip(), sol_tex=sol.strip() if sol else None)
+    return q
+
+def header_type(line):
+    L = line
+    if 'PHẦN III' in L: return 'tln'
+    if 'PHẦN II' in L and ('đúng sai' in L): return 'ds'
+    if 'PHẦN II' in L and 'TỰ LUẬN' in L: return 'tl'
+    if 'PHẦN I.' in L or 'PHẦN I ' in L: return 'tn'
+    if 'PHẦN A' in L or 'PHẦN B' in L: return 'tl'
+    return None
+
+def subtopic_from(line):
+    m = re.match(r'\s*%\s*[-=]{4,}\s*(.+?)\s*[-=]{4,}\s*$', line)
+    if m and re.search(r'[A-Za-zÀ-ỹ]', m.group(1)):
+        t = m.group(1).strip()
+        t = t[0] + t[1:].lower() if t.isupper() else t
+        return t.replace('trên r', 'trên ℝ').replace('với mọi, tồn tại', '“với mọi”, “tồn tại”')
+    m = re.search(r'\\section\*\{(.+?)\}', line)
+    if m:
+        t = re.sub(r'\s*--.*', '', m.group(1)); return t[0] + t[1:].lower()
+    m = re.search(r'\{\\large\\bfseries (BÀI \d\..*?)\}', line)
+    if m:
+        t = m.group(1); return t[:6] + t[6:].lower()
+    return None
+
+def parse_keys(lines):
+    """parse answer key comment lines -> list of tn groups, list of tln answers"""
+    groups, tln = [], []
+    cur = None; in3 = False
+    for L in lines:
+        t = L.lstrip('%').strip()
+        if re.search(r'PHẦN III|Phần III', t): in3 = True
+        if re.search(r'PHẦN II\b|Phần II\b', t) and not re.search(r'III', t): in3 = False
+        pairs = re.findall(r'\b(\d+)([A-D])\b', t)
+        if pairs:
+            for n, a in pairs:
+                if int(n) == 1 or cur is None:
+                    cur = {}; groups.append(cur)
+                cur[int(n)] = a
+            continue
+        if in3:
+            body = re.sub(r'^(PHẦN III|Phần III)\s*:?', '', t).strip()
+            if '|' in body or re.match(r'^\d+\)', body):
+                for part in body.split('|'):
+                    part = re.sub(r'^\s*\d+\)\s*', '', part).strip()
+                    if part: tln.append(part)
+    return groups, tln
+
+def level_guess(q, kind, idx, n):
+    s = q['stem_tex']
+    if q['type'] == 'ds': return 'TH'
+    if q['type'] == 'tln': return 'VD' if kind == 'nang-cao' else 'TH'
+    if q['type'] == 'tl': return 'VD' if kind != 'co-ban' else 'TH'
+    has_num = re.search(r'\d', re.sub(r'\$[^$]*\$', lambda m: m.group(0) if re.search(r'\d', m.group(0)) else '', s))
+    if kind == 'nang-cao':
+        return 'TH' if idx < n * 0.35 else 'VD'
+    if not has_num or re.search(r'được gọi là|là\s*$|khẳng định nào|công thức|Phát biểu', s, re.I) and len(s) < 260:
+        return 'NB'
+    return 'TH'
+
+def kw_topic(topic, stem):
+    if topic.startswith('Vectơ và tọa độ trong không gian'):
+        if 'Oxyz' in stem or 'tọa độ' in stem.lower(): return 'Tọa độ trong không gian'
+        return 'Vectơ trong không gian'
+    return None
+
+def build():
+    exams, questions = [], []
+    for fname, grade, topic, title, kind in FILES:
+        text = open(os.path.join(SRC, fname), encoding='utf-8').read()
+        lines = text.split('\n')
+        # split exams (CKI 5 đề)
+        chunks = []
+        if 'ĐỀ SỐ' in text:
+            idxs = [i for i, L in enumerate(lines) if re.search(r'ĐỀ SỐ \d', L) and L.strip().startswith('%') is False]
+            idxs = [i for i in idxs]
+            starts = []
+            for i in idxs:
+                # include preceding comment banner
+                j = i
+                while j > 0 and (lines[j-1].strip().startswith('%') or lines[j-1].strip() == '' or lines[j-1].strip().startswith('\\begin{center}') or lines[j-1].strip().startswith('\\newpage')):
+                    j -= 1
+                starts.append(i)
+            starts = sorted(set(starts))
+            bounds = starts + [len(lines)]
+            for k in range(len(starts)):
+                s0 = starts[k]
+                # back up to banner start
+                b = s0
+                while b > 0 and not lines[b-1].strip().startswith('\\newpage') and b > (bounds[k-1] if k else 0):
+                    if lines[b-1].strip().startswith('%#####') and lines[b-2].strip().startswith('%') if b >= 2 else False:
+                        pass
+                    b -= 1
+                chunks.append((k + 1, '\n'.join(lines[b:bounds[k+1]])))
+        else:
+            chunks = [(0, text)]
+        for num, chunk in chunks:
+            eid = re.sub(r'[^a-z0-9]+', '-', fname.lower().replace('.tex', '')).strip('-') + (f'-de{num}' if num else '')
+            etitle = title + (f' – Đề số {num}' if num else '')
+            clines = chunk.split('\n')
+            # answer key lines
+            key_lines = []
+            ki = None
+            for i, L in enumerate(clines):
+                if re.search(r'ĐÁP ÁN', L) and L.strip().startswith('%'):
+                    ki = i
+                if ki is not None and L.strip().startswith('%'):
+                    key_lines.append(L)
+                elif ki is not None and L.strip() and not L.strip().startswith('%'):
+                    ki = None
+            tn_groups, tln_keys = parse_keys(key_lines)
+            # walk sections
+            sec = 'tn'; sub = None; sections = []
+            i = 0; tn_count = 0; tln_idx = 0
+            while i < len(clines):
+                L = clines[i]
+                ht = header_type(L) if ('\\textbf' in L or '\\section' in L) else None
+                if ht: sec = ht
+                st = subtopic_from(L)
+                if st and 'ĐÁP ÁN' not in st and 'TRẮC NGHIỆM' not in st.upper()[:12]: sub = st
+                if L.strip().startswith('\\begin{enumerate}'):
+                    depth = 0; j = i; buf = []
+                    while j < len(clines):
+                        depth += clines[j].count('\\begin{enumerate}') - clines[j].count('\\end{enumerate}')
+                        buf.append(clines[j])
+                        if depth == 0: break
+                        j += 1
+                    raw = '\n'.join(buf)
+                    raw = raw[raw.index('\n') + 1: raw.rindex('\\end{enumerate}')]
+                    # subtopic markers inside: track per item
+                    items = split_items(raw)
+                    qs = []
+                    tn_key = tn_groups[tn_count] if sec == 'tn' and tn_count < len(tn_groups) else {}
+                    # locate markers before each item
+                    markers = [(m.start(), subtopic_from(m.group(0))) for m in re.finditer(r'^\s*%\s*[-=]{4,}.*$', raw, re.M)]
+                    item_pos = [m.start() for m in re.finditer(r'(?m)^\s*\\item\b', raw)]
+                    # top-level item positions: filter by split order (approx: use first len(items))
+                    top_pos = []
+                    depth = 0
+                    for m in re.finditer(r'\\begin\{enumerate\}|\\end\{enumerate\}|\\item\b', raw):
+                        t = m.group(0)
+                        if t == '\\begin{enumerate}': depth += 1
+                        elif t == '\\end{enumerate}': depth -= 1
+                        elif depth == 0: top_pos.append(m.start())
+                    for n, it in enumerate(items):
+                        q = parse_item(it, sec)
+                        if sec == 'tl' and q['type'] != 'tl': pass
+                        p = top_pos[n] if n < len(top_pos) else 0
+                        cur_sub = sub
+                        for mp, mt in markers:
+                            if mp < p and mt: cur_sub = mt
+                        num_q = n + 1
+                        qid = f'{eid}-{sec}{num_q}'
+                        q['id'] = qid; q['num'] = num_q; q['grade'] = grade
+                        q['exam'] = eid
+                        if q['type'] == 'tn':
+                            a = tn_key.get(num_q)
+                            q['ans'] = 'ABCD'.index(a) if a else None
+                        if q['type'] == 'tln' and q.get('ans') is None and tln_idx < len(tln_keys):
+                            q['ans'] = tln_keys[tln_idx]
+                        if q['type'] == 'tln': tln_idx += 1
+                        # topic
+                        if fname.startswith('De_on_tap_CKI'):
+                            lst = CKI_TOPIC.get(q['type'])
+                            q['topic'] = lst[num_q - 1] if lst and num_q <= len(lst) else topic
+                            q['sub'] = q['topic']
+                            q['level'] = CKI_LEVEL[q['type']][num_q - 1] if q['type'] in CKI_LEVEL else 'TH'
+                        else:
+                            q['topic'] = topic
+                            q['sub'] = kw_topic(topic, q['stem_tex']) or cur_sub or topic
+                            if fname.startswith('De_Duong_tron') and q['type'] == 'tn':
+                                q['sub'] = 'Mở đầu về đường tròn' if num_q <= 6 else ('Vị trí tương đối của đường thẳng và đường tròn' if num_q <= 13 else 'Độ dài cung, diện tích hình quạt, hình vành khuyên')
+                            if fname.startswith('De_Duong_tron') and q['type'] == 'tl':
+                                q['sub'] = ['Mở đầu về đường tròn','Mở đầu về đường tròn','Mở đầu về đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Vị trí tương đối của đường thẳng và đường tròn','Độ dài cung, diện tích hình quạt, hình vành khuyên','Độ dài cung, diện tích hình quạt, hình vành khuyên','Độ dài cung, diện tích hình quạt, hình vành khuyên','Vị trí tương đối của đường thẳng và đường tròn'][num_q-1]
+                            q['level'] = LEVOV[fname](num_q) if fname in LEVOV else level_guess(q, kind, n, len(items))
+                        if fname.startswith(('Trac_nghiem_mau', 'Trac_nghiem_so_dac_trung')):
+                            if q['sub'].startswith('BÀI 1'): q['sub'] = 'Làm quen với mẫu số liệu ghép nhóm'
+                            elif q['sub'].startswith('BÀI 2') or q['sub'] in ('=', topic):
+                                lo = q['stem_tex'].lower()
+                                q['sub'] = ('Phương sai, độ lệch chuẩn' if ('phương sai' in lo or 'độ lệch chuẩn' in lo) else 'Mốt' if 'mốt' in lo else 'Tứ phân vị' if ('tứ phân vị' in lo or 'q_' in lo) else 'Trung vị' if 'trung vị' in lo else 'Số trung bình' if 'trung bình' in lo else 'Ý nghĩa, so sánh, biểu đồ')
+                        if q['sub'].lower().startswith('phần a'): q['sub'] = 'Tọa độ của vectơ'
+                        if q['sub'].lower().startswith('phần b'): q['sub'] = 'Tích vô hướng'
+                        # dependency "ở Câu N"
+                        dm = re.search(r'(?:ở|của)\s+Câu\s+(\d+)', q['stem_tex'])
+                        q['dep'] = f'{eid}-{sec}{dm.group(1)}' if dm else None
+                        qs.append(q)
+                    if sec == 'tn': tn_count += 1
+                    title_sec = {'tn': 'Trắc nghiệm nhiều phương án', 'ds': 'Trắc nghiệm đúng sai', 'tln': 'Trả lời ngắn', 'tl': 'Tự luận'}[sec]
+                    if sub and fname.startswith(('Trac_nghiem_mau', 'Loi_giai')):
+                        title_sec = {'BÀI 1': 'Bài 1. Mẫu số liệu ghép nhóm', 'BÀI 2': 'Bài 2. Các số đặc trưng của mẫu số liệu ghép nhóm'}.get(sub[:5], sub[0].upper() + sub[1:])
+                        if sub.lower().startswith('phần a'): title_sec = 'Phần A. Tọa độ của vectơ'
+                        if sub.lower().startswith('phần b'): title_sec = 'Phần B. Tích vô hướng của hai vectơ'
+                    sections.append({'type': sec, 'title': title_sec, 'qs': [q['id'] for q in qs]})
+                    questions.extend(qs)
+                    i = j
+                i += 1
+            exams.append({'id': eid, 'title': etitle, 'grade': grade, 'topic': topic, 'kind': kind,
+                          'sections': sections, 'tex': chunk.strip() + '\n'})
+    # html render
+    for q in questions:
+        q['stem'] = block_html(q['stem_tex'])
+        if q.get('opts_tex') is not None:
+            q['opts'] = [block_html(o) for o in q['opts_tex']]
+        if q.get('sol_tex'):
+            q['sol'] = block_html(q['sol_tex'])
+        if q['type'] == 'tln' and q.get('ans'):
+            q['ans_html'] = inline('$' + q['ans'] + '$') if re.match(r'^[\d,\.\-]+$', q['ans']) else inline(q['ans'])
+    return exams, questions
+
+if __name__ == '__main__':
+    exams, questions = build()
+    json.dump({'exams': exams, 'questions': questions}, open('../data.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    from collections import Counter
+    print(len(exams), 'exams', len(questions), 'questions')
+    print(Counter(q['type'] for q in questions))
+    print('no ans', [q['id'] for q in questions if q['type'] in ('tn', 'ds', 'tln') and q.get('ans') in (None, [])][:30])
+    print(Counter((q['grade'], q['sub']) for q in questions).most_common(60))
+    print(Counter(q['level'] for q in questions))
+    print('deps', sum(1 for q in questions if q['dep']))
+    for e in exams: print(e['id'], [(s['type'], len(s['qs'])) for s in e['sections']])
