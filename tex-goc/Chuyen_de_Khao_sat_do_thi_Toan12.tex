@@ -1,0 +1,2054 @@
+%===================================================================
+% CHUYÊN ĐỀ: KHẢO SÁT SỰ BIẾN THIÊN VÀ VẼ ĐỒ THỊ HÀM SỐ – TOÁN 12
+% Chỉnh sửa: câu 18 (đáp án D đổi thành y=-x^3+3x^2+1), câu 29 (D thành (2x-3)/(x-2)), câu 31 (B thành (2x+1)/(x+1)),
+% câu 34 (vẽ lại đồ thị cho khớp tiệm cận y = 2), câu 37 (sửa -oo trong BBT), câu 39 (D thành (2x+1)/(x+5) để chỉ một đáp án đúng),
+% câu 6 (hai phương án A, C trùng nhau), câu 46 (bỏ in đậm phương án B).
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 73. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Hàm số bậc ba
+	Hàm số nào dưới đây có đồ thị như đường cong trong hình bên?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \draw[->] (-2.2,0) -- (4,0) node[above] {$x$};
+	    \draw[->] (0,-3.5) -- (0,3) node[left] {$y$};
+	    \node[above right] at (0,0) {$O$};
+	    
+	    \begin{scope}
+	        \clip (-2.2,-3.5) rectangle (4,3);
+	        \draw[thick, smooth, samples=100, domain=-2:3, violet] plot (\x, {(\x)^3 - 3*(\x) - 1});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	    
+	    \begin{tn}
+	        \task $y = \dfrac{x^2-2x+3}{x-1}$.
+	        \task $y = \dfrac{x+1}{x-1}$.
+	        \task $y = x^3 - 3x - 1$.
+	        \task $y = x^2 + x - 1$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Hàm số bậc ba
+	Đường cong hình bên là đồ thị của một trong bốn hàm số dưới đây. Hàm số đó là hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.6,-1.5) rectangle (3,5);
+	        
+	        \draw[->, thick] (-2.6,0) -- (2.6,0) node[below] {$x$};
+	        \draw[->, thick] (0,-1.5) -- (0,4.5) node[right] {$y$};
+	        
+	        \node[below left] at (0,0) {$O$};
+	        
+	        \foreach \x in {-2,-1,1,2} {
+	            \draw (\x, 0.08) -- (\x, -0.08);
+	        }
+	        
+	        \foreach \y in {-1,1,2,3,4} {
+	            \draw (0.08, \y) -- (-0.08, \y);
+	        }
+	        
+	        \draw[ fill=violet, thick] (0,0) circle (1.5pt);
+	        \draw[ fill=violet, thick] (1,0) circle (1.5pt);
+	        
+	        \draw[very thick, violet, smooth, samples=100, domain=-2.3:2.2] plot (\x, {(\x)^3 - 3*(\x) + 2});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}
+	        \task $y = -x^3 + 3x + 2$.
+	        \task $y = x^2 + 1$.
+	        \task $y = x^3 + x^2 + 1$.
+	        \task $y = x^3 - 3x + 2$.
+	    \end{tn} % ĐA: D
+
+	\item %@ NB | Hàm số bậc ba
+	Đường cong trong hình vẽ bên là đồ thị của hàm số nào dưới đây?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.2,-3) rectangle (3,3);
+	        
+	        \draw[->, very thick] (-2.2,0) -- (2.2,0) node[above] {$x$};
+	        \draw[->, very thick] (0,-4) -- (0,2.5) node[right] {$y$};
+	        
+	        \node[below right] at (0,0) {$O$};
+	        
+	        \draw[thick, smooth, samples=100, domain=-2:2, violet] plot (\x, {(\x)^3 - 3*(\x) - 1});
+	    \end{scope}
+	\end{tikzpicture}
+	\end{center}
+	    \begin{tn}
+	        \task $y = x^3 - 3x - 1$.
+	        \task $y = 3x^2 - 1$.
+	        \task $y = -x^3 - 3x - 1$.
+	        \task $y = -x^4 + x^3 - 1$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số bậc ba
+	Đồ thị hàm số $y = x^3 - 3x + 2$ là hình nào trong 4 hình dưới đây?
+	
+	\begin{center}
+	\begin{tabular}{cc}
+	\begin{tikzpicture}[scale=0.6, >=stealth]
+	    \begin{scope}
+	        \clip (-3.5,-2.2) rectangle (4,5);
+	        
+	        \draw[->, thick] (-3.5,0) -- (3.5,0) node[above, black] {$x$};
+	        \draw[->, thick] (0,-2.2) -- (0,4.5) node[left, black] {$y$};
+	        \node[above left] at (0,0) {\small $O$};
+	        
+	        \foreach \x in {-3,-2,-1,1,2,3} \draw[blue] (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-2,-1,1,2,3,4} \draw[blue] (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[dashed, violet!80] (-1,0) -- (-1,3) -- (0,3);
+	        \draw[dashed, violet!80] (1,0) -- (1,-1) -- (0,-1);
+	        
+	        \filldraw[violet] (-1,3) circle (2pt) (1,-1) circle (2pt) (-1,0) circle (2pt) (1,0) circle (2pt) (0,-1) circle (2pt) (0,1) circle (2pt) (0,3) circle (2pt) (0,4) circle (2pt);
+	        
+	        \node[below] at (-1,0) {\small $-1$};
+	        \node[above] at (1,0) {\small $1$};
+	        \node[right] at (0,3) {\small $3$};
+	        \node[right] at (0,4) {\small $4$};
+	        \node[right] at (0,1) {\small $1$};
+	        \node[left] at (0,-1) {\small $-1$};
+	        
+	        \draw[violet, ultra thick, smooth, samples=100, domain=-2.5:2.5] plot (\x, {(\x)^3 - 3*(\x) + 1});
+	    \end{scope}
+	\end{tikzpicture}
+	&
+	\begin{tikzpicture}[scale=0.6, >=stealth]
+	    \begin{scope}
+	        \clip (-3.5,-1.5) rectangle (4,5);
+	        
+	        \draw[->, thick] (-3.5,0) -- (3.8,0) node[above, black] {$x$};
+	        \draw[->, thick] (0,-1.5) -- (0,4.5) node[left, black] {$y$};
+	        \node[below left] at (0,0) {\small $O$};
+	        
+	        \foreach \x in {-3,-2,-1,1,2,3} \draw[blue] (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-1,1,2,3,4} \draw[blue] (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[dashed, violet!80] (-1,0) -- (-1,4) -- (2,4) -- (2,0);
+	        \draw[dashed, violet!80] (0,4) -- (-1,4);
+	        
+	        \filldraw[violet] (-1,4) circle (2pt) (2,4) circle (2pt) (-1,0) circle (2pt) (2,0) circle (2pt) (-2,0) circle (2pt) (0,4) circle (2pt) (0,2) circle (2pt);
+	        \filldraw[violet!70!black] (1,0) circle (2pt);
+	        
+	        \node[below] at (-1,0) {\small $-1$};
+	        \node[below] at (1,0) {\small $1$};
+	        \node[below] at (2,0) {\small $2$};
+	        \node[above left] at (-2,0) {\small $-2$};
+	        \node[right] at (0,4) {\small $4$};
+	        \node[right] at (0,2) {\small $2$};
+	        
+	        \draw[violet, ultra thick, smooth, samples=100, domain=-2.5:2.5] plot (\x, {(\x)^3 - 3*(\x) + 2});
+	    \end{scope}
+	\end{tikzpicture}
+	\\
+	\textbf{A. Hình 1.} & \textbf{B. Hình 2.} \\[15pt]
+	
+	\begin{tikzpicture}[scale=0.6, >=stealth]
+	    \begin{scope}
+	        \clip (-3.5,-4.8) rectangle (4,2);
+	        
+	        \draw[->, thick] (-3.5,0) -- (3.5,0) node[above, black] {$x$};
+	        \draw[->, thick] (0,-4.8) -- (0,1.5) node[left, black] {$y$};
+	        \node[above right] at (0,0) {\small $O$};
+	        
+	        \foreach \x in {-3,-2,-1,1,2,3} \draw[blue] (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-4,-3,-2,-1,1} \draw[blue] (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[dashed, violet!80] (-1,0) -- (-1,-4) -- (0,-4);
+	        
+	        \filldraw[violet] (-1,-4) circle (2pt) (-1,0) circle (2pt) (0,-2) circle (2pt) (0,-4) circle (2pt);
+	        \filldraw[violet!70!black] (1,0) circle (2pt);
+	        
+	        \node[above] at (-1,0) {\small $-1$};
+	        \node[above] at (1,0) {\small $1$};
+	        \node[right] at (0,-2) {\small $-2$};
+	        \node[right] at (0,-4) {\small $-4$};
+	        
+	        \draw[violet, ultra thick, smooth, samples=100, domain=-2.5:2.5] plot (\x, {-((\x)^3) + 3*(\x) - 2});
+	    \end{scope}
+	\end{tikzpicture}
+	&
+	\begin{tikzpicture}[scale=0.6, >=stealth]
+	    \begin{scope}
+	        \clip (-3.5,-3.8) rectangle (4,4);
+	        
+	        \draw[->, thick] (-3.5,0) -- (3.5,0) node[above, black] {$x$};
+	        \draw[->, thick] (0,-3.8) -- (0,3.8) node[left, black] {$y$};
+	        \node[below right] at (0,0) {\small $O$};
+	        
+	        \foreach \x in {-3,-2,-1,1,2,3} \draw[blue] (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-3,-2,-1,1,2,3} \draw[blue] (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[dashed, blue!80] (1,0) -- (1,3) -- (0,3);
+	        \draw[dashed, blue!80] (-1,0) -- (-1,-1) -- (0,-1);
+	        
+	        \filldraw[violet] (1,3) circle (2pt) (-1,-1) circle (2pt) (-1,0) circle (2pt) (0,-1) circle (2pt) (0,1) circle (2pt) (0,3) circle (2pt);
+	        \filldraw[violet!70!black] (1,0) circle (2pt);
+	        
+	        \node[above] at (-1,0) {\small $-1$};
+	        \node[below] at (1,0) {\small $1$};
+	        \node[left] at (0,3) {\small $3$};
+	        \node[left] at (0,1) {\small $1$};
+	        \node[right] at (0,-1) {\small $-1$};
+	        
+	        \draw[violet, ultra thick, smooth, samples=100, domain=-2.5:2.5] plot (\x, {-((\x)^3) + 3*(\x) + 1});
+	    \end{scope}
+	\end{tikzpicture}
+	\\
+	\textbf{C. Hình 3.} & \textbf{D. Hình 4.}
+	\end{tabular}
+	\end{center}
+	
+	    \begin{tn}
+	        \task Hình 1.
+	        \task Hình 2.
+	        \task Hình 3.
+	        \task Hình 4.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số bậc ba
+	Đồ thị hình bên là của hàm số nào?
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.65, >=stealth]
+	        \draw[gray!50, step=1] (-2.5,-3.5) grid (3.5,3.5);
+	        \draw[->, thick] (-2.5,0) -- (3.8,0) node[above] {$x$};
+	        \draw[->, thick] (0,-3.5) -- (0,3.8) node[right] {$y$};
+	        \node[below left] at (-2,0) {\small $2$};
+	        \node[below left] at (-1,0) {\small $-1$};
+	        \node[below right] at (1,0) {\small $1$};
+	        \node[below] at (2,0) {\small $2$};
+	        \node[below] at (3,0) {\small $3$};
+	        \node[left] at (0,3) {\small $3$};
+	        \node[left] at (0,2) {\small $2$};
+	        \node[left] at (0,1) {\small $1$};
+	        \node[left] at (0,-1) {\small $-1$};
+	        \node[left] at (0,-2) {\small $-2$};
+	        \node[left] at (0,-3) {\small $-3$};
+	        \begin{scope}
+	            \clip (-2.5,-3.5) rectangle (3.5,3.5);
+	            \draw[very thick, violet, smooth, samples=100, domain=-1.5:3.2] plot (\x, {(\x)^3 - 3*(\x)^2 + 1});
+	        \end{scope}
+	    \end{tikzpicture}
+	    \end{center}
+	    
+	    \begin{tn}(2)
+	        \task $y = -x^3 - 3x^2 + 1$.
+	        \task $y = -\dfrac{x^3}{3} + x^2 + 1$.
+	        \task $y = 2x^3 - 6x^2 + 1$.
+	        \task $y = x^3 - 3x^2 + 1$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số bậc ba
+	Đồ thị sau đây là của hàm số nào?
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.6, >=stealth]
+	        \draw[->] (-1.5,0) -- (3.8,0) node[above] {$x$};
+	        \draw[->] (0,-4.5) -- (0,2) node[right] {$y$};
+	        \node[above right] at (0,0) {\small $O$};
+	        \node[above] at (-1,0) {\small $-1$};
+	        \node[above] at (1,0) {\small $1$};
+	        \node[above] at (2,0) {\small $2$};
+	        \node[above] at (3,0) {\small $3$};
+	        \draw (-1,0.1) -- (-1,-0.1);
+	        \draw (1,0.1) -- (1,-0.1);
+	        \draw (2,0.1) -- (2,-0.1);
+	        \draw (3,0.1) -- (3,-0.1);
+	        \draw[dotted] (0,-2) node[left] {\small $-2$} -- (1,-2);
+	        \draw[dotted] (0,-4) node[left] {\small $-4$} -- (2,-4) -- (2,0);
+	        \begin{scope}
+	            \clip (-1.5,-4.5) rectangle (3.8,1);
+	            \draw[smooth, samples=100, domain=-1.1:3.2, violet] plot (\x, {-((\x)^3) + 3*(\x)^2 - 4});
+	        \end{scope}
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}(2)
+	        \task $y = x^3 - 3x - 4$.
+	        \task $y = -x^3 + 3x^2 - 4$.
+	        \task $y = x^3 + 3x^2 - 4$.
+	        \task $y = -x^3 - 3x^2 - 4$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số bậc ba
+	Cho đồ thị sau.
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.2,-1.2) rectangle (3.5,5.2);
+	        
+	        \draw[gray!25, grid line style/.style={very thin}] (-3,-2) grid[step=1] (4,6);
+	        
+	        \draw[->, thick] (-2.2,0) -- (3.5,0) node[below left] {\large $x$};
+	        \draw[->, thick] (0,-1.2) -- (0,5.2) node[below left] {\large $y$};
+	        
+	        \foreach \x in {-2,-1,1,2,3} \draw[thick] (\x,0.06) -- (\x,-0.06);
+	        \foreach \y in {-1,1,2,3,4,5} \draw[thick] (0.06,\y) -- (-0.06,\y);
+	        
+	        \node[below] at (1,0) {\large $\mathbf{1}$};
+	        
+	        \draw[very thick, gray!20!black, smooth, samples=100, domain=-1.2:3.2,violet] plot (\x, {-((\x)^3) + 3*((\x)^2) + 1});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	    Hỏi hàm số nào sau đây có đồ thị ở hình trên?
+	
+	    \begin{tn}(2)
+	        \task $y = x^3 + 3x^2 + 1$.
+	        \task $y = -x^3 - 3x^2 + 1$.
+	        \task $y = x^3 - 3x^2 + 1$.
+	        \task $y = -x^3 + 3x^2 + 1$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số bậc ba
+	Hàm số $y = x^3 + 3x^2 - 4$ có đồ thị là hình nào sau đây?
+	\begin{center}
+	\begin{tabular}{cc}
+	\begin{tikzpicture}[scale=0.5, >=stealth]
+	    \begin{scope}
+	        \clip (-4.5,-5.5) rectangle (6,6);
+	        
+	        \draw[very thick ] (-4.5,0) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (5.5,0) node[above, black] {\Large $x$};
+	        
+	        \draw[very thick ] (0,-5.5) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (0,5) node[left, black] {\Large $y$};
+	        
+	        \node[below left] at (0,0) {\Large $\mathbf{O}$};
+	        \node[right] at (0,-4) {\Large $\mathbf{-4}$};
+	        \node[below] at (5,0) {\tiny $5$};
+	        
+	        \foreach \x in {-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[violet!70!pink, thick, smooth, samples=100, domain=-3.5:2.2] plot (\x, {(\x)^3 + 3*((\x)^2) - 4});
+	        
+	        \filldraw[violet] (0,0) circle (3pt) (0,-4) circle (3pt);
+	    \end{scope}
+	\end{tikzpicture}
+	&
+	\begin{tikzpicture}[scale=0.5, >=stealth]
+	    \begin{scope}
+	        \clip (-4.5,-5.5) rectangle (6,6);
+	        
+	        \draw[very thick ] (-4.5,0) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (5.5,0) node[above, black] {\Large $x$};
+	        
+	        \draw[very thick ] (0,-5.5) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (0,5) node[left, black] {\Large $y$};
+	        
+	        \node[below left] at (0,0) {\Large $\mathbf{O}$};
+	        \node[right] at (0,-4) {\Large $\mathbf{-4}$};
+	        \node[below] at (5,0) {\tiny $5$};
+	        
+	        \foreach \x in {-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[violet!70!pink, thick, smooth, samples=100, domain=-2.2:3.5] plot (\x, {-((\x)^3) + 3*((\x)^2) - 4});
+	        
+	        \filldraw[violet] (0,0) circle (3pt) (0,-4) circle (3pt);
+	    \end{scope}
+	\end{tikzpicture}
+	\\
+	\textbf{\Large A.} & \textbf{\Large B.} \\[25pt]
+	
+	\begin{tikzpicture}[scale=0.5, >=stealth]
+	    \begin{scope}
+	        \clip (-4.5,-5.5) rectangle (6,6);
+	        
+	        \draw[very thick ] (-4.5,0) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (5.5,0) node[above, black] {\Large $x$};
+	        
+	        \draw[very thick] (0,-5.5) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (0,5) node[left, black] {\Large $y$};
+	        
+	        \node[below left] at (0,0) {\Large $\mathbf{O}$};
+	        \node[right] at (0,-4) {\Large $\mathbf{-4}$};
+	        \node[below] at (5,0) {\tiny $5$};
+	        
+	        \foreach \x in {-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[violet!70!pink, thick, smooth, samples=100, domain=-1.2:2.8] plot (\x, {((\x)-1)^3 - 3});
+	        
+	        \filldraw[violet] (0,0) circle (3pt) (0,-4) circle (3pt);
+	    \end{scope}
+	\end{tikzpicture}
+	&
+	\begin{tikzpicture}[scale=0.5, >=stealth]
+	    \begin{scope}
+	        \clip (-4.5,-5.5) rectangle (6,6);
+	        
+	        \draw[very thick] (-4.5,0) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (5.5,0) node[above, black] {\Large $x$};
+	        
+	        \draw[very thick] (0,-5.5) -- (0,0);
+	        \draw[->, very thick] (0,0) -- (0,5) node[left, black] {\Large $y$};
+	        
+	        \node[below left] at (0,0) {\Large $\mathbf{O}$};
+	        \node[right] at (0,-4) {\Large $\mathbf{-4}$};
+	        \node[below] at (5,0) {\tiny $5$};
+	        
+	        \foreach \x in {-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1);
+	        \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y);
+	        
+	        \draw[violet!70!pink, thick, smooth, samples=100, domain=-2.8:1.2] plot (\x, {-((\x)+1)^3 - 3});
+	        
+	        \filldraw[violet] (0,0) circle (3pt) (0,-4) circle (3pt);
+	    \end{scope}
+	\end{tikzpicture}
+	\\
+	\textbf{\Large C.} & \textbf{\Large D.}
+	\end{tabular}
+	\end{center}
+	
+	    \begin{tn}
+	        \task Hình A.
+	        \task Hình B.
+	        \task Hình C.
+	        \task Hình D.
+	    \end{tn} % ĐA: A
+
+	\item %@ NB | Hàm số bậc ba
+	Đồ thị hàm số nào sau đây có hình dạng như hình vẽ bên.
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.5,-1.8) rectangle (3,5);
+	        
+	        \draw[->, thick] (-2.5,0) -- (2.5,0) node[below right] {$x$};
+	        \draw[->, thick] (0,-1.8) -- (0,3.8) node[above right] {$y$};
+	        
+	        \node[below left] at (0,0) {$O$};
+	        \node[above left] at (0,1) {$1$};
+	        
+	        \draw[thick, smooth, samples=100, domain=-1.5:1, violet] plot (\x, {(\x)^3 + 3*(\x) + 1});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}
+	        \task $y = x^3 + 3x + 1$.
+	        \task $y = x^3 - 3x + 1$.
+	        \task $y = -x^3 - 3x + 1$.
+	        \task $y = -x^3 + 3x + 1$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số bậc ba
+	Đường cong trong hình bên là đồ thị của hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-1,-0.8) rectangle (4.5,4.5);
+	        
+	        \draw[->, thick] (-1,0) -- (4.5,0) node[above left] {$x$};
+	        \draw[->, thick] (0,-0.8) -- (0,4.5) node[below right] {$y$};
+	        
+	        \node[below right] at (0,0) {$O$};
+	        
+	        \draw[thick, color=violet, smooth, samples=100, domain=-0.5:4.2] 
+	            plot (\x, {0.5*(\x)^3 - 3*(\x)^2 + 4.5*(\x) + 1});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}(2)
+	        \task $y = \dfrac{1}{2}x^3 + \dfrac{3}{2}x^2 - 2x + 1$.
+	        \task $y = x^3 - 3x^2 + 1$.
+	        \task $y = -\dfrac{1}{2}x^3 + 3x^2 + \dfrac{9}{2}x + 1$.
+	        \task $y = \dfrac{1}{2}x^3 - 3x^2 + \dfrac{9}{2}x + 1$.
+	    \end{tn} % ĐA: D
+
+	\item %@ NB | Hàm số bậc ba
+	Đồ thị sau đây là của hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.5,-2.2) rectangle (2.5,3.8);
+	        
+	        \draw[->, thick] (-2.5,0) -- (2.5,0) node[above right] {$x$};
+	        \draw[->, thick] (0,-2.2) -- (0,3.8) node[below right] {$y$};
+	        
+	        \draw[dashed, thick] (-1,0) -- (-1,3) -- (0,3);
+	        \draw[dashed, thick] (1,0) -- (1,-1) -- (0,-1);
+	        
+	        \node[below left] at (0,0) {$O$};
+	        \node[below] at (-1,0) {$-1$};
+	        \node[above] at (1,0) {$1$};
+	        \node[left] at (0,3) {$3$};
+	        \node[left] at (0,1) {$1$};
+	        \node[left] at (0,-1) {$-1$};
+	        
+	        \draw[very thick, smooth, samples=100, domain=-2.2:2.2, violet] plot (\x, {(\x)^3 - 3*(\x) + 1});
+	        
+	        \filldraw[fill=violet, draw=black] (-1,0) circle (1.2pt);
+	        \filldraw[ fill=violet, draw=black] (1,0) circle (1.2pt);
+	        \filldraw[ fill=violet, draw=black] (0,3) circle (1.2pt);
+	        \filldraw[ fill=violet, draw=black] (0,1) circle (1.2pt);
+	        \filldraw[ fill=violet, draw=black] (0,-1) circle (1.2pt);
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}
+	        \task $y = x^3 - 3x + 1$.
+	        \task $y = x^3 - 3x - 1$.
+	        \task $y = -x^3 - 3x - 1$.
+	        \task $y = -x^3 + 3x + 1$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số bậc ba
+	Hàm số nào dưới đây có bảng biến thiên như sau?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $-1$, $1$, $+\infty$}
+	   \tkzTabLine{, +, 0, -, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $2$, -/ $-2$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+	    \task $y = x^4 - 2x^2.$
+	    \task $y = -x^3 + 3x.$
+	    \task $y = \dfrac{x-2}{x+3}.$
+	    \task $y = x^3 - 3x.$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số bậc ba
+	Hàm số nào sau đây có bảng biến thiên như hình vẽ?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $+\infty$}
+	   \tkzTabLine{, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(2)
+	    \task $y = x^2 + 2x + 1.$
+	    \task $y = \dfrac{x^2+1}{x+2}.$
+	    \task $y = x^3 + x^2 + 2x - 5.$
+	    \task $y = \dfrac{x+1}{x+2}.$
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số bậc ba
+	Bảng biến thiên dưới đây là bảng biến thiên của hàm số nào trong các hàm số được liệt kê ở bốn phương án A, B, C, D?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $-2$, $1$, $+\infty$}
+	   \tkzTabLine{, +, 0, -, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $20$, -/ $-7$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(2)
+	    \task $y = -2x^3 - 3x^2 + 12x.$
+	    \task $y = 2x^3 + 3x^2 - 12x.$
+	    \task $y = -2x^4 - 3x^2 + 12x.$
+	    \task $y = 2x^3 - 3x^2 + 12x.$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số bậc ba
+	Bảng biến thiên sau đây là của một trong 4 hàm số được liệt kê dưới đây. Hỏi đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $0$, $2$, $+\infty$}
+	   \tkzTabLine{, +, 0, -, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $2$, -/ $-2$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(2)
+	    \task $y = -x^3 - 3x^2 + 2.$
+	    \task $y = x^3 - 3x^2 + 2.$
+	    \task $y = x^3 + 3x^2 - 2.$
+	    \task $y = -x^3 + 3x^2 + 2.$
+	\end{tn} % ĐA: B
+
+	\item %@ VD | Hàm số bậc ba
+	Bảng biến thiên sau đây là của hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=3]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $1$, $+\infty$}
+	   \tkzTabLine{, +, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, R/, +/ $+\infty$}
+	   \tkzTabVal{1}{3}{0.5}{}{$1$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(2)
+	    \task $y = -3x^2 + 1.$
+	    \task $y = x^3 - 1.$
+	    \task $y = x^4 + 3x^2 - 1.$
+	    \task $y = \dfrac{x^3}{3} - x^2 + x + \dfrac{2}{3}.$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số bậc ba
+	Cho hàm số $y = f(x) = ax^3 + bx^2 + cx + d$ có bảng biến thiên sau:
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $-1$, $1$, $+\infty$}
+	   \tkzTabLine{, +, 0, -, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $2$, -/ $-2$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị nào thể hiện hàm số $y = f(x)$?
+	\begin{center}
+	\begin{tikzpicture}[scale=0.6, >=stealth]
+	
+	\begin{scope}[shift={(-5,0)}]
+	    \clip (-2.3,-3.8) rectangle (2.3,3.5);
+	    \draw[->,thick] (-2.2,0) -- (2.2,0) node[above]{$x$};
+	    \draw[->,thick] (0,-3) -- (0,3) node[left]{$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \draw[thick, domain=-1.95:1.95, samples=100] plot (\x, {(\x)^3 - 3*(\x)});
+	
+	    \draw[dashed] (-1,0) node[below]{$-1$} -- (-1,2) -- (0,2) node[right]{$2$};
+	    \draw[dashed] (1,0) node[above]{$1$} -- (1,-2) -- (0,-2) node[left]{$-2$};
+	
+	    \node at (1,-3.2) {\textit{I}};
+	\end{scope}
+	
+	\begin{scope}[shift={(2,0)}]
+	    \clip (-2.3,-3.8) rectangle (2.3,5.2);
+	    \draw[->,thick] (-2.2,0) -- (2.2,0) node[above]{$x$};
+	    \draw[->,thick] (0,-0.8) -- (0,4.8) node[left]{$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \draw[thick, domain=-2.1:1.6, samples=100] plot (\x, {(\x)^3 - 3*(\x) + 2});
+	
+	    \draw[dashed] (-1,0) node[below]{$-1$} -- (-1,4) -- (0,4) node[right]{$4$};
+	    \filldraw (1,0) circle (1.5pt) node[below]{$1$};
+	    \filldraw (0,2) circle (1.5pt) node[right]{$2$};
+	
+	    \node at (0,-3.2) {\textit{II}};
+	\end{scope}
+	
+	\begin{scope}[shift={(8,0)}]
+	    \clip (-2.3,-5.2) rectangle (2.3,3.8);
+	    \draw[->,thick] (-2.2,0) -- (2.2,0) node[above]{$x$};
+	    \draw[->,thick] (0,-4.8) -- (0,0.8) node[left]{$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \draw[thick, domain=-1.6:2.1, samples=100] plot (\x, { -(\x)^3 + 3*(\x) - 2 });
+	
+	    \draw[dashed] (-1,0) node[above]{$-1$} -- (-1,-4) -- (0,-4) node[right]{$-4$};
+	    \filldraw (1,0) circle (1.5pt) node[above]{$1$};
+	    \filldraw (0,-2) circle (1.5pt) node[right]{$-2$};
+	
+	    \node at (0,-4.5) {\textit{III}};
+	\end{scope}
+	
+	\begin{scope}[shift={(16.5,0)}]
+	    \clip (-2.3,-3.8) rectangle (2.3,3.5);
+	    \draw[->,thick] (-2.2,0) -- (2.2,0) node[above]{$x$};
+	    \draw[->,thick] (0,-3) -- (0,3) node[left]{$y$};
+	    \node[above right] at (0,0) {$O$};
+	
+	    \draw[thick, domain=-1.95:1.95, samples=100] plot (\x, { -(\x)^3 + 3*(\x) });
+	
+	    \draw[dashed] (-1,0) node[above]{$-1$} -- (-1,-2) -- (0,-2) node[right]{$-2$};
+	    \draw[dashed] (1,0) node[below]{$1$} -- (1,2) -- (0,2) node[left]{$2$};
+	
+	    \node at (0,-3.2) {\textit{IV}};
+	\end{scope}
+	
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+	    \task $I.$
+	    \task $II.$
+	    \task $III.$
+	    \task $IV.$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số bậc ba
+	Bảng biến thiên ở hình bên là một trong bốn hàm số nào sau đây?
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.5,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2}{$-\infty$, $0$, $2$, $+\infty$}
+	   \tkzTabLine{, -, 0, +, 0, -, }
+	   \tkzTabVar{+/ $+\infty$, -/ $1$, +/ $5$, -/ $-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+	    \task $y = -x^3 - 3x^2.$
+	    \task $y = x^3 - 3x^2 - 1.$
+	    \task $y = x^3 + 2x^2 + 1.$
+	    \task $y = -x^3 + 3x^2 + 1.$
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Hàm số bậc ba
+	Số giao điểm của đồ thị hàm số $y = -x^3 + 7x$ với trục hoành là
+	\begin{tn}
+	    \task $0.$
+	    \task $3.$
+	    \task $2.$
+	    \task $1.$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số bậc ba
+	Số giao điểm của đồ thị hàm số $y = x^3 + 3x^2$ và đồ thị hàm số $y = 3x^2 + 3x$ là
+	\begin{tn}
+	    \task $3.$
+	    \task $1.$
+	    \task $2.$
+	    \task $0.$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số bậc ba
+	Số giao điểm của đường cong $y = x^3 - 2x^2 + 2x + 1$ và đường thẳng $y = 1 - x$ là
+	\begin{tn}
+	    \task $1.$
+	    \task $2.$
+	    \task $3.$
+	    \task $0.$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Hàm số bậc ba
+	Cho hàm số $y = (x-3)(x^2 + 2)$ có đồ thị $(C)$. Mệnh đề nào dưới đây đúng?
+	\begin{tn}(2)
+	    \task $(C)$ cắt trục hoành tại hai điểm.
+	    \task $(C)$ cắt trục hoành tại một điểm.
+	    \task $(C)$ không cắt trục hoành.
+	    \task $(C)$ cắt trục hoành tại ba điểm.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Hàm số nào sau đây mà đồ thị có dạng như hình vẽ bên dưới?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.5,-2.5) rectangle (3.5,3.5);
+	        
+	        \draw[->,thick] (-2.2,0) -- (3.2,0) node[below left]{$x$};
+	        \draw[->,thick] (0,-2.2) -- (0,3.2) node[below left]{$y$};
+	        \node[above right] at (0,0) {$O$};
+	        
+	        \draw[dashed,thick] (1,-2.5) -- (1,3.5) node[pos=0.3,right,sloped]{$x=1$};
+	        \draw[dashed,thick] (-2.5,1) -- (3.5,1) node[pos=0.3,above]{$y=1$};
+	        
+	        \draw[thick,violet,domain=-2.5:0.8,samples=100] plot (\x, {(\x)/(\x - 1)});
+	        \draw[thick,violet,domain=1.25:3.5,samples=100] plot (\x, {(\x)/(\x - 1)});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{x}{1-x}$.
+	        \task $y=\dfrac{x+1}{1-x}$.
+	        \task $y=\dfrac{x+1}{x-1}$.
+	        \task $y=\dfrac{x}{x-1}$.
+	    \end{tn} % ĐA: D
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong trong hình dưới đây là đồ thị của hàm số nào trong các hàm số sau?
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \begin{scope}
+	        \clip (-2.5,-2.5) rectangle (3.5,3.5);
+	        
+	        \draw[->,thick] (-2.2,0) -- (3.2,0) node[below left]{$x$};
+	        \draw[->,thick] (0,-2.2) -- (0,3.2) node[below left]{$y$};
+	        \node[below left] at (0,0) {$O$};
+	        
+	        \draw[dashed,thick] (1,-2.5) -- (1,3.5) node[pos=0.3,right,sloped]{$x=1$};
+	        \draw[dashed,thick] (-2.5,0.5) -- (3.5,0.5) node[pos=0.2,above]{$y=\dfrac{1}{2}$};
+	        
+	        \draw[thick,violet,domain=-2.5:0.8,samples=100] plot (\x, {(\x + 1)/(2*\x - 2)});
+	        \draw[thick,violet,domain=1.35:3.5,samples=100] plot (\x, {(\x + 1)/(2*\x - 2)});
+	    \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{x+1}{x-1}$.
+	        \task $y=\dfrac{2x-4}{x-1}$.
+	        \task $y=\dfrac{x+1}{2x-2}$.
+	        \task $y=\dfrac{2x}{3x-3}$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đồ thị hàm số nào dưới đây có dạng như đường cong trong hình vẽ bên dưới
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.7, >=stealth]
+	        \begin{scope}
+	            \clip (-2.5,-2.5) rectangle (3.5,3.5);
+	            \draw[->,thick] (-2.2,0) -- (3.2,0) node[below left]{$x$};
+	            \draw[->,thick] (0,-2.2) -- (0,3.2) node[below left]{$y$};
+	            \node[below left] at (0,0) {$O$};
+	            
+	            \draw[dashed,thick] (1,-2.5) -- (1,3.5);
+	            \draw[dashed,thick] (-2.5,1) -- (3.5,1);
+	            
+	            \filldraw (0,2) circle (1.5pt) node[left]{$2$};
+	            \node[above left] at (0,1) {$1$};
+	            \node[below right] at (1,0) {$1$};
+	            \node[below] at (2,0) {$2$};
+	            
+	            \draw[thick,domain=-2.5:0.85,samples=100] plot (\x, {(\x - 2)/(\x - 1)});
+	            \draw[thick,domain=1.3:3.5,samples=100] plot (\x, {(\x - 2)/(\x - 1)});
+	        \end{scope}
+	    \end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=x^3-3x+2$.
+	        \task $y=\dfrac{x+2}{x-1}$.
+	        \task $y=\dfrac{x-2}{x-1}$.
+	        \task $y=-x^4+5x^2-1$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đồ thị của hàm số nào dưới đây có dạng như đường cong trong hình bên?
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.7, >=stealth]
+	        \begin{scope}
+	            \clip (-2.5,-2.5) rectangle (3.5,3.5);
+	            \draw[->,thick] (-2.2,0) -- (3.2,0) node[below left]{$x$};
+	            \draw[->,thick] (0,-2.2) -- (0,3.2) node[below left]{$y$};
+	            \node[below left] at (0,0) {$O$};
+	            
+	            \draw[dashed,thick] (1,-2.5) -- (1,3.5);
+	            \draw[dashed,thick] (-2.5,1) -- (3.5,1);
+	            
+	            \filldraw (0,2) circle (1.5pt);
+	            \node[below right] at (0,1) {$1$};
+	            \node[below] at (1,0) {$1$};
+	            
+	            \draw[thick,domain=-2.5:0.85,samples=100] plot (\x, {(\x - 2)/(\x - 1)});
+	            \draw[thick,domain=1.3:3.5,samples=100] plot (\x, {(\x - 2)/(\x - 1)});
+	        \end{scope}
+	    \end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{x-2}{x-1}$.
+	        \task $y=\dfrac{x-2}{x+1}$.
+	        \task $y=\dfrac{2x+1}{x-1}$.
+	        \task $y=-x^3+3x+2$.
+	    \end{tn} % ĐA: A
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong trong hình vẽ bên là đồ thị của hàm số nào dưới đây?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -2.5, xmax = 4.5,
+	    ymin = -2.5, ymax = 4.5,
+	    ticks = none, % Ẩn các vạch số mặc định
+	    enlargelimits = false,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {below right},
+	    ylabel style = {above left}
+	]
+	
+	    \node[above left] at (axis cs:0,0) {$O$};
+	
+	    \draw[dashed, thick] (axis cs:1,-2.5) -- (axis cs:1,4.5);
+	    \node[above left] at (axis cs:1,0) {$1$};
+	
+	    \draw[dashed, thick] (axis cs:-2.5,1) -- (axis cs:4.5,1);
+	    \node[above left] at (axis cs:0,1) {$1$};
+	
+	    \addplot[
+	        domain=-2.5:0.7,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(x + 1)/(x - 1)};
+	
+	    \addplot[
+	        domain=1.3:4.5,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(x + 1)/(x - 1)};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=x^4+x^2+1$.
+	        \task $y=\dfrac{x+1}{x-1}$.
+	        \task $y=x^3-3x-1$.
+	        \task $y=\dfrac{2x+1}{x-1}$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong bên là đồ thị của hàm số nào dưới đây?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -3, xmax = 4.5,
+	    ymin = -2, ymax = 5.5,
+	    ticks = none,
+	    enlargelimits = false,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {below right},
+	    ylabel style = {above left}
+	]
+	
+	    \node[above left] at (axis cs:0,0) {$O$};
+	
+	    \draw[dashed, thick] (axis cs:1,-2) -- (axis cs:1,5.5);
+	    \node[anchor=south east, rotate=90] at (axis cs:1,-1.8) {$x=1$};
+	
+	    \draw[dashed, thick] (axis cs:-3,2) -- (axis cs:4.5,2);
+	    \node[above] at (axis cs:1.8,2) {$y=2$};
+	
+	    \addplot[
+	        domain=-3:0.75,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(2*x - 3)/(x - 1)};
+	
+	    \addplot[
+	        domain=1.25:4.5,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(2*x - 3)/(x - 1)};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{2x-3}{x-1}$.
+	        \task $y=\dfrac{2x-1}{x-1}$.
+	        \task $y=\dfrac{x-3}{x-2}$.
+	        \task $y=\dfrac{2x+3}{x-1}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Hàm số nào sau đây có đồ thị như hình vẽ bên dưới?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -2.8, xmax = 5.8,
+	    ymin = -4.5, ymax = 5.5,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {above, black},
+	    ylabel style = {right, black},
+	    minor tick num = 0,
+	    xtick = {-2,-1,0,1,2,3,4,5},
+	    ytick = {-4,-3,-2,-1,0,1,2,3,4},
+	    xticklabels = {},
+	    yticklabels = {},
+	    tick style = {thick}
+	]
+	
+	    \draw[violet, thick] (axis cs:2,-4.5) -- (axis cs:2,5.5);
+	    \draw[violet, thick] (axis cs:-2.8,2) -- (axis cs:5.8,2);
+	
+	    \addplot[
+	        domain=-2.7:1.75,
+	        samples=100,
+	        violet,
+	        thick,
+	        >=stealth
+	    ] {(2*x - 3)/(x - 2)};
+	
+	    \addplot[
+	        domain=2.25:5.7,
+	        samples=100,
+	        violet,
+	        thick,
+	        >=stealth
+	    ] {(2*x - 3)/(x - 2)};
+	
+	    \node[below left, font=\small\itshape] at (axis cs:0,2) {2};
+	    \node[below right, font=\small\itshape] at (axis cs:1,0) {1};
+	    \node[below right, font=\small\itshape] at (axis cs:2,0) {2};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{2x+1}{x-2}$.
+	        \task $y=\dfrac{2x-1}{x-1}$.
+	        \task $y=\dfrac{x-1}{x-2}$.
+	        \task $y=\dfrac{2x-3}{x-2}$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -4.5, xmax = 4.5,
+	    ymin = -4.2, ymax = 4.8,
+	    ticks = none,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {below left},
+	    ylabel style = {below right}
+	]
+	
+	    \node[below left] at (0,0) {$O$};
+	
+	    \pgfplotsinvokeforeach{-4,-3,-2,-1,1,2,3,4}{
+	        \draw[thick] (#1, 0.1) -- (#1, -0.1);
+	    }
+	
+	    \pgfplotsinvokeforeach{-4,-3,-2,-1,1,2,3,4}{
+	        \draw[thick] (0.1, #1) -- (-0.1, #1);
+	    }
+	    \node[left] at (0,2) {$2$};
+	    \node[left] at (0,4) {$4$};
+	    \node[left] at (0,-2) {$-2$};
+	
+	    \draw[thick] (-1,-4.2) -- (-1,4.8); % TC đứng x = -1
+	    \draw[thick] (-4.5,1) -- (4.5,1);   % TC ngang y = 1
+	
+	    \addplot[
+	        domain=-4.5:-1.2,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(x - 1)/(x + 1)};
+	
+	    \addplot[
+	        domain=-0.8:4.5,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(x - 1)/(x + 1)};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{x-1}{x+1}$.
+	        \task $y=\dfrac{-2x+1}{2x+2}$.
+	        \task $y=\dfrac{x^2-3x+1}{x+2}$.
+	        \task $y=x^3-3x^2$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong trong hình bên là đồ thị của một hàm số trong bốn hàm số được liệt kê ở bốn phương án A, B, C, D dưới đây. Hỏi hàm số đó là hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -3.8, xmax = 2.8,
+	    ymin = -2.5, ymax = 5.5,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {above, black},
+	    ylabel style = {right, black},
+	    xtick = {-3,-2,-1,0,1,2},
+	    ytick = {-2,-1,0,1,2,3,4,5},
+	    xticklabels = {},
+	    yticklabels = {},
+	    tick style = {blue, thick}
+	]
+	
+	    \draw[thick, dashed] (axis cs:-1,-2.5) -- (axis cs:-1,5.5);
+	    \draw[thick, dashed] (axis cs:-3.8,2) -- (axis cs:2.8,2);
+	
+	    \addplot[
+	        domain=-3.8:-1.25,
+	        samples=100,
+	        violet,
+	        ultra thick,
+	        smooth
+	    ] {(2*x + 1)/(x + 1)};
+	
+	    \addplot[
+	        domain=-0.75:2.8,
+	        samples=100,
+	        violet,
+	        ultra thick,
+	        smooth
+	    ] {(2*x + 1)/(x + 1)};
+	
+	    \node[below left ] at (axis cs:0,0) {0};
+	    \node[below ] at (axis cs:-1,0) {-1};
+	    \node[below ] at (axis cs:-2,0) {-2};
+	    \node[below ] at (axis cs:1,0) {1};
+	    \node[above right ] at (axis cs:0,2) {2};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=x^3+3x^2+1$.
+	        \task $y=\dfrac{2x+1}{x+1}$.
+	        \task $y=-x^3-3x^2$.
+	        \task $y=\dfrac{2x^2-1}{x+1}$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Đường cong trong hình bên là đồ thị của một hàm số trong bốn hàm số được liệt kê ở bốn phương án A, B, C, D dưới đây. Hỏi hàm số đó là hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -3.8, xmax = 2.8,
+	    ymin = -2.5, ymax = 5.5,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {above, black},
+	    ylabel style = {right, black},
+	    xtick = {-3,-2,-1,0,1,2},
+	    ytick = {-2,-1,0,1,2,3,4,5},
+	    xticklabels = {},
+	    yticklabels = {},
+	    tick style = {blue, thick}
+	]
+	
+	    \draw[thick, dashed] (axis cs:-1,-2.5) -- (axis cs:-1,5.5);
+	    \draw[thick, dashed] (axis cs:-3.8,2) -- (axis cs:2.8,2);
+	
+	    \addplot[
+	        domain=-3.8:-1.25,
+	        samples=100,
+	        violet,
+	        ultra thick,
+	        smooth
+	    ] {(2*x - 1)/(x + 1)};
+	
+	    \addplot[
+	        domain=-0.75:2.8,
+	        samples=100,
+	        violet,
+	        ultra thick,
+	        smooth
+	    ] {(2*x - 1)/(x + 1)};
+	
+	    \node[below left] at (axis cs:0,0) {0};
+	    \node[below] at (axis cs:-1,0) {-1};
+	    \node[below] at (axis cs:-2,0) {-2};
+	    \node[below] at (axis cs:1,0) {1};
+	    \node[above right] at (axis cs:0,2) {2};
+	    \node[left] at (axis cs:0,-1) {-1};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{2x-1}{x+1}$.
+	        \task $y=\dfrac{2x+1}{x-1}$.
+	        \task $y=\dfrac{2x+1}{x+1}$.
+	        \task $y=\dfrac{1-2x}{x-1}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đồ thị sau đây là của hàm số nào?
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.6, >=stealth]
+	        \begin{scope}
+	            \clip (-4.5,-3.5) rectangle (5.5,4.5);
+	            \draw[lightgray,thin] (-4.5,-3.5) grid (5.5,4.5);
+	            \draw[->,thick] (-4.5,0) -- (5.5,0) node[below left]{$x$};
+	            \draw[->,thick] (0,-3.5) -- (0,4.5) node[below left]{$y$};
+	            \node[above left] at (0,0) {$0$};
+	            
+	            \foreach \x in {-4,-3,-2,-1,1,2,3,4,5} \draw (\x,0.1) -- (\x,-0.1) node[below,scale=0.7]{$\x$};
+	            \foreach \y in {-3,-2,-1,1,2,3,4} \draw (0.1,\y) -- (-0.1,\y) node[left,scale=0.7]{$\y$};
+	            
+	            \draw[thick] (1,-3.5) -- (1,4.5);
+	            \draw[thick] (-4.5,1) -- (5.5,1);
+	            
+	            \draw[thick,domain=-4.5:0.75,samples=100] plot (\x, {(\x + 1)/(\x - 1)});
+	            \draw[thick,domain=1.25:5.5,samples=100] plot (\x, {(\x + 1)/(\x - 1)});
+	        \end{scope}
+	    \end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{x+1}{x-1}$.
+	        \task $y=\dfrac{x-1}{x+1}$.
+	        \task $y=\dfrac{2x+1}{2x-2}$.
+	        \task $y=\dfrac{x^2}{1-x}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Đồ thị sau đây là của hàm số nào?
+	    \begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines = middle,
+	    xlabel = {$x$},
+	    ylabel = {$y$},
+	    xmin = -4.5, xmax = 4.5,
+	    ymin = -2.8, ymax = 5.2,
+	    ticks = none,
+	    axis line style = {->, >=stealth, thick},
+	    xlabel style = {below left},
+	    ylabel style = {below left}
+	]
+	
+	    \node[above left] at (0,0) {$O$};
+	
+	    \pgfplotsinvokeforeach{-4,-3,-2,-1,1,2,3,4}{
+	        \draw[thick] (#1, 0.08) -- (#1, -0.08);
+	    }
+	
+	    \pgfplotsinvokeforeach{-2,-1,1,2,3,4}{
+	        \draw[thick] (0.08, #1) -- (-0.08, #1);
+	    }
+	
+	    \filldraw[black] (-1,0) circle (1pt);
+	    \filldraw[black] (0,0) circle (1pt);
+	    \filldraw[black] (1,0) circle (1pt);
+	    \filldraw[black] (0,1) circle (1pt);
+	
+	    \node[below] at (-3, -0.1) {-$3$};
+	    \node[below] at (-2, -0.1) {-$2$};
+	    \node[below] at (-1, -0.1) {-$1$};
+	    \node[below] at (1, -0.1) {$1$};
+	    \node[below] at (2, -0.1) {$2$};
+	    \node[below] at (3, -0.1) {$3$};
+	
+	    \node[right] at (0.1, -2) {-$2$};
+	    \node[right] at (0.1, -1) {-$1$};
+	    \node[right] at (0.1, 1) {$1$};
+	    \node[right] at (0.1, 2.3) {$2$};
+	    \node[right] at (0.1, 3) {$3$};
+	
+	    \draw[thick] (-1, -2.8) -- (-1, 5.2);
+	
+	    \draw[thick] (-4.5, 2) -- (4.5, 2);
+	
+	    \addplot[
+	        domain=-4.5:-1.2,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(2*x + 1)/(x + 1)};
+	
+	    \addplot[
+	        domain=-0.8:4.5,
+	        samples=100,
+	        thick,
+	        smooth
+	    ] {(2*x + 1)/(x + 1)};
+	
+	\end{axis}
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $y=\dfrac{2x+1}{x+1}$.
+	        \task $y=\dfrac{x+1}{x-2}$.
+	        \task $y=\dfrac{2x-1}{x-1}$.
+	        \task $y=\dfrac{2x-1}{x+1}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Bảng biến thiên ở hình dưới là của một trong bốn hàm số được liệt kê dưới đây. Hãy tìm hàm số đó.
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-1$, $+\infty$ }
+	
+	\tkzTabLine{ ,+, d, +, }
+	
+	\tkzTabVar{
+	  - / $2$ ,
+	  +D- / $+\infty$ / $-\infty$ ,
+	  + / $2$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x-3}{x+1}$.
+	   \task $y=\dfrac{2x+3}{x-1}$.
+	   \task $y=\dfrac{-2x-3}{x-1}$.
+	   \task $y=\dfrac{-x+1}{x-2}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Bảng biến thiên trong hình dưới là đồ thị của một hàm số trong bốn hàm số được liệt kê ở bốn phương án A, B, C, D dưới đây. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $1$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, d, -, }
+	
+	\tkzTabVar{
+	  + / $-1$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $-1$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x+3}{x-1}$.
+	   \task $y=\dfrac{-x-2}{x-1}$.
+	   \task $y=\dfrac{-x+3}{x-1}$.
+	   \task $y=\dfrac{-x-3}{x-1}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Hàm số nào sau đây có bảng biến thiên như hình dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $2$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, d, -, }
+	
+	\tkzTabVar{
+	  + / $2$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $2$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task  $y=\dfrac{2x-7}{x-2}$.
+	   \task  $y=\dfrac{2x+1}{x+2}$.
+	   \task  $y=\dfrac{2x+1}{x-2}$.
+	   \task  $y=\dfrac{1-2x}{x-2}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Bảng biến thiên sau đây của hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-1$, $+\infty$ }
+	
+	\tkzTabLine{ ,+, d, +, }
+	
+	\tkzTabVar{
+	  - / $2$ ,
+	  +D- / $+\infty$ / $-\infty$ ,
+	  + / $2$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task  $y=\dfrac{2x+3}{x+1}$.
+	   \task  $y=\dfrac{2x-1}{x-1}$.
+	   \task  $y=\dfrac{2x-1}{x+1}$.
+	   \task  $y=\dfrac{x+1}{2x-1}$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Hàm số phân thức bậc nhất trên bậc nhất
+	Đồ thị hàm số nào sau đây cắt trục tung tại điểm có tung độ âm?
+	 \begin{tn}(4)
+	   \task  $y=\dfrac{x-1}{x-3}$.
+	   \task  $y=\dfrac{x+1}{x+4}$.
+	   \task  $y=\dfrac{x-1}{x+2}$.
+	   \task  $y=\dfrac{2x+1}{x+5}$.
+	 \end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Hoành độ giao điểm của đồ thị $(C): y=\dfrac{2x+1}{2x-1}$ và đường thẳng $d: y=x+2$.
+	 \begin{tn}(2)
+	   \task  $x=-\dfrac{3}{2}; x=1$.
+	   \task  $x=-\dfrac{1}{2}; x=1$.
+	   \task  $x=-2; x=\dfrac{1}{2}$.
+	   \task  $x=\dfrac{3}{2}; x=1$.
+	 \end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc nhất trên bậc nhất
+	Biết đường thẳng $y=x-2$ cắt đồ thị $y=\dfrac{2x+1}{x-1}$ tại hai điểm phân biệt $A, B$ có hoành độ lần lượt $x_A, x_B$ hãy tính tổng $x_A + x_B$
+	 \begin{tn}(4)
+	   \task  $x_A+x_B=2$.
+	   \task  $x_A+x_B=1$.
+	   \task  $x_A+x_B=5$.
+	   \task  $x_A+x_B=3$.
+	 \end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=6, ymin=-5, ymax=6,
+	    xtick={-1,3}, ytick={-1,3},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:0.8, samples=100] {(-x^2 + 4*x - 7)/(2*x - 2)};
+	    \addplot[thick, domain=1.2:6, samples=100] {(-x^2 + 4*x - 7)/(2*x - 2)};
+	    \addplot[dashed] coordinates {(1,-5) (1,6)};
+	    \addplot[dashed, domain=-4:6] {-0.5*x + 1.5};
+	    \addplot[dotted] coordinates {(-1,0) (-1,3) (0,3)};
+	    \addplot[dotted] coordinates {(3,0) (3,-1) (0,-1)};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{-x^2-3x-8}{2x-2}$.
+	   \task $y=\dfrac{-x^2-3x-8}{x-1}$.
+	   \task $y=\dfrac{-x^2+4x-7}{x-1}$.
+	   \task $y=\dfrac{-x^2+4x-7}{2x-2}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-3, xmax=6, ymin=-2, ymax=8,
+	    xtick={1,3}, ytick={4},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-3:1.8, samples=100] {(x^2 - 2*x + 1)/(x - 2)};
+	    \addplot[thick, domain=2.2:6, samples=100] {(x^2 - 2*x + 1)/(x - 2)};
+	    \addplot[dashed] coordinates {(2,-2) (2,8)};
+	    \addplot[dashed, domain=-3:6] {x};
+	    \addplot[dotted] coordinates {(3,0) (3,4) (0,4)};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-2x+1}{x-2}$.
+	   \task $y=\dfrac{2x^2+6x-8}{x-2}$.
+	   \task $y=\dfrac{-x^2-2x+1}{x-2}$.
+	   \task $y=\dfrac{-2x^2+6x-8}{x-2}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-6, xmax=3, ymin=-6, ymax=5,
+	    xtick={-3,-1}, ytick={-2,2},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-6:-2.2, samples=100] {(-x^2 - 4*x - 5)/(x + 2)};
+	    \addplot[thick, domain=-1.8:3, samples=100] {(-x^2 - 4*x - 5)/(x + 2)};
+	    \addplot[dashed] coordinates {(-2,-6) (-2,5)};
+	    \addplot[dashed, domain=-6:3] {-x - 2};
+	    \addplot[dotted] coordinates {(-3,0) (-3,2) (0,2)};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2+8x+4}{x-2}$.
+	   \task $y=\dfrac{2x^2+8x+4}{x+2}$.
+	   \task $y=\dfrac{-x^2-4x-5}{x+2}$.
+	   \task $y=\dfrac{x^2+4x+5}{x-2}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-6, xmax=4, ymin=-8, ymax=8,
+	    xtick={-3,1}, ytick={-5,3},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-6:-1.2, samples=100] {(x^2 + x + 4)/(x + 1)};
+	    \addplot[thick, domain=-0.8:4, samples=100] {(x^2 + x + 4)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-8) (-1,8)};
+	    \addplot[dashed, domain=-6:4] {x};
+	    \addplot[dotted] coordinates {(1,0) (1,3) (0,3)};
+	    \addplot[dotted] coordinates {(-3,0) (-3,-5) (0,-5)};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2+3x+1}{x+1}$.
+	   \task $y=\dfrac{3x^2+5x-2}{x+1}$.
+	   \task $y=\dfrac{-x^2-3x+10}{x+1}$.
+	   \task $y=\dfrac{x^2+x+4}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-5, xmax=4, ymin=-4, ymax=5,
+	    xtick={-3,-1,1}, ytick={-1.5,2.5},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-5:-1.2, samples=100] {(-x^2 - x - 4)/(2*x + 2)};
+	    \addplot[thick, domain=-0.8:4, samples=100] {(-x^2 - x - 4)/(2*x + 2)};
+	    \addplot[dashed] coordinates {(-1,-4) (-1,5)};
+	        \addplot[dotted] coordinates {(-3,0) (-3,2.5) (0,2.5)};
+	            \addplot[dotted] coordinates {(1,0) (1,-1.5) (0,-1.5)};
+	    \addplot[dashed, domain=-5:4] {-0.5*x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2+5x-13}{2x+2}$.
+	   \task $y=\dfrac{-x^2-x-4}{2x+2}$.
+	   \task $y=\dfrac{-2x^2-3x-1}{2x-2}$.
+	   \task $y=\dfrac{x^2+3x-10}{2x+2}$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-2, xmax=7, ymin=-2, ymax=12,
+	    xtick={2,4}, ytick={2,10},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-2:2.8, samples=100] {(2*x^2 - 6*x + 2)/(x - 3)};
+	    \addplot[thick, domain=3.2:7, samples=100] {(2*x^2 - 6*x + 2)/(x - 3)};
+	    \addplot[dashed] coordinates {(3,-2) (3,12)};
+	        \addplot[dotted] coordinates {(2,0) (2,2) (0,2)};
+	        \addplot[dotted] coordinates {(4,0) (4,10) (0,10)};
+	    \addplot[dashed, domain=-2:7] {2*x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2-6x+2}{x-3}$.
+	   \task $y=\dfrac{x^2-6}{x-3}$.
+	   \task $y=\dfrac{x^2-6}{x+3}$.
+	   \task $y=\dfrac{2x^2-6x+2}{x+3}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-6, xmax=3, ymin=-6, ymax=4,
+	    xtick={-2}, ytick={-3,-1},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-6:-2.2, samples=100] {(x^2 + 2*x - 2)/(x + 2)};
+	    \addplot[thick, domain=-1.8:3, samples=100] {(x^2 + 2*x - 2)/(x + 2)};
+	    \addplot[dashed] coordinates {(-2,-6) (-2,4)};
+	    \addplot[dashed, domain=-6:3] {x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2+2x-2}{x-2}$.
+	   \task $y=\dfrac{-3x^2+4x-2}{x+2}$.
+	   \task $y=\dfrac{x^2+2x-2}{x+2}$.
+	   \task $y=\dfrac{3x^2+4x-2}{x-2}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-5, xmax=4, ymin=-4, ymax=4,
+	    xtick={-3,-1,1,2}, ytick={-1,1,2},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-5:0.8, samples=100] {(-x^2 + 3*x + 2)/(2*x - 2)};
+	    \addplot[thick, domain=1.2:4, samples=100] {(-x^2 + 3*x + 2)/(2*x - 2)};
+	    \addplot[dashed] coordinates {(1,-4) (1,4)};
+	    \addplot[dashed, domain=-5:4] {-0.5*x + 1};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2-3x+1}{x-1}$.
+	   \task $y=\dfrac{-x^2+1}{x-1}$.
+	   \task $y=\dfrac{-x^2+3x+2}{2x-2}$.
+	   \task $y=\dfrac{x^2+6x+1}{x-1}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-2, xmax=4, ymin=-3, ymax=6,
+	    xtick={1,2}, ytick={-1,1},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-2:0.8, samples=100] {(2*x^2 - 4*x + 1)/(x - 1)};
+	    \addplot[thick, domain=1.2:4, samples=100] {(2*x^2 - 4*x + 1)/(x - 1)};
+	    \addplot[dashed] coordinates {(1,-3) (1,6)};
+	    \addplot[dashed, domain=-2:4] {2*x - 2};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x^2-4x+1}{x+1}$.
+	   \task $y=\dfrac{-3x^2+6x+1}{x-1}$.
+	   \task $y=\dfrac{3x^2-6x+1}{x+1}$.
+	   \task $y=\dfrac{2x^2-4x+1}{x-1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=4, ymin=-4, ymax=4,
+	    xtick={1.732}, xticklabels={$\sqrt{3}$},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-0.1, samples=100] {(x^2 - 3)/(-3*x)};
+	    \addplot[thick, domain=0.1:4, samples=100] {(x^2 - 3)/(-3*x)};
+	    \addplot[dashed] coordinates {(0,-4) (0,4)};
+	    \addplot[dashed, domain=-4:4] {-1/3*x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-3}{-3x}$.
+	   \task $y=\dfrac{x^2-3}{3x}$.
+	   \task $y=\dfrac{x^2+3}{-3x}$.
+	   \task $y=\dfrac{x^2+3}{3x}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-5, xmax=3, ymin=-5, ymax=6,
+	    xtick={-2,-1}, ytick={-2,1,2},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-5:-1.2, samples=100] {(x^2 + 2*x + 2)/(x + 1)};
+	    \addplot[thick, domain=-0.8:3, samples=100] {(x^2 + 2*x + 2)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-5) (-1,6)};
+	        \addplot[dotted] coordinates {(-2,0) (-2,-2) (0,-2)};
+	    \addplot[dashed, domain=-5:3] {x + 1};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-2x-3}{x-2}$.
+	   \task $y=\dfrac{x^2-2x}{x+1}$.
+	   \task $y=\dfrac{x^2+3x}{x-2}$.
+	   \task $y=\dfrac{x^2+2x+2}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đồ thị dưới đây là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-5, xmax=3, ymin=-5, ymax=6,
+	    xtick={-2,2}, ytick={-2,2,4},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-5:-1.1, samples=100] {(-x^2)/(x + 1)};
+	    \addplot[thick, domain=-0.9:3, samples=100] {(-x^2)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-5) (-1,6)};
+	        \addplot[dotted] coordinates {(-2,0) (-2,4) (0,4)};
+	    \addplot[dashed, domain=-5:3] {-x + 1};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-x}{x+1}$.
+	   \task $y=\dfrac{x^2-3x}{x+1}$.
+	   \task $y=\dfrac{x^2+x+2}{x+1}$.
+	   \task $y=\dfrac{-x^2}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đồ thị dưới đây là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=4, ymin=-5, ymax=4,
+	    xtick={-1,1,3}, ytick={-2.5,2},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-1.1, samples=100] {(-x^2 - x + 2)/(x + 1)};
+	    \addplot[thick, domain=-0.9:4, samples=100] {(-x^2 - x + 2)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-5) (-1,4)};
+	    \addplot[dashed, domain=-4:4] {-x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-x+4}{x+1}$.
+	   \task $y=\dfrac{x^2-2x+3}{x+1}$.
+	   \task $y=\dfrac{-x^2-x+2}{x+1}$.
+	   \task $y=\dfrac{x^2+x-1}{x+1}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-6, xmax=12, ymin=-7, ymax=11,
+	    grid=both, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-6:1.8, samples=100] {(x^2 - 2*x - 3)/(x - 2)};
+	    \addplot[thick, domain=2.2:12, samples=100] {(x^2 - 2*x - 3)/(x - 2)};
+	    \addplot[dashed] coordinates {(2,-7) (2,11)};
+	    \addplot[dashed, domain=-6:12] {x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-2x-3}{x-2}$.
+	   \task $y=\dfrac{x^2-2x}{x-1}$.
+	   \task $y=\dfrac{x^2-3x}{x-2}$.
+	   \task $y=\dfrac{x^2+3x}{x+1}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong trong hình là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=4, ymin=-4, ymax=4,
+	    grid=both, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-0.1, samples=100] {(-x^2 + 1)/x};
+	    \addplot[thick, domain=0.1:4, samples=100] {(-x^2 + 1)/x};
+	    \addplot[dashed] coordinates {(0,-4) (0,4)};
+	    \addplot[dashed, domain=-4:4] {-x};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{-x^2+1}{x}$.
+	   \task $y=\dfrac{-2x+1}{2x+2}$.
+	   \task $y=\dfrac{x^2-x+1}{x-1}$.
+	   \task $y=x^3-3x^2$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường cong ở hình bên là đồ thị của hàm số:
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=3, ymin=-4, ymax=4,
+	    xtick={-1}, ytick={-1},
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-1.1, samples=100] {(x^2 + 2*x + 2)/(-x - 1)};
+	    \addplot[thick, domain=-0.9:3, samples=100] {(x^2 + 2*x + 2)/(-x - 1)};
+	    \addplot[dashed] coordinates {(-1,-4) (-1,4)};
+	    \addplot[dashed, domain=-4:3] {-x - 1};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2+2x+2}{-x-1}$.
+	   \task $y=\dfrac{x^2+2x+2}{x+1}$.
+	   \task $y=\dfrac{x^2-2x+2}{x-1}$.
+	   \task $y=\dfrac{x^2-2x+2}{x+1}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đồ thị trong hình vẽ là đồ thị của hàm số nào trong các hàm số dưới đây
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=3, ymin=-5, ymax=4,
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-1.1, samples=100] {(-x^2 - 3*x - 3)/(x + 1)};
+	    \addplot[thick, domain=-0.9:3, samples=100] {(-x^2 - 3*x - 3)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-5) (-1,4)};
+	    \addplot[dashed, domain=-4:3] {-x - 2};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{-x^2+x+1}{x-1}$.
+	   \task $y=\dfrac{x^2+x+1}{x+1}$.
+	   \task $y=\dfrac{x^2-3x+3}{x-1}$.
+	   \task $y=\dfrac{-x^2-3x-3}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đồ thị trong hình vẽ là đồ thị của hàm số nào trong các hàm số dưới đây
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-4, xmax=3, ymin=-4, ymax=4,
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-4:-1.1, samples=100] {(-x^2 - 2*x)/(x + 1)};
+	    \addplot[thick, domain=-0.9:3, samples=100] {(-x^2 - 2*x)/(x + 1)};
+	    \addplot[dashed] coordinates {(-1,-4) (-1,4)};
+	    \addplot[dashed, domain=-4:3] {-x - 1};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{-x^2-2x}{x+1}$.
+	   \task $y=\dfrac{x^2+2x}{x+1}$.
+	   \task $y=\dfrac{-x^2-3x}{x-1}$.
+	   \task $y=\dfrac{x^2-x}{x+1}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đồ thị trong hình vẽ là đồ thị của hàm số nào trong các hàm số dưới đây
+	\begin{center}
+	\begin{tikzpicture}
+	  \begin{axis}[
+	    axis lines=middle, xlabel=$x$, ylabel=$y$,
+	    xmin=-2, xmax=5, ymin=-4, ymax=5,
+	    grid=none, width=7cm, height=6cm
+	  ]
+	    \addplot[thick, domain=-2:0.9, samples=100] {(x^2 - 3*x + 1)/(x - 1)};
+	    \addplot[thick, domain=1.1:5, samples=100] {(x^2 - 3*x + 1)/(x - 1)};
+	    \addplot[dashed] coordinates {(1,-4) (1,5)};
+	    \addplot[dashed, domain=-2:5] {x - 2};
+	  \end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{2x+1}{x-1}$.
+	   \task $y=\dfrac{2x-1}{x-1}$.
+	   \task $y=\dfrac{-x^2+3x+1}{x-1}$.
+	   \task $y=\dfrac{x^2-3x+1}{x-1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên trong hình dưới là đồ thị của một hàm số trong bốn hàm số được liệt kê ở bốn phương án A, B, C, D dưới đây. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-3$, $-1$, $1$, $+\infty$ }
+	
+	\tkzTabLine{ ,+, 0, -, d, -, 0, +, }
+	
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  + / $-4$ ,
+	  -D+/ $-\infty$ / $+\infty$ ,
+	  - / $4$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-2x}{x+1}$.
+	   \task $y=\dfrac{x^2+3x}{x+1}$.
+	   \task $y=\dfrac{1-x^2}{x}$.
+	   \task $y=\dfrac{x^2+2x+5}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-10$, $-4$, $2$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, 0, +, d, +, 0, -, }
+	
+	\tkzTabVar{
+	  + / $+\infty$ ,
+	  - / $24$ ,
+	  +D-/ $+\infty$ / $-\infty$ ,
+	  + / $0$ ,
+	  - / $-\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-3x+4}{-x-4}$.
+	   \task $y=\dfrac{x^2-4x+4}{-x-4}$.
+	   \task $y=\dfrac{x^2-5x+4}{x+4}$.
+	   \task $y=\dfrac{x^2-4x+4}{x+4}$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $1$, $3$, $5$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, 0, +, d, +, 0, -, }
+	
+	\tkzTabVar{
+	  + / $+\infty$ ,
+	  - / $-1$ ,
+	  +D-/ $+\infty$ / $-\infty$ ,
+	  + / $-9$ ,
+	  - / $-\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-4x+3}{x-3}$.
+	   \task $y=\dfrac{-x^2-x+2}{x-3}$.
+	   \task $y=\dfrac{-x^2+x+2}{x-3}$.
+	   \task $y=\dfrac{x^2-4x+4}{-x+3}$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-9$, $-4$, $1$, $+\infty$ }
+	
+	\tkzTabLine{ ,+, 0, -, d, -, 0, +, }
+	
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  + / $-20$ ,
+	  -D+/ $-\infty$ / $+\infty$ ,
+	  - / $0$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-4x+2}{x+4}$.
+	   \task $y=\dfrac{x^2-2x+1}{x+4}$.
+	   \task $y=\dfrac{x^2-x+2}{-x-4}$.
+	   \task $y=\dfrac{x^2-3x+4}{-x-4}$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên sau là của một trong bốn hàm số sau. Hỏi hàm số đó là hàm số nào?
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $2$, $+\infty$ }
+	
+	\tkzTabLine{ ,+, d, +, }
+	
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  +D- / $+\infty$ / $-\infty$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	   \task $y=\dfrac{x^2-3}{x-2}$.
+	   \task $y=\dfrac{x^2-4x+5}{x-2}$.
+	   \task $y=\dfrac{x^2-x}{x-2}$.
+	   \task $y=\dfrac{x^2-4x+2}{x-2}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Bảng biến thiên sau là của hàm số $y=\dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực.
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=4.0]
+	{ $x$ /1, $y'$ /1, $y$ /2 }
+	{ $-\infty$, $-3$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, d, -, }
+	
+	\tkzTabVar{
+	  + / $+\infty$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $-\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(2)
+	   \task $y' < 0, \forall x \in \mathbb{R}$.
+	   \task $y' > 0, \forall x \neq -3$.
+	   \task $y' > 0, \forall x \in \mathbb{R}$.
+	   \task $y' < 0, \forall x \neq -3$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Hàm số $y=\dfrac{x^2+3x+5}{x+2}$ có giá trị cực tiểu bằng:
+	\begin{tn}(4)
+	   \task $-1-2\sqrt{3}$.
+	   \task $-1+2\sqrt{3}$.
+	   \task $1+2\sqrt{3}$.
+	   \task $1-2\sqrt{3}$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Phương trình đường thẳng đi qua hai điểm cực trị của đồ thị hàm số $y=\dfrac{x^2+2x}{x-1}$ là
+	\begin{tn}(4)
+	   \task $y=-2x-2$.
+	   \task $y=2x+2$.
+	   \task $y=2x-2$.
+	   \task $y=-2x+2$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Đường thẳng qua 2 điểm cực trị của đồ thị hàm số $y=\dfrac{x^2-x+2}{x+2}$ có phương trình là
+	\begin{tn}(4)
+	   \task $y=2x-1$.
+	   \task $y=2x+1$.
+	   \task $y=x-2$.
+	   \task $y=-2x-1$.
+	\end{tn} % ĐA: A
+
+	\item %@ VD | Hàm số phân thức bậc hai trên bậc nhất
+	Cho hàm số $y=\dfrac{x^2+2x}{x-1}$. Khoảng cách giữa hai điểm cực trị của đồ thị hàm số là:
+	\begin{tn}(4)
+	   \task $2\sqrt{5}$.
+	   \task $2\sqrt{3}$.
+	   \task $6\sqrt{3}$.
+	   \task $2\sqrt{15}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Hàm số phân thức bậc hai trên bậc nhất
+	Giao điểm giữa đồ thị $(C): y=\dfrac{x^2-2x-3}{x-1}$ và đường thẳng $(d): y=x+1$ là
+	\begin{tn}(4)
+	   \task $A(-1;0)$.
+	   \task $A(3;0)$.
+	   \task $A(1;0)$.
+	   \task $A(-3;0)$.
+	\end{tn} % ĐA: A
+
+	\item %@ VD | Hàm số phân thức bậc hai trên bậc nhất
+	Phương trình tiếp tuyến của đường cong $f(x)=\dfrac{x^2+x-1}{x-1}$ tại điểm có hoành độ $x_0=-1$ là:
+	\begin{tn}(4)
+	   \task $y=\dfrac{3}{4}x-\dfrac{5}{4}$.
+	   \task $y=\dfrac{3}{4}x+\dfrac{5}{4}$.
+	   \task $y=\dfrac{4}{3}x-\dfrac{5}{4}$.
+	   \task $y=\dfrac{4}{3}x+\dfrac{5}{4}$.
+	\end{tn} % ĐA: B
+
+	\item %@ VD | Hàm số phân thức bậc hai trên bậc nhất
+	Cho đường cong $(C): y=\dfrac{x^2-x+1}{x-1}$ và điểm $A \in (C)$ có hoành độ $x=3$. Lập phương trình tiếp tuyến của $(C)$ tại điểm $A$.
+	\begin{tn}(4)
+	   \task $y=\dfrac{3}{4}x+\dfrac{5}{4}$.
+	   \task $y=3x+5$.
+	   \task $y=\dfrac{3}{4}x-\dfrac{5}{4}$.
+	   \task $y=\dfrac{1}{4}x+\dfrac{5}{4}$.
+	\end{tn} % ĐA: A
+
+\end{enumerate}
+

@@ -1,0 +1,1036 @@
+%===================================================================
+% CHUYÊN ĐỀ: GIÁ TRỊ LỚN NHẤT – GIÁ TRỊ NHỎ NHẤT CỦA HÀM SỐ – TOÁN 12
+% Chỉnh sửa: vẽ lại một nhánh đồ thị câu I.10 cho liền nét; câu II.11b ghi rõ "lượng xăng có trong bình";
+% câu II.14c sửa điều kiện thành 0 < x <= 100.
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 37. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ liên tục và có bảng biến thiên trên đoạn $[-1;3]$ như hình vẽ bên. Khẳng định nào sau đây \textbf{đúng}?
+	    
+	    \begin{center}
+	    \begin{tikzpicture}
+	        \tkzTabInit[lgt=1.2, espcl=2.5]
+	        {$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	        {$-1$, $0$, $2$, $3$}
+	        \tkzTabLine{, +, 0, -, 0, +, }
+	        \tkzTabVar{-/ $0$, +/ $5$, -/ $1$, +/ $4$}
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}(2)
+	        \task $\displaystyle\max_{[-1;3]} f(x) = f(0)$.
+	        \task $\displaystyle\max_{[-1;3]} f(x) = f(3)$.
+	        \task $\displaystyle\max_{[-1;3]} f(x) = f(2)$.
+	        \task $\displaystyle\max_{[-1;3]} f(x) = f(-1)$.
+	    \end{tn} % ĐA: A
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ liên tục trên $[-3;2]$ và có bảng biến thiên như hình dưới. Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = f(x)$ trên $[-3;2]$. Tính $M \cdot m$.
+	
+	    \begin{center}
+	    \begin{tikzpicture}
+	        \tkzTabInit[lgt=1.5, espcl=2.2]
+	        {$x$ / 1, $f(x)$ / 2.5}
+	        {$-3$, $0$, $1$, $2$}
+	        \tkzTabVar{-/ $-4$, +/ $2$, -/ $0$, +/ $1$}
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    \begin{tn}
+	        \task $6$.
+	        \task $7$.
+	        \task $5$.
+	        \task $-8$.
+	    \end{tn} % ĐA: D
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ liên tục trên đoạn $[-3;2]$ và có bảng biến thiên như hình vẽ dưới:
+	
+	    \begin{center}
+	    \begin{tikzpicture}
+	        \tkzTabInit[lgt=1.2, espcl=2]
+	        {$x$ / 1, $y$ / 2.5}
+	        {$-3$, $-1$, $0$, $1$, $2$}
+	        \tkzTabVar{-/ $-2$, +/ $3$, -/ $0$, +/ $2$, -/ $1$}
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    Gọi $M, m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = f(x)$ trên đoạn $[-3;2]$. Tính $M + m$.
+	
+	    \begin{tn}
+	        \task $-1$.
+	        \task $1$.
+	        \task $3$.
+	        \task $5$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ có bảng biến thiên sau:
+	
+	    \begin{center}
+	    \begin{tikzpicture}
+	        \tkzTabInit[lgt=1.2, espcl=2.5]
+	        {$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	        {$0$, $3$, $8$}
+	        \tkzTabLine{, +, 0, -, }
+	        \tkzTabVar{-/ $0$, +/ $10$, -/ $0$}
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    Hàm số đạt giá trị lớn nhất là $f(x_0)$ tại $x_0$. Khi đó tích $x_0 \cdot f(x_0)$ bằng:
+	
+	    \begin{tn}
+	        \task $30$.
+	        \task $3$.
+	        \task $10$.
+	        \task $0$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm như sau:
+	
+	    \begin{center}
+	    \begin{tikzpicture}
+	        \tkzTabInit[lgt=1.2, espcl=2]
+	        {$x$ / 1, $y'$ / 1}
+	        {$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	        \tkzTabLine{, -, d, -, 0, +, 0, -, }
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    Mệnh đề nào sau đây đúng?
+	
+	    \begin{tn}(2)
+	        \task $\displaystyle\max_{(-1;1]} f(x) = f(0)$.
+	        \task $\displaystyle\max_{(0;+\infty)} f(x) = f(1)$.
+	        \task $\displaystyle\min_{(-\infty;-1)} f(x) = f(-1)$.
+	        \task $\displaystyle\min_{(-1;+\infty)} f(x) = f(0)$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ có đồ thị như hình bên.
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \draw[->] (-2.8,0) -- (2.8,0) node[above] {$x$};
+	    \draw[->] (0,-1.8) -- (0,5.8) node[right] {$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \foreach \y in {1,2,3,4} {
+	        \draw (-0.05,\y) -- (0.05,\y);
+	    }
+	    \foreach \x in {-1, 1} {
+	        \draw (\x,-0.05) -- (\x,0.05);
+	    }
+	
+	    \draw[dashed] (-2,5) -- (2,5);
+	    \draw[gray, thin] (-2,0) -- (-2,5);
+	    \draw[gray, thin] (2,0) -- (2,5);
+	
+	    \draw[dashed] (-1,-1) -- (1,-1);
+	    \draw[gray, thin] (-1,0) -- (-1,-1);
+	    \draw[gray, thin] (1,0) -- (1,-1);
+	
+	    \draw[thick, purple!80!black, domain=-2.05:2.05, samples=100] 
+	        plot (\x, {(\x)^4 - 3*(\x)^2 + 1});
+	
+	    \fill (-2,5) circle (1.2pt);
+	    \fill (2,5) circle (1.2pt);
+	    \fill (-1,-1) circle (1.2pt);
+	    \fill (1,-1) circle (1.2pt);
+	    \fill (0,1) circle (1.2pt);
+	
+	    \node[below left] at (-2,0) {$-2$};
+	    \node[above left] at (-1,0) {$-1$};
+	    \node[below right] at (2,0) {$2$};
+	    \node[above right] at (0,1) {$1$};
+	    \node[below] at (0,5) {$5$};
+	\end{tikzpicture}
+	\end{center}
+	
+	    Tìm giá trị lớn nhất của hàm số $y = f(x)$ trên đoạn $[-1;2]$.
+	
+	    \begin{tn}
+	        \task $1$.
+	        \task $2$.
+	        \task $5$.
+	        \task $0$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $f(x)$ liên tục trên đoạn $[-2;3]$ có đồ thị như hình vẽ dưới đây.
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.7, >=stealth]
+	    \draw[->, thick] (-2.8,0) -- (3.8,0) node[below] {$x$};
+	    \draw[->, thick] (0,-3.8) -- (0,4.8) node[right] {$y$};
+	    \node[above left] at (0,0) {$O$};
+	
+	    \draw[dashed] (-2,0) -- (-2,-3) -- (0,-3);
+	    \draw[dashed] (-1,0) -- (-1,4) -- (0,4);
+	    \draw[dashed] (1,0) -- (1,-2) -- (0,-2);
+	    \draw[dashed] (3,0) -- (3,3) -- (0,3);
+	
+	    \draw[ultra thick, blue!80!black, domain=-2:1, samples=100] 
+	        plot (\x, {(11/6)*(\x)^3 + (1/3)*(\x)^2 - (29/6)*\x + 2/3});
+	
+	    \draw[ultra thick, blue!80!black, domain=1:3] 
+	        plot (\x, {2.5*\x - 4.5});
+	
+	    \fill (-2,-3) circle (1.5pt);
+	    \fill (-1,4)  circle (1.5pt);
+	    \fill (1,-2)  circle (1.5pt);
+	    \fill (3,3)   circle (1.5pt);
+	
+	    \node[above] at (-2,0) {$-2$};
+	    \node[below] at (-1,0) {$-1$};
+	    \node[above] at (1,0) {$1$};
+	    \node[below] at (3,0) {$3$};
+	    
+	    \node[left]  at (0,4) {$4$};
+	    \node[left]  at (0,3) {$3$};
+	    \node[left]  at (0,-2) {$-2$};
+	    \node[right] at (0,-3) {$-3$};
+	\end{tikzpicture}
+	\end{center}
+	
+	    Gọi $m, M$ lần lượt là giá trị nhỏ nhất và giá trị lớn nhất của hàm số trên đoạn $[-2;3]$. Giá trị của $2m - 3M$ bằng:
+	
+	    \begin{tn}
+	        \task $-13$.
+	        \task $-18$.
+	        \task $-16$.
+	        \task $-15$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1;3]$ và có đồ thị như hình vẽ bên.
+	
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.75, >=stealth]
+	        \draw[->] (-2,0) -- (4,0) node[below] {$x$};
+	        \draw[->] (0,-4.5) -- (0,2.8) node[right] {$y$};
+	        \node[below right] at (0,0) {$O$};
+	        
+	        \draw[dashed] (-1,0) -- (-1,2) -- (0,2);
+	        \draw[dashed] (1,0) -- (1,-2) -- (0,-2);
+	        \draw[dashed] (2,0) -- (2,-4) -- (0,-4);
+	        \draw[dashed] (3,0) -- (3,1) -- (0,1);
+	        \draw[dashed] (-1,-3) -- (3,-3);
+	        
+	        \draw[thick, blue] (-1,2) .. controls (-0.8,0) and (-0.5,-3) .. (0,-3)
+	                           .. controls (0.5,-2.5) and (0.8,-2) .. (1,-2)
+	                           .. controls (1.5,-3) and (1.8,-4) .. (2,-4)
+	                           -- (3,1);
+	                           
+	        \fill (-1,2) circle (2pt);
+	        \fill (3,1) circle (2pt);
+	        \fill (2,-4) circle (2pt);
+	        \fill (1,-2) circle (2pt);
+	        \fill (0,-3) circle (2pt);
+	        
+	        \node[below left] at (-1,0) {$-1$};
+	        \node[above] at (1,0) {$1$};
+	        \node[above] at (2,0) {$2$};
+	        \node[below] at (3,0) {$3$};
+	        \node[right] at (0,2) {$2$};
+	        \node[left] at (0,1) {$1$};
+	        \node[left] at (0,-2) {$-2$};
+	        \node[left] at (0,-3) {$-3$};
+	        \node[left] at (0,-4) {$-4$};
+	    \end{tikzpicture}
+	    \end{center}
+	
+	    Gọi $M, m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên đoạn $[-1;3]$. Giá trị của $M + m$ là:
+	
+	    \begin{tn}
+	        \task $2$.
+	        \task $-6$.
+	        \task $-5$.
+	        \task $-2$.
+	    \end{tn} % ĐA: D
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ và có đồ thị như hình vẽ sau:
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=1.2, >=stealth]
+	    \draw[->, thick] (-1.8,0) -- (2.3,0) node[below] {$x$};
+	    \draw[->, thick] (0,-1.8) -- (0,4.8) node[right] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \draw[dashed] (-1,0) -- (-1,1) -- (0,1);
+	    \draw[dashed] (1,0) -- (1,-1) -- (0,-1);
+	    \draw[dashed] (1.5,0) -- (1.5,4) -- (0,4);
+	
+	    \draw[ultra thick, cyan!80!black] 
+	        (-1.25, -0.8) .. controls (-1.15, 0.2) and (-1.05, 0.8) .. (-1, 1)
+	                      .. controls (-0.8, 2.8) and (-0.4, 3.5) .. (0, 3.5)
+	                      .. controls (0.4, 3.5) and (0.7, -1) .. (1, -1)
+	                      .. controls (1.2, -1) and (1.35, 2.5) .. (1.5, 4)
+	                      .. controls (1.55, 4.5) .. (1.6, 5);
+	
+	    \fill (-1,1)   circle (1.5pt);
+	    \fill (0,3.5)  circle (1.5pt);
+	    \fill (1,-1)   circle (1.5pt);
+	    \fill (1.5,4)  circle (1.5pt);
+	
+	    \node[below] at (-1,0) {$-1$};
+	    \node[below] at (1.5,0) {$\frac{3}{2}$};
+	    
+	    \node[right] at (0,1) {$1$};
+	    \node[left]  at (0,-1) {$-1$};
+	    \node[left]  at (0,4) {$4$};
+	\end{tikzpicture}
+	\end{center}
+	
+	    Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số $f(x)$ trên $\left[-1; \dfrac{3}{2}\right]$. Giá trị của $M + m$ bằng:
+	
+	    \begin{tn}
+	        \task $\dfrac{1}{2}$.
+	        \task $5$.
+	        \task $4$.
+	        \task $3$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $f(x)$ liên tục trên đoạn $[0;3]$ và có đồ thị như hình vẽ bên. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên $[0;3]$. Giá trị của $M + m$ bằng?
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=1.2, >=stealth]
+	    \draw[step=0.5, gray!30, very thin] (-0.8,-2.3) grid (3.3,3.4);
+	    
+	    \draw[->, thick] (-0.8,0) -- (3.5,0) node[below] {\large $x$};
+	    \draw[->, thick] (0,-2.3) -- (0,3.5) node[right] {\large $y$};
+	    \node[below left] at (0,0) {\large $O$};
+	
+	    \foreach \y in {-2,-1,1,2,3} {
+	        \draw (-0.05,\y) -- (0.05,\y);
+	    }
+	    \foreach \x in {1,2,3} {
+	        \draw (\x,-0.05) -- (\x,0.05);
+	    }
+	
+	    \node[left] at (0,1) {\textbf{1}};
+	    \node[left] at (0,2) {\textbf{2}};
+	    \node[left] at (0,3) {\textbf{3}};
+	    \node[left] at (0,-1) {\textbf{$-1$}};
+	    \node[left] at (0,-2) {\textbf{$-2$}};
+	    
+	    \node[below] at (1,0) {\textbf{1}};
+	    \node[below] at (2,0) {\textbf{2}};
+	    \node[below] at (3,0) {\textbf{3}};
+	
+	    \draw[very thick, blue!90!black, domain=-0.53:0, samples=50] 
+	        plot (\x, {12*(\x)^2});
+	
+	    \draw[very thick, blue!90!black, domain=0:1, samples=50] 
+	        plot (\x, {-(\x)^2});
+	
+	    \draw[very thick, blue!90!black, domain=1:2, samples=50] 
+	        plot (\x, {-4*(\x-1.375)^2 - 0.4375});
+	
+	    \draw[very thick, blue!90!black, domain=2:3.08, samples=50] 
+	        plot (\x, {5*\x - 12});
+	
+	\end{tikzpicture}
+	\end{center}
+	
+	    \begin{tn}
+	        \task $4$.
+	        \task $3$.
+	        \task $2$.
+	        \task $1$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $f(x) = ax^3 + bx^2 + cx + d$ có đồ thị như hình vẽ bên:
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \draw[->, thick] (-3.8,0) -- (3.8,0) node[below] {$x$};
+	    \draw[->, thick] (0,-0.8) -- (0,6) node[left] {$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \draw[dashed, line width=0.6pt] (-3,0) -- (-3,5.5);
+	    \draw[dashed, line width=0.6pt] (-1,0) -- (-1,1);
+	    \draw[dashed, line width=0.6pt] (2,0)  -- (2,3);
+	    \draw[dashed, line width=0.6pt] (3,0)  -- (3,2);
+	
+	    \draw[thick, domain=-3.05:3.3, samples=100] 
+	        plot (\x, {(-1/6)*(\x)^3 + (1/4)*(\x)^2 + (11/12)*\x + 1.5});
+	
+	    \fill (-3,5.5) circle (1.5pt);
+	    \fill (-1,1)   circle (1.5pt);
+	    \fill (0,1.5)  circle (1.5pt);
+	    \fill (2,3)    circle (1.5pt);
+	    \fill (3,2)    circle (1.5pt);
+	
+	    \fill (-3,0) circle (1.2pt);
+	    \fill (-1,0) circle (1.2pt);
+	    \fill (2,0)  circle (1.2pt);
+	    \fill (3,0)  circle (1.2pt);
+	
+	    \node[below] at (-3,0) {$-3$};
+	    \node[below] at (-1,0) {$-1$};
+	    \node[below] at (2,0)  {$2$};
+	    \node[below] at (3,0)  {$3$};
+	\end{tikzpicture}
+	\end{center}
+	    Giá trị lớn nhất của hàm số đã cho trên đoạn $[-3;3]$ bằng:
+	
+	    \begin{tn}
+	        \task $f(2)$.
+	        \task $f(-1)$.
+	        \task $f(-3)$.
+	        \task $f(3)$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $f(x)$ liên tục trên đoạn $[-2;2]$ có đồ thị như hình vẽ.
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=1.1, >=stealth]
+	    \draw[->, thick] (-2.6,0) -- (2.6,0) node[below] {$x$};
+	    \draw[->, thick] (0,-1.6) -- (0,3.6) node[right] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \draw[dashed] (-2,0) -- (-2,-1) -- (1,-1) -- (1,0);
+	    \draw[dashed] (-1,0) -- (-1,3) -- (2,3) -- (2,0);
+	    \draw[dashed] (0,-1) -- (1,-1);
+	    \draw[dashed] (0,3) -- (-1,3);
+	
+	    \draw[thick, domain=-2:2, samples=100] plot (\x, {(\x)^3 - 3*\x + 1});
+	
+	    \fill (-2,-1) circle (1.5pt);
+	    \fill (-1,3)  circle (1.5pt);
+	    \fill (0,1)   circle (1.5pt);
+	    \fill (1,-1)  circle (1.5pt);
+	    \fill (2,3)   circle (1.5pt);
+	
+	    \node[above left] at (-2,0) {$-2$};
+	    \node[below]      at (-1,0) {$-1$};
+	    \node[above]      at (1,0)  {$1$};
+	    \node[below]      at (2,0)  {$2$};
+	    
+	    \node[right]      at (0,1)  {$1$};
+	    \node[above right] at (0,3)  {$3$};
+	    \node[below left] at (0,-1) {$-1$};
+	\end{tikzpicture}
+	\end{center}
+	
+	Giá trị nhỏ nhất của hàm số trên đoạn $[-2;2]$ là
+	   \begin{tn}(4)
+	        \task $1$.
+	        \task $-1$.
+	        \task $-2$.
+	        \task $3$.
+	   \end{tn} % ĐA: B
+
+	\item %@ NB | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y=f(x)$ xác định và liên tục trên $\mathbb{R}$ có đồ thị như hình vẽ bên.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9, >=stealth]
+	    \draw[->, thick] (-2.6,0) -- (2.6,0) node[above] {$x$};
+	    \draw[->, thick] (0,-5.6) -- (0,1.0) node[left] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \draw[dashed] (-2,0) -- (-2,-5) -- (1,-5) -- (1,0);
+	    \draw[dashed] (-1,0) -- (-1,-1) -- (2,-1) -- (2,0);
+	    \draw[dashed] (0,-1) -- (-1,-1);
+	    \draw[dashed] (0,-5) -- (1,-5);
+	
+	    \draw[thick, domain=-2.15:2.15, samples=100] plot (\x, {(\x)^3 - 3*\x - 3});
+	
+	    \node[above] at (-2,0) {$-2$};
+	    \node[above] at (-1,0) {$-1$};
+	    \node[above] at (1,0)  {$1$};
+	    \node[above left] at (2,0)  {$2$};
+	    
+	    \node[below right] at (0,-1) {$-1$};
+	    \node[right]       at (0,-3) {$-3$};
+	    \node[below right] at (0,-5) {$-5$};
+	\end{tikzpicture}
+	\end{center}
+	
+	Tìm giá trị nhỏ nhất $m$ và giá trị lớn nhất $M$ của hàm số $y=f(x)$ trên đoạn $[-2;2]$.
+	
+	\begin{tn}(4)
+	    \task $m=-5; M=-1.$
+	    \task $m=-2; M=2.$
+	    \task $m=-1; M=0.$
+	    \task $m=-5; M=0.$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị lớn nhất của hàm số $f(x)=x^3-3x^2-9x+10$ trên đoạn $[-2;2]$ bằng
+	    \begin{tn}(4)
+	        \task $-12$.
+	        \task $10$.
+	        \task $15$.
+	        \task $-2$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Trên đoạn $[1;5]$, hàm số $y=x+\dfrac{4}{x}$ đạt giá trị nhỏ nhất tại điểm
+	    \begin{tn}(4)
+	        \task $x=5$.
+	        \task $x=2$.
+	        \task $x=1$.
+	        \task $x=4$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $y=x^3-3x+5$ trên đoạn $[0;2]$ là:
+	    \begin{tn}(4)
+	        \task $\displaystyle\min_{[0;2]} y=0$.
+	        \task $\displaystyle\min_{[0;2]} y=3$.
+	        \task $\displaystyle\min_{[0;2]} y=5$.
+	        \task $\displaystyle\min_{[0;2]} y=7$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{x-1}{x+1}$ trên đoạn $[0;3]$ là:
+	    \begin{tn}(4)
+	        \task $\displaystyle\min_{[0;3]} y=-3$.
+	        \task $\displaystyle\min_{[0;3]} y=\dfrac{1}{2}$.
+	        \task $\displaystyle\min_{[0;3]} y=-1$.
+	        \task $\displaystyle\min_{[0;3]} y=1$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị lớn nhất, nhỏ nhất của hàm số $y=\dfrac{2x^2+3x+3}{x+1}$ trên đoạn $[0;2]$ lần lượt là:
+	    \begin{tn}(4)
+	        \task $\dfrac{17}{3}; 3$.
+	        \task $\dfrac{17}{3}; -5$.
+	        \task $3; -5$.
+	        \task $-3; 5$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Trên đoạn $[-4;-1]$, hàm số $y=x+\dfrac{9}{x-1}$ đạt giá trị lớn nhất bằng
+	    \begin{tn}(4)
+	        \task $-5$.
+	        \task $-\dfrac{29}{5}$.
+	        \task $-\dfrac{11}{2}$.
+	        \task $4$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị lớn nhất của hàm số $f(x)=\dfrac{x^2+3}{x-1}$ trên đoạn $[2;4]$ là
+	    \begin{tn}(4)
+	        \task $7$.
+	        \task $8$.
+	        \task $\dfrac{19}{3}$.
+	        \task $\dfrac{23}{3}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Hàm số $y=\sqrt{1+x}+\sqrt{1-x}$ có giá trị lớn nhất, giá trị nhỏ nhất lần lượt là:
+	    \begin{tn}(4)
+	        \task $\sqrt{2}; 1$.
+	        \task $1; 0$.
+	        \task $2; \sqrt{2}$.
+	        \task $2; 1$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Hàm số $y=\cos 2x-3$ đạt giá trị nhỏ nhất trên đoạn $[0;\pi]$ bằng:
+	    \begin{tn}(4)
+	        \task $-4$.
+	        \task $-3$.
+	        \task $-2$.
+	        \task $0$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{\ln x}{x}$ trên đoạn $[2;3]$ bằng
+	    \begin{tn}(4)
+	        \task $\dfrac{\ln 2}{2}$.
+	        \task $\dfrac{\ln 3}{3}$.
+	        \task $\dfrac{3}{e^2}$.
+	        \task $\dfrac{1}{e}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $f(x)=(x^2-2)e^{2x}$ trên đoạn $[-1;2]$ bằng:
+	    \begin{tn}(4)
+	        \task $2e^4$.
+	        \task $-e^2$.
+	        \task $2e^2$.
+	        \task $-2e^2$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $f(x)=\dfrac{x^2-x+1}{x-1}$ trên khoảng $(1;+\infty)$ là:
+	    \begin{tn}(4)
+	        \task $\displaystyle\min_{(1;+\infty)} y = -1$.
+	        \task $\displaystyle\min_{(1;+\infty)} y = 3$.
+	        \task $\displaystyle\min_{(1;+\infty)} y = 5$.
+	        \task $\displaystyle\min_{(2;+\infty)} y = \dfrac{-7}{3}$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Giá trị nhỏ nhất của hàm số $y=\sqrt{x+1}$ là:
+	    \begin{tn}(2)
+	        \task Không có giá trị nhỏ nhất.
+	        \task Có giá trị nhỏ nhất bằng $1$.
+	        \task Có giá trị nhỏ nhất bằng $-1$.
+	        \task Có giá trị nhỏ nhất bằng $0$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động theo quy luật $S=6t^2-t^3$, vận tốc $v$ ($\text{m/s}$) của chuyển động đạt giá trị lớn nhất tại thời điểm $t$ ($\text{s}$) bằng
+	    \begin{tn}(4)
+	        \task $2\,\text{(s)}$.
+	        \task $12\,\text{(s)}$.
+	        \task $6\,\text{(s)}$.
+	        \task $4\,\text{(s)}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động theo quy luật $S(t)=1+3t^2-t^3$. Vận tốc của chuyển động đạt giá trị lớn nhất khi $t$ bằng bao nhiêu
+	    \begin{tn}(4)
+	        \task $t=2$.
+	        \task $t=1$.
+	        \task $t=3$.
+	        \task $t=4$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động theo phương trình $S=-2t^3+18t^2+2t+1$, trong đó $t$ tính bằng giây ($\text{s}$) và $S$ tính bằng mét ($\text{m}$). Tính thời gian vận tốc chất điểm đạt giá trị lớn nhất.
+	    \begin{tn}(4)
+	        \task $t=5\text{s}$.
+	        \task $t=6\text{s}$.
+	        \task $t=3\text{s}$.
+	        \task $t=1\text{s}$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động theo quy luật $S=-\dfrac{1}{3}t^3+4t^2+9t$ với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $S$ (mét) là quãng đường vật chuyển động trong thời gian đó. Hỏi trong khoảng thời gian 10 giây, kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của chất điểm là bao nhiêu?
+	    \begin{tn}(4)
+	        \task $88\,(\text{m/s})$.
+	        \task $25\,(\text{m/s})$.
+	        \task $100\,(\text{m/s})$.
+	        \task $11\,(\text{m/s})$.
+	    \end{tn} % ĐA: B
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Trong số các hình chữ nhật có cùng chu vi $16\text{ cm}$, hình chữ nhật có diện tích lớn nhất bằng:
+	    \begin{tn}(4)
+	        \task $64\text{ cm}^2$.
+	        \task $4\text{ cm}^2$.
+	        \task $16\text{ cm}^2$.
+	        \task $8\text{ cm}^2$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Trong tất cả các hình chữ nhật có cùng diện tích $48\text{ cm}^2$, hình chữ nhật có chu vi nhỏ nhất bằng:
+	    \begin{tn}(4)
+	        \task $16\sqrt{3}\text{ cm}$.
+	        \task $4\sqrt{3}\text{ cm}$.
+	        \task $24\text{ cm}$.
+	        \task $8\sqrt{3}\text{ cm}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Từ một tấm tôn có hình dạng là nửa hình tròn bán kính $R=3$, người ta muốn cắt ra một hình chữ nhật (hình vẽ bên).
+	    
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.8, >=stealth]
+	        \draw[thick] (-3,0) arc (180:0:3) -- cycle;
+	        \draw[thick, fill=gray!20] (-1.8,0) -- (1.8,0) -- (1.8, 2.4) -- (-1.8, 2.4) -- cycle;
+	        \node[below] at (0,0) {$O$};
+	        \node[below] at (-1.8,0) {$Q$};
+	        \node[below] at (1.8,0) {$P$};
+	        \node[above right] at (1.8,2.4) {$N$};
+	        \node[above left] at (-1.8,2.4) {$M$};
+	    \end{tikzpicture}
+	    \end{center}
+	    
+	    \noindent Diện tích lớn nhất có thể của tấm tôn hình chữ nhật là
+	    \begin{tn}(4)
+	        \task $\dfrac{9}{2}$.
+	        \task $6\sqrt{2}$.
+	        \task $9$.
+	        \task $9\sqrt{2}$.
+	    \end{tn} % ĐA: C
+	
+	     % Chuyển tiếp tới Câu 64
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Một Bác nông dân cần xây dựng một hố ga không có nắp dạng hình hộp chữ nhật có thể tích $3200\text{cm}^3$, tỷ số giữa chiều cao của hố và chiều rộng của đáy bằng $2$. Hãy xác định diện tích của đáy hố ga để khi xây tiết kiệm nguyên vật liệu nhất?
+	    \begin{tn}(4)
+	        \task $1200\text{cm}^2$.
+	        \task $160\text{cm}^2$.
+	        \task $1600\text{cm}^2$.
+	        \task $120\text{cm}^2$.
+	    \end{tn} % ĐA: B
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Người ta phải cưa một thân cây hình trụ có đường kính $1\text{m}$, chiều dài $8\text{m}$ để được một cây xà hình khối chữ nhật. Hỏi thể tích cực đại của khối gỗ sau khi cưa xong là bao nhiêu?
+	    \begin{tn}(4)
+	        \task $V=2\text{m}^3$.
+	        \task $V=4\text{m}^3$.
+	        \task $V=8\text{m}^3$.
+	        \task $V=16\text{m}^3$.
+	    \end{tn} % ĐA: B
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Một tấm bìa cứng hình chữ nhật có kích thước $3\text{m} \times 8\text{m}$. Người ta cắt mỗi góc của tấm bìa một hình vuông có cạnh là $x$ để tạo ra hình hộp chữ nhật không nắp.
+	    
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.8]
+	        \draw[thick] (0,0) rectangle (8,3);
+	        \draw[thick, fill=white] (0,0) rectangle (0.8,0.8);
+	        \draw[thick, fill=white] (7.2,0) rectangle (8,0.8);
+	        \draw[thick, fill=white] (0,2.2) rectangle (0.8,3);
+	        \draw[thick, fill=white] (7.2,2.2) rectangle (8,3);
+	        \draw[dashed] (0.8,0.8) -- (7.2,0.8);
+	        \draw[dashed] (0.8,2.2) -- (7.2,2.2);
+	        \draw[dashed] (0.8,0.8) -- (0.8,2.2);
+	        \draw[dashed] (7.2,0.8) -- (7.2,2.2);
+	        \node[above] at (0.4,3) {$x$};
+	        \node[above] at (7.6,3) {$x$};
+	    \end{tikzpicture}
+	    \end{center}
+	    
+	    \noindent Với giá trị nào của $x$ thì thể tích hình hộp chữ nhật đạt giá trị lớn nhất?
+	    \begin{tn}(4)
+	        \task $x=\dfrac{1}{3}\text{m}$.
+	        \task $x=1\text{m}$.
+	        \task $x=\dfrac{2}{3}\text{m}$.
+	        \task $x=\dfrac{4}{3}\text{m}$.
+	    \end{tn} % ĐA: C
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Thầy Tiệp dự định sử dụng hết $5{,}5\text{m}^2$ kính để làm một bể cá bằng kính có dạng hình hộp chữ nhật không nắp, chiều dài gấp đôi chiều rộng (các mối ghép có kích thước không đáng kể). Bể cá có dung tích lớn nhất bằng bao nhiêu (làm tròn đến hàng phần trăm)?
+	    \begin{tn}(4)
+	        \task $1{,}01\text{m}^3$.
+	        \task $1{,}17\text{m}^3$.
+	        \task $1{,}51\text{m}^3$.
+	        \task $1{,}40\text{m}^3$.
+	    \end{tn} % ĐA: B
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 14. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Hàm số $y=f(x)$ xác định và liên tục trên đoạn $[-4; 2]$ và có bảng biến thiên như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.2,espcl=2]{$x$ /1, $y'$ /1, $y$ /2.2}{$-4$, $-3$, $1$, $2$}
+	   \tkzTabLine{, +, 0, -, 0, +, }
+	   \tkzTabVar{-/ $0$, +/ $27$, -/ $-5$, +/ $6$}
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số có giá trị lớn nhất bằng $27$ và giá trị nhỏ nhất bằng $-5$.} % Đ
+		\yitem{Hàm số đồng biến trên khoảng $(-3; -1)$.} % S
+		\yitem{Hàm số nghịch biến trên các khoảng $(-4; -3)$ và $(1; 2)$.} % S
+		\yitem{Hàm số đạt cực tiểu tại $x=5$ và cực đại tại $x=27$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y=f(x)$ xác định, liên tục trên $\mathbb{R}$ và có bảng biến thiên:
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.2,espcl=2]{$x$ /1, $y'$ /1, $y$ /2.2}{$-\infty$, $0$, $1$, $+\infty$}
+	   \tkzTabLine{, +, d, -, 0, +, }
+	   \tkzTabVar{-/ $-\infty$, +/ $0$, -/ $-1$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số đồng biến trên các khoảng $(-\infty; 0)$ và $(1; +\infty)$.} % Đ
+		\yitem{Hàm số nghịch biến trên khoảng $(0; -1)$.} % S
+		\yitem{Hàm số đạt cực đại tại $x=0$ và đạt cực tiểu tại $x=1$.} % Đ
+		\yitem{Hàm số có giá trị lớn nhất bằng $0$ và giá trị nhỏ nhất bằng $-1$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$ và có bảng biến thiên trong hình vẽ dưới đây:
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.2,espcl=1.8]{$x$ /1, $f'(x)$ /1, $f(x)$ /2.5}{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	   \tkzTabLine{, -, 0, +, 0, -, 0, +, }
+	   \tkzTabVar{+/ $+\infty$, -/ $-2$, +/ $-1$, -/ $-2$, +/ $+\infty$}
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số đồng biến trên mỗi khoảng $(-1;0); (1;+\infty)$ và nghịch biến trên mỗi khoảng $(-\infty;-1); (0;1)$.} % Đ
+		\yitem{Hàm số đạt cực tiểu tại $x=\pm 1$ và có giá trị cực tiểu là $y=-2$.} % Đ
+		\yitem{Hàm số đạt giá trị lớn nhất tại $x=0$.} % S
+		\yitem{Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-1;1]$ bằng $-3$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Cho hàm số $y=f(x)$ xác định và liên tục trên $\mathbb{R}$, có bảng xét dấu đạo hàm như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.2,espcl=2]{$x$ /1, $y'$ /1}{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	   \tkzTabLine{, -, d, -, 0, +, 0, -, }
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số đồng biến trên khoảng $(0;1)$.} % Đ
+		\yitem{Hàm số nghịch biến trên các khoảng $(-\infty;0)$ và $(1;+\infty)$.} % Đ
+		\yitem{Trên nửa khoảng $(-1;1]$, hàm số có giá trị lớn nhất là $f(1)$ và có giá trị nhỏ nhất là $f(0)$.} % S
+		\yitem{Trên khoảng $(-1;+\infty)$, hàm số không có giá trị lớn nhất và không có giá trị nhỏ nhất.} % S
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN từ bảng biến thiên, đồ thị
+	Hàm số $y=\dfrac{1}{x^2+1}$ có bảng biến thiên như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}
+	   \tkzTabInit[lgt=1.2,espcl=2.5]{$x$ /1, $y'$ /1, $y$ /2.2}{$-\infty$, $0$, $+\infty$}
+	   \tkzTabLine{, +, 0, -, }
+	   \tkzTabVar{-/ $0$, +/ $1$, -/ $0$}
+	\end{tikzpicture}
+	\end{center}
+	Xét trên tập xác định của hàm số.
+		\begin{dsaibang}
+		\yitem{Hàm số có giá trị lớn nhất bằng $1$ và giá trị nhỏ nhất bằng $0$.} % S
+		\yitem{Hàm số đồng biến trên khoảng $(0;1)$.} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(0;+\infty)$.} % Đ
+		\yitem{Hàm số có một điểm cực trị.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Cho hàm số $y=x+\dfrac{9}{x}$.
+		\begin{dsaibang}
+		\yitem{Điều kiện xác định của hàm số $y=x+\dfrac{9}{x}$ là $x \in \mathbb{R} \setminus \{0\}$.} % Đ
+		\yitem{$y' = \dfrac{x^2-9}{x^2}$.} % Đ
+		\yitem{Trên đoạn $[2;4]$, giá trị lớn nhất của hàm số bằng $\dfrac{25}{4}$ tại $x=4$.} % S
+		\yitem{Trên đoạn $[2;4]$, giá trị nhỏ nhất của hàm số bằng $6$ tại $x=2$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Cho hàm số $y=2x^3-3x^2-12x+1$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho luôn xác định trên $\mathbb{R}$.} % Đ
+		\yitem{$f'(-1)=-12$.} % S
+		\yitem{Trên đoạn $\left[-2;\dfrac{5}{2}\right]$, giá trị lớn nhất của hàm số bằng $8$ tại $x=-1$.} % Đ
+		\yitem{Trên đoạn $[2;4]$, giá trị nhỏ nhất của hàm số bằng $-19$ tại $x=2$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Cho hàm số $y=\dfrac{x^3}{3}+2x^2+3x-4$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho luôn xác định trên $\mathbb{R}$.} % Đ
+		\yitem{$y' = x^2+2x+3$.} % S
+		\yitem{Trên đoạn $[-4;0]$, giá trị lớn nhất của hàm số bằng $-4$ tại $x=0$.} % Đ
+		\yitem{Trên đoạn $[-4;0]$, giá trị nhỏ nhất của hàm số bằng $-\dfrac{16}{3}$ tại $x=-4$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | GTLN, GTNN của hàm số trên đoạn, khoảng
+	Cho hàm số $y=2x-e^{2x}$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho luôn xác định trên $\mathbb{R}$.} % Đ
+		\yitem{$f'(\ln 2) = 6$.} % S
+		\yitem{Trên đoạn $[-1;\ln 2]$, giá trị lớn nhất của hàm số bằng $0$ tại $x=0$.} % S
+		\yitem{Trên đoạn $[-1;\ln 2]$, giá trị nhỏ nhất của hàm số bằng $2\ln 2 - 4$ tại $x=\ln 2$.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Trong khoảng thời gian từ giây thứ nhất đến giây thứ $8$ kể từ khi bắt đầu chuyển động, một chuyển động thẳng xác định bởi phương trình $S(t) = \dfrac{1}{3}t^3 - 3t^2 + 5t + 2$ với $t \ge 0$, trong đó $t$ tính bằng giây và $s$ tính bằng mét.
+		\begin{dsaibang}
+		\yitem{Trong khoảng thời gian từ giây thứ nhất đến giây thứ $3$ vận tốc của vật giảm.} % Đ
+		\yitem{Trong khoảng thời gian từ giây thứ $3$ đến giây thứ $8$ vận tốc của vật tăng.} % Đ
+		\yitem{Trong khoảng thời gian từ giây thứ nhất đến giây thứ $8$, vận tốc lớn nhất của vật bằng $3\,(\text{m/s})$.} % S
+		\yitem{Ở giây thứ $4$, gia tốc của bằng $1\,(\text{m/s}^2)$.} % S
+		\end{dsaibang}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Người ta bơm xăng vào bình xăng của một xe ô tô. Biết rằng thể tích $V$ (lít) của lượng xăng trong bình xăng được tính theo thời gian bơm xăng $t$ (phút) được cho bởi công thức:
+	\[ V(t) = 300\left(t^2 - t^3\right) + 4 \quad \text{với } 0 \le t \le 0{,}5 \]
+	Gọi $V'(t)$ là tốc độ tăng thể tích tại thời điểm $t$ với $0 \le t \le 0{,}5$.
+		\begin{dsaibang}
+		\yitem{Lượng xăng ban đầu trong bình ban đầu là $4$ lít.} % Đ
+		\yitem{Lượng xăng lớn nhất có trong bình trong quá trình bơm là $41{,}5$ lít.} % Đ
+		\yitem{$V'(t) = 300\left(2t - 3t^2\right)$, với $0 \le t \le 0{,}5$.} % Đ
+		\yitem{Xăng chảy vào bình xăng vào thời điểm ở giây thứ $30$ có tốc độ tăng thể tích là lớn nhất.} % S
+		\end{dsaibang}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Nhà máy $A$ chuyên sản xuất một loại sản phẩm cung cấp cho nhà máy $B$. Hai nhà máy thỏa thuận rằng, hằng tháng $A$ cung cấp cho $B$ số lượng sản phẩm theo đơn đặt hàng của $B$ (tối đa $100$ tấn sản phẩm). Nếu số lượng đặt hàng là $x$ tấn sản phẩm thì giá bán cho mỗi tấn sản phẩm là $P(x) = 45 - 0{,}001x^2$ (triệu đồng). Chi phí để $A$ sản xuất $x$ tấn sản phẩm trong một tháng là $C(x) = 100 + 30x$ (triệu đồng) (gồm $100$ triệu đồng chi phí cố định và $30$ triệu đồng cho mỗi tấn sản phẩm).
+		\begin{dsaibang}
+		\yitem{Chi phí để $A$ sản xuất $10$ tấn sản phẩm trong một tháng là $400$ triệu đồng.} % Đ
+		\yitem{Số tiền $A$ thu được khi bán $10$ tấn sản phẩm cho $B$ là $500$ triệu đồng.} % S
+		\yitem{Lợi nhuận mà $A$ thu được khi bán $x$ tấn sản phẩm ($0 \le x \le 100$) cho $B$ được biểu diễn bằng công thức $-0{,}01x^3 + 15x - 100$.} % S
+		\yitem{$A$ bán cho $B$ khoảng $70{,}7$ tấn sản phẩm mỗi tháng thì thu được lợi nhuận lớn nhất.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Khi nuôi tôm trong một hồ tự nhiên, một nhà khoa học đã thống kê được rằng: Nếu trên mỗi mét vuông mặt hồ thả $x$ con tôm giống thì cuối vụ mỗi con tôm có cân nặng trung bình là $108 - x^2\,(\text{gam})$.
+		\begin{dsaibang}
+		\yitem{Điều kiện xác định là $x \ge 0$.} % S
+		\yitem{Sau một vụ lượng tôm trung bình trên mỗi mét vuông mặt hồ tự nhiên nặng $x\left(108 - x^2\right)$.} % Đ
+		\yitem{Để cuối vụ thu hoạch được nhiều tôm nhất trên mỗi mét vuông mặt hồ tự nhiên thì cần thả $16$ con tôm giống.} % S
+		\yitem{Lượng tôm nhiều nhất cuối vụ có thể thu hoạch được trên mỗi mét vuông mặt hồ tự nhiên là $432\,(\text{gam})$.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Tại một xí nghiệp chuyên sản xuất vật liệu xây dựng, nếu trong một ngày xí nghiệp sản xuất $x\,(\text{m}^3)$ sản phẩm thì phải bỏ ra các khoản chi phí bao gồm: $4$ triệu đồng chi phí cố định; $0{,}2$ triệu đồng chi phí cho mỗi mét khối sản phẩm và $0{,}001x^2$ triệu đồng chi phí bảo dưỡng máy móc. Biết rằng, mỗi ngày xí nghiệp sản xuất được tối đa $100\,\text{m}^3$ sản phẩm. Gọi $C(x)$ là tổng chi phí để xí nghiệp sản xuất $x\,(\text{m}^3)$ sản phẩm trong một ngày và $\overline{C}$ là chi phí trung bình trên mỗi mét khối sản phẩm.
+		\begin{dsaibang}
+		\yitem{$C = 0{,}2x + 0{,}001x^2$ với $0 \le x \le 100$.} % S
+		\yitem{Tổng chi phí sản xuất $100\,\text{m}^3$ sản phẩm là $34$ triệu đồng.} % Đ
+		\yitem{$\overline{C} = 0{,}001x + \dfrac{4}{x} + 0{,}2$ với $0 < x \le 100$.} % Đ
+		\yitem{$\overline{C}$ có giá trị thấp nhất bằng $0{,}326$ triệu đồng (kết quả làm tròn ba chữ số thập phân).} % Đ
+		\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 22.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một vật chuyển động theo quy luật $s=-\dfrac{1}{3}t^3-t^2+9t$, với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong thời gian đó. Hỏi trong khoảng thời gian $10$ giây, kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của vật đạt được bằng bao nhiêu?
+		\dapan{9}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động trong $20$ giây đầu tiên có phương trình $s(t)=\dfrac{1}{12}t^4-t^3+6t^2+10t$, trong đó $t>0$ với $t$ tính bằng giây (s) và $s(t)$ tính bằng mét (m). Hỏi tại thời điểm gia tốc của vật đạt giá trị nhỏ nhất thì vận tốc của vật bằng bao nhiêu?
+		\dapan{28}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một chất điểm chuyển động theo quy luật $S=-\dfrac{1}{3}t^3+4t^2+9t$ với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $S$ (mét) là quãng đường vật chuyển động trong thời gian đó. Hỏi trong khoảng thời gian $10$ giây, kể từ lúc bắt đầu chuyển động, vận tốc lớn nhất của chất điểm là bao nhiêu?
+		\dapan{25}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Công suất $P$ (đơn vị $W$) của một mạch điện được xác định bởi công thức $P(I)=12I^2-\dfrac{1}{2}I^3$ với $I$ (đơn vị $A$) là cường độ dòng điện và $0 \le I \le 22$. Công suất $P$ lớn nhất bằng bao nhiêu?
+		\dapan{1024}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Công suất $P$ (đơn vị $W$) của một mạch điện được cung cấp bởi một nguồn pin được cho bởi công thức $P=12I-0{,}5I^2$ với $I$ (đơn vị $A$) là cường độ dòng điện. Tìm công suất tối đa của mạch điện.
+		\dapan{72}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Để giảm nhiệt độ trong phòng từ $28^\circ\text{C}$, một hệ thống làm mát được phép hoạt động trong $10$ phút. Gọi $T$ (đơn vị $^\circ\text{C}$) là nhiệt độ phòng ở phút thứ $t$ được cho bởi công thức $T=-0{,}008t^3-0{,}16t+28$ với $t \in [1;10]$. Tìm nhiệt độ thấp nhất trong phòng đạt được trong thời gian $10$ phút kể từ khi hệ thống làm mát bắt đầu hoạt động.
+		\dapan{18,4}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một hợp tác xã nuôi cá thí nghiệm trong hồ. Người ta thấy rằng nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng $P(n)=480-20n$ (gam). Hỏi phải thả bao nhiêu cá trên một đơn vị diện tích của mặt hồ để sau một vụ thu hoạch được nhiều gam cá nhất?
+		\dapan{12}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x)=0{,}025x^2(30-x)$ trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Liều lượng thuốc cần tiêm cho bệnh nhân để huyết áp giảm nhiều nhất bằng bao nhiêu miligam?
+		\dapan{20}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Sau khi phát hiện một bệnh dịch, các chuyên gia y tế ước tính số người nhiễm bệnh kể từ ngày xuất hiện bệnh nhân đầu tiên đến ngày thứ $t$ là $f(t)=45t^2-t^3$, $t=0, 1, 2, \dots, 25$. Nếu coi $f(t)$ là hàm số xác định trên đoạn $[0;25]$ thì đạo hàm $f'(t)$ được xem là tốc độ truyền bệnh (người/ngày) tại thời điểm $t$. Ngày thứ bao nhiêu thì mà tốc độ truyền bệnh là lớn nhất?
+		\dapan{15}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Trong thí nghiệm y học, người ta cấy $1000$ vi khuẩn vào môi trường dinh dưỡng. Bằng thực nghiệm, người ta xác định số lượng vi khuẩn thay đổi theo thời gian bởi công thức: $N(t)=1000+\dfrac{100}{100+t^2}$ (con), trong đó $t$ là thời gian tính bằng giây. Tính số lượng vi khuẩn lớn nhất kể từ khi thực hiện cấy vi khuẩn vào môi trường dinh dưỡng.
+		\dapan{1001}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Lưu lượng xe ô tô vào đường hầm được cho bởi công thức $f(v)=\dfrac{386v}{v^2+2v+5}$ (xe/giây), trong đó $v\,(\text{km/h})$ là vận tốc trung bình của các xe khi vào đường hầm. Tính vận tốc trung bình của các xe khi vào đường hầm sao cho lưu lượng xe là lớn nhất (làm tròn kết quả đến hàng thập phân thứ hai của kilômét/giờ)?
+		\dapan{2,24}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một loại thuốc được dùng cho một bệnh nhân và nồng độ thuốc trong máu của bệnh nhân được giám sát bởi bác sĩ. Biết rằng nồng độ thuốc trong máu của bệnh nhân sau khi tiêm vào cơ thể trong $t$ (giờ) được cho bởi công thức $c(t)=\dfrac{t}{t^2+1}$ ($\text{mg/L}$). Sau khi tiêm thuốc bao lâu (giờ) thì nồng độ thuốc trong máu của bệnh nhân cao nhất?
+		\dapan{1}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Sự ảnh hưởng khi sử dụng một loại độc tố với vi khuẩn $X$ được một nhà sinh học mô tả bởi hàm số $P(t)=\dfrac{t+1}{t^2+t+4}$, trong đó $P(t)$ là số lượng vi khuẩn sau $t$ giờ sử dụng độc tố. Sau bao nhiêu giờ thì số lượng vi khuẩn $X$ bắt đầu giảm?
+		\dapan{1}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Một doanh nghiệp tư nhân $A$ chuyên kinh doanh xe gắn máy các loại. Hiện nay doanh nghiệp đang tập trung vào chiến lược kinh doanh xe $X$ với chi phí mua vào một chiếc là $27$ triệu đồng và bán ra với giá $31$ triệu đồng. Với giá bán này, số lượng xe mà khách hàng đã mua trong một năm là $600$ chiếc. Nhằm mục tiêu đẩy mạnh hơn nữa lượng tiêu thụ dòng xe đang bán chạy này, doanh nghiệp dự định giảm giá bán. Bộ phận nghiên cứu thị trường ước tính rằng nếu giảm $1$ triệu đồng mỗi chiếc xe thì số lượng xe bán ra trong một năm sẽ tăng thêm $200$ chiếc. Hỏi theo đó, giá bán mới là bao nhiêu triệu đồng thì lợi nhuận thu được cao nhất?
+		\dapan{30,5}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Người ta muốn xây một chiếc bể nước có hình dạng là một khối hộp chữ nhật không nắp có thể tích bằng $\dfrac{500}{3}\,\text{m}^3$. Biết đáy bể là một hình chữ nhật có chiều dài gấp đôi chiều rộng và giá thuê thợ xây là $700000\,\text{đồng/m}^2$. Hỏi chi phí thuê nhân công ít nhất bao nhiêu triệu đồng để xây bể trên?
+		\dapan{105}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Hòn đảo cách bờ biển $6\,\text{km}$. Giá để xây đường ống trên bờ là $50.000\,\text{USD}$ mỗi $\text{km}$, và $130.000\,\text{USD}$ mỗi $\text{km}$ để xây dưới nước. $B'$ là điểm trên bờ biển sao cho $BB'$ vuông góc với bờ biển. Khoảng cách từ $A$ đến $B'$ là $9\,\text{km}$. Vị trí $C$ trên đoạn $AB'$ sao cho khi nối ống theo $ACB$ thì số tiền ít nhất. Khi đó $C$ cách $A$ một đoạn bằng bao nhiêu $\text{km}$?
+		\dapan{6,5}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Có một tấm gỗ hình vuông cạnh $200\,\text{cm}$. Cắt một tấm gỗ có hình tam giác vuông, có tổng của một cạnh góc vuông và cạnh huyền bằng hằng số $120\,\text{cm}$ từ tấm gỗ trên sao cho tấm gỗ hình tam giác vuông có diện tích lớn nhất. Hỏi cạnh huyền của tấm gỗ này là bao nhiêu centimet?
+		\dapan{80}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Người ta muốn rào quanh một khu đất với một số vật liệu cho trước là $180$ mét thẳng hàng rào. Ở đó người ta tận dụng một bờ giậu có sẵn để làm một cạnh của hàng rào và rào thành mảnh đất hình chữ nhật. Hỏi mảnh đất hình chữ nhật được rào có diện tích lớn nhất bằng bao nhiêu mét vuông?
+		\dapan{4050}
+
+	\item %@ TH | Bài toán thực tế về GTLN, GTNN
+	Một lão nông chia đất cho con trai để người con canh tác riêng, biết người con sẽ được chọn miếng đất hình chữ nhật có chu vi bằng $800\,(\text{m})$. Hỏi anh ta chọn mỗi kích thước của nó bằng bao nhiêu để diện tích canh tác lớn nhất?
+		\dapan{200}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Một hộp không nắp được làm từ một mảnh carton theo mẫu như hình vẽ. Hộp có đáy là một hình vuông cạnh $x\,\text{cm}$, chiều cao $h\,\text{cm}$ và có thể tích $500\,\text{cm}^3$.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+	    \fill[cyan!20] (-1,-1) rectangle (1,1);
+	    \draw[thick] (-1,-1) rectangle (1,1);
+	    
+	    \draw[thick] (-1,1) rectangle (1,2);   % Cánh trên
+	    \draw[thick] (-1,-2) rectangle (1,-1); % Cánh dưới
+	    \draw[thick] (-2,-1) rectangle (-1,1); % Cánh trái
+	    \draw[thick] (1,-1) rectangle (2,1);   % Cánh phải
+	    
+	    \node at (0,-0.5) {$x$};
+	    \node at (-0.5,0) {$x$};
+	    
+	    \draw[stealth-stealth] (-0.5,1) -- (-0.5,2) node[midway,left] {$h$};
+	    \draw[stealth-stealth] (-1.5,-0.5) -- (-2,-0.5) node[midway,below] {$h$};
+	    \draw[stealth-stealth] (-0.5,-1) -- (-0.5,-2) node[midway,left] {$h$};
+	    \draw[stealth-stealth] (1.5,-0.5) -- (2,-0.5) node[midway,below] {$h$};
+	\end{tikzpicture}
+	\end{center}
+	Để diện tích của mảnh carton nhỏ nhất thì giá trị $x$ bằng bao nhiêu centimet?
+		\dapan{10}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Bạn Hiền là một học sinh lớp 12, bố bạn là một thợ hàn. Bố bạn định làm một chiếc thùng hình trụ từ một mảnh tôn có chu vi $120\,\text{cm}$ theo cách dưới đây:
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+	    \draw[thick] (0,0) rectangle (2.5,1.8);
+	    
+	    \draw[->,very thick] (3,0.9) -- (3.6,0.9);
+	    
+	    \begin{scope}[shift={(4.5,0)}]
+	        \draw[thick] (0,0.3) -- (0,1.5);
+	        \draw[thick] (1,0.3) -- (1,1.5);
+	        \draw[thick] (0.5,1.5) ellipse (0.5 and 0.2);
+	        \draw[thick] (0,0.3) arc (180:360:0.5 and 0.2);
+	        \draw[dashed] (1,0.3) arc (0:180:0.5 and 0.2);
+	    \end{scope}
+	\end{tikzpicture}
+	\end{center}
+	Bằng kiến thức đã học em giúp bố bạn Hiền chọn mảnh tôn để làm được chiếc thùng có thể tích lớn nhất, khi đó chiều dài của mảnh tôn là bao nhiêu cemtimet?
+		\dapan{40}
+
+	\item %@ VD | Bài toán thực tế về GTLN, GTNN
+	Một sợi dây kim loại dài $120\text{cm}$ được cắt thành hai đoạn. Đoạn dây thứ nhất được uốn thành hình vuông, đoạn dây thứ hai được uốn thành vòng tròn (tham khảo hình bên dưới).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+	    \draw[thick] (0,2) -- (6,2);
+	    \node[above] at (3,2) {$120\text{cm}$};
+	    
+	    \draw[thick, dashed, -stealth] (0,2) arc (180:270:1.3 and 1);
+	    \draw[thick, dashed, -stealth] (2.7,2) arc (0:-90:1.3 and 1);
+	    
+	    \draw[thick] (1,0.3) rectangle (1.7,1);
+	    
+	    \draw[thick, dashed, -stealth] (2.7,2) arc (180:270:1.3 and 1.3);
+	    \draw[thick, dashed, -stealth] (6,2) arc (0:-90:1.3 and 1.3);
+	    
+	    \draw[thick] (4.8,0.3) circle (0.8);
+	\end{tikzpicture}
+	\end{center}
+	Tổng diện tích của hình vuông và hình tròn đạt giá trị nhỏ nhất bằng bao nhiêu centimet vuông (làm tròn đến hàng đơn vị)?
+		\dapan{504}
+
+\end{enumerate}
+

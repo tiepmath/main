@@ -27,6 +27,20 @@ FILES = [
  ('Chuyen_de_GK1_tap_hop_mo_rong_Toan10.tex', 10, 'Tập hợp', 'Tập hợp – luyện tập trắc nghiệm mở rộng', 'co-ban'),
  ('Chuyen_de_GK1_bpt_bac_nhat_hai_an_Toan10.tex', 10, 'Bất phương trình bậc nhất hai ẩn', 'Chuyên đề ôn tập giữa kì I – Bất phương trình bậc nhất hai ẩn', 'co-ban'),
  ('Ung_dung_tich_phan_VDC_Toan12.tex', 12, 'Ứng dụng tích phân', 'Ứng dụng tích phân tính diện tích, thể tích – Vận dụng cao', 'nang-cao'),
+ ('Chuyen_de_Tinh_don_dieu_cuc_tri_Toan12.tex', 12, 'Tính đơn điệu và cực trị của hàm số', 'Chuyên đề: Tính đơn điệu và cực trị của hàm số', 'co-ban'),
+ ('Chuyen_de_GTLN_GTNN_Toan12.tex', 12, 'Giá trị lớn nhất và giá trị nhỏ nhất của hàm số', 'Chuyên đề: Giá trị lớn nhất – giá trị nhỏ nhất của hàm số', 'co-ban'),
+ ('Chuyen_de_Tiem_can_Toan12.tex', 12, 'Đường tiệm cận của đồ thị hàm số', 'Chuyên đề: Đường tiệm cận của đồ thị hàm số', 'co-ban'),
+ ('Chuyen_de_Khao_sat_do_thi_Toan12.tex', 12, 'Khảo sát sự biến thiên và vẽ đồ thị hàm số', 'Chuyên đề: Khảo sát sự biến thiên và vẽ đồ thị hàm số', 'co-ban'),
+ ('Chuyen_de_Nguyen_ham_Toan12.tex', 12, 'Nguyên hàm', 'Chuyên đề: Nguyên hàm', 'co-ban'),
+ ('Chuyen_de_Nguyen_ham_thuc_te_Toan12.tex', 12, 'Nguyên hàm – bài toán thực tế', 'Nguyên hàm – bài toán thực tế (chuyển động, tăng trưởng, kinh tế)', 'co-ban'),
+ ('De_HK1_Chuyen_DHV_2025_2026_Toan12.tex', 12, 'Đề kiểm tra học kì I', 'Đề kiểm tra học kì I – THPT Chuyên Đại học Vinh (2025 – 2026)', 'de-thi'),
+ ('De_GK1_HTK_2024_2025_Toan12.tex', 12, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Huỳnh Thúc Kháng (2024 – 2025)', 'de-thi'),
+ ('De_thi_thu_CKI_HTK_2026_2027_de1_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 1', 'de-thi'),
+ ('De_thi_thu_CKI_HTK_2026_2027_de2_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 2', 'de-thi'),
+ ('De_thi_thu_CKI_HTK_2026_2027_de3_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 3', 'de-thi'),
+ ('De_thi_thu_CKI_HTK_2026_2027_de4_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 4', 'de-thi'),
+ ('De_thi_thu_CKI_HTK_2026_2027_de5_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 5', 'de-thi'),
+ ('De_GK1_LVT_2025_2026_Toan12.tex', 12, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Lê Viết Thuật (2025 – 2026)', 'de-thi'),
 ]
 
 CKI_TOPIC = {
@@ -45,7 +59,8 @@ CKI_LEVEL = {'tn': ['NB','NB','NB','TH','TH','NB','NB','TH','NB','NB','NB','TH']
 
 # ---------------- TikZ -> SVG ----------------
 PRE = r'''\documentclass[border=4pt]{standalone}
-\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows.meta}\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows,arrows.meta}\usepackage{pgfplots}\pgfplotsset{compat=1.18}\usepackage{tkz-tab}
+\definecolor{myviolet}{RGB}{90,0,110}\definecolor{lightgraybg}{RGB}{240,240,240}
 \tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
 \newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
 \begin{document}
@@ -74,7 +89,12 @@ def tikz_svg(code):
     elif os.path.exists(d + '.svg'):
         svg = open(d + '.svg').read()
         svg = re.sub(r'<\?xml[^>]*\?>', '', svg).strip()
-        uri = 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+        # thu gọn SVG: làm tròn toạ độ 2 chữ số, bỏ khoảng trắng; mã hoá %-URL (nhẹ hơn base64, nén gzip tốt hơn)
+        svg = re.sub(r'(\d+\.\d{2})\d+', r'\1', svg)
+        svg = re.sub(r'>\s+<', '><', svg)
+        svg = re.sub(r'\s{2,}', ' ', svg).replace('"', "'")
+        from urllib.parse import quote
+        uri = 'data:image/svg+xml,' + quote(svg, safe=" /=:;,.-+()'!*~_?&@$[]{}|^`")
         figcache[h] = uri
     else:
         figcache[h] = None
@@ -114,10 +134,10 @@ def find_braced(s, i):
 
 def tabular_html(body):
     body = re.sub(r'\\hline', '', body)
-    rows = [r.strip() for r in re.split(r'\\\\', body) if r.strip()]
+    rows = [r.strip() for r in re.split(r'\\\\(?:\[[^\]]*\])?', body) if r.strip()]
     out = []
     for r in rows:
-        cells = [inline(c.strip()) for c in split_amp(r)]
+        cells = [(block_html(c.strip()) if '\\begin{tikzpicture}' in c else inline(c.strip())) for c in split_amp(r)]
         out.append('<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>')
     return '<div class="tbw"><table class="tb">' + ''.join(out) + '</table></div>'
 
@@ -220,6 +240,8 @@ def strip_comments(s):
 def parse_item(raw, sec):
     q = {}
     ds_ans = re.findall(r'\\yitem\{.*?\}\s*%\s*(Đ|S)\b', raw)
+    km = re.search(r'%\s*ĐA:\s*([A-D])', raw)
+    if km: q['_key'] = km.group(1)
     clean = strip_comments(raw)
     gsol = None
     if '\\textbf{Lời giải.}' in clean and ('\\begin{tn}' in clean or '\\begin{dsaibang}' in clean or '\\dapan' in clean):
@@ -409,7 +431,7 @@ def build():
                         q['id'] = qid; q['num'] = num_q; q['grade'] = grade
                         q['exam'] = eid
                         if q['type'] == 'tn':
-                            a = tn_key.get(num_q)
+                            a = tn_key.get(num_q) or q.get('_key')
                             q['ans'] = 'ABCD'.index(a) if a else None
                         if q['type'] == 'tln' and q.get('ans') is None and tln_idx < len(tln_keys):
                             q['ans'] = tln_keys[tln_idx]
@@ -464,6 +486,7 @@ def build():
             q['opts'] = [block_html(o) for o in q['opts_tex']]
         if q.get('sol_tex'):
             q['sol'] = block_html(q['sol_tex'])
+        q.pop('_key', None)
         if q['type'] == 'tln' and q.get('ans'):
             q['ans_html'] = inline('$' + q['ans'] + '$') if re.match(r'^[\d,\.\-]+$', q['ans']) else inline(q['ans'])
     return exams, questions

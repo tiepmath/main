@@ -8,11 +8,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
 <header class="top">
  <div class="wrap">
   <a class="brand" href="#trang-chu" aria-label="Tiệp Math – trang chủ">
@@ -33,12 +32,11 @@
    <button class="ib" id="bk" aria-label="Quay lại" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
    <button class="ib" id="fw" aria-label="Tiến tới" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <a class="cartb" id="cartb" href="#soan-de" aria-label="Đề đang soạn"><span class="lb">Đề đang soạn</span> <span class="n" id="cartn">0</span></a>
+  <form class="srch" id="srch" role="search" autocomplete="off"><button type="button" class="ib sbtn" id="sbtn" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><div class="spanel"><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Tìm đề thi, câu hỏi…" aria-label="Tìm kiếm"></div><div class="sres" id="sres"></div></div></form>
+  <a class="cartb" id="cartb" href="#chua-luu" aria-label="Mục chưa lưu"><span class="lb">Mục chưa lưu</span> <span class="n" id="cartn">0</span></a>
  </div>
 </header>
-
 <main id="view"><div class="wrap loading" id="boot">Đang mở kho đề…<div class="bar"><i id="bootbar"></i></div><div id="bootmsg" style="font-size:14px;margin-top:8px"></div></div></main>
-
 <footer><div class="wrap"><span>Tiệp Math · Website của thầy Tiệp dạy Toán · Zalo: 0928 968 909</span><span>Công thức hiển thị bằng MathJax · Xuất mã LaTeX theo cấu trúc tn / dsaibang / \dapan</span></div></footer>
 
 <script src="assets/mathjax-config.js"></script>

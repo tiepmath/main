@@ -100,6 +100,21 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
  'trac-nghiem-so-dac-trung-ghep-nhom-de2-toan11': {'p': [11, 3, 'b9']},
  'on-tap-vecto-toa-do-khong-gian-toan12': {'p': [12, 2, 'b6']},
  'on-tap-vecto-khong-gian-nang-cao-toan12': {'p': [12, 2, 'b6']},
+ **{f'de-thi-thu-cki-htk-2026-2027-de{k}-toan10': {'t': ['thi-thu', 'huynh-thuc-khang', 'hoc-ki-1', '2026-2027'],
+     'note': 'Đề thi thử cuối học kì I, soạn theo cấu trúc đề kiểm tra của trường THPT Huỳnh Thúc Kháng. Có lời giải chi tiết.',
+     'title': f'Đề thi thử học kì 1 Toán 10 – Đề số {k}', 'topic': 'Thi thử học kì 1 · THPT Huỳnh Thúc Kháng · 2026 – 2027'} for k in range(1, 6)},
+ 'chuyen-de-tinh-don-dieu-cuc-tri-toan12': {'p': [12, 1, 'b1']},
+ 'chuyen-de-gtln-gtnn-toan12':          {'p': [12, 1, 'b2']},
+ 'chuyen-de-tiem-can-toan12':           {'p': [12, 1, 'b3']},
+ 'chuyen-de-khao-sat-do-thi-toan12':    {'p': [12, 1, 'b4']},
+ 'chuyen-de-nguyen-ham-toan12':         {'p': [12, 4, 'b11']},
+ 'chuyen-de-nguyen-ham-thuc-te-toan12': {'p': [12, 4, 'b11']},
+ 'de-hk1-chuyen-dhv-2025-2026-toan12':  {'t': ['hoc-ki-1', 'chuyen-dh-vinh', '2025-2026'],
+                                         'note': 'Đề kiểm tra chính thức của trường, mã đề 485.'},
+ 'de-gk1-htk-2024-2025-toan12':         {'t': ['giua-ki-1', 'huynh-thuc-khang', '2024-2025'],
+                                         'note': 'Đề kiểm tra chính thức của trường, mã đề 111. Đáp án do thầy Tiệp soạn.'},
+ 'de-gk1-lvt-2025-2026-toan12':         {'t': ['giua-ki-1', 'le-viet-thuat', '2025-2026'],
+                                         'note': 'Đề kiểm tra chính thức của trường, mã đề 111.'},
 }
 
 # ------------------------------------------------------------------ câu hỏi -> (lớp, bài)
@@ -138,8 +153,18 @@ def bai_of(q):
         if 'làm quen' in lo: return 11, 8
         if q['topic'] == 'Mẫu số liệu ghép nhóm': return 11, 9
     if g == 12:
-        if 'tối ưu' in lo: return 12, 5
-        if 'tích phân' in lo: return 12, 13
+        for _c, _cn, _bs in SGK[12]:
+            for _b, _bn in _bs:
+                if sub == _bn: return 12, _b
+        if 'tối ưu' in lo or 'thực tiễn' in lo: return 12, 5
+        if 'tích phân' in lo: return (12, 13) if 'ứng dụng' in lo else (12, 12)
+        if 'tiệm cận' in lo: return 12, 3
+        if 'lớn nhất' in lo or 'nhỏ nhất' in lo or 'gtln' in lo: return 12, 2
+        if 'đơn điệu' in lo or 'cực trị' in lo: return 12, 1
+        if 'khảo sát' in lo or 'đồ thị' in lo: return 12, 4
+        if 'nguyên hàm' in lo: return 12, 11
+        if 'tứ phân vị' in lo or 'khoảng biến thiên' in lo: return 12, 9
+        if 'phương sai' in lo or 'độ lệch chuẩn' in lo: return 12, 10
         if sub == 'Vectơ trong không gian': return 12, 6
         if sub == 'Tọa độ trong không gian':
             # Bài 7: tọa độ của điểm/vectơ theo i, j, k, hình chiếu, điểm đối xứng; còn lại là các phép toán (Bài 8)
