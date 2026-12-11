@@ -1,0 +1,340 @@
+%===================================================================
+% ĐỀ KIỂM TRA HỌC KÌ I – TOÁN 12 – TRƯỜNG THPT CHUYÊN ĐẠI HỌC VINH
+% Năm học 2025-2026 – Mã đề 485 – Thời gian 90 phút
+% Phần I: 12 TN | Phần II: 4 Đúng/Sai | Phần III: 6 TLN
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ trục tọa độ $Oxyz$, cho vecto $\overrightarrow{u}=(-4;2;-3)$ và điểm $A(1;2;3)$. Tọa độ điểm $B$ thỏa mãn $\overrightarrow{AB}=\overrightarrow{u}$ là:
+	  \begin{tn}
+	    \task $B(3;2;-4)$.
+	    \task $B(-3;4;0)$.
+	    \task $B(3;-4;0)$.
+	    \task $B(-3;-4;-4)$.
+	  \end{tn} % ĐA: B
+
+	\item %@ NB | Nguyên hàm
+	Cho hàm số $f(x)$ xác định trên $K$ và $F(x)$ là một nguyên hàm của $f(x)$ trên $K$. Khẳng định nào dưới đây đúng?
+	  \begin{tn}(2)
+	    \task $f'(x)=F(x), \forall x \in K$.
+	    \task $F'(x)=f(x), \forall x \in K$.
+	    \task $F(x)=f(x), \forall x \in K$.
+	    \task $F'(x)=f'(x), \forall x \in K$.
+	  \end{tn} % ĐA: B
+
+	\item %@ TH | Đường tiệm cận của đồ thị hàm số
+	Cho hàm số $y=f(x)$ xác định trên $\mathbb{R} \setminus \{-1\}$, liên tục trên mỗi khoảng xác định và có bảng biến thiên như hình sau:
+	  \begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $-1$, $1$, $+\infty$ }
+	
+	\tkzTabLine{ , +, d, +, 0, -, }
+	
+	\tkzTabVar{
+	  - / $2$ ,
+	  +D- / $4$ / $-\infty$ ,
+	  + / $3$ ,
+	  - / $-1$
+	}
+	\end{tikzpicture}
+	  \end{center}
+	  Hỏi đồ thị hàm số có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?
+	  \begin{tn}
+	    \task $1$.
+	    \task $0$.
+	    \task $3$.
+	    \task $2$.
+	  \end{tn} % ĐA: C
+
+	\item %@ TH | Vectơ trong không gian
+	Cho hình hộp $ABCD.A'B'C'D'$ và $I$ là trung điểm của $BD'$. Mệnh đề nào sau đây đúng?
+	  \begin{tn}(2)
+	    \task $\overrightarrow{BA} + \overrightarrow{BC} + \overrightarrow{BB'} = 2\overrightarrow{BI}$.
+	    \task $\overrightarrow{BA} + \overrightarrow{BC} + \overrightarrow{BB'} = \overrightarrow{BI}$.
+	    \task $\overrightarrow{BA} + \overrightarrow{BC} + \overrightarrow{BB'} = \dfrac{1}{2}\overrightarrow{BI}$.
+	    \task $\overrightarrow{BA} + \overrightarrow{BC} + \overrightarrow{BB'} = 3\overrightarrow{BI}$.
+	  \end{tn} % ĐA: A
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	Đồ thị trong hình bên dưới là đồ thị của hàm số
+	  \begin{center}
+	\begin{tikzpicture}[>=stealth, scale=0.8]
+	  \draw[->] (-4.5,0) -- (3,0) node[below]{$x$};
+	  \draw[->] (0,-5) -- (0,4) node[left]{$y$};
+	  \node[below left] at (0,0) {$O$};
+	
+	  \draw[dashed, thick] (-1,-4.8) -- (-1,3.8);
+	  \node[above left] at (-1,0) {$-1$};
+	
+	  \draw[dashed, thick] (-4.5,-4.5) -- (3,3);
+	
+	  \draw[dashed] (-2,0) -- (-2,-3) -- (0,-3);
+	  \node[above] at (-2,0) {$-2$};
+	  \node[right] at (0,-3) {$-3$};
+	  \node[below] at (1,0) {$1$};
+	
+	  \begin{scope}
+	    \clip (-4.5,-4.8) rectangle (2.8,3.8);
+	    \draw[line width=1.2pt, violet, samples=200, domain=-4.5:-1.05] 
+	      plot (\x, {(\x*\x + \x + 1)/(\x + 1)});
+	    \draw[line width=1.2pt, violet, samples=200, domain=-0.95:2.5] 
+	      plot (\x, {(\x*\x + \x + 1)/(\x + 1)});
+	  \end{scope}
+	
+	  \filldraw[fill=white, draw=black] (-2,-3) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	  \begin{tn}(2)
+	    \task $y = x - \dfrac{1}{x+1}$.
+	    \task $y = \dfrac{2x+1}{x+1}$.
+	    \task $y = \dfrac{x^2+x+1}{x+1}$.
+	    \task $y = \dfrac{x^2-x+1}{x+1}$.
+	  \end{tn} % ĐA: C
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Hàm số $y = -x^3 + 3x^2 + 2$ đồng biến trên khoảng nào trong các khoảng sau?
+	  \begin{tn}
+	    \task $(-\infty; 0)$.
+	    \task $(2; +\infty)$.
+	    \task $(-1; 1)$.
+	    \task $(0; 2)$.
+	  \end{tn} % ĐA: D
+
+	\item %@ NB | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Giá trị lớn nhất của hàm số $f(x) = x^3 - 3x^2 - 9x + 10$ trên đoạn $[-2; 2]$ bằng
+	  \begin{tn}
+	    \task $15$.
+	    \task $-12$.
+	    \task $-1$.
+	    \task $10$.
+	  \end{tn} % ĐA: A
+
+	\item %@ NB | Hệ trục tọa độ trong không gian
+	Cho điểm $M$ thỏa mãn $\overrightarrow{OM} = 2\overrightarrow{i} + 3\overrightarrow{j} - \overrightarrow{k}$. Tọa độ của điểm $M$ là
+	  \begin{tn}
+	    \task $(2; 3; -1)$.
+	    \task $(-2; -3; 1)$.
+	    \task $(2; -1; 3)$.
+	    \task $(2; 3; 1)$.
+	  \end{tn} % ĐA: A
+
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Kết quả đo chiều cao của 40 học sinh lớp 12A được thống kê như sau
+	  \begin{center}
+	    \begin{tabular}{|c|c|c|c|c|c|}
+	      \hline
+	      Kết quả đo $(\text{cm})$ & $[150; 155)$ & $[155; 160)$ & $[160; 165)$ & $[165; 170)$ & $[170; 175)$ \\ \hline
+	      Số học sinh & 6 & 10 & 14 & 5 & 5 \\ \hline
+	    \end{tabular}
+	  \end{center}
+	  Độ lệch chuẩn của mẫu số liệu ghép nhóm trên thuộc khoảng nào sau đây?
+	  \begin{tn}
+	    \task $(5; 5{,}6)$.
+	    \task $(6{,}5; 7)$.
+	    \task $(6; 6{,}5)$.
+	    \task $(7; 7{,}5)$.
+	  \end{tn} % ĐA: C
+
+	\item %@ NB | Nguyên hàm
+	Nguyên hàm của hàm số $f(x) = 2^x$ là
+	  \begin{tn}
+	    \task $\dfrac{2^x}{\ln 2} + C$.
+	    \task $2^x + C$.
+	    \task $\dfrac{2^{x+1}}{x+1} + C$.
+	    \task $2^x \cdot \ln 2 + C$.
+	  \end{tn} % ĐA: A
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ tọa độ $Oxyz$, cho $\overrightarrow{a}=(2;-3;3)$, $\overrightarrow{b}=(0;2;-1)$, $\overrightarrow{c}=(3;-1;5)$. Tìm tọa độ của vector $\overrightarrow{u} = 2\overrightarrow{a} + 3\overrightarrow{b} - 2\overrightarrow{c}$.
+	  \begin{tn}
+	    \task $(10; -2; 13)$.
+	    \task $(-2; 2; -7)$.
+	    \task $(-2; -2; 7)$.
+	    \task $(-2; 2; 7)$.
+	  \end{tn} % ĐA: B
+
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Mức thưởng Tết cho các nhân viên của 2 tổ tại một công ty được thống kê trong bảng sau:
+	  \begin{center}
+	    \begin{tabular}{|c|c|c|c|c|c|}
+	      \hline
+	      Mức thưởng Tết (triệu đồng) & $[5; 10)$ & $[10; 15)$ & $[15; 20)$ & $[20; 25)$ & $[25; 30)$ \\ \hline
+	      Số nhân viên tổ A & 40 & 25 & 20 & 10 & 5 \\ \hline
+	      Số nhân viên tổ B & 50 & 30 & 20 & 10 & 0 \\ \hline
+	    \end{tabular}
+	  \end{center}
+	  Gọi $R_1; R_2$ tương ứng là khoảng biến thiên của mẫu số liệu ghép nhóm về mức thưởng Tết của các nhân viên Tổ A và Tổ B. Chọn phương án đúng.
+	  \begin{tn}
+	    \task $R_1 = 20$.
+	    \task $R_1 = R_2$.
+	    \task $R_1 < R_2$.
+	    \task $R_1 > R_2$.
+	  \end{tn} % ĐA: D
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ trục tọa độ $Oxyz$, cho ba điểm $A(1; 2; 3)$, $B(2; 1; 5)$, $C(2; 4; 2)$.
+		\begin{dsaibang}
+		\yitem{Tọa độ trung điểm của $AB$ là $\left(\dfrac{3}{2}; \dfrac{3}{2}; 4\right)$.} % Đ
+		\yitem{$\overrightarrow{OA} + 2\overrightarrow{OB} - \overrightarrow{OC} = (3; 0; 10)$.} % S
+		\yitem{Góc giữa hai đường thẳng $AB$ và $AC$ bằng $30^\circ$.} % S
+		\yitem{Điểm $M(a; b; c)$ nằm trên mặt phẳng $(Oxy)$ thỏa mãn $\left|\overrightarrow{MA} - 2\overrightarrow{MB}\right| = 7$. Khi đó $a+b+c=5$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Nguyên hàm
+	Một vật đang đứng yên thì bắt đầu chuyển động nhanh dần đều trong khoảng $20$ giây với gia tốc là $a\ (\text{m/s}^2), a > 0$. Biết rằng quãng đường vật đi được sau $3$ giây kể từ khi bắt đầu chuyển động là $18\text{ m}$.
+		\begin{dsaibang}
+		\yitem{Vận tốc tức thời của vật là $v(t) = at\ (\text{m/s})$.} % Đ
+		\yitem{$a = 4$.} % Đ
+		\yitem{Vận tốc của vật tại thời điểm $t = 5\ (\text{s})$ là $10\ (\text{m/s})$.} % S
+		\yitem{Quãng đường vật đi được sau $6$ giây kể từ khi bắt đầu chuyển động là $36\text{ m}$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = f(x) = ax^3 + bx^2 + cx + d$ có bảng biến thiên như sau:
+	  \begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $f'(x)$ /1, $f(x)$ /2.5 }
+	{ $-\infty$, $0$, $3$, $+\infty$ }
+	
+	\tkzTabLine{ , +, 0, -, 0, +, }
+	
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  + / $2$ ,
+	  - / $-4$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	  \end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số đồng biến trên khoảng $(-\infty; 2)$.} % S
+		\yitem{Hàm số đạt cực tiểu tại $x = 3$.} % Đ
+		\yitem{Trên khoảng $(-\infty; 3)$, hàm số có giá trị lớn nhất là $2$ và có giá trị nhỏ nhất là $-4$.} % S
+		\yitem{Đồ thị hàm số $y = \dfrac{2025}{f(x)+2}$ có 3 đường tiệm cận.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Kết quả khảo sát thời gian sử dụng pin liên tục từ lúc sạc đầy cho đến khi hết pin của một số máy vi tính cùng loại được mô tả bằng biểu đồ bên.
+	  \begin{center}
+	\begin{tikzpicture}[>=stealth, scale=0.8]
+	  \node[font=\bfseries, align=center] at (2.5, 10) {Thời gian sử dụng pin của một số máy vi tính};
+	
+	  \foreach \y in {1,2,3,4,5,6,7,8} {
+	    \draw[dash pattern=on 2pt off 2pt, line width=0.4pt, gray!70] (0,\y) -- (5.5,\y);
+	  }
+	
+	  \draw[fill=violet!80, line width=0.8pt] (1,0) rectangle (2,2);
+	  
+	  \draw[fill=violet!60, line width=0.8pt] (2,0) rectangle (3,4);
+	  
+	  \draw[fill=violet!40, line width=0.8pt] (3,0) rectangle (4,7);
+	  
+	  \draw[fill=violet!20, line width=0.8pt] (4,0) rectangle (5,5);
+	
+	  \draw[->, line width=0.8pt] (0,0) -- (6.0,0) node[right, align=left, font=\small] {Thời gian\\(giờ)};
+	  \draw[->, line width=0.8pt] (0,0) -- (0,8.5) node[above left, align=center, font=\small] {Số máy\\vi tính};
+	
+	  \node[left] at (0,0) {$0$};
+	  \foreach \y in {1,2,3,4,5,6,7,8} {
+	    \draw[line width=0.6pt] (-0.08,\y) -- (0,\y);
+	    \node[left] at (0,\y) {$\y$};
+	  }
+	
+	  \node[below] at (1,0) {$7,2$};
+	  \node[below] at (2,0) {$7,4$};
+	  \node[below] at (3,0) {$7,6$};
+	  \node[below] at (4,0) {$7,8$};
+	  \node[below] at (5,0) {$8,0$};
+	
+	\end{tikzpicture}
+	  \end{center}
+		\begin{dsaibang}
+		\yitem{Có $18$ máy vi tính đã được khảo sát.} % Đ
+		\yitem{Phương sai của mẫu số liệu ghép nhóm trên là $0{,}3$.} % S
+		\yitem{Khoảng biến thiên của mẫu số liệu trên là $0{,}8$ (giờ).} % Đ
+		\yitem{Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là $0{,}259$.} % S
+		\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 6.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = f(x)$ có đạo hàm trên $\mathbb{R}$ và hàm số $y = f'(x)$ là hàm số bậc ba có đồ thị là đường cong trong hình vẽ.
+	  \begin{center}
+	\begin{tikzpicture}[>=stealth, scale=1.0]
+	  \draw[->, line width=0.8pt] (-3.8,0) -- (2.2,0) node[below]{$x$};
+	  \draw[->, line width=0.8pt] (0,-4.8) -- (0,1.8) node[left]{$y$};
+	  \node[above right] at (0,0) {$O$};
+	
+	  \draw[dashed, line width=0.6pt] (-3,0) -- (-3,-4) -- (0,-4);
+	  \draw[dashed, line width=0.6pt] (-1,0) -- (-1,-2) -- (0,-2);
+	
+	  \node[above] at (-3,0) {$-3$};
+	  \node[above] at (-2,0) {$-2$};
+	  \node[above] at (-1,0) {$-1$};
+	  \node[above right] at (1,0) {$1$};
+	
+	  \node[right] at (0,-2) {$-2$};
+	  \node[below left] at (0,-4) {$-4$};
+	
+	  \draw[violet, line width=1.2pt, samples=200, domain=-3.1:1.2] 
+	    plot (\x, {\x*\x*\x + 3*\x*\x - 4});
+	
+	  \node[above] at (0.8, 1.1) {$y=f'(x)$};
+	
+	  \filldraw[black] (-2,0) circle (1.5pt);
+	  \filldraw[black] (-3,-4) circle (1.5pt);
+	  \filldraw[black] (-1,-2) circle (1.5pt);
+	  \filldraw[black] (0,-4) circle (1.5pt);
+	  \filldraw[black] (1,0) circle (1.5pt);
+	\end{tikzpicture}
+	  \end{center}
+	  Hàm số $y = f(x)$ có bao nhiêu điểm cực trị?
+		\dapan{1}
+
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Tại một cơ sở sản xuất nước tinh khiết, nhân viên phụ trách sản xuất cho biết, nếu mỗi ngày cơ sở này sản xuất $x$ bình nước tinh khiết loại 20 lít thì phải chi phí các khoản sau: 1 triệu đồng chi phí cố định; 2 nghìn đồng cho mỗi vỏ bình; $100x^2$ đồng chi phí điện, nước và bảo dưỡng máy móc. Biết công suất tối đa mỗi ngày của cơ sở này là 200 bình và giá bán mỗi bình nước là 30000 đồng. Hỏi cơ sở nên sản xuất bao nhiêu bình nước một ngày để lợi nhuận thu được là lớn nhất?
+		\dapan{140}
+
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Kết quả đo chiều cao của 100 cây tại một nông trường được thống kê như sau
+	  \begin{center}
+	    \begin{tabular}{|c|c|c|c|c|c|}
+	      \hline
+	      Chiều cao ($\text{m}$) & $[8{,}4; 8{,}6)$ & $[8{,}6; 8{,}8)$ & $[8{,}8; 9{,}0)$ & $[9{,}0; 9{,}2)$ & $[9{,}2; 9{,}4)$ \\ \hline
+	      Số cây & 5 & 12 & 25 & 44 & 14 \\ \hline
+	    \end{tabular}
+	  \end{center}
+	  Khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng bao nhiêu? (làm tròn đến hàng phần trăm)
+		\dapan{0,29}
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian tọa độ $Oxyz$ cho $A(-1; 2; 3)$, $B(1; -4; 5)$, $C(x; y; 7)$. Biết ba điểm $A, B, C$ thẳng hàng. Biểu thức $P = 4x + y$ bằng bao nhiêu?
+		\dapan{2}
+
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho các điểm $A(2; 1; 0)$, $B(0; 2; 1)$, $C(1; 3; -1)$. Điểm $M$ thuộc mặt phẳng $(Oxy)$ sao cho $S = 2MA^2 + 3MB^2 - 4MC^2$ nhỏ nhất. Tìm độ dài đoạn thẳng $OM$.
+		\dapan{4}
+
+	\item %@ VD | Nguyên hàm
+	Tại một hội chợ mùa Xuân, ban tổ chức đã thống kê số lượng khách tham gia trong một ngày mở cửa từ 8 giờ 00 phút đến 23 giờ 00 phút. Tốc độ thay đổi lượng khách tham gia được biểu diễn bằng hàm số $B'(t) = -4t^3 + 72t^2 - 320t + 384$ trong đó $t$ tính bằng giờ từ lúc mở cửa, $B'(t)$ tính bằng khách/giờ. Biết rằng tại thời điểm 9 giờ 00 phút, có 300 người tham gia hội chợ. Hỏi tại thời điểm có nhiều người tham gia nhất, hội chợ có bao nhiêu người khách?
+		\dapan{2357}
+
+\end{enumerate}
+

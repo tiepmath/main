@@ -1,0 +1,410 @@
+%===================================================================
+% ĐỀ KIỂM TRA GIỮA HỌC KÌ I – TOÁN 12 – TRƯỜNG THPT HUỲNH THÚC KHÁNG (NGHỆ AN)
+% Năm học 2024-2025 – Mã đề 111 – Thời gian 90 phút
+% Phần I: 12 TN | Phần II: 4 Đúng/Sai | Phần III: 6 TLN – đáp án do GV soạn lại.
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Đường tiệm cận của đồ thị hàm số
+	Cho hàm số $y=f(x)$ có đồ thị như hình vẽ.
+	    \begin{center}
+	\begin{tikzpicture}[>=Stealth,scale=0.8]
+	  \clip (-3.4,-2.8) rectangle (4.6,5.2);
+	  \draw[dashed, violet] (-3.3,1)--(4.5,1);
+	  \draw[dashed, violet] (1,-2.7)--(1,5);
+	  \draw[->] (-3.3,0)--(4.4,0) node[below left]{$x$};
+	  \draw[->] (0,-2.7)--(0,5) node[below left]{$y$};
+	  \begin{scope}
+	    \draw[violet!80,very thick,samples=120,domain=-3.3:0.9] plot (\x,{(2*\x+1)/(2*\x-2)});
+	    \draw[violet!80,very thick,samples=120,domain=1.05:4.5] plot (\x,{(2*\x+1)/(2*\x-2)});
+	  \end{scope}
+	  \fill[blue!60!black] (0,0) circle (1.2pt) (1,0) circle (1.2pt)
+	                       (0,1) circle (1.2pt) (0,-0.5) circle (1.2pt);
+	  \node[above right] at (0,0) {$O$};
+	  \node[below right] at (1,0) {$1$};
+	  \node[left] at (0,1) {$1$};
+	  \node[left] at (0,-0.5) {$-\dfrac12$};
+	\end{tikzpicture}
+	    \end{center}
+	    Đường tiệm cận đứng của đồ thị hàm số có phương trình là
+	    \begin{tn}
+	        \task $y=1$.
+	        \task $x=2$.
+	        \task $x=1$.
+	        \task $y=2$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Vectơ trong không gian
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$.
+	    \begin{center}
+	\begin{tikzpicture}[line join=round]
+	  \coordinate (B) at (0,0);
+	  \coordinate (C) at (3.3,0);
+	  \coordinate (A) at (1.6,1.55);
+	  \coordinate (D) at ($(A)+(C)-(B)$);
+	  \coordinate (O) at ($(A)!0.5!(C)$);
+	  \coordinate (S) at (1.9,3.9);
+	  \draw (S)--(B) (S)--(C) (S)--(D) (B)--(C) (C)--(D);
+	  \draw[dashed] (S)--(A) (A)--(B) (A)--(D) (A)--(C) (B)--(D) (S)--(O);
+	  \node[above] at (S) {$S$};
+	  \node[left]  at (A) {$A$};
+	  \node[left]  at (B) {$B$};
+	  \node[below right] at (C) {$C$};
+	  \node[right] at (D) {$D$};
+	  \node[below] at (O) {$O$};
+	  \fill (O) circle (0.8pt);
+	\end{tikzpicture}
+	    \end{center}
+	    Đặt $\overrightarrow{u}=\overrightarrow{SA}+\overrightarrow{SB}+\overrightarrow{SC}+\overrightarrow{SD}$. Khẳng định nào sau đây đúng?
+	    \begin{tn}
+	        \task $\overrightarrow{u}=4\overrightarrow{SO}$.
+	        \task $\overrightarrow{u}=2\overrightarrow{SO}$.
+	        \task $\overrightarrow{u}=3\overrightarrow{SO}$.
+	        \task $\overrightarrow{u}=\overrightarrow{0}$.
+	    \end{tn} % ĐA: A
+
+	\item %@ TH | Đường tiệm cận của đồ thị hàm số
+	Cho hàm số $y=\dfrac{x^2+2x-1}{2x-1}$. Đường tiệm cận xiên của đồ thị hàm số có phương trình là:
+	    \begin{tn}
+	        \task $y=2x-1$.
+	        \task $y=\dfrac{1}{2}$.
+	        \task $x=\dfrac{1}{2}$.
+	        \task $y=\dfrac{1}{2}x+\dfrac{5}{4}$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Vectơ trong không gian
+	Cho hình chóp tứ giác đều $S.ABCD$ có tất cả các cạnh bằng $a$. Gọi $M$ là trung điểm $SD$. (\textit{Tham khảo hình vẽ}). Tính $\overrightarrow{CM}\cdot\overrightarrow{AB}$.
+	    \begin{center}
+	\begin{tikzpicture}[line join=round]
+	  \coordinate (B) at (0,0);
+	  \coordinate (C) at (3.15,0);
+	  \coordinate (A) at (2.0,1.45);
+	  \coordinate (D) at ($(A)+(C)-(B)$);
+	  \coordinate (S) at (2.75,3.7);
+	  \coordinate (M) at ($(S)!0.5!(D)$);
+	  \draw (S)--(B) (S)--(C) (S)--(D) (B)--(C) (C)--(D) (M)--(C);
+	  \draw[dashed] (S)--(A) (A)--(B) (A)--(D);
+	  \node[above] at (S) {$S$};
+	  \node[left]  at (A) {$A$};
+	  \node[left]  at (B) {$B$};
+	  \node[below right] at (C) {$C$};
+	  \node[right] at (D) {$D$};
+	  \node[above right] at (M) {$M$};
+	\end{tikzpicture}
+	    \end{center}
+	    \begin{tn}
+	        \task $-\dfrac{\sqrt{3}}{4}a^2$.
+	        \task $-\dfrac{3}{4}a^2$.
+	        \task $\dfrac{3}{4}a^2$.
+	        \task $\dfrac{\sqrt{3}}{4}a^2$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | Vectơ trong không gian
+	Cho hình hộp $ABCD.A'B'C'D'$.
+	    \begin{center}
+	\begin{tikzpicture}[line join=round,thick]
+	  \coordinate (A)  at (0,0);
+	  \coordinate (D)  at (4.1,0);
+	  \coordinate (B)  at (-1.2,-0.8);
+	  \coordinate (C)  at ($(B)+(D)-(A)$);
+	  \coordinate (A') at (-0.7,-3.1);
+	  \coordinate (B') at ($(B)+(A')-(A)$);
+	  \coordinate (C') at ($(C)+(A')-(A)$);
+	  \coordinate (D') at ($(D)+(A')-(A)$);
+	  \draw (A)--(B)--(C)--(D)--cycle;
+	  \draw (B)--(B') (C)--(C') (D)--(D');
+	  \draw (B')--(C')--(D');
+	  \draw[dashed] (A)--(A') (A')--(B') (A')--(D');
+	  \foreach \p in {A,B,C,D,A',B',C',D'} \fill[blue!70!black] (\p) circle (1.5pt);
+	  \node[above]       at (A)  {$A$};
+	  \node[left]        at (B)  {$B$};
+	  \node[above left]  at (C)  {$C$};
+	  \node[above right] at (D)  {$D$};
+	  \node[left]        at (A') {$A'$};
+	  \node[below left]  at (B') {$B'$};
+	  \node[below]       at (C') {$C'$};
+	  \node[right]       at (D') {$D'$};
+	\end{tikzpicture}
+	    \end{center}
+	    Vectơ nào sau đây cùng phương với $\overrightarrow{BC}$?
+	    \begin{tn}
+	        \task $\overrightarrow{AD'}$.
+	        \task $\overrightarrow{BB'}$.
+	        \task $\overrightarrow{C'C}$.
+	        \task $\overrightarrow{D'A'}$.
+	    \end{tn} % ĐA: D
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Hàm số nào sau đây có đúng $2$ điểm cực trị.
+	    \begin{tn}
+	        \task $y=x^3-x^2+x-2$.
+	        \task $y=\dfrac{x^2+x+1}{x+1}$.
+	        \task $y=\dfrac{x^2-2x}{x-1}$.
+	        \task $y=x^2-3x+2$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Hàm số $y=f(x)$ có bảng xét dấu của đạo hàm như sau:
+	    \begin{center}
+	    \begin{tikzpicture}[scale=1.1]
+	        \node at (0,0) {
+	            \begin{tabular}{c|ccccccccccc}
+	                $x$ & $-\infty$ & & $-1$ & & $1$ & & $+\infty$ \\ \hline
+	                $y'$ & & $+$ & $0$ & $-$ & $0$ & $+$ & 
+	            \end{tabular}
+	        };
+	    \end{tikzpicture}
+	    \end{center}
+	    Hàm số nghịch biến trên khoảng nào sau đây?
+	    \begin{tn}
+	        \task $(-\infty;1)$.
+	        \task $(-1;1)$.
+	        \task $(0;2)$.
+	        \task $(1;+\infty)$.
+	    \end{tn} % ĐA: B
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $A(1;-2;3)$, $B(0;2;-1)$, $C(-2;0;1)$. Xác định tọa độ của $\overrightarrow{u}=2\overrightarrow{AB}-3\overrightarrow{AC}$.
+	    \begin{tn}
+	        \task $\overrightarrow{u}=(7;2;-2)$.
+	        \task $\overrightarrow{u}=(5;6;-16)$.
+	        \task $\overrightarrow{u}=(3;6;-8)$.
+	        \task $\overrightarrow{u}=(4;14;-14)$.
+	    \end{tn} % ĐA: A
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=-x^3-3x^2+4$. Mệnh đề nào dưới đây đúng?
+	    \begin{tn}(2)
+	        \task Hàm số đồng biến trên khoảng $(-\infty;-2)$.
+	        \task Hàm số đồng biến trên khoảng $(0;2)$.
+	        \task Hàm số nghịch biến trên khoảng $(2;+\infty)$.
+	        \task Hàm số nghịch biến trên khoảng $(-2;0)$.
+	    \end{tn} % ĐA: C
+
+	\item %@ TH | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Gọi $M,m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y=x^3-6x^2+7$ trên đoạn $[1;5]$. Khi đó tính tổng $M+m$ bằng
+	    \begin{tn}
+	        \task $-11$.
+	        \task $-18$.
+	        \task $-23$.
+	        \task $-16$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Cho hàm số $y=f(x)$ liên tục trên đoạn $[-3;3]$ có đồ thị như hình vẽ dưới đây.
+	    \begin{center}
+	    \begin{tikzpicture}[scale=0.8, >=stealth]
+	        \draw[->,thick] (-4,0) -- (4,0) node[below]{$x$};
+	        \draw[->,thick] (0,-4.5) -- (0,2) node[left]{$y$};
+	        \node[below left] at (0,0) {$O$};
+	        
+	        \draw[dashed] (-3,0) node[below]{$-3$} -- (-3,1) -- (0,1) node[right]{$1$};
+	        \draw[dashed] (-1,0) node[above]{$-1$} -- (-1,-1) -- (0,-1) node[right]{$-1$};
+	        \draw[dashed] (3,0) node[above]{$3$} -- (3,-4) -- (0,-4) node[left]{$-4$};
+	        \draw[dashed] (1,0) node[below]{$1$};
+	        
+	        \draw[thick, violet] (-3,1) -- (-1,-1) -- (1,0) -- (3,-4);
+	        \filldraw (-3,1) circle (1.5pt) (-1,-1) circle (1.5pt) (1,0) circle (1.5pt) (3,-4) circle (1.5pt);
+	    \end{tikzpicture}
+	    \end{center}
+	    Giá trị lớn nhất của hàm số đã cho trên đoạn $[-3;3]$ bằng
+	    \begin{tn}
+	        \task $3$.
+	        \task $-4$.
+	        \task $1$.
+	        \task $0$.
+	    \end{tn} % ĐA: C
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ.
+	    \begin{center}
+	\begin{tikzpicture}[scale=0.9]
+	  \tkzTabInit[lgt=1.3,espcl=3.3]                                                    
+	    {$x$/1,$y'$/1,$y$/2.8}
+	    {$-\infty$,$0$,$2$,$+\infty$}
+	  \tkzTabLine{,-,0,+,0,-,}
+	  \tkzTabVar{+/$+\infty$,-/$-2$,+/$2$,-/$-\infty$}
+	\end{tikzpicture}
+	    \end{center}
+	    Giá trị cực đại của hàm số là:
+	    \begin{tn}
+	        \task $y=2$.
+	        \task $x=0$.
+	        \task $x=2$.
+	        \task $y=-2$.
+	    \end{tn} % ĐA: A
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2, AD=4, AA'=3$ và hệ trục tọa độ $Oxyz$ được gắn như hình vẽ, ($O \equiv A$).
+	    \begin{center}
+	\begin{tikzpicture}[>=Stealth,line join=round]
+	  \coordinate (A)  at (0,0);
+	  \coordinate (D)  at (4.4,0);
+	  \coordinate (B)  at (-1.75,-1.6);
+	  \coordinate (C)  at ($(B)+(D)-(A)$);
+	  \coordinate (A') at (0,2.4);
+	  \coordinate (B') at ($(B)+(A')-(A)$);
+	  \coordinate (C') at ($(C)+(A')-(A)$);
+	  \coordinate (D') at ($(D)+(A')-(A)$);
+	  \draw (B)--(C)--(D) (B)--(B') (C)--(C') (D)--(D');
+	  \draw (A')--(B')--(C')--(D')--cycle;
+	  \draw[dashed] (A)--(A') (A)--(B) (A)--(D);
+	  \draw[->] (A')--(0,3.2) node[left] {$z$};
+	  \draw[->] (D)--(5.4,0)  node[below] {$y$};
+	  \draw[->] (B)--(-2.45,-2.3) node[below] {$x$};
+	  \node[above left]  at (A')  {$A'$};
+	  \node[left]        at (B')  {$B'$};
+	  \node[right]       at (C')  {$C'$};
+	  \node[above right] at (D')  {$D'$};
+	  \node[below right] at (A)   {$A$};
+	  \node[left]        at (B)   {$B$};
+	  \node[below right] at (C)   {$C$};
+	  \node[above right] at (D)   {$D$};
+	\end{tikzpicture}
+	    \end{center}
+		\begin{dsaibang}
+		\yitem{Tọa độ trọng tâm của tam giác $B'D'C$ là $G\left(\dfrac{4}{3};\dfrac{8}{3};3\right)$.} % S
+		\yitem{Tọa độ $\overrightarrow{D'B}=(2;-4;-3)$.} % Đ
+		\yitem{$\cos(\overrightarrow{AC},\overrightarrow{B'D})=-\dfrac{6}{\sqrt{145}}$.} % S
+		\yitem{Gọi $M$ là trung điểm $AA'$; điểm $N=(6;12;6)$. Khi đó ba điểm $M;N;C'$ thẳng hàng.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=\dfrac{2x+1}{x-2}$.
+		\begin{dsaibang}
+		\yitem{Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số đã cho trên $[3;5]$. Ta có $M-m=\dfrac{11}{3}$.} % S
+		\yitem{Phương trình các đường tiệm cận đứng và ngang của đồ thị hàm số $y=f(x)-1$ là $x=2$ và $y=2$.} % S
+		\yitem{Hàm số đã cho không có cực trị.} % Đ
+		\yitem{Hàm số đã cho nghịch biến trên $\mathbb{R}\setminus\{2\}$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Cho hàm số $f(x)=\dfrac{x^2+2x+2}{x+1}$.
+		\begin{dsaibang}
+		\yitem{Giá trị nhỏ nhất của hàm số $y=f(x)+1$ trên $(-1;+\infty)$ bằng $3$.} % Đ
+		\yitem{Đồ thị hàm số $y=f(x)$ có $2$ đường tiệm cận.} % Đ
+		\yitem{Hàm số $y=f(x)$ đồng biến trên mỗi khoảng $(-\infty;-1)$ và $(0;+\infty)$.} % S
+		\yitem{Đồ thị hàm số $y=f(x)$ có điểm cực đại $(-2;-2)$ và điểm cực tiểu $(0;2)$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=x^3-3x^2$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho đạt cực đại tại $x=2$.} % S
+		\yitem{Giá trị cực tiểu của hàm số đã cho là $y=-4$.} % Đ
+		\yitem{Đường thẳng $y=x-2$ là một đường tiệm cận của đồ thị hàm số $y=\dfrac{f(x)}{x^2-x}$.} % Đ
+		\yitem{Trên $(-2;0)$, hàm số đã cho đồng biến.} % Đ
+		\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 6.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Vectơ trong không gian
+	Cho tứ diện $ABCD$. Gọi $M$ là trung điểm $CD$; $N$ là trung điểm $BM$. Biết $\overrightarrow{AN}=x\overrightarrow{AB}+y\overrightarrow{AC}+z\overrightarrow{AD}$. Tính $P=3x+2y+z$.
+		\dapan{2,25}
+
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một chất điểm chuyển động trên một trục số nằm ngang, chiều dương từ trái sang phải. (\textit{Tham khảo hình vẽ}).
+	    \begin{center}
+	\begin{tikzpicture}[>=Stealth]
+	  \draw[->,thick,black!70] (0,0)--(12,0);
+	  \fill (4.7,0) circle (1.5pt);
+	  \fill (7.0,0) circle (1.5pt);
+	  \node[below] at (4.7,-0.1) {$O$};
+	  \node[below] at (7.0,-0.1) {$S(t)$};
+	\end{tikzpicture}
+	    \end{center}
+	    Giả sử vị trí $S(t)$ của chất điểm trên trục số đã chọn tại thời điểm $t$ được cho bởi công thức $S(t)=t^3-9t^2+15t$; $(t \ge 0)$. Trong đó $t$ tính bằng giây và $S(t)$ tính bằng mét. Biết $(a;b)$ là khoảng thời gian có độ dài lớn nhất mà chất điểm chuyển động sang trái. Tính $P=a^2+b^2$.
+		\dapan{26}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=\dfrac{1}{3}x^3-4x+4$. Đường thẳng đi qua các điểm cực trị của đồ thị hàm số có phương trình $y=ax+b$. Tính $S=a+b$. (\textit{Làm tròn kết quả đến hàng phần trăm}).
+		\dapan{1,33}
+
+	\item %@ VD | Vectơ trong không gian
+	Một chiếc cân đòn tay đang cân một vật có khối lượng $m=3\text{ kg}$ được thiết kế với đĩa cân được giữ bởi bốn đoạn xích $SA,SB,SC,SD$ sao cho $S.ABCD$ là hình chóp tứ giác đều có $\widehat{ASC}=90^\circ$ (\textit{Tham khảo hình vẽ bên dưới}). Biết trọng lực tác dụng lên vật được tính theo công thức $P=m\cdot g$, trong đó $m\text{ (kg)}$ là khối lượng vật thể và $g=9{,}8\text{ (m/s$^2$)}$ là gia tốc trọng trường. Tính độ lớn lực căng của mỗi sợi dây xích (\textit{Làm tròn kết quả đến hàng phần mười}).
+	    \begin{center}
+	\begin{tikzpicture}[scale=1.3]
+	  \def\a{2.4}  % bán kính ngang của đĩa
+	  \def\b{0.45} % bán kính dọc (phối cảnh)
+	  \coordinate (S) at (0,3.2);
+	  \coordinate (A) at (-\a,0);
+	  \coordinate (C) at (\a,0);
+	  \coordinate (B) at ({\a*cos(60)},{\b*sin(60)});
+	  \coordinate (D) at ({\a*cos(240)},{\b*sin(240)});
+	  \draw[brown!70!yellow,dash pattern=on 2pt off 1pt,line width=1.2pt] (S)--(A) (S)--(B) (S)--(C);
+	\fill[violet!30] (0,0) ellipse [x radius=\a, y radius=\b];
+	\fill[violet!30] (A) .. controls (-1.7,-0.9) and (1.7,-0.9) .. (C) -- cycle;
+	\draw[black] (0,0) ellipse [x radius=\a, y radius=\b];
+	
+	\def\r{0.8}
+	\fill[violet!80] (-\r,0.05) rectangle (\r,0.4);
+	\fill[violet!80] (0,0.05) ellipse [x radius=\r, y radius=0.2];
+	\draw (-\r,0.05)--(-\r,0.4) (\r,0.05)--(\r,0.4);
+	\draw (-\r,0.05) arc [start angle=180, end angle=360, x radius=\r, y radius=0.2];
+	\fill[violet!80] (0,0.4) ellipse [x radius=\r, y radius=0.2];
+	\draw (0,0.4) ellipse [x radius=\r, y radius=0.2];
+	  \draw[brown!70!yellow,dash pattern=on 2pt off 1pt,line width=1.2pt] (S)--(D);
+	  \fill[violet!50!black,rounded corners=2pt] (-0.4,3.2) rectangle (0.4,3.55);
+	  \fill (A) circle (1.2pt) (B) circle (1.2pt) (C) circle (1.2pt) (D) circle (1.2pt);
+	  \node[above] at (0,3.5) {$S$};
+	  \node[left] at (A) {$A$};
+	  \node[above right] at (B) {$B$};
+	  \node[right] at (C) {$C$};
+	  \node[below] at (D) {$D$};
+	\end{tikzpicture}
+	    \end{center}
+		\dapan{10,4}
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(2;-1;3); B(-3;2;0); C(-1;0;2)$ và $D(a;b;c)$. Tính $P=a^2-b^2+c^2$.
+		\dapan{32}
+
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Từ một tấm bìa hình chữ nhật có chiều rộng $30\text{ cm}$ và chiều dài $80\text{ cm}$, người ta cắt ở bốn góc bốn hình vuông có cạnh $x\text{ (cm)}$ và gấp lại để tạo thành chiếc hộp có dạng hình hộp chữ nhật không nắp như (\textit{Tham khảo hình vẽ}). Tìm $x$ để thể tích chiếc hộp là lớn nhất. (\textit{kết quả làm tròn đến hàng phần trăm}).
+	    \begin{center}
+	\begin{tikzpicture}
+	  \def\W{6} \def\H{2.4} \def\x{0.5}
+	  \draw (0,0) rectangle (\W,\H);
+	  \draw (0,\x)--(\x,\x)--(\x,0);
+	  \draw (\W-\x,0)--(\W-\x,\x)--(\W,\x);
+	  \draw (0,\H-\x)--(\x,\H-\x)--(\x,\H);
+	  \draw (\W-\x,\H)--(\W-\x,\H-\x)--(\W,\H-\x);
+	  \draw[dashed] (\x,\x)--(\x,\H-\x);
+	  \draw[dashed] (\W-\x,\x)--(\W-\x,\H-\x);
+	  \draw[dashed] (\x,\x)--(\W-\x,\x);
+	  \draw[dashed] (\x,\H-\x)--(\W-\x,\H-\x);
+	  \node[above]  at (0.25,\H) {\small $x$};
+	  \node[above]  at (\W-0.25,\H) {\small $x$};
+	  \node[below]  at (0.25,0) {\small $x$};
+	  \node[below]  at (\W-0.25,0) {\small $x$};
+	  \node[left]   at (0,0.25) {\small $x$};
+	  \node[left]   at (0,\H-0.25) {\small $x$};
+	  \node[right]  at (\W,0.25) {\small $x$};
+	  \node[right]  at (\W,\H-0.25) {\small $x$};
+	 
+	  \begin{scope}[xshift=8.5cm,yshift=0.2cm]
+	    \draw (0,0)--(4,0)--(4,0.8)--(0,0.8)--cycle;
+	    \draw (4,0)--(5.5,0.9)--(5.5,1.7)--(4,0.8);
+	    \draw (0,0.8)--(1.5,1.7)--(5.5,1.7);
+	    \draw[dashed] (0,0)--(1.5,0.9)--(5.5,0.9);
+	    \draw[dashed] (1.5,0.9)--(1.5,1.7);
+	  \end{scope}
+	\end{tikzpicture}
+	    \end{center}
+		\dapan{6,67}
+
+\end{enumerate}
+

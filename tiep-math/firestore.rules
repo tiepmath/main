@@ -1,0 +1,41 @@
+rules_version = '2';
+// Quy tắc bảo vệ dữ liệu Tiệp Math. Dán toàn bộ file này vào
+// Firebase console > Firestore Database > Rules, rồi bấm Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && request.auth.token.email == 'thaytiep@hs.tiepmath.io.vn'; }
+    function me(uid) { return signed() && request.auth.uid == uid; }
+    function ok() { return !exists(/databases/$(database)/documents/banned/$(request.auth.uid)); }
+
+    match /questions/{id} { allow read: if true; allow write: if admin(); }
+    match /exams/{id}     { allow read: if true; allow write: if admin(); }
+
+    match /scores/{uid}   { allow read: if true; allow write: if (me(uid) && ok()) || admin(); }
+    match /profiles/{uid} { allow read: if true; allow create, update: if me(uid) && ok(); allow delete: if admin(); }
+    match /banned/{uid}   { allow read: if true; allow write: if admin(); }
+
+    // tên đăng nhập: chỉ tạo mới, không ai sửa được tên của người khác
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.uid == request.auth.uid && name.matches('^[a-z0-9_.]{3,20}$');
+      allow delete: if admin();
+    }
+    // dữ liệu lấy lại mật khẩu bằng câu hỏi phụ (đã mã hóa)
+    match /recovery/{name} {
+      allow read: if true;
+      allow create: if signed() && request.resource.data.uid == request.auth.uid;
+      allow update: if signed() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
+      allow delete: if admin();
+    }
+    match /accounts/{uid} { allow read, write: if me(uid); allow read, delete: if admin(); }
+
+    // hộp thư hỏi bài: học sinh chỉ thấy thư của mình, thầy thấy tất cả
+    match /inbox/{uid} {
+      allow read, write: if (me(uid) && ok()) || admin();
+      match /{rest=**} { allow read, write: if (me(uid) && ok()) || admin(); }
+    }
+    // đề đã lưu, kết quả chấm thi riêng của từng người
+    match /data/users/{uid}/{rest=**} { allow read, write: if me(uid); }
+  }
+}

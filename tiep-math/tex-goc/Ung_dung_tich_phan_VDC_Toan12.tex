@@ -1,0 +1,332 @@
+%===================================================================
+% ỨNG DỤNG TÍCH PHÂN TÍNH DIỆN TÍCH - THỂ TÍCH (VẬN DỤNG CAO) - TOÁN 12
+% 20 câu trả lời ngắn, tuyển từ đề thi THPT 2025-2026 và đề thi thử các Sở
+% Đáp án ghi trong \dapan{...}, kèm lời giải tóm tắt.
+% Hình ảnh chèn bằng \includegraphics nằm trong thư mục attach/.
+% Ghi chú: Câu 15 dựa vào hình vẽ (parabol có đỉnh tại O) nên g(x) = x^2, f(x) = x^3 - x^2 - 5x + 6.
+%===================================================================
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 20.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(THPT 2026 -- Đợt 1) Để chế tác một hạt cườm, người ta lấy một khối tròn xoay được tạo thành khi quay hình phẳng giới hạn bởi trục $Ox$ và nửa trên của elip $\dfrac{x^2}{1{,}5^2}+\dfrac{y^2}{1^2}=1$ (một đơn vị dài trên mỗi trục ứng với $1$ cm) quanh trục $Ox$; sau đó khoan dọc theo trục xoay. Lỗ khoan có dạng hình trụ bán kính $0{,}2$ cm và có trục nằm trên trục xoay. Phần còn lại sau khi khoan là hạt cườm. Thể tích của hạt cườm bằng bao nhiêu xăng-ti-mét khối (làm tròn đến hàng phần trăm)?
+	\begin{center}
+		\includegraphics[width=1\textwidth]{attach/thpt-2026.pdf}
+	\end{center}
+	\dapan{5,91}
+	\textbf{Lời giải.} Đường $y=0{,}2$ cắt elip tại $x=\pm x_0$ với $x_0=1{,}5\sqrt{0{,}96}$. Thể tích hạt cườm là $V=\pi\displaystyle\int_{-x_0}^{x_0}\left(1-\frac{x^2}{2{,}25}-0{,}04\right)dx\approx5{,}91$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(THPT 2025 -- Chính thức) Để đặt được một vật trang trí trên mặt bàn, người ta thiết kế một chân đế như sau. Lấy một khối gỗ có dạng khối chóp cụt tứ giác đều với độ dài hai cạnh đáy lần lượt bằng $7{,}4$ cm và $10{,}4$ cm, bề dày của khối gỗ bằng $1{,}5$ cm. Sau đó khoét bỏ đi một phần của khối gỗ có dạng vật thể $H$, ở đó $H$ nhận được bằng cách cắt khối cầu bán kính $5{,}8$ cm bởi một mặt phẳng mà mặt cắt là hình tròn bán kính $3{,}5$ cm (phần nhỏ hơn, được khoét từ mặt trên của khối gỗ). Thể tích của khối chân đế bằng bao nhiêu xăng-ti-mét khối (làm tròn đến hàng phần mười)?
+	\begin{center}
+		\includegraphics[width=1\textwidth]{attach/thpt-2025.pdf}
+	\end{center}
+	\dapan{96,5}
+	\textbf{Lời giải.} $V_{\text{chóp cụt}}=\dfrac{1{,}5}{3}\left(7{,}4^2+10{,}4^2+7{,}4\cdot10{,}4\right)=119{,}94$. Chỏm cầu có chiều cao $h=5{,}8-\sqrt{5{,}8^2-3{,}5^2}\approx1{,}175$, thể tích $V_H=\pi\displaystyle\int_{5{,}8-h}^{5{,}8}(5{,}8^2-x^2)\,dx=\dfrac{\pi h^2(3\cdot5{,}8-h)}{3}\approx23{,}46$. Vậy $V\approx96{,}5$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(THPT 2026 -- Đợt 2) Trên mặt phẳng tọa độ $Oxy$ (đơn vị trên mỗi trục là $1$ cm), gọi $(H)$ là hình phẳng được tô đậm, giới hạn bởi elip $\dfrac{x^2}{256}+\dfrac{y^2}{48}=1$ và đường tròn tâm $O$ bán kính $10$ (phần nằm trong đường tròn, phía trên elip). Vật thể có dạng khối tròn xoay tạo thành khi quay $(H)$ quanh trục hoành. Thể tích vật thể bằng bao nhiêu xăng-ti-mét khối (làm tròn đến hàng đơn vị)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.25, >=stealth]
+			\draw[->] (-18,0) -- (18,0) node[above] {$x$};
+			\draw[->] (0,-1.5) -- (0,12) node[right] {$y$};
+			\node[below right] at (0,0) {$O$};
+			\begin{scope}
+				\clip (-8,0) -- (-8,10) -- (8,10) -- (8,0) -- cycle;
+				\fill[violet!20] plot[domain=-8:8, samples=100] (\x, {sqrt(100 - (\x)^2)}) -- plot[domain=8:-8, samples=100] (\x, {sqrt(48*(1 - (\x)^2/256))}) -- cycle;
+			\end{scope}
+			\draw[line width=0.6pt] (10,0) arc (0:180:10);
+			\draw[line width=0.6pt] plot[domain=-16:16, samples=100] (\x, {sqrt(max(0,48*(1 - (\x)^2/256)))});
+			\node at (-5.5, 9.5) {$(H)$};
+			\draw[->] (-4, 9.2) -- (-2.2, 8.2);
+		\end{tikzpicture}
+	\end{center}
+	\dapan{1743}
+	\textbf{Lời giải.} Giao điểm: $100-x^2=48-\dfrac{3x^2}{16}\Leftrightarrow x=\pm8$. $V=\pi\displaystyle\int_{-8}^{8}\left[(100-x^2)-\left(48-\frac{3x^2}{16}\right)\right]dx=\frac{1664\pi}{3}\approx1743$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Nghệ An lần 1 -- 2026) Một kiến trúc sư thiết kế một hồ bơi vô cực có mặt trên nằm trong mặt phẳng $Oxy$ (đơn vị trên trục là mét). Một cạnh của hồ bơi dài $12$ m nằm trên trục $Ox$; hai cạnh bên lần lượt nằm trên trục $Oy$ và đường thẳng $x=12$; cạnh còn lại là một phần đồ thị hàm số $y=-\dfrac1{18}x^2+\dfrac23x+4$. Đáy hồ không phẳng mà độ sâu tại điểm $(a;b)$ được tính theo công thức $h(a)=\dfrac14a+1$ (mét). Thể tích nước tối đa mà hồ bơi có thể chứa là bao nhiêu m$^3$?
+	\begin{center}
+		\includegraphics[width=0.55\textwidth]{attach/thithuna.pdf}
+	\end{center}
+	\dapan{160}
+	\textbf{Lời giải.} Thiết diện vuông góc với $Ox$ tại $x=a$ là hình chữ nhật có cạnh $y(a)$ và $h(a)$. $V=\displaystyle\int_0^{12}\left(\frac a4+1\right)\left(-\frac{a^2}{18}+\frac{2a}{3}+4\right)da=160$ m$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Liên trường THPT Nghệ An -- 2026) Một chi tiết máy hình đĩa có dạng như hình vẽ, nhận $AB$ và $CD$ làm các trục đối xứng: đó là hình tròn lớn bán kính $5$ dm bị khoét bỏ bốn phần nằm trong bốn đường tròn nhỏ bán kính $2$ dm, với $AB=CD=4$ dm. Người ta phủ sơn cả hai mặt của chi tiết máy với chi phí $82\,000$ đồng/m$^2$. Chi phí sơn hoàn thiện là $a$ nghìn đồng. Tìm $a$ (làm tròn đến hàng đơn vị).
+	\begin{center}
+		\begin{tikzpicture}[scale=0.5, line join=round, line cap=round]
+			\pgfmathsetmacro{\gy}{37/8}
+			\pgfmathsetmacro{\gx}{sqrt(25-\gy*\gy)}
+			\pgfmathsetmacro{\ga}{atan2(\gy,\gx)}
+			\pgfmathsetmacro{\gb}{90-\ga}
+			\pgfmathsetmacro{\gc}{atan2(\gy-4,\gx)}
+			\draw[violet, thick, fill=violet!15] (\gb:5) foreach \k in {0,90,180,270}{ arc[start angle=\gb+\k, end angle=\ga+\k, radius=5] arc[start angle=\gc+\k, end angle=-180-\gc+\k, radius=2] } -- cycle;
+			\draw[dashed, thick] (-2,0)--(2,0);
+			\draw[dashed, thick] (0,-2)--(0,2);
+			\foreach \p/\n/\pos in {(-2,0)/A/above left, (2,0)/B/above right, (0,-2)/C/below right, (0,2)/D/above right}{ \fill[violet] \p circle (2pt); \node[\pos, violet] at \p {$\n$}; }
+		\end{tikzpicture}
+	\end{center}
+	\dapan{65}
+	\textbf{Lời giải.} Các đường tròn nhỏ có tâm cách tâm đĩa $4$ dm. Diện tích phần chung của đường tròn nhỏ và hình tròn lớn (tính bằng tích phân hoặc công thức hình viên phân) là $S_1\approx 3{,}917$ dm$^2$. Diện tích một mặt: $S=25\pi-4S_1\approx39{,}74$ dm$^2$. Chi phí: $2\cdot0{,}3974\cdot82\approx65$ nghìn đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Nghệ An lần 2 -- 2026) Một nghệ nhân chế tác các chiếc đôn trang trí bằng đồng. Mỗi chiếc đôn có dạng khối tròn xoay đặc, cao $40$ cm. Khi cắt chiếc đôn bởi một mặt phẳng bất kì đi qua trục đối xứng, ta thu được thiết diện giới hạn bởi hai đường parabol đối xứng nhau qua trục. Mặt trên và mặt đáy của đôn là hình tròn đường kính $30$ cm; phần thân bo thon đều về phía trung tâm, tại đó đường kính nhỏ nhất là $24$ cm. Biết khối lượng riêng của đồng là $8960$ kg/m$^3$, giá đồng là $220$ nghìn đồng/kg và chi phí gia công mỗi sản phẩm là $10$ triệu đồng. Tổng chi phí hoàn thiện một chiếc đôn là bao nhiêu triệu đồng (làm tròn đến hàng phần mười)?
+	\begin{center}
+		\includegraphics[width=0.35\textwidth]{attach/trongdong.pdf}
+	\end{center}
+	\dapan{52,1}
+	\textbf{Lời giải.} Chọn trục $Oz$ là trục đôn, gốc tại tâm. Bán kính $r(z)=12+\dfrac{3z^2}{400}$, $z\in[-20;20]$. $V=\pi\displaystyle\int_{-20}^{20}r^2(z)\,dz\approx21\,337{,}7$ cm$^3$. Khối lượng $\approx191{,}19$ kg, chi phí $\approx191{,}19\cdot0{,}22+10\approx52{,}1$ triệu đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Sơn La lần 1 -- 2026) Từ một quả cầu bằng đá bán kính $1$ dm, người ta khoan rút lõi ngay chính giữa quả cầu (trục của lõi đi qua tâm quả cầu), đường kính lõi là $1$ dm. Thể tích còn lại của quả cầu bằng bao nhiêu dm$^3$ (làm tròn đến hàng phần trăm)?
+	\begin{center}
+		\includegraphics[width=0.6\textwidth]{attach/cauda.pdf}
+	\end{center}
+	\dapan{2,72}
+	\textbf{Lời giải.} Quay hình phẳng giới hạn bởi $y=\sqrt{1-x^2}$ và $y=0{,}5$ quanh $Ox$, với $x\in\left[-\frac{\sqrt3}{2};\frac{\sqrt3}{2}\right]$: $V=\pi\displaystyle\int_{-\sqrt3/2}^{\sqrt3/2}\left(1-x^2-\frac14\right)dx=\frac{\sqrt3\pi}{2}\approx2{,}72$ dm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Hà Tĩnh lần 2 -- 2026) Một vật trang trí có dạng khối tròn xoay tạo thành khi quay miền $(H)$ (phần tô đậm) quanh trục $AB$. Miền $(H)$ được giới hạn bởi đường tròn đường kính $AB$ và các cung tròn tâm $A$, $B$ có cùng bán kính. Biết $AB=10$ cm, $AH=BK=2$ cm. Thể tích vật trang trí bằng bao nhiêu cm$^3$ (làm tròn đến hàng đơn vị)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.5, >=stealth]
+			\pgfmathsetmacro{\R}{5}
+			\pgfmathsetmacro{\xH}{-3}
+			\pgfmathsetmacro{\yH}{4}
+			\pgfmathsetmacro{\rCircle}{sqrt(20)}
+			\coordinate (A) at (-\R, 0);
+			\coordinate (B) at (\R, 0);
+			\fill[violet!15] (0,0) circle (\R);
+			\begin{scope}
+				\clip (0,0) circle (\R);
+				\fill[white] (A) circle (\rCircle);
+				\fill[white] (B) circle (\rCircle);
+			\end{scope}
+			\draw[line width=0.6pt] (0,0) circle (\R);
+			\begin{scope}
+				\clip (0,0) circle (\R);
+				\draw[line width=0.6pt] (A) circle (\rCircle);
+				\draw[line width=0.6pt] (B) circle (\rCircle);
+			\end{scope}
+			\draw[line width=0.5pt] (-\R, 0) -- (\R, 0);
+			\draw[line width=0.5pt, dashed] (\xH, \yH) -- (\xH, -\yH);
+			\draw[line width=0.5pt, dashed] (-\xH, \yH) -- (-\xH, -\yH);
+			\fill (A) circle (1.8pt) node[left] {$A$};
+			\fill (B) circle (1.8pt) node[right] {$B$};
+			\fill (\xH, 0) circle (1.8pt) node[below left] {$H$};
+			\fill (-\xH, 0) circle (1.8pt) node[below right] {$K$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{275}
+	\textbf{Lời giải.} Đặt $A(-5;0)$, $B(5;0)$. Cung tâm $A$ đi qua $(-3;4)$ nên có bán kính $\sqrt{20}$. $V=\pi\displaystyle\int_{-3}^{3}(25-x^2)\,dx-2\pi\int_{-3}^{-5+\sqrt{20}}\left[20-(x+5)^2\right]dx\approx275$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Đồng Nai lần 2 -- 2026) Một chiếc cối đá có lòng cối là một paraboloid tròn xoay (mặt cắt qua trục là một parabol), miệng cối là đường tròn đường kính $40$ cm và chiều sâu lòng cối là $30$ cm. Biết thể tích lòng cối bằng $a\pi$ (cm$^3$). Tìm $a$.
+	\begin{center}
+		\includegraphics[width=0.3\textwidth]{attach/coida.pdf}
+	\end{center}
+	\dapan{6000}
+	\textbf{Lời giải.} Chọn trục $Ox$ là trục cối, đáy lòng cối tại $O$: $r^2=\dfrac{400}{30}x$. $V=\pi\displaystyle\int_0^{30}\frac{40x}{3}\,dx=6000\pi$.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Sơn La lần 3 -- 2026) Một khuôn viên dạng nửa hình tròn, trên đó người ta thiết kế phần trồng hoa có dạng một cánh hoa hình parabol có đỉnh trùng với tâm, trục đối xứng vuông góc với đường kính; hai đầu mút của cánh hoa nằm trên nửa đường tròn và cách nhau $4$ m, cách đường kính $4$ m (hình vẽ). Phần còn lại trồng cỏ Nhật Bản. Chi phí trồng hoa và cỏ lần lượt là $150\,000$ đồng/m$^2$ và $100\,000$ đồng/m$^2$. Cần bao nhiêu triệu đồng (làm tròn đến hàng phần trăm)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.7, >=stealth]
+			\pgfmathsetmacro{\R}{sqrt(20)}
+			\fill[violet!15] plot[domain=-2:2, samples=100] (\x, {(\x)^2}) -- (-2, 4) -- cycle;
+			\draw[line width=0.8pt] (\R, 0) arc (0:180:\R) -- cycle;
+			\draw[line width=0.8pt] plot[domain=-2:2, samples=100] (\x, {(\x)^2});
+			\draw[line width=0.5pt, dashed] (-2, 4) -- (2, 4);
+			\draw[line width=0.5pt, dashed] (-2, 0) -- (-2, 4);
+			\draw[line width=0.5pt, dashed] (2, 0) -- (2, 4);
+			\node at (0, 3.5) {$4\text{ m}$};
+			\node at (2.5, 2) {$4\text{ m}$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{3,67}
+	\textbf{Lời giải.} Chọn tâm là gốc tọa độ: parabol $y=x^2$, bán kính $R=\sqrt{20}$. Diện tích trồng hoa $S_1=\displaystyle\int_{-2}^{2}(4-x^2)\,dx=\frac{32}{3}$; trồng cỏ $S_2=10\pi-\frac{32}{3}$. Chi phí: $0{,}15S_1+0{,}1S_2\approx3{,}67$ triệu đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Cần Thơ -- 2026) Trong mặt phẳng $Oxy$ (đơn vị trên mỗi trục là dm), bạn An thiết kế một logo hình con mắt là hình phẳng giới hạn bởi đồ thị hai hàm số bậc hai $y=f(x)$ và $y=g(x)$ như hình vẽ ($f$ có đỉnh $(0;2)$ và đi qua $(\pm2;1)$; $g$ có đỉnh $(0;-1)$ và đi qua $(\pm2;0)$). Phần màu trắng là hình tròn bán kính $0{,}5$ dm. Chi phí sơn phần hình tròn trắng là $250\,000$ đồng/dm$^2$, phần còn lại là $200\,000$ đồng/dm$^2$. Số tiền sơn logo là bao nhiêu nghìn đồng (làm tròn đến hàng đơn vị)?
+	\begin{center}
+		\begin{tikzpicture}[scale=1.1, >=stealth]
+			\fill[violet!50] plot[domain=-2.45:2.45, samples=100] (\x, {-0.25*\x*\x + 2}) -- plot[domain=2.45:-2.45, samples=100] (\x, {0.25*\x*\x - 1}) -- cycle;
+			\fill[white] (0, 0.5) circle (0.5);
+			\draw[->, thick] (-3, 0) -- (3, 0) node[below] {$x$};
+			\draw[->, thick] (0, -1.6) -- (0, 2.5) node[left] {$y$};
+			\node[below left] at (0, 0) {$O$};
+			\draw[thick, domain=-2.5:2.5, samples=100] plot (\x, {-0.25*\x*\x + 2});
+			\draw[thick, domain=-2.5:2.5, samples=100] plot (\x, {0.25*\x*\x - 1});
+			\draw[thick] (0, 0.5) circle (0.5);
+			\draw[dashed] (-2, 0) -- (-2, 1) -- (2, 1) -- (2, 0);
+			\filldraw (0, 2) circle (1pt) node[above left] {$2$};
+			\filldraw (0, 1) circle (1pt) node[above left] {$1$};
+			\filldraw (0, -1) circle (1pt) node[below left] {$-1$};
+			\filldraw (-2, 0) circle (1pt) node[below left] {$-2$};
+			\filldraw (2, 0) circle (1pt) node[below] {$2$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{1999}
+	\textbf{Lời giải.} $f(x)=2-\dfrac{x^2}{4}$, $g(x)=\dfrac{x^2}{4}-1$, cắt nhau tại $x=\pm\sqrt6$. Diện tích logo $S=\displaystyle\int_{-\sqrt6}^{\sqrt6}\left(3-\frac{x^2}{2}\right)dx=4\sqrt6$. Chi phí $=250\cdot\dfrac\pi4+200\left(4\sqrt6-\dfrac\pi4\right)\approx1999$ nghìn đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Hải Phòng lần 2 -- 2026) Một chiếc bình thủy tinh được tạo hình bằng cách quay hình phẳng $(H)$ (phần gạch chéo) quanh trục $AB$. Hình $(H)$ nằm trong hình chữ nhật $ABCD$, giới hạn bởi các đoạn thẳng $AM$, $BP$ ($M$, $P$ lần lượt thuộc $AD$, $BC$, $MP\parallel AB$), cung tròn $MN$ (tâm $I$ là trung điểm đoạn $AE$ nằm trên trục $AB$, $N$ thuộc $MP$ và $NE\perp AB$) và cung parabol $NP$. Biết $AB=5$ dm, $AM=BP=1{,}5$ dm, $BE=1$ dm; tiếp tuyến của cung tròn và cung parabol tại $N$ trùng nhau. Bỏ qua bề dày thành bình. Sức chứa tối đa của bình là bao nhiêu lít (làm tròn đến hàng phần mười)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9, >=stealth]
+			\begin{scope}
+				\clip (2.5,0) -- (4,0) -- (4,5) -- (2.5,5) -- plot[domain=5:4, samples=50] ({2.5 + 4/3*(\x - 4)*(5 - \x)}, {\x}) arc (126.87:233.13:2.5) -- cycle;
+				\fill[pattern=north east lines, pattern color=violet!70] (-1,-1) rectangle (6,6);
+			\end{scope}
+			\draw[thick, violet] (0,0) node[below left] {$D$} -- (4,0) node[below right] {$A$} -- (4,5) node[above right] {$B$} -- (0,5) node[above left] {$C$} -- cycle;
+			\draw[dashed, thick, violet] (2.5,0) node[below] {$M$} -- (2.5,5) node[above] {$P$};
+			\draw[dashed, thick, violet] (2.5,4) node[left] {$N$} -- (4,4) node[right] {$E$};
+			\draw[thick, violet] (2.5,4) arc (126.87:233.13:2.5);
+			\draw[thick, violet] plot[domain=4:5, samples=50] ({2.5 + 4/3*(\x - 4)*(5 - \x)}, {\x});
+		\end{tikzpicture}
+	\end{center}
+	\dapan{66,9}
+	\textbf{Lời giải.} Đặt trục $Ot$ dọc $AB$, gốc $A$. Cung tròn tâm $I(2)$ bán kính $2{,}5$: $r^2=6{,}25-(t-2)^2$, $t\in[0;4]$. Tại $N$ ($t=4$) hệ số góc tiếp tuyến là $-\frac43$, suy ra cung parabol $r=1{,}5+\frac43(t-4)(t-5)$, $t\in[4;5]$. $V=\pi\displaystyle\int_0^4\left[6{,}25-(t-2)^2\right]dt+\pi\int_4^5\left[1{,}5+\tfrac43(t-4)(t-5)\right]^2dt\approx66{,}9$ lít.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Nghệ An lần 3 -- 2026) Trong một mô hình kinh tế, hàm cung $y=S(x)$ và hàm cầu $y=D(x)$ cắt nhau tại điểm cân bằng $(x_0;y_0)$. Thặng dư tiêu dùng là diện tích hình giới hạn bởi đồ thị hàm cầu, đường ngang $y=y_0$ và trục tung; thặng dư sản xuất là diện tích hình giới hạn bởi đồ thị hàm cung, đường ngang $y=y_0$ và trục tung. Với thị trường tấm pin mặt trời thế hệ mới: hàm cầu $p=D(x)=4-0{,}2x$, hàm cung $p=S(x)=0{,}4+0{,}1x+\dfrac1mx^2$ (triệu đồng/tấm), $x$ là sản lượng (nghìn sản phẩm), $m>0$. Biết tại trạng thái cân bằng, thặng dư sản xuất là $4{,}2$ tỷ đồng. Thặng dư tiêu dùng khi đó là bao nhiêu tỷ đồng?
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{attach/cungcau.pdf}
+	\end{center}
+	\dapan{0,4}
+	\textbf{Lời giải.} Từ $D(x_0)=S(x_0)$: $\dfrac{x_0^2}{m}=3{,}6-0{,}3x_0$. Thặng dư sản xuất $\displaystyle\int_0^{x_0}\left(y_0-S(x)\right)dx=2{,}4x_0-0{,}15x_0^2=4{,}2\Rightarrow x_0=2$ (loại $x_0=14$ vì cần $m>0$). Thặng dư tiêu dùng $\displaystyle\int_0^{2}0{,}2(2-x)\,dx=0{,}4$ tỷ đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Lâm Đồng -- 2026) Một bảng quảng cáo hình chữ nhật $ABCD$ có $AB=10$ m, $AD=6$ m. Nội dung quảng cáo là phần tô đậm, với hai đường cong là một phần đồ thị $(C)$ của hàm số $y=\dfrac{ax+b}{cx+d}$. Khoảng cách từ $A$ đến tiệm cận đứng và tiệm cận ngang của $(C)$ đều bằng $3$ m. $(C)$ cắt cạnh $AB$ tại $E$ với $\dfrac{AE}{AB}=\dfrac25$. Diện tích phần nội dung quảng cáo là bao nhiêu mét vuông (làm tròn đến hàng phần mười)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.6, >=stealth]
+			\fill[violet!40] (0,0) -- (4,0) -- plot[domain=4:10, samples=100] (\x, {3 - 3/(\x - 3)}) -- (10,6) -- (2,6) -- plot[domain=2:0, samples=100] (\x, {3 - 3/(\x - 3)}) -- cycle;
+			\draw[thick] (0,0) node[below left] {$A$} -- (10,0) node[below right] {$B$} -- (10,6) node[above right] {$C$} -- (0,6) node[above left] {$D$} -- cycle;
+			\draw[dashed, thick] (3,0) -- (3,6);
+			\draw[dashed, thick] (0,3) -- (10,3);
+			\draw[thick, domain=0:2, samples=100] plot (\x, {3 - 3/(\x - 3)});
+			\draw[thick, domain=4:10, samples=100] plot (\x, {3 - 3/(\x - 3)});
+			\filldraw (4,0) circle (2pt) node[below] {$E$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{45,1}
+	\textbf{Lời giải.} Chọn $A$ làm gốc: tiệm cận $x=3$, $y=3$; $E(4;0)$ nên $(C): y=3-\dfrac{3}{x-3}$. Phần trắng góc trên: $\displaystyle\int_0^2\left(3-\frac3{3-x}\right)dx=6-3\ln3$; phần trắng dưới: $\displaystyle\int_4^{10}\left(3-\frac3{x-3}\right)dx=18-3\ln7$. Diện tích $=60-(6-3\ln3)-(18-3\ln7)\approx45{,}1$ m$^2$.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Tuyên Quang lần 1 -- 2026) Phần tô đậm trong hình vẽ là hình phẳng giới hạn bởi đồ thị hai hàm số $y=f(x)=ax^3+bx^2+cx+6$ và $y=g(x)=-bx^2+mx+n$ ($a,b,c,m,n\in\mathbb{R}$); parabol $y=g(x)$ có đỉnh tại gốc tọa độ. Hai đồ thị cắt nhau tại các điểm có hoành độ $-2$; $1$; $3$. Chi phí trồng hoa là $150\,000$ đồng/m$^2$, đơn vị trên mỗi trục là mét. Tổng chi phí trồng hoa là bao nhiêu nghìn đồng (làm tròn đến hàng đơn vị)?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.5, >=stealth]
+			\begin{scope}
+				\clip plot[domain=-2.15:1.15, samples=100] (\x, {\x*\x*\x - \x*\x - 5*\x + 6}) -- plot[domain=1.15:-2.15, samples=100] (\x, {\x*\x}) -- cycle;
+				\fill[pattern=north east lines, pattern color=violet] (-3,-1) rectangle (4,12);
+			\end{scope}
+			\begin{scope}
+				\clip plot[domain=0.85:3.15, samples=100] (\x, {\x*\x}) -- plot[domain=3.15:0.85, samples=100] (\x, {\x*\x*\x - \x*\x - 5*\x + 6}) -- cycle;
+				\fill[pattern=north east lines, pattern color=violet!80] (-3,-1) rectangle (4,12);
+			\end{scope}
+			\draw[->, thick] (-2.8, 0) -- (4.2, 0) node[below] {$x$};
+			\draw[->, thick] (0, -0.8) -- (0, 11) node[right] {$y$};
+			\node[below left] at (0,0) {$O$};
+			\draw[thick, domain=-2.6:3.2, samples=100] plot (\x, {\x*\x});
+			\draw[thick, domain=-2.35:3.15, samples=100] plot (\x, {\x*\x*\x - \x*\x - 5*\x + 6});
+			\draw[dashed, thick] (-2, 0) node[below] {$-2$} -- (-2, 4);
+			\draw[dashed, thick] (1, 0) node[below] {$1$} -- (1, 1);
+			\draw[dashed, thick] (3, 0) node[below] {$3$} -- (3, 9);
+			\filldraw (-2, 4) circle (1.5pt);
+			\filldraw (1, 1) circle (1.5pt);
+			\filldraw (3, 9) circle (1.5pt);
+		\end{tikzpicture}
+	\end{center}
+	\dapan{3163}
+	\textbf{Lời giải.} $f(x)-g(x)=ax^3+2bx^2+(c-m)x+6-n=a(x+2)(x-1)(x-3)=a(x^3-2x^2-5x+6)$. Parabol có đỉnh $O$ nên $m=n=0$, suy ra $a=1$, $b=-1$, $c=-5$: $f(x)=x^3-x^2-5x+6$, $g(x)=x^2$. Diện tích $S=\displaystyle\int_{-2}^{3}\left|x^3-2x^2-5x+6\right|dx=\frac{253}{12}$ m$^2$. Chi phí $=150\cdot\dfrac{253}{12}=3162{,}5\approx3163$ nghìn đồng.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở Tuyên Quang lần 2 -- 2026) Từ một tấm bìa hình vuông cạnh $8$ dm, Bình dùng các đồ thị của hàm số $y=f(x)$ và $x=f(y)$ để vẽ hoa; nhụy hoa là đường tròn có tâm là tâm hình vuông, bán kính $2$ dm. Đặt hệ trục $Oxy$ với gốc tại tâm hình vuông thì điểm $A(2;0)$ thuộc nhụy hoa, đỉnh $B(4;4)$ của hình vuông, và đường cong $AB$ là một phần đồ thị hàm số $y=f(x)=\dfrac12x^3+ax^2+bx+c$. Biết phần tô đậm (gồm bốn cánh và nhụy hoa) chiếm $\dfrac34$ diện tích hình vuông. Tính $a+b+c$.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.55, every node/.style={font=\small}]
+			\draw[thick, violet!80!black] (-4,-4) rectangle (4,4);
+			\foreach \g in {0,90,180,270}{
+				\begin{scope}[rotate=\g]
+					\draw[fill=violet!75!black, draw=violet!90!black, thick, line join=round] (2,0) .. controls (3.2,0.3) and (3.8,1.4) .. (4,4) .. controls (1.4,3.8) and (0.3,3.2) .. (0,2) arc (90:0:2);
+				\end{scope}
+			}
+			\fill[violet!12] (0,0) circle (2);
+			\draw[pattern=dots, pattern color=violet!60] (0,0) circle (2);
+			\draw[violet!70!black, thick] (0,0) circle (2);
+			\draw[violet!80!black] (0,0) -- (2,0);
+			\filldraw[violet!90!black] (2,0) circle (2pt) node[below] {$A$};
+			\foreach \p in {(4,4),(-4,4),(-4,-4),(4,-4)}{ \filldraw[violet!90!black] \p circle (2pt); }
+			\node[above right] at (4,4) {$B$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{-1}
+	\textbf{Lời giải.} Phần trắng gồm $8$ mảnh bằng nhau, mỗi mảnh có diện tích $\displaystyle\int_2^4 f(x)\,dx$, tổng bằng $\frac14\cdot64=16$ nên $\displaystyle\int_2^4f(x)\,dx=2$. Kết hợp $f(2)=0$, $f(4)=4$ ta được $a=-3$, $b=6$, $c=-4$. Vậy $a+b+c=-1$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Sở Cao Bằng -- 2026) Một vật trang trí là khối tròn xoay tạo thành khi quay hình phẳng $(R)$ (phần gạch chéo) quanh trục $AB$. $(R)$ được giới hạn bởi các cạnh $AB$, $AD$ của hình vuông $ABCD$ tâm $I$ cạnh $4$ cm và các cung phần tư $\overset{\frown}{DI}$, $\overset{\frown}{IB}$ của các đường tròn bán kính $2$ cm có tâm lần lượt là trung điểm $M$ của $AD$ và trung điểm $N$ của $AB$. Thể tích vật trang trí bằng bao nhiêu xăng-ti-mét khối (làm tròn đến hàng phần mười)?
+	\begin{center}
+		\includegraphics[width=0.5\textwidth]{attach/caobang.jpg}
+	\end{center}
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9, >=stealth]
+			\coordinate (D) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (4,4); \coordinate (C) at (0,4);
+			\coordinate (M) at (2,0); \coordinate (N) at (4,2); \coordinate (I) at (2,2);
+			\fill[pattern=north east lines, pattern color=violet!80] (D) -- (A) -- (B) arc (90:180:2cm) arc (90:180:2cm) -- cycle;
+			\draw[dashed, thick] (I) arc (180:270:2cm);
+			\draw[dashed, thick] (I) arc (90:0:2cm);
+			\draw[thick] (D) -- (A) -- (B);
+			\draw[thick] (B) arc (90:180:2cm);
+			\draw[thick] (I) arc (90:180:2cm);
+			\draw[dashed, thick] (D) -- (C) -- (B);
+			\draw[<->, dashed] (0,-0.3) -- (2,-0.3) node[midway, fill=white, inner sep=1pt] {$2\text{ cm}$};
+			\draw[<->, dashed] (2,-0.3) -- (4,-0.3) node[midway, fill=white, inner sep=1pt] {$2\text{ cm}$};
+			\draw[<->, dashed] (4.3,0) -- (4.3,2) node[midway, fill=white, inner sep=1pt, rotate=-90] {$2\text{ cm}$};
+			\draw[<->, dashed] (4.3,2) -- (4.3,4) node[midway, fill=white, inner sep=1pt, rotate=-90] {$2\text{ cm}$};
+			\node[below left] at (D) {$D$}; \node[below right] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[above left] at (C) {$C$};
+			\node[above] at (M) {$M$}; \node[left] at (N) {$N$}; \node[above left] at (I) {$I$};
+			\node[left] at (1,2.5) {$4\text{ cm}$};
+			\node[fill=white, inner sep=2pt, rounded corners=2pt] at (3,2.7) {$(R)$};
+			\filldraw (D) circle (1.2pt) (A) circle (1.2pt) (B) circle (1.2pt) (C) circle (1.2pt) (M) circle (1.2pt) (N) circle (1.2pt) (I) circle (1.2pt);
+		\end{tikzpicture}
+	\end{center}
+	\dapan{98,1}
+	\textbf{Lời giải.} Đặt trục $Ot$ dọc $AB$, gốc $A$. Với $t\in[0;2]$: bán kính $r=2+\sqrt{4-t^2}$ (cung $DI$); với $t\in[2;4]$: $r=\sqrt{4-(t-2)^2}$ (cung $IB$). $V=\pi\displaystyle\int_0^2\left(2+\sqrt{4-t^2}\right)^2dt+\pi\int_2^4\left[4-(t-2)^2\right]dt\approx98{,}1$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính thể tích
+	(Chuyên Phan Bội Châu -- 2026) Khi thi công tuyến cao tốc Nghi Sơn -- Bãi Vọt, đơn vị thi công cần san một ngọn núi nhỏ. Đường viền chân núi là một elip có trục lớn $AB=400$ m và trục bé $CD=200$ m; mặt cắt bởi mặt phẳng chứa $AB$ và vuông góc với mặt đất là nửa hình tròn đường kính $AB$; mặt cắt bởi các mặt phẳng vuông góc với $AB$ có dạng parabol với đỉnh thuộc nửa đường tròn đường kính $AB$. Tính thể tích ngọn núi theo đơn vị triệu m$^3$ (làm tròn đến hàng phần trăm).
+	\begin{center}
+		\includegraphics[width=0.45\textwidth]{attach/phan.pdf}
+	\end{center}
+	\dapan{7,11}
+	\textbf{Lời giải.} Tại hoành độ $x\in[-200;200]$, mặt cắt là parabol có đáy $2\cdot100\sqrt{1-\frac{x^2}{200^2}}$ và chiều cao $\sqrt{200^2-x^2}$, diện tích $S(x)=\frac23\cdot\text{đáy}\cdot\text{cao}=\frac23\left(40000-x^2\right)$. $V=\displaystyle\int_{-200}^{200}\frac23(40000-x^2)\,dx\approx7{,}11$ triệu m$^3$.
+
+	\item %@ VDC | Bài toán tối ưu bằng đạo hàm
+	(Sở Phú Thọ lần 2 -- 2026) Bạn Minh dùng một miếng bìa hình vuông $ABCD$ cạnh $40$ cm, cắt theo đường nét đứt như hình vẽ để làm một chiếc đèn lồng gồm ba phần: thân đèn là một hình lăng trụ tứ giác đều, hai đầu là hai hình chóp tứ giác đều. Biết $AH=KD=x$. Thể tích lớn nhất của chiếc đèn bằng bao nhiêu cm$^3$ (làm tròn đến hàng đơn vị)?
+	\begin{center}
+		\includegraphics[width=0.6\textwidth]{attach/phutho1.pdf}
+	\end{center}
+	\dapan{3057}
+	\textbf{Lời giải.} Đáy lăng trụ là hình vuông cạnh $10$, chiều cao lăng trụ $40-2x$. Mỗi hình chóp có trung đoạn $x$ nên chiều cao $\sqrt{x^2-25}$ ($5<x<20$). $V(x)=100(40-2x)+\dfrac{200}{3}\sqrt{x^2-25}$; $V'(x)=0\Leftrightarrow \dfrac{x}{\sqrt{x^2-25}}=3\Leftrightarrow x=\dfrac{15}{2\sqrt2}$. Khi đó $V_{\max}\approx3057$ cm$^3$.
+
+	\item %@ VDC | Ứng dụng tích phân tính diện tích
+	(Sở An Giang -- 2026) Cho hàm số $f(x)=\dfrac14x^3+x$. Đường thẳng $d$ đi qua gốc tọa độ $O$ và điểm $P(2;f(2))$ cắt đường thẳng $\Delta: y=-x+3$ tại $Q$. Gọi $R$ là giao điểm của $\Delta$ với trục hoành. Gọi $A$ là diện tích hình phẳng giới hạn bởi đường cong $y=f(x)$, đường thẳng $\Delta$ và đoạn thẳng $PQ$; $B$ là diện tích hình phẳng giới hạn bởi đường cong $y=f(x)$, đường thẳng $\Delta$ và đoạn thẳng $OR$. Tính $B-A$.
+	\begin{center}
+		\begin{tikzpicture}[scale=1]
+			\begin{axis}[axis lines=middle, axis line style={->, >=stealth, thick}, xmin=-0.5, xmax=4, ymin=-0.5, ymax=5, enlargelimits=false, xtick=\empty, ytick=\empty, xlabel={$x$}, ylabel={$y$}, xlabel style={below}, ylabel style={left}, samples=200, axis equal image]
+				\coordinate (O) at (0,0); \coordinate (Q) at (1,2); \coordinate (P) at (2,4); \coordinate (R) at (3,0); \coordinate (I) at (1.2536,1.7463);
+				\addplot[draw=none, pattern=crosshatch, pattern color=violet!70, domain=2:1.2536] {1/4*\x*\x*\x + \x} -- (Q) -- (P) -- cycle;
+				\addplot[draw=none, pattern=north east lines, pattern color=violet!70, domain=0:1.2536] {1/4*\x*\x*\x + \x} -- (R) -- (O) -- cycle;
+				\addplot[violet, thick, domain=0:2.1] {1/4*\x*\x*\x +\x};
+				\addplot[violet, thick, domain=0:3.2] {-\x+3};
+				\addplot[violet, thick, domain=0:2.2] {2*\x};
+				\node[below left] at (O) {$O$}; \node[above right] at (R) {$R$}; \node[left] at (P) {$P$}; \node[left] at (Q) {$Q$};
+				\node at (1.4, 3.0) {$A$}; \node at (1.2, 0.6) {$B$};
+				\filldraw (P) circle (1.5pt); \filldraw (R) circle (1.5pt); \filldraw (Q) circle (1.5pt); \filldraw (I) circle (1.5pt);
+			\end{axis}
+		\end{tikzpicture}
+	\end{center}
+	\dapan{2}
+	\textbf{Lời giải.} $P(2;4)$, $d: y=2x$, $Q(1;2)$, $R(3;0)$. Gọi $s$ là hoành độ giao điểm của $(C)$ và $\Delta$. Ta có $B-A=\displaystyle\int_0^sf\,dx+\int_s^3(3-x)\,dx-\int_1^s(3x-3)\,dx-\int_s^2\left(2x-f\right)dx=\int_0^2f\,dx+\frac{(3-s)^2}{2}-\frac{3(s-1)^2}{2}-(4-s^2)=3+3-s^2-4+s^2=2$.
+
+\end{enumerate}

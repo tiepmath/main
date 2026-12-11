@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{tkz-tab}
+\usepackage{fontawesome5}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+%\setmainfont{Times New Roman}
+
+%\usepackage{newtxtext}
+%\usepackage{newtxmath}
+\usepackage{fancyhdr}
+\usepackage{lastpage} % Để tự động lấy tổng số trang
+\usepackage{array}
+\usepackage{float}
+\usepackage{tasks}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{arrows}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc, patterns, arrows.meta}
+\geometry{
+	a4paper,
+	total={170mm,257mm},
+	left=20mm,
+	top=20mm,
+}
+
+\newfontfamily\answerfont{Arial}[BoldFont={Arial Bold}]
+
+\newcommand{\fontheader}{\fontspec{Segoe UI Light}} 
+
+% Định nghĩa môi trường tn
+\NewTasksEnvironment[
+label=\textcolor{violet}{\answerfont\Alph*.},
+label-width=2em,
+item-indent=2.5em
+]{tn}[\task](4)
+
+\NewTasksEnvironment[
+label=\textcolor{blue!60!black}{\fontheader \textbf{\alph*)}},
+label-width=1.5em,
+label-format={\bfseries},
+item-indent=2em
+]{dsai}[\task](1) % Mặc định chia 4 cột (có thể chỉnh thành 1, 2, 4)
+
+
+\newcounter{dsaictr}
+\newenvironment{dsaibang}{%
+	\setcounter{dsaictr}{0}%
+	\renewcommand{\arraystretch}{1.35}%
+	\setlength{\tabcolsep}{4pt}% Co hẹp khoảng cách viền để tối ưu diện tích chữ
+	\noindent
+	\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{0.76\linewidth}|>{\centering\arraybackslash}p{1.1cm}|>{\centering\arraybackslash}p{1.1cm}|}
+		\hline
+		\textbf{STT} & \textbf{Phát biểu} & \textbf{Đúng} & \textbf{Sai} \\ \hline
+	}{%
+	\end{tabular}%
+	\par\vspace{0.2cm}%
+}
+
+\newcommand{\yitem}[1]{%
+	\stepcounter{dsaictr}%
+	\textbf{\alph{dsaictr})} & #1 & & \\ \hline
+}
+
+\newcommand{\dapan}{%
+	\hfill\textbf{\color{violet!80!black}KQ:}\,\,%
+	\begin{tikzpicture}[baseline=0.25em, scale=0.45]
+		\draw[step=1cm, black, thin] (0,0) grid (4,1);
+	\end{tikzpicture}%
+}
+
+\setlist[enumerate,1]{
+	label=\textcolor{violet}{\sffamily\bfseries\textbf{Câu \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*% Khoảng cách giữa các câu hỏi lớn với nhau
+}
+
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\usepackage{tcolorbox}    % Thư viện tạo khối bo góc màu đỏ ở header/footer
+
+% -------------------------------------------------------------
+% ĐỊNH NGHĨA MÀU SẮC ĐỎ THƯƠNG HIỆU
+% -------------------------------------------------------------
+\definecolor{maincolor}{RGB}{195, 35, 45}    % Đỏ vừa (chủ đạo)
+\definecolor{subcolor}{RGB}{110, 90, 90}     % Xám nâu nhạt (phụ)
+\definecolor{lightbg}{RGB}{253, 242, 242}   % Nền đỏ nhạt
+
+% Cấu hình fancyhdr
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch Header/Footer mặc định
+
+% --- CẤU HÌNH HEADER ---
+\fancyhead[L]{%
+	\begin{tikzpicture}[baseline=(current bounding box.south)]
+		\node[inner sep=0pt, outer sep=0pt] (text) {%
+			\large%
+			\color{violet}\faBookOpen\ \fontheader{Các số đặc trưng đo xu thế trung tâm}
+			\textbf{\color{violet}\leftmark} % Số chương màu tối sang trọng
+		};
+		% Họa tiết gạch chân đôi cách điệu phía dưới chữ
+	\end{tikzpicture}%
+}
+\fancyhead[R]{\faGraduationCap\ \fontheader{Toán 11}}
+
+\newcommand{\vt}[1]{\overrightarrow{#1}}
+
+% Đường kẻ Header màu xanh lá cây
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\color{violet}\hrule width\headwidth height\headrulewidth}
+
+% --- CẤU HÌNH FOOTER ---
+% Đánh số trang dạng khối màu xanh lá bo góc
+\fancyfoot[L]{%
+	\begin{tikzpicture}[baseline=(current bounding box.center)]
+		\node[fill=violet, text=white, font=\bfseries\small, inner sep=4pt, minimum width=24pt, minimum height=16pt, rounded corners=3pt] {\thepage};
+	\end{tikzpicture}%
+}
+
+% Thông tin GV & SĐT bên phải
+\fancyfoot[R]{%
+	\begin{tikzpicture}[baseline=(current bounding box.center)]
+		\node[
+		fill=lightbg, 
+		draw=maincolor!40, 
+		line width=0.5pt, 
+		rounded corners=4pt, 
+		inner sep=4pt, 
+		inner xsep=8pt
+		] {%
+			\small%
+			\color{violet}\faUserTie\ GV: \textbf{\color{violet}Nguyễn Đức Tiệp}%
+			\quad\textcolor{violet!30}{\textbar}\quad%
+			\color{violet}\faPhone*\ \textbf{\color{violet}0928 968 909}%
+		};
+	\end{tikzpicture}%
+}
+
+% Đường kẻ Footer nhạt
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\color{maincolor!25}\hrule width\headwidth height\footrulewidth}
+% Tăng khoảng cách margin header/footer tránh đè chữ
+\setlength{\headheight}{15pt}

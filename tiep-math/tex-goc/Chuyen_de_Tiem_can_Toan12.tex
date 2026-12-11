@@ -1,0 +1,820 @@
+%===================================================================
+% CHUYÊN ĐỀ: ĐƯỜNG TIỆM CẬN CỦA ĐỒ THỊ HÀM SỐ – TOÁN 12
+% Chỉnh sửa: câu 32, phương án D đổi thành (2x^2+3x+2)/(2x+1) (bản gốc không có phương án nào có tiệm cận xiên y = x + 1).
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 36. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax+b}{cx+d}$ ($c \neq 0, ad-bc \neq 0$) có đồ thị như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}[scale=1, >=stealth]
+	    \draw[->, line width=0.6pt] (-2.5,0) -- (4,0) node[below left] {$x$};
+	    \draw[->, line width=0.6pt] (0,-4) -- (0,3.5) node[below left] {$y$};
+	    
+	    \draw[dashed, violet, line width=0.8pt] (1,-3.5) -- (1,3.5);
+	    \draw[dashed, violet, line width=0.8pt] (-2.5,-1) -- (4,-1);
+	    
+	    \draw[line width=1.2pt, violet, smooth, samples=100, domain=-2.5:0.65] plot (\x, {-1 + 1/(\x - 1)});
+	    \draw[line width=1.2pt, violet, smooth, samples=100, domain=1.25:4] plot (\x, {-1 + 1/(\x - 1)});
+	    
+	    \fill (0,0) circle (1.5pt) node[below left] {$O$};
+	    \fill (0,-1) circle (1.5pt);
+	    \node[below left] at (0,-1) {$-1$};
+	    
+	    \fill (0,-2) circle (1.5pt);
+	    \node[below left] at (0,-2) {$-2$};
+	    
+	    \node[below left] at (1,0) {$1$};
+	    
+	    \fill (2,0) circle (1.5pt);
+	    \node[below] at (2,0) {$2$};
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận đứng bằng:
+	\begin{tn}(4)
+	    \task $x=1$
+	    \task $x=-1$
+	    \task $x=0$
+	    \task $y=-1$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax+b}{cx+d}$ ($c \neq 0, ad-bc \neq 0$) có đồ thị như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9, >=stealth]
+	    \clip (-2.5,-2.5) rectangle (4.5,4.5);
+	
+	    \draw[->, line width=1pt] (-2.5,0) -- (4.3,0) node[below left] {$x$};
+	    \draw[->, line width=1pt] (0,-2.5) -- (0,4.3) node[below left] {$y$};
+	    \node[above right] at (0,0) {$O$};
+	    
+	    \draw[violet, dashed, line width=0.8pt] (2,-2.5) -- (2,4.5) node[pos=0.15, right, rotate=90] {$x=2$};
+	    \draw[violet, dashed, line width=0.8pt] (-2.5,1) -- (4.5,1) node[pos=0.08, above] {$y=1$};
+	    
+	    \draw[line width=1.2pt, violet, smooth, samples=100, domain=-2.5:1.6] plot (\x, {1 + 1.5/(\x - 2)});
+	    \draw[line width=1.2pt, violet, smooth, samples=100, domain=2.4:4.5] plot (\x, {1 + 1.5/(\x - 2)});
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận ngang bằng:
+	\begin{tn}(4)
+	    \task $x=2$
+	    \task $x=1$
+	    \task $y=1$
+	    \task $y=2$
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax+b}{cx+d}$ ($c \neq 0, ad-bc \neq 0$) có đồ thị như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-4.5,-2.5) rectangle (3.5,5.5);
+	
+	    \draw[->, line width=1pt] (-4.5,0) -- (3.5,0) node[above left, black] {$x$};
+	    \draw[->, line width=1pt] (0,-2.5) -- (0,5.5) node[below right, black] {$y$};
+	    
+	    \foreach \x in {-4,-3,-2,-1,1,2,3} \draw (\x,0.08) -- (\x,-0.08);
+	    \foreach \y in {-2,-1,1,2,3,4,5} \draw (0.08,\y) -- (-0.08,\y);
+	
+	    \draw[violet, dashed, line width=0.8pt] (-1,-2.5) -- (-1,5.5);
+	    \draw[violet, dashed, line width=0.8pt] (-4.5,2) -- (3.5,2);
+	
+	    \draw[violet, line width=1.5pt, smooth, samples=100, domain=-4.5:-1.15] plot (\x, {2 + 1/(\x + 1)});
+	    \draw[violet, line width=1.5pt, smooth, samples=100, domain=-0.85:3.5] plot (\x, {2 + 1/(\x + 1)});
+	
+	    \fill (0,0) circle (2pt) node[below left, black] {$0$};
+	    \fill (-1,0) circle (2pt) node[below, black] {$-1$};
+	    \fill (1,0) circle (2pt) node[below, black] {$1$};
+	    \fill (-2,0) circle (2pt) node[below left, black] {$-2$};
+	    \fill (0,2) circle (2pt) node[above right, black] {$2$};
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận ngang bằng:
+	\begin{tn}(4)
+	    \task $x=-1$
+	    \task $x=2$
+	    \task $y=-1$
+	    \task $y=2$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-4,-3.5) rectangle (6,5.5);
+	
+	    \draw[->, line width=0.8pt] (-4,0) -- (5.8,0) node[below left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-3.5) -- (0,5.3) node[below left] {$y$};
+	    \node[above left] at (0,0) {$O$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (1,-3.5) -- (1,5.5);
+	    
+	    \draw[violet, dashed, line width=0.8pt] (-4,3.5) -- (6,-1.5);
+	
+	    \draw[violet, line width=1.2pt, smooth, samples=100, domain=-4:0.6] plot (\x, {-0.5*\x + 1.5 - 2/(\x - 1)});
+	    \draw[violet, line width=1.2pt, smooth, samples=100, domain=1.4:6] plot (\x, {-0.5*\x + 1.5 - 2/(\x - 1)});
+	
+	    \draw[dashed, line width=0.6pt] (-1,0) -- (-1,3) -- (0,3);
+	    \draw[dashed, line width=0.6pt] (3,0) -- (3,-1) -- (0,-1);
+	
+	    \node[below] at (-1,0) {$-1$};
+	    \node[right] at (0,3) {$3$};
+	    \node[above] at (3,0) {$3$};
+	    \node[left] at (0,-1) {$-1$};
+	
+	    \fill (-1,3) circle (1.5pt);
+	    \fill (3,-1) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có bao nhiêu đường tiệm cận?
+	\begin{tn}(4)
+	    \task $4$
+	    \task $2$
+	    \task $1$
+	    \task $3$
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-6.5,-6.5) rectangle (2.5,2.5);
+	
+	    \draw[->, line width=0.8pt] (-6.5,0) -- (2.3,0) node[below left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-6.5) -- (0,2.3) node[below left] {$y$};
+	    \node[above left] at (0,0) {$O$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (-2,-6.5) -- (-2,2.5);
+	    
+	    \draw[violet, dashed, line width=0.8pt] (-6.5,-6.5) -- (2.5,2.5);
+	
+	    \draw[violet, line width=1.2pt, smooth, samples=100, domain=-6.5:-2.35] plot (\x, {\x - 2/(\x + 2)});
+	    \draw[violet,line width=1.2pt, smooth, samples=100, domain=-1.7:2.5] plot (\x, {\x - 2/(\x + 2)});
+	
+	    \draw[dashed, line width=0.6pt] (-1,0) -- (-1,-3) -- (0,-3);
+	
+	    \node[above left] at (-2,0) {$-2$};
+	    \node[above] at (-1,0) {$-1$};
+	    \node[right] at (0,-1) {$-1$};
+	    \node[right] at (0,-3) {$-3$};
+	
+	    \fill (-1,-3) circle (1.5pt);
+	    \fill (0,-1) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận đứng bằng:
+	\begin{tn}(4)
+	    \task $x=-2$
+	    \task $x=-1$
+	    \task $y=-2$
+	    \task $y=-1$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-3.8,-3.8) rectangle (4.8,5.8);
+	
+	    \draw[->, line width=0.8pt] (-3.8,0) -- (4.8,0) node[right] {$x$};
+	    \draw[->, line width=0.8pt] (0,-3.8) -- (0,5.8) node[above] {$y$};
+	    \node[above left] at (0,0) {$O$};
+	
+	    \foreach \x in {-3,-2,-1,1,2,3,4}
+	        \draw[line width=0.6pt] (\x,0.08) -- (\x,-0.08);
+	    \foreach \y in {-2,-1,1,2,3,4,5}
+	        \draw[line width=0.6pt] (0.08,\y) -- (-0.08,\y);
+	
+	    \node[below] at (-3,-0.1) {$-3$};
+	    \node[below] at (-2,-0.1) {$-2$};
+	    \node[above left] at (-1,0) {$-1$};
+	    \node[below] at (1,-0.1) {$1$};
+	    \node[below] at (2,-0.1) {$2$};
+	    \node[below] at (3,-0.1) {$3$};
+	    \node[below] at (4,-0.1) {$4$};
+	
+	    \node[left] at (-0.1,-2) {$-2$};
+	    \node[left] at (-0.1,-1) {$-1$};
+	    \node[left] at (-0.1,1) {$1$};
+	    \node[left] at (-0.1,2) {$2$};
+	    \node[left] at (-0.1,3) {$3$};
+	    \node[left] at (-0.1,4) {$4$};
+	    \node[left] at (-0.1,5) {$5$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (1,-3.8) -- (1,5.8) node[pos=0.96, left, rotate=90] {$x=1$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (-3.8,-3.8) -- (4.8,4.8) node[pos=0.15, above left, rotate=45] {$y=x$};
+	
+	    \draw[violet, line width=1.1pt, smooth, samples=100, domain=-3.8:0.8] plot (\x, {\x + 1/(\x - 1)});
+	    \draw[violet, line width=1.1pt, smooth, samples=100, domain=1.2:4.8] plot (\x, {\x + 1/(\x - 1)});
+	\end{tikzpicture}
+	\end{center}
+	Khẳng định nào sau đây đúng?
+	\begin{tn}(1)
+	    \task Đồ thị hàm số $(C)$ có tiệm cận đứng là đường thẳng $x=0$.
+	    \task Đồ thị hàm số $(C)$ có tiệm cận xiên là đường thẳng $y=1$.
+	    \task Đồ thị hàm số $(C)$ có tiệm cận ngang là đường thẳng $y=x$.
+	    \task Giao điểm của tiệm cận đứng và tiệm cận xiên có tọa độ $(1;1)$.
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-4.5,-3.5) rectangle (6.5,4.5);
+	
+	    \draw[->, line width=0.8pt] (-4.5,0) -- (6.3,0) node[below left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-3.5) -- (0,4.3) node[below left] {$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (1,-3.5) -- (1,4.5);
+	    
+	    \draw[violet, dashed, line width=0.8pt] (-4.5,3.25) -- (6.5,-2.25);
+	
+	    \draw[violet, line width=1.2pt, smooth, samples=100, domain=-4.5:0.4] plot (\x, {-0.5*\x + 1 + 2/(\x - 1)});
+	    \draw[violet, line width=1.2pt, smooth, samples=100, domain=1.5:6.5] plot (\x, {-0.5*\x + 1 + 2/(\x - 1)});
+	
+	    \draw[dashed, line width=0.6pt] (-3,0) -- (-3,2) -- (0,2);
+	
+	    \node[below] at (-3,0) {$-3$};
+	    \node[below right] at (1,0) {$1$};
+	    \node[below left] at (2,0) {$2$};
+	    \node[right] at (0,1) {$1$};
+	    \node[right] at (0,2) {$2$};
+	    \node[left] at (0,-1) {$-1$};
+	
+	    \fill (-3,2) circle (1.5pt);
+	    \fill (0,-1) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận đứng bằng:
+	\begin{tn}(4)
+	    \task $x=2$
+	    \task $x=1$
+	    \task $x=-1$
+	    \task $x=-2$
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.7, >=stealth]
+	    \clip (-4,-1) rectangle (6,9);
+	
+	    \draw[->, line width=0.8pt] (-4,0) -- (5.8,0) node[below left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-1) -- (0,8.8) node[below left] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \foreach \x in {-3,-2,-1,1,2,3,4,5}
+	        \draw[line width=0.5pt] (\x,0.08) -- (\x,-0.08);
+	    \foreach \y in {1,2,3,4,5,6,7,8}
+	        \draw[line width=0.5pt] (0.08,\y) -- (-0.08,\y);
+	
+	    \draw[violet, dashed, line width=0.8pt] (1,-1) -- (1,9) 
+	        node[pos=0.42, right, rotate=90, scale=0.9] {$x = 1$};
+	
+	    \draw[violet, dashed, line width=0.8pt] (-4,-1) -- (6,9) 
+	        node[pos=0.8, below right, rotate=45, scale=0.9] {$y = x + 3$};
+	
+	    \draw[violet, line width=1.1pt, smooth, samples=100, domain=-4:0.82] 
+	        plot (\x, {\x + 3 + 1/(\x - 1)});
+	    \draw[violet, line width=1.1pt, smooth, samples=100, domain=1.18:6] 
+	        plot (\x, {\x + 3 + 1/(\x - 1)});
+	
+	    \draw[dashed, line width=0.6pt] (2,0) -- (2,6) -- (0,6);
+	
+	    \node[above left] at (-3,0) {$-3$};
+	    \node[below] at (1,0) {$1$};
+	    \node[below] at (2,0) {$2$};
+	
+	    \node[left] at (0,1) {$1$};
+	    \node[left] at (0,2) {$2$};
+	    \node[left] at (0,3) {$3$};
+	    \node[left] at (0,6) {$6$};
+	
+	    \fill (1,4) circle (1.8pt) node[right=2pt] {$I$};
+	    \fill (0,2) circle (1.8pt);
+	    \fill (2,6) circle (1.8pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận xiên bằng:
+	\begin{tn}(4)
+	    \task $x=-1$
+	    \task $x=1$
+	    \task $y=x+3$
+	    \task $y=x-3$
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.7, >=stealth]
+	    \clip (-7,-5.8) rectangle (3.8,5.8);
+	
+	    \draw[->, line width=0.8pt] (-7,0) -- (3.8,0) node[above left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-5.8) -- (0,5.8) node[below right] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \foreach \x in {-6,-5,-4,-3,-2,-1,1,2,3}
+	        \draw[line width=0.5pt] (\x,0.08) -- (\x,-0.08);
+	    \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5}
+	        \draw[line width=0.5pt] (0.08,\y) -- (-0.08,\y);
+	
+	    \node[below] at (-6,-0.1) {$-6$};
+	    \node[below] at (-5,-0.1) {$-5$};
+	    \node[below] at (-4,-0.1) {$-4$};
+	    \node[below] at (-3,-0.1) {$-3$};
+	    \node[below left] at (-2,0) {$-2$};
+	    \node[below] at (-1,-0.1) {$-1$};
+	    \node[below] at (1,-0.1) {$1$};
+	    \node[below] at (2,-0.1) {$2$};
+	    \node[below] at (3,-0.1) {$3$};
+	
+	    \node[right] at (0.1,-5) {$-5$};
+	    \node[right] at (0.1,-4) {$-4$};
+	    \node[right] at (0.1,-3) {$-3$};
+	    \node[right] at (0.1,-2) {$-2$};
+	    \node[right] at (0.1,-1) {$-1$};
+	    \node[right] at (0.1,1) {$1$};
+	    \node[right] at (0.1,2) {$2$};
+	    \node[right] at (0.1,3) {$3$};
+	    \node[right] at (0.1,4) {$4$};
+	    \node[right] at (0.1,5) {$5$};
+	
+	    \draw[line width=0.8pt, violet, dashed] (-2,-5.8) -- (-2,5.8) 
+	        node[pos=0.92, left, rotate=90, scale=0.9] {$x = -2$};
+	
+	    \draw[line width=0.8pt, violet, dashed] (-7,-5) -- (3.8,5.8) 
+	        node[pos=0.82, below right, rotate=45, scale=0.9] {$y = x + 2$};
+	
+	    \draw[line width=1.1pt, violet, smooth, samples=100, domain=-7:-2.18] 
+	        plot (\x, {\x + 2 + 1/(\x + 2)});
+	    \draw[line width=1.1pt, violet, smooth, samples=100, domain=-1.82:3.8] 
+	        plot (\x, {\x + 2 + 1/(\x + 2)});
+	
+	    \draw[dashed, line width=0.6pt] (-3,0) -- (-3,-2) -- (0,-2);
+	    \draw[dashed, line width=0.6pt] (-1,0) -- (-1,2) -- (0,2);
+	
+	    \fill (-3,-2) circle (1.5pt);
+	    \fill (-1,2) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận xiên bằng:
+	\begin{tn}(4)
+	    \task $y=x+2$
+	    \task $x=-2$
+	    \task $y=-2$
+	    \task $y=x-2$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có đồ thị là $(C)$ có dạng như hình vẽ sau.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.7, >=stealth]
+	    \clip (-6,-5) rectangle (4,7);
+	
+	    \draw[->, line width=0.8pt] (-6,0) -- (4,0) node[above left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-5) -- (0,7) node[below right] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	
+	    \foreach \x in {-5,-4,-3,-2,-1,1,2,3}
+	        \draw[line width=0.5pt] (\x,0.08) -- (\x,-0.08);
+	    \foreach \y in {-5,-4,-3,-2,-1,1,2,3,4,5}
+	        \draw[line width=0.5pt] (0.08,\y) -- (-0.08,\y);
+	
+	    \node[below] at (-5,-0.1) {$-5$};
+	    \node[below] at (-4,-0.1) {$-4$};
+	    \node[below] at (-3,-0.1) {$-3$};
+	    \node[below] at (-2,-0.1) {$-2$};
+	    \node[above left] at (-1,0) {$-1$};
+	    \node[below] at (1,-0.1) {$1$};
+	    \node[below] at (2,-0.1) {$2$};
+	    \node[below] at (3,-0.1) {$3$};
+	
+	    \node[left] at (-0.1,-5) {$-5$};
+	    \node[left] at (-0.1,-4) {$-4$};
+	    \node[left] at (-0.1,-3) {$-3$};
+	    \node[left] at (-0.1,-2) {$-2$};
+	    \node[left] at (-0.1,-1) {$-1$};
+	    \node[left] at (-0.1,1) {$1$};
+	    \node[left] at (-0.1,2) {$2$};
+	    \node[left] at (-0.1,3) {$3$};
+	    \node[left] at (-0.1,4) {$4$};
+	    \node[left] at (-0.1,5) {$5$};
+	
+	    \draw[line width=0.8pt, violet, dashed] (-1,-5) -- (-1,7) 
+	        node[pos=0.88, left, rotate=90, scale=0.9] {$x = -1$};
+	
+	    \draw[line width=0.8pt, violet, dashed] (-6,6) -- (4,-4) 
+	        node[pos=0.12, above right, rotate=-45, scale=0.9] {$y = -x$};
+	
+	    \draw[line width=1.1pt, violet, smooth, samples=100, domain=-6:-1.18] 
+	        plot (\x, {-\x + 2/(\x + 1)});
+	    \draw[line width=1.1pt, violet, smooth, samples=100, domain=-0.82:3.8] 
+	        plot (\x, {-\x + 2/(\x + 1)});
+	
+	    \fill[black] (-2,0) circle (1.5pt);
+	    \fill[black] (0,2) circle (1.5pt);
+	    \fill[black] (1,0) circle (1.5pt);
+	\end{tikzpicture}
+	\end{center}
+	Đồ thị hàm số đã cho có đường tiệm cận xiên bằng:
+	\begin{tn}(4)
+	    \task $y=x$
+	    \task $x=-1$
+	    \task $y=-1$
+	    \task $y=-x$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Đọc tiệm cận từ đồ thị
+	Cho hàm số $y=f(x)$ có đồ thị như hình vẽ dưới đây.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \clip (-5,-1) rectangle (5,7);
+	
+	    \draw[->, line width=0.8pt] (-5,0) -- (4.8,0) node[below left] {$x$};
+	    \draw[->, line width=0.8pt] (0,-1) -- (0,6.8) node[below left] {$y$};
+	    \node[below right] at (0,0) {$O$};
+	
+	    \draw[line width=0.6pt, violet, dashed] (-5,1) -- (5,1);
+	    \draw[line width=0.6pt, violet, dashed] (-5,3) -- (5,3);
+	
+	    \draw[line width=1.2pt, violet, smooth, samples=200, domain=-5:-0.05] 
+	        plot (\x, {abs(1 + 0.8/(\x))});
+	
+	    \draw[line width=1.2pt, violet, smooth, samples=200, domain=0.18:5] 
+	        plot (\x, {3 + 0.8/(\x)});
+	
+	    \filldraw (0,0) circle (2pt);
+	    \filldraw (0,1) circle (2pt) node[below right] {$1$};
+	    \filldraw (0,3) circle (2pt) node[below right] {$3$};
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=f(x)$ là:
+	\begin{tn}(4)
+	    \task $4$
+	    \task $3$
+	    \task $2$
+	    \task $1$
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = \dfrac{ax+b}{cx+d}$ ($c \neq 0, ad-bc \neq 0$) có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.5]
+	{ $x$ /1, $f'(x)$ /1, $f(x)$ /2.5 }
+	{ $-\infty$, $3$, $+\infty$ }
+	
+	\tkzTabLine{ ,-, d, -, }
+	
+	\tkzTabVar{
+	  + / $\dfrac{1}{2}$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $\dfrac{1}{2}$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tiệm cận đứng của đồ thị hàm số đã cho là:
+	\begin{tn}(4)
+	    \task $y=3$
+	    \task $x=3$
+	    \task $y=\dfrac{1}{2}$
+	    \task $x=\dfrac{1}{2}$
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = \dfrac{ax^2+bx+c}{mx+n}$ ($a \neq 0, m \neq 0$) với $a,b,c,m,n$ là các số thực và có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $-2$, $-1$, $0$, $+\infty$ }
+	\tkzTabLine{ ,+, 0, -, d, -, 0, +, }
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  + / $-2$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $2$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tiệm cận đứng của đồ thị hàm số đã cho là:
+	\begin{tn}
+	  \task $x = -2$.
+	  \task $x = -1$.
+	  \task $x = 0$.
+	  \task $y = -1$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $0$, $3$, $+\infty$ }
+	\tkzTabLine{ ,-, d, -, 0, +, }
+	\tkzTabVar{
+	  + / $1$ ,
+	  -D+ / $-\infty$ / $2$ ,
+	  - / $-3$ ,
+	  + / $3$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là:
+	\begin{tn}
+	  \task $2$.
+	  \task $3$.
+	  \task $4$.
+	  \task $1$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $0$, $1$, $+\infty$ }
+	\tkzTabLine{ ,-, d, -, 0, +, }
+	\tkzTabVar{
+	  + / $2$ ,
+	  -D+ / $-4$ / $+\infty$ ,
+	  - / $-2$ ,
+	  + / $+\infty$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là:
+	\begin{tn}
+	  \task $4$.
+	  \task $1$.
+	  \task $3$.
+	  \task $2$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như hình sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $-1$, $0$, $1$, $+\infty$ }
+	\tkzTabLine{ ,+, d, +, ,-, d, +, }
+	\tkzTabVar{
+	  - / $-4$ , +D- / $+\infty$ / $-\infty$ , + / $2$ , -D- / $-\infty$ / $-\infty$ , + / $-1$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số đường tiệm cận ngang và tiệm cận đứng của đồ thị hàm số $y = f(x)$ là
+	\begin{tn}
+	  \task $3$.
+	  \task $2$.
+	  \task $4$.
+	  \task $1$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.5, espcl=3.5]
+	{ $x$ /1, $f(x)$ /2.5 }
+	{ $-\infty$, $-2$, $+\infty$ }
+	\tkzTabVar{
+	  - / $-\infty$ ,
+	  +D- / $+\infty$ / $1$ ,
+	  + / $3$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận ngang và tiệm cận đứng của đồ thị hàm số đã cho là:
+	\begin{tn}
+	  \task $4$.
+	  \task $3$.
+	  \task $1$.
+	  \task $2$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $0$, $1$, $+\infty$ }
+	\tkzTabLine{ ,+, 0, -, d, +, }
+	\tkzTabVar{
+	  - / $0$ ,
+	  + / $2$ ,
+	  -D- / $-\infty$ / $3$ ,
+	  + / $5$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận ngang và tiệm cận đứng của đồ thị hàm số đã cho là
+	\begin{tn}
+	  \task $4$.
+	  \task $1$.
+	  \task $3$.
+	  \task $2$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ liên tục trên $\mathbb{R} \setminus \{1\}$ có bảng biến thiên như hình vẽ. Tổng số đường tiệm cận đứng và đường tiệm cận ngang của đồ thị hàm số $y = f(x)$
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=3.0]
+	{ $x$ /1, $y'$ /1, $y$ /2.5 }
+	{ $-\infty$, $-1$, $1$, $+\infty$ }
+	\tkzTabLine{ ,-, 0, +, d, +, }
+	\tkzTabVar{
+	  + / $1$ ,
+	  - / $-\sqrt{2}$ ,
+	  +D- / $+\infty$ / $-\infty$ ,
+	  + / $-1$
+	}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+	  \task $1$.
+	  \task $4$.
+	  \task $2$.
+	  \task $3$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Đọc tiệm cận từ bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{ $x$ /1, $f'(x)$ /1, $f(x)$ /2.5 }
+	{ $-\infty$, $-2$, $2$, $+\infty$ }
+	\tkzTabLine{ ,-, d, -, d, -, }
+	\tkzTabVar{
+	  + / $0$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  -D+ / $-\infty$ / $+\infty$ ,
+	  - / $0$
+	}
+	\end{tikzpicture}
+	\end{center}
+	Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho là
+	\begin{tn}
+	  \task $4$.
+	  \task $2$.
+	  \task $3$.
+	  \task $1$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Tìm tiệm cận của hàm số cho bởi công thức
+	Tiệm cận đứng của đồ thị hàm số $y = \dfrac{3x+2}{x-2}$ là đường thẳng có phương trình:
+	\begin{tn}
+	  \task $x = 2$.
+	  \task $x = -1$.
+	  \task $x = 3$.
+	  \task $x = -2$.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Tìm tiệm cận của hàm số cho bởi công thức
+	Tiệm cận ngang của đồ thị hàm số $y = \dfrac{x-2}{x+1}$ là
+	\begin{tn}
+	  \task $y = -2$.
+	  \task $y = 1$.
+	  \task $x = -1$.
+	  \task $x = 2$.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Tìm tiệm cận của hàm số cho bởi công thức
+	Tiệm cận đứng của đồ thị hàm số $y = \dfrac{x-1}{x-3}$ là
+	\begin{tn}
+	  \task $x = -3$.
+	  \task $x = -1$.
+	  \task $x = 1$.
+	  \task $x = 3$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị của hàm số nào dưới đây có tiệm cận đứng?
+	\begin{tn}
+	  \task $y = \dfrac{x^2-3x+2}{x-1}$.
+	  \task $y = \dfrac{x^2}{x^2+1}$.
+	  \task $y = \sqrt{x^2-1}$.
+	  \task $y = \dfrac{x}{x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y = \dfrac{5x^2-4x-1}{x^2-1}$ là
+	\begin{tn}
+	  \task $0$.
+	  \task $1$.
+	  \task $2$.
+	  \task $3$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị hàm số $y = \dfrac{x-2}{x^2-4}$ có mấy tiệm cận?
+	\begin{tn}
+	  \task $3$.
+	  \task $1$.
+	  \task $2$.
+	  \task $0$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị hàm số $y = \dfrac{x^2-3x+2}{x-1}$ có tiệm cận xiên là:
+	\begin{tn}(2)
+	  \task $y = x - 2$.
+	  \task $y = x + 2$.
+	  \task $y = x - 1$.
+	  \task không có tiệm cận xiên.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị hàm số $y = x + 2025 - \dfrac{2026}{x+1}$ có tiệm cận xiên là:
+	\begin{tn}
+	  \task $y = x + 2025$.
+	  \task $y = x - 2025$.
+	  \task $y = x - 2026$.
+	  \task $y = x + 2026$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị hàm số $y = \dfrac{x^2-5x+2}{4-x}$ có tiệm cận xiên là:
+	\begin{tn}
+	  \task $y = x - 1$.
+	  \task $y = -x + 1$.
+	  \task $y = -x - 1$.
+	  \task $y = x + 1$.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Tìm tiệm cận của hàm số cho bởi công thức
+	Đường tiệm cận xiên của đồ thị hàm số $f(x) = x + 3 + \dfrac{1}{2x+1}$ có phương trình là
+	\begin{tn}
+	  \task $y = 2x + 1$.
+	  \task $y = x - 3$.
+	  \task $y = x + 3$.
+	  \task $y = 2x - 1$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đường tiệm cận xiên của đồ thị hàm số $f(x) = \dfrac{2x^2-3x}{x+5}$ đi qua điểm nào sau đây?
+	\begin{tn}
+	  \task $(5; 3)$.
+	  \task $(-4; -5)$.
+	  \task $(6; -1)$.
+	  \task $(2; -10)$.
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Đường thẳng $y = x + 1$ là tiệm cận xiên của đồ thị hàm số nào dưới đây?
+	\begin{tn}
+	  \task $y = \dfrac{x-1}{x^2+1}$.
+	  \task $y = \sqrt{x^2-2x+3}$.
+	  \task $y = \dfrac{x^2+1}{x-2}$.
+	  \task $y = \dfrac{2x^2+3x+2}{2x+1}$.
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Cho hàm số $y = \dfrac{2x^2-3x-1}{x-2}$. Tiệm cận xiên của đồ thị hàm số là đường thẳng:
+	\begin{tn}
+	  \task $y = 2x - 1$.
+	  \task $y = 2x + 1$.
+	  \task $y = 2x - 3$.
+	  \task $y = 2x + 3$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Tìm tiệm cận của hàm số cho bởi công thức
+	Xác định tọa độ giao điểm của đường tiệm cận đứng và đường tiệm cận xiên của đồ thị hàm số $y = \dfrac{2x^2-3x+2}{x-1}$
+	\begin{tn}
+	  \task $(1; 2)$.
+	  \task $(1; 1)$.
+	  \task $(1; -1)$.
+	  \task $(1; 0)$.
+	\end{tn} % ĐA: B
+
+	\item %@ VD | Tìm tiệm cận của hàm số cho bởi công thức
+	Số tiệm cận đứng của đồ thị hàm số $y = \dfrac{\sqrt{x+4}-2}{x^2+x}$ là
+	\begin{tn}
+	  \task $2$.
+	  \task $1$.
+	  \task $3$.
+	  \task $0$.
+	\end{tn} % ĐA: B
+
+	\item %@ VD | Tìm tiệm cận của hàm số cho bởi công thức
+	Đồ thị hàm số $f(x) = \dfrac{x+1}{\sqrt{x^2-1}}$ có tất cả bao nhiêu tiệm cận đứng và tiệm cận ngang?
+	\begin{tn}
+	  \task $4$.
+	  \task $3$.
+	  \task $1$.
+	  \task $2$.
+	\end{tn} % ĐA: B
+
+\end{enumerate}
+

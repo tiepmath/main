@@ -1,0 +1,1389 @@
+%===================================================================
+% CHUYÊN ĐỀ: TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ – TOÁN 12
+% Rà soát: đáp án câu I.27 là B (bảng đáp án gốc ghi A); câu II.18c sửa lỗi đánh máy;
+% câu III.11, III.12, III.14, III.16 viết lại yêu cầu để đáp án là một số.
+%===================================================================
+
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu 49. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-2.5, xmax=2.5,
+	    ymin=-3.8, ymax=1.8,
+	    xtick={-2,-1,1,2},
+	    ytick={-3,1},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-2.1:2.1, axis equal, 
+	    smooth
+	]
+	    \addplot[thick, color=black] {-x^3 + 3*x - 1};
+	
+	    \draw[dashed] (axis cs:-2,0) -- (axis cs:-2,1) -- (axis cs:1,1) -- (axis cs:1,0);
+	    \draw[dashed] (axis cs:-1,0) -- (axis cs:-1,-3) -- (axis cs:2,-3) -- (axis cs:2,0);
+	
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:-2,1) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:1,1) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:-1,-3) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:2,-3) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:-2,0) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:-1,0) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:1,0) {};
+	    \node[circle, fill=blue!80!black, inner sep=1pt] at (axis cs:2,0) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây sai?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên khoảng $(-\infty;-1)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-1;1)$.
+	    \task  Hàm số đã cho nghịch biến trên khoảng $(-1;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(0;1)$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-1.6, xmax=1.6,
+	    ymin=-2.8, ymax=2.8,
+	    xtick={-1,1},
+	    ytick={-2,2},
+	    extra x ticks={0, 0.5},
+	    extra x tick labels={$O$, $\frac{1}{2}$},
+	    extra y ticks={-0.625},
+	    extra y tick labels={$-\frac{5}{8}$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1.2:1.2, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {-x^3 - x};
+	
+	    \draw[dotted, thick] (axis cs:-1,0) -- (axis cs:-1,2) -- (axis cs:0,2);
+	    \draw[dotted, thick] (axis cs:1,0) -- (axis cs:1,-2) -- (axis cs:0,-2);
+	    \draw[dotted, thick] (axis cs:0.5,0) -- (axis cs:0.5,-0.625) -- (axis cs:0,-0.625);
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task  Hàm số đã cho nghịch biến trên khoảng $(-\infty;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;0)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(0;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;+\infty)$.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-1.8, xmax=3.8,
+	    ymin=-1.2, ymax=4.8,
+	    xtick={-1,1,2,3},
+	    ytick={2,4},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1.1:3.1,
+	    axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {-x^3 + 3*x^2};
+	
+	    \draw[dotted, thick] (axis cs:0,2) -- (axis cs:1,2) -- (axis cs:1,0);
+	    \draw[dotted, thick] (axis cs:0,4) -- (axis cs:2,4) -- (axis cs:2,0);
+	    \draw[dotted, thick] (axis cs:-1,0) -- (axis cs:-1,4) -- (axis cs:0,4);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,0) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:1,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:2,4) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây sai?
+	\begin{tn}(1)
+	    \task Hàm số đã cho có điểm cực tiểu bằng $0$.
+	    \task Hàm số đã cho có điểm cực đại bằng $2$.
+	    \task  Hàm số đã cho có giá trị cực đại bằng $2$.
+	    \task Hàm số đã cho có giá trị cực tiểu bằng $0$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-1.8, xmax=3.8,
+	    ymin=-3.5, ymax=3.5,
+	    xtick={2},
+	    ytick={-2,2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1:3.1,
+	    axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {x^3 - 3*x^2 + 2};
+	
+	    \draw[dashed, thick] (axis cs:0,-2) -- (axis cs:2,-2) -- (axis cs:2,0);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:2,-2) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây sai?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên khoảng $(0;2)$.
+	    \task Hàm số đã cho đồng biến trên các khoảng $(-\infty;0)$ và $(2;+\infty)$.
+	    \task  Hàm số đã cho có điểm cực đại bằng $2$.
+	    \task Hàm số đã cho có giá trị cực tiểu bằng $-2$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-2.8, xmax=3.5,
+	    ymin=-3.8, ymax=2.2,
+	    xtick={-1,2},
+	    ytick={-3,1},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-2.5:3.5, axis equal, 
+	    smooth
+	]
+	    \addplot[thick, color=black] {-8/27*x^3 + 4/9*x^2 + 16/9*x - 53/27};
+	
+	    \draw[dashed, thick] (axis cs:-1,0) -- (axis cs:-1,-3) -- (axis cs:0,-3);
+	    \draw[dashed, thick] (axis cs:0,1) -- (axis cs:2,1) -- (axis cs:2,0);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1,-3) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:2,1) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên khoảng $(-1;2)$.
+	    \task Hàm số đã cho đồng biến trên các khoảng $(-\infty;1)$ và $(2;+\infty)$.
+	    \task Hàm số đã cho có điểm cực tiểu bằng $-3$.
+	    \task  Hàm số đã cho có giá trị cực đại bằng $1$.
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-1.5, xmax=2.5,
+	    ymin=-1.5, ymax=3.5,
+	    xtick={1},
+	    ytick={1,2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1.1:1.5, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {-(x)^3 + 2};
+	
+	    \draw[dotted, thick] (axis cs:0,1) -- (axis cs:1,1) -- (axis cs:1,0);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:1,1) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task  Hàm số đã cho nghịch biến trên khoảng $(-\infty;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;+\infty)$.
+	    \task Hàm số đã cho có điểm cực tiểu bằng $0$.
+	    \task Hàm số đã cho có giá trị cực đại bằng $2$.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-2.5, xmax=2.8,
+	    ymin=-2.2, ymax=2.8,
+	    xtick={-1,1,2},
+	    ytick={-1,1,2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1.2:2.5, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=green!60!black] {(x-1)^3};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên khoảng $(-\infty;+\infty)$.
+	    \task  Hàm số đã cho đồng biến trên khoảng $(-\infty;+\infty)$.
+	    \task Hàm số đã cho có điểm cực tiểu bằng $1$.
+	    \task Hàm số đã cho có giá trị cực đại bằng $0$.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-5.5, xmax=6.5,
+	    ymin=-4.5, ymax=5.5,
+	    xtick={2},
+	    ytick={1},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal, 
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-5.5:1.85, restrict y to domain=-5:6] {(3*x + 4)/(3*x - 6)};
+	
+	    \addplot[thick, color=black, domain=2.15:6.5, restrict y to domain=-5:6] {(3*x + 4)/(3*x - 6)};
+	
+	    \draw[dashed, thick] (axis cs:2,-4.5) -- (axis cs:2,5.5) node[pos=0.25, right] {$x=2$};
+	
+	    \draw[dashed, thick] (axis cs:-5.5,1) -- (axis cs:6.5,1) node[pos=0.2, above] {$y=1$};
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1.333,0) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,-0.667) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task  Hàm số đã cho nghịch biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên các khoảng $(-\infty;2)$ và $(2;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;2)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(2;+\infty)$.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{-1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-5.5, xmax=4.5,
+	    ymin=-3.5, ymax=6.5,
+	    xtick={-1},
+	    ytick={2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-5.5:-1.15, restrict y to domain=-4:7] {(2*x)/(x + 1)};
+	
+	    \addplot[thick, color=black, domain=-0.85:4.5, restrict y to domain=-4:7] {(2*x)/(x + 1)};
+	
+	    \draw[dashed, thick] (axis cs:-1,-3.5) -- (axis cs:-1,6.5) node[pos=0.15, left] {$x=-1$};
+	
+	    \draw[dashed, thick] (axis cs:-5.5,2) -- (axis cs:4.5,2) node[pos=0.8, above] {$y=2$};
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,0) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên khoảng $(-1;+\infty)$.
+	    \task  Hàm số đã cho đồng biến trên khoảng $(-\infty;-1)$.
+	    \task Hàm số đã cho nghịch biến trên khoảng $(-1;+\infty)$.
+	    \task Hàm số đã cho có một cực trị.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-4.5, xmax=5.5,
+	    ymin=-4.5, ymax=5.5,
+	    xtick={-3,1,2},
+	    ytick={-1,1,2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal, 
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-4.5:0.75, restrict y to domain=-5:6] {(-x^2 + 3*x + 2)/(2*x - 2)};
+	
+	    \addplot[thick, color=black, domain=1.25:5.5, restrict y to domain=-5:6] {(-x^2 + 3*x + 2)/(2*x - 2)};
+	
+	    \draw[dashed, thick] (axis cs:1,-4.5) -- (axis cs:1,5.5);
+	
+	    \addplot[dashed, thick, domain=-4.5:5.5] {-0.5*x + 1};
+	
+	    \draw[dashed] (axis cs:-3,0) -- (axis cs:-3,2) -- (axis cs:0,2);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-3,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,-1) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task  Hàm số đã cho nghịch biến trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(2;+\infty)$.
+	    \task Hàm số đã cho có hai cực trị.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-6.5, xmax=3.5,
+	    ymin=-6.5, ymax=3.5,
+	    xtick={-2,-1},
+	    ytick={-3,-1},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-6.5:-2.25, restrict y to domain=-7:4] {(x^2 + 2*x - 2)/(x + 2)};
+	
+	    \addplot[thick, color=black, domain=-1.75:3.5, restrict y to domain=-7:4] {(x^2 + 2*x - 2)/(x + 2)};
+	
+	    \draw[dashed, thick] (axis cs:-2,-6.5) -- (axis cs:-2,3.5);
+	
+	    \addplot[dashed, thick, domain=-6.5:3.5] {x};
+	
+	    \draw[dashed] (axis cs:-1,0) -- (axis cs:-1,-3) -- (axis cs:0,-3);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1,-3) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,-1) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây sai?
+	\begin{tn}(1)
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;-2)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(-2;+\infty)$.
+	    \task  Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-2)$ và $(-2;+\infty)$.
+	    \task Hàm số đã cho không có cực trị.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-3.5, xmax=4.5,
+	    ymin=-2.5, ymax=6.5,
+	    xtick={1},
+	    ytick={1,2},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-3.5:0.82, restrict y to domain=-3:7] {x^2/(x - 1)};
+	
+	    \addplot[thick, color=black, domain=1.18:4.5, restrict y to domain=-3:7] {x^2/(x - 1)};
+	
+	    \draw[dashed, thick] (axis cs:1,-2.5) -- (axis cs:1,6.5) node[pos=0.08, right] {$x=1$};
+	
+	    \addplot[dashed, thick, domain=-3.5:4.5] {x + 1};
+	
+	    \draw[dashed] (axis cs:0,2) -- (axis cs:1,2);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:1,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,0) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	    \task Hàm số đã cho đồng biến trên khoảng $(-\infty;1)$.
+	    \task Hàm số đã cho đồng biến trên khoảng $(1;+\infty)$.
+	    \task Hàm số đã cho nghịch biến trên khoảng $(0;+\infty)$.
+	    \task  Hàm số đã cho có hai cực trị.
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{-1\}$ và có đồ thị bên dưới.
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-4.5, xmax=3.5,
+	    ymin=-3.5, ymax=6.5,
+	    xtick={-2,2},
+	    ytick={-2,2,4},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=300, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black, domain=-4.5:-1.18, restrict y to domain=-4:7] {(-x^2)/(x + 1)};
+	
+	    \addplot[thick, color=black, domain=-0.82:3.5, restrict y to domain=-4:7] {(-x^2)/(x + 1)};
+	
+	    \draw[dashed, thick] (axis cs:-1,-3.5) -- (axis cs:-1,6.5) node[pos=0.88, left] {$x=-1$};
+	
+	    \addplot[dashed, thick, color=black, domain=-4.5:3.5] {-x + 1};
+	
+	    \draw[dashed] (axis cs:-2,0) -- (axis cs:-2,4) -- (axis cs:0,4);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-2,4) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,0) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1,2) {};
+	    \node[above right] at (axis cs:-1,2) {$I$};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây sai?
+	\begin{tn}(1)
+	    \task Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-2)$ và $(0;+\infty)$.
+	    \task Hàm số đã cho đồng biến trên các khoảng $(-2;0)$ và $(-2;0)$.
+	    \task  Hàm số đã cho có điểm cực đại bằng $-2$.
+	    \task Hàm số đã cho có giá trị cực tiểu bằng $4$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-3.5, xmax=3.5,
+	    ymin=-2.5, ymax=4.5,
+	    xtick={-3,-2,-1,1,2,3},
+	    ytick={-2,-1,1,2,3},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-1.8:1.8, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {x^4 - 2*x^2 - 1};
+	
+	    \draw[dashed, thick] (axis cs:-1,0) -- (axis cs:-1,-2) -- (axis cs:1,-2) -- (axis cs:1,0);
+	    \draw[dashed, thick] (axis cs:-1,-2) -- (axis cs:0,-2);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,-1) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1,-2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:1,-2) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	    \task $(-\infty;-1)$
+	    \task $(-1;1)$
+	    \task  $(-1;0)$
+	    \task $(0;1)$
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	    axis lines=middle,
+	    xlabel={$x$}, ylabel={$y$},
+	    xmin=-2.5, xmax=2.5,
+	    ymin=-3.5, ymax=4.5,
+	    xtick={-2,-1,1,2},
+	    ytick={-3,-2,-1,1,2,3,4},
+	    extra x ticks={0},
+	    extra x tick labels={$O$},
+	    ticklabel style={font=\small, fill=white, inner sep=1pt},
+	    samples=200,
+	    domain=-2.15:2.15, axis equal,
+	    smooth
+	]
+	    \addplot[thick, color=black] {x^4 - 4*x^2 + 2};
+	
+	    \draw[dashed, thick] (axis cs:-1.414,0) -- (axis cs:-1.414,-2);
+	    \draw[dashed, thick] (axis cs:1.414,0) -- (axis cs:1.414,-2);
+	
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:0,2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:-1.414,-2) {};
+	    \node[circle, fill=black, inner sep=0.8pt] at (axis cs:1.414,-2) {};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}(4)
+	    \task $(-\infty;-1)$
+	    \task $(-1;1)$
+	    \task $(1;2)$
+	    \task  $(0;1)$
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[
+	lgt=1.2,
+	espcl=2
+	] 
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, 0, -, 0, +, }
+	
+	\tkzTabVar
+	{+/$+\infty$, -/$-2$, +/$3$, -/$-2$, +/$+\infty$}
+	
+	\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\begin{tn}
+	\task $(-1;0)$
+	\task $(-\infty;0)$
+	\task $(1;+\infty)$
+	\task $(0;1)$
+	\end{tn} % ĐA: D
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, 0, +, 0, -, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$-1$, -/$-2$, +/$-1$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+	\begin{tn}
+	\task $(0;1)$
+	\task $(1;+\infty)$
+	\task $(-\infty;1)$
+	\task $(-1;0)$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, 0, -, 0, +, }
+	
+	\tkzTabVar
+	{+/$+\infty$, -/$1$, +/$3$, -/$1$, +/$+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\begin{tn}
+	\task $(0;2)$
+	\task $(0;+\infty)$
+	\task $(-2;0)$
+	\task $(2;+\infty)$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.2]
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $-1$, $1$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, 0, -, }
+	
+	\tkzTabVar
+	{+/$+\infty$, -/$-3$, +/$5$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Giá trị cực tiểu của hàm số đã cho bằng
+	\begin{tn}
+	\task $-1$
+	\task $5$
+	\task $-3$
+	\task $1$
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.2]
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $0$, $3$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, 0, +, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$2$, -/$-5$, +/$+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Giá trị cực tiểu của hàm số đã cho bằng
+	\begin{tn}
+	\task $3$
+	\task $-5$
+	\task $0$
+	\task $2$
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ xác định trên $\mathbb{R} \setminus \{-1\}$ và có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $-1$, $+\infty$}
+	
+	\tkzTabLine{, +, d, +, }
+	
+	\tkzTabVar
+	{-/$2$, +D-/$+\infty$ / $-\infty$, +/$2$}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	\task Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-1)$ và $(-1;+\infty)$.
+	\task Hàm số đã cho đồng biến trên các khoảng $(-\infty;-1)$ và $(-1;+\infty)$.
+	\task Hàm số đã cho đồng biến trên khoảng $(2;+\infty)$.
+	\task Hàm số đã cho có cực trị.
+	\end{tn} % ĐA: B
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.5]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $1$, $+\infty$}
+	
+	\tkzTabLine{, -, d, -, }
+	
+	\tkzTabVar
+	{+/$-1$, -D+/$-\infty$ / $+\infty$, -/$-1$}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	\task Hàm số đã cho nghịch biến trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+	\task Hàm số đã cho đồng biến trên các khoảng $(-\infty;1)$ và $(-\infty;1)$.
+	\task Hàm số đã cho nghịch biến trên khoảng $(-1;-\infty)$ và $(+\infty;-1)$.
+	\task Hàm số đã cho có cực trị.
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$ và có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $0$, $1$, $2$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, d, -, 0, +, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$2$, -D+/$-\infty$ / $+\infty$, -/$6$, +/$+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây \textbf{sai}?
+	\begin{tn}(1)
+	\task Hàm số đã cho đồng biến trên các khoảng $(-\infty;0)$ và $(2;+\infty)$.
+	\task Hàm số đã cho nghịch biến trên các khoảng $(0;1)$ và $(1;2)$.
+	\task Hàm số đã cho có điểm cực tiểu bằng $0$.
+	\task Hàm số đã cho có giá trị cực đại bằng $2$.
+	\end{tn} % ĐA: C
+
+	\item %@ NB | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y=f(x)$ xác định trên $\mathbb{R} \setminus \{-1\}$ và có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $-2$, $-1$, $0$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, d, +, 0, -, }
+	
+	\tkzTabVar
+	{+/$+\infty$, -/$5$, +D-/$+\infty$ / $-\infty$, +/$1$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	Mệnh đề nào dưới đây đúng?
+	\begin{tn}(1)
+	\task Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-2)$ và $(0;+\infty)$.
+	\task Hàm số đã cho đồng biến trên khoảng $(-2;0)$.
+	\task Hàm số đã cho có điểm cực tiểu bằng $0$.
+	\task Hàm số đã cho có giá trị cực đại bằng $5$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Cho hàm số $y=-x^3+3x^2-3x+2$. Khẳng định nào sau đây là khẳng định đúng?
+	\begin{tn}(1)
+	\task Hàm số luôn nghịch biến trên $\mathbb{R}$.
+	\task Hàm số nghịch biến trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+	\task Hàm số đồng biến trên khoảng $(-\infty;1)$ và nghịch biến trên khoảng $(1;+\infty)$.
+	\task Hàm số luôn đồng biến trên $\mathbb{R}$.
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số $y=\dfrac{3}{5}x^5-3x^4+4x^3-2$ đồng biến trên khoảng nào?
+	\begin{tn}
+	\task $(-\infty;0)$
+	\task $(-\infty;+\infty)$
+	\task $(0;2)$
+	\task $(2;+\infty)$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Cho hàm số $y=-2x^3+3x^2+2$. Khẳng định nào sau đây là đúng về tính đơn điệu của hàm số
+	\begin{tn}(2)
+	\task Hàm số đồng biến trên khoảng $(-\infty;0)$
+	\task Hàm số nghịch biến trên khoảng $(-\infty;0)$ và $(1;+\infty)$
+	\task Hàm số nghịch biến trên khoảng $(0;1)$
+	\task Hàm số nghịch biến trên khoảng $(-\infty;-1)$ và $(0;+\infty)$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số $y=x^3-3x$ nghịch biến trên khoảng nào?
+	\begin{tn}
+	\task $(-\infty;0)$
+	\task $(-1;1)$
+	\task $(0;+\infty)$
+	\task $(-\infty;+\infty)$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số nào sau đây luôn nghịch biến trên $\mathbb{R}$?
+	\begin{tn}(2)
+	\task $h(x)=x^4-4x^2+4$
+	\task $g(x)=x^3+3x^2+10x+1$
+	\task $f(x)=-\dfrac{4}{5}x^5+\dfrac{4}{3}x^3-x$
+	\task $k(x)=x^3+10x-\cos^2 x$
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số $y=\dfrac{x^2-3x+5}{x+1}$ nghịch biến trên các khoảng nào?
+	\begin{tn}(2)
+	\task $(-\infty;-4)$ và $(2;+\infty)$
+	\task $(-4;2)$
+	\task $(-\infty;-1)$ và $(-1;+\infty)$
+	\task $(-4;-1)$ và $(-1;2)$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số $y=\dfrac{x^2-2x+5}{x-1}$ đồng biến trên các khoảng nào?
+	\begin{tn}(2)
+	\task $(-1;1)$ và $(3;+\infty)$
+	\task $(-\infty;-1)$ và $(1;3)$
+	\task $(-1;1)$ và $(1;3)$
+	\task $(-\infty;-1)$ và $(3;+\infty)$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Xét tính đơn điệu của hàm số
+	Hỏi hàm số $y=\dfrac{x^2+2x+2}{x+1}$ nghịch biến trên các khoảng nào?
+	\begin{tn}(2)
+	\task $(-\infty;-2)$ và $(-1;0)$
+	\task $(-2;-1)$ và $(0;+\infty)$
+	\task $(-\infty;-2)$ và $(0;+\infty)$
+	\task $(-2;-1)$ và $(-1;0)$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Cực trị của hàm số
+	Cho hàm số $y=x^3-3x^2+2$. Khẳng định nào sau đây là đúng?
+	\begin{tn}(1)
+	\task Hàm số đạt cực đại tại $x=2$ và đạt cực tiểu tại $x=0$.
+	\task Hàm số đạt cực tiểu tại $x=2$ và đạt cực đại tại $x=0$.
+	\task Hàm số đạt cực đại tại $x=-2$ và cực tiểu tại $x=0$.
+	\task Hàm số đạt cực đại tại $x=0$ và cực tiểu tại $x=-2$.
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Cực trị của hàm số
+	Hàm số nào sau đây đạt cực đại tại $x=1$?
+	\begin{tn}(2)
+	\task $y=x^5-5x^2+5x-13$
+	\task $y=x^4-4x+3$
+	\task $y=x+\dfrac{1}{x}$
+	\task $y=2\sqrt{x}-x$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Cực trị của hàm số
+	Hàm số nào sau đây có đúng hai điểm cực trị?
+	\begin{tn}(2)
+	\task $y=x+\dfrac{1}{x+1}$
+	\task $y=x^3+3x^2+7x-2$
+	\task $y=-x^4-2x^2+3$
+	\task $y=x-\dfrac{2}{x+1}$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Cực trị của hàm số
+	Hàm số nào sau đây không có cực trị?
+	\begin{tn}(2)
+	\task $y=2x+\dfrac{2}{x+1}$
+	\task $y=x^3+3x^2$
+	\task $y=-x^4+2x^2+3$
+	\task $y=\dfrac{x+1}{x-2}$
+	\end{tn} % ĐA: D
+
+	\item %@ TH | Cực trị của hàm số
+	Cho hàm số $y=3x^4-6x^2+1$. Kết luận nào sau đây là đúng?
+	\begin{tn}
+	\task $y_\text{CĐ}=-2$
+	\task $y_\text{CĐ}=1$
+	\task $y_\text{CĐ}=-1$
+	\task $y_\text{CĐ}=2$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Cực trị của hàm số
+	Biết đồ thị hàm số $y=x^3-3x+1$ có hai điểm cực trị $A, B$. Khi đó phương trình đường thẳng $AB$ là:
+	\begin{tn}
+	\task $y=x-2$
+	\task $y=2x-1$
+	\task $y=-2x+1$
+	\task $y=-x+2$
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Cực trị của hàm số
+	Đồ thị hàm số $y=x^3-6x^2+9x-1$ có tọa độ điểm cực đại là:
+	\begin{tn}
+	\task $(3;0)$
+	\task $(1;3)$
+	\task $(1;4)$
+	\task $(3;1)$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Cực trị của hàm số
+	Giá trị cực tiểu của hàm số $y=x^4-2x^2+5$ là:
+	\begin{tn}
+	\task $5$
+	\task $4$
+	\task $0$
+	\task $1$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Cực trị của hàm số
+	Đồ thị hàm số $y=\dfrac{x^2-2x+4}{x-2}$ có tọa độ điểm cực đại là:
+	\begin{tn}
+	\task $(4;-6)$
+	\task $(0;-2)$
+	\task $(-2;0)$
+	\task $(-6;4)$
+	\end{tn} % ĐA: B
+
+	\item %@ TH | Cực trị của hàm số
+	Hiệu số giữa giá trị cực đại và giá trị cực tiểu của hàm số $y=x^3-3x^2+4$ là:
+	\begin{tn}
+	\task $4$
+	\task $-2$
+	\task $2$
+	\task $-4$
+	\end{tn} % ĐA: A
+
+	\item %@ VD | Cực trị của hàm số
+	Cho hàm số $y=ax^3+bx^2+cx+d$. Nếu đồ thị hàm số có 2 điểm cực trị là gốc tọa độ và điểm $A(-1;-1)$ thì hàm số có phương trình là:
+	\begin{tn}(2)
+	\task $y=2x^3-3x^2$
+	\task $y=-2x^3-3x^2$
+	\task $y=x^3+3x^2+3x$
+	\task $y=x^3-3x-1$
+	\end{tn} % ĐA: B
+
+	\item %@ VD | Cực trị của hàm số
+	Điểm cực trị của đồ thị hàm số $y=\sqrt{1+4x-x^4}$ có tọa độ là:
+	\begin{tn}
+	\task $(1;2)$
+	\task $(0;1)$
+	\task $(2;3)$
+	\task $(3;4)$
+	\end{tn} % ĐA: A
+
+	\item %@ VD | Cực trị của hàm số
+	Biết đồ thị hàm số $y=x^3-2x^2+ax+b$ có điểm cực trị là $A(1;3)$. Khi đó giá trị của $4a-b$ là:
+	\begin{tn}
+	\task $1$
+	\task $2$
+	\task $3$
+	\task $4$
+	\end{tn} % ĐA: A
+
+	\item %@ VD | Cực trị của hàm số
+	Cho hàm số $y=x^3-3x^2-2$. Gọi $a, b$ lần lượt là giá trị cực đại và giá trị cực tiểu của hàm số đó. Giá trị của $2a^2+b$ là:
+	\begin{tn}
+	\task $-8$
+	\task $-2$
+	\task $2$
+	\task $4$
+	\end{tn} % ĐA: C
+
+	\item %@ TH | Cực trị của hàm số
+	Cho hàm số $y=x^4-5x^2+3$ đạt cực trị tại $x_1, x_2, x_3$. Khi đó, giá trị của tích $x_1 x_2 x_3$ là:
+	\begin{tn}
+	\task $0$
+	\task $5$
+	\task $1$
+	\task $3$
+	\end{tn} % ĐA: A
+
+	\item %@ TH | Cực trị của hàm số
+	Trong các hàm số sau, hàm số nào chỉ có cực đại mà không có cực tiểu?
+	\begin{tn}(2)
+	\task $y=-10x^4-5x^2+7$
+	\task $y=-17x^3+2x^2+x+5$
+	\task $y=\dfrac{x-2}{x+1}$
+	\task $y=\dfrac{x^2+x+1}{x-1}$
+	\end{tn} % ĐA: A
+
+	\item %@ NB | Cực trị của hàm số
+	Hàm số bậc ba có thể có bao nhiêu điểm cực trị?
+	\begin{tn}(2)
+	\task $0$ hoặc $1$ hoặc $2$
+	\task $1$ hoặc $2$
+	\task $0$ hoặc $2$
+	\task $0$ hoặc $1$
+	\end{tn} % ĐA: C
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu 1 đến câu 19. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $f'(x)$ / 1, $f(x)$ / 2.5}
+	{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, 0, -, 0, +, }
+	
+	\tkzTabVar
+	{+/$+\infty$, -/$0$, +/$3$, -/$0$, +/$+\infty$}
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Đồ thị hàm số đã cho có 2 điểm cực đại.} % S
+		\yitem{Đồ thị hàm số đã cho có 1 điểm cực tiểu.} % S
+		\yitem{$f'(x) < 0$ khi $x \in (-1;0) \cup (1;+\infty)$} % S
+		\yitem{$f(-2024) < f(-10) < f(-1)$} % S
+		\end{dsaibang}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng biến thiên như hình dưới đây.
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.2]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $-\dfrac{1}{2}$, $3$, $+\infty$}
+	
+	\tkzTabLine{, +, d, +, 0, -, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +D-/$+\infty$ / $-\infty$, +/$4$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Tập xác định của hàm số $D = \mathbb{R} \setminus \left\{-\dfrac{1}{2}\right\}$.} % Đ
+		\yitem{Hàm số đã cho nghịch biến trên khoảng $(3;+\infty)$.} % Đ
+		\yitem{$f(0) > f(1) > f(2)$.} % S
+		\yitem{Hàm số đã cho có giá trị cực đại $y = 4$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng xét dấu đạo hàm $f'(x)$ như sau
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.2]
+	{$x$ / 1, $y'$ / 1}
+	{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, d, -, 0, +, }
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Đồ thị hàm số đã cho có 1 điểm cực đại.} % Đ
+		\yitem{Đồ thị hàm số đã cho có 1 điểm cực tiểu.} % Đ
+		\yitem{Hàm số đã cho nghịch biến trên khoảng $(-2;2)$.} % S
+		\yitem{$f(3) > f(2024) > f(2025)$} % S
+		\end{dsaibang}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có đồ thị như hình vẽ bên.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8,>=stealth]
+	    \draw[->] (-2,0) -- (3,0) node[below] {$x$};
+	    \draw[->] (0,-1.5) -- (0,4) node[left] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	    \draw[smooth,samples=100,domain=-1:1.6,thick] plot(\x, {2*\x*\x*\x - 3*\x*\x + 3});
+	    \draw[dashed] (1,0) -- (1,2) -- (0,2);
+	    \filldraw (0,3) circle (1.5pt) node[above right] {$3$};
+	    \filldraw (0,2) circle (1.5pt) node[left] {$2$};
+	    \filldraw (0,1) circle (1.5pt) node[left] {$1$};
+	    \filldraw (0,-1) circle (1.5pt) node[right] {$-1$};
+	    \filldraw (-1,0) circle (1.5pt) node[below left] {$-1$};
+	    \filldraw (1,0) circle (1.5pt) node[below] {$1$};
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số nghịch biến trên khoảng $(0;1)$} % Đ
+		\yitem{Hàm số đạt cực trị tại các điểm $x = 0$ và $x = 1$} % Đ
+		\yitem{$f'(x) > 0$ khi $x \in (-\infty;0) \cup (1;+\infty)$} % Đ
+		\yitem{Đồ thị hàm số có điểm cực đại là $(1;2)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định, liên tục trên $\mathbb{R}$ và có đồ thị là đường cong trong hình vẽ bên.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.7,>=stealth]
+	    \draw[->] (-2,0) -- (4,0) node[below] {$x$};
+	    \draw[->] (0,-4.8) -- (0,1) node[left] {$y$};
+	    \node[above right] at (0,0) {$O$};
+	    
+	    \draw[smooth,samples=100,domain=-1.1:3.1,thick,purple] plot(\x, {-\x*\x*\x + 3*\x*\x - 4});
+	    
+	    \draw[dashed,blue] (-1,-4) -- (3,-4);
+	    \draw[dashed,blue] (3,0) -- (3,-4);
+	    \draw[dashed,blue] (0,-2) -- (1,-2) -- (1,0);
+	    
+	    \node[above left] at (-1,0) {$-1$};
+	    \node[above] at (1,0) {$1$};
+	    \node[above] at (2,0) {$2$};
+	    \node[above] at (3,0) {$3$};
+	    \node[left] at (0,-2) {$-2$};
+	    \node[left] at (0,-4) {$-4$};
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Đồ thị hàm số có hai điểm cực trị là $(2;0)$ và $(-1;0)$.} % S
+		\yitem{Hàm số đồng biến trên khoảng $(-1;2)$.} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(-1;0)$ và $(2;3)$.} % Đ
+		\yitem{$f'(x) < 0$ khi $x \in (-\infty;0) \cup (2;+\infty)$} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = x^3 + 3x^2 - 9x + 15$.
+		\begin{dsaibang}
+		\yitem{Tập xác định của hàm số $D = \mathbb{R}$.} % Đ
+		\yitem{Đồ thị hàm số có một điểm cực trị.} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(-\infty;-3)$ và $(1;+\infty)$} % S
+		\yitem{$f(-3) < f(0) < f(1)$} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = -x^3 - x^2 + 5x + 4$.
+		\begin{dsaibang}
+		\yitem{Đạo hàm của hàm số đã cho là $y' = -3x^2 - 2x + 5$.} % Đ
+		\yitem{Hàm số đã cho đồng biến trên $\left(-\dfrac{5}{3};1\right)$.} % Đ
+		\yitem{$f(-10) < f(-3) < f(-2)$} % S
+		\yitem{Đồ thị hàm số đã cho có điểm cực đại là $\left(-\dfrac{5}{3}; -\dfrac{317}{27}\right)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = x^4 - 2x^2 + 3$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho nghịch biến trên khoảng $(-\infty;-3)$} % Đ
+		\yitem{Hàm số đã cho đồng biến trên khoảng $\left(-\dfrac{1}{2};0\right)$.} % Đ
+		\yitem{Đồ thị hàm số đã cho có 2 cực đại là $(-1;2), (1;2)$.} % S
+		\yitem{Đồ thị hàm số đã cho có 1 cực tiểu là $(0;3)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{3x - 1}{-4 + 2x}$.
+		\begin{dsaibang}
+		\yitem{Hàm số đã cho luôn nghịch biến trên $\mathbb{R}$.} % S
+		\yitem{$f(3) < f(2024) < f(2025)$} % S
+		\yitem{Đồ thị hàm số đã cho không có cực trị.} % Đ
+		\yitem{Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-2)$ và $(-2;+\infty)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{x - 1}{x + 2}$.
+		\begin{dsaibang}
+		\yitem{Tập xác định của hàm số đã cho là $D = \mathbb{R} \setminus \{-2\}$} % Đ
+		\yitem{Hàm số đã cho nghịch biến trên các khoảng $(-\infty;-2)$ và $(-2;+\infty)$.} % S
+		\yitem{Đồ thị hàm số đã cho không có cực trị.} % Đ
+		\yitem{Đồ thị hàm số đã cho cắt trục tung tại điểm $(1;0)$ và cắt trục hoành tại điểm $\left(0; -\dfrac{1}{2}\right)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = x + \dfrac{4}{x}$.
+		\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{0\}$} % Đ
+		\yitem{Hàm số đồng biến trên khoảng $(2;+\infty)$.} % Đ
+		\yitem{Hàm số nghịch biến trên khoảng $(-2;2)$.} % S
+		\yitem{Đồ thị hàm số có điểm cực tiểu là $(-2;-4)$.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{x^2 - 8x + 9}{x - 5}$.
+		\begin{dsaibang}
+		\yitem{$y' = \dfrac{x^2 - 10x + 31}{(x - 5)^2}$.} % Đ
+		\yitem{Hàm số nghịch biến trên khoảng $(-2;2)$.} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(4;10)$.} % S
+		\yitem{Hàm số không có cực trị.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{x^2 + 2x + 3}{2x + 1}$
+		\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $\mathbb{R}$} % S
+		\yitem{Phương trình $y' = 0$ có hai nghiệm nguyên dương phân biệt} % S
+		\yitem{Hàm số đã cho có hai điểm cực trị và hai điểm cực trị này nằm về hai phía của trục tung} % Đ
+		\yitem{Khi đồ thị hàm số có hai điểm cực trị thì đường thẳng đi qua hai điểm cực trị của đồ thị hàm số có phương trình $y = x + 1$} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{x^2 + x - 1}{x - 1}$
+		\begin{dsaibang}
+		\yitem{Phương trình $y' = 0$ có hai nghiệm nguyên.} % Đ
+		\yitem{Đồ thị hàm số có điểm cực đại là $(2;5)$} % S
+		\yitem{$f(2) > f(5) > f(2025)$} % S
+		\yitem{Đồ thị hàm số cắt trục tung tại hai điểm phân biệt.} % S
+		\end{dsaibang}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \sqrt{9 - 4x^2}$.
+		\begin{dsaibang}
+		\yitem{Hàm số xác định khi $x \in \left[-\dfrac{3}{2}; \dfrac{3}{2}\right]$.} % Đ
+		\yitem{Hàm số nghịch biến trên khoảng $\left(0; \dfrac{3}{2}\right)$.} % Đ
+		\yitem{Hàm số đạt cực tiểu tại $x = 0$.} % S
+		\yitem{Hàm số đồng biến trên khoảng $\left(-\dfrac{3}{2}; 0\right)$.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \sqrt{2x - x^2}$.
+		\begin{dsaibang}
+		\yitem{Đạo hàm của hàm số đã cho là $y' = \dfrac{1 - x}{\sqrt{2x - x^2}}, \forall x \in [0;2]$} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(1;2)$.} % Đ
+		\yitem{Hàm số đạt cực đại tại $x = 1$.} % Đ
+		\yitem{Hàm số đồng biến trên khoảng $(-\infty;1)$.} % S
+		\end{dsaibang}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \sqrt{x^2 - 5x + 4}$.
+		\begin{dsaibang}
+		\yitem{Đạo hàm của hàm số đã cho là $y' = \dfrac{2x - 5}{2\sqrt{x^2 - 5x + 4}}, \forall x \in (-\infty;1] \cup [4;+\infty)$} % S
+		\yitem{Hàm số nghịch biến trên khoảng $(-\infty;0)$.} % Đ
+		\yitem{Đồ thị hàm số có hai cực trị.} % S
+		\yitem{Hàm số đồng biến trên khoảng $(6;+\infty)$.} % Đ
+		\end{dsaibang}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)$ xác định trên $\mathbb{R}$ và có đồ thị của hàm số $f'(x)$ như hình vẽ.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.65,>=stealth]
+	    \draw[->] (-2,0) -- (3.5,0) node[below] {$x$};
+	    \draw[->] (0,-4.5) -- (0,1.5) node[left] {$y$};
+	    \node[below left] at (0,0) {$O$};
+	    
+	    \draw[smooth,samples=100,domain=-1.1:3,thick] plot(\x, {-(\x + 1)*(\x - 2)*(\x - 2)});
+	    
+	    \filldraw (-1,0) circle (1.5pt) node[below left] {$-1$};
+	    \filldraw (2,0) circle (1.5pt) node[above] {$2$};
+	    \filldraw (0,-4) circle (1.5pt) node[left] {$-4$};
+	\end{tikzpicture}
+	\end{center}
+		\begin{dsaibang}
+		\yitem{Hàm số $y = f(x)$ đồng biến trên khoảng $(-4;2)$.} % S
+		\yitem{Hàm số $y = f(x)$ đồng biến trên khoảng $(-\infty;-1)$.} % Đ
+		\yitem{Đồ thị hàm số $y = f(x)$ có hai điểm cực trị.} % S
+		\yitem{Hàm số $y = f(x)$ nghịch biến trên khoảng $(-1;+\infty)$.} % Đ
+		\end{dsaibang}
+
+	\item %@ TH | Bài toán thực tế về tính đơn điệu
+	Xét một chất điểm chuyển động dọc theo trục $Ox$. Toạ độ của chất điểm tại thời điểm $t$ được xác định bởi hàm số $x(t) = t^3 - 6t^2 + 9t$ với $t \ge 0$. Khi đó $x'(t)$ là vận tốc của chất điểm tại thời điểm $t$, kí hiệu $v(t)$; $v'(t)$ là gia tốc chuyển động của chất điểm tại thời điểm $t$, kí hiệu $a(t)$.
+		\begin{dsaibang}
+		\yitem{Phương trình hàm vận tốc là $3t^2 - 12t + 9$} % Đ
+		\yitem{Phương trình hàm gia tốc là $a(t) = 6t - 12$.} % Đ
+		\yitem{Vận tốc của chất điểm tăng khi $t \in (1;3)$.} % S
+		\yitem{Vận tốc của chất điểm giảm khi $t \in (0;1) \cup (3;+\infty)$.} % S
+		\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu 1 đến câu 16.
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho đồ thị của hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{0\}$ và có bảng biến thiên như sau:
+	
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.2]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, d, -, 0, +, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$2$, -D+/$-\infty$ / $+\infty$, -/$4$, +/$+\infty$}
+	\end{tikzpicture}
+	\end{center}
+	
+	Gọi $(x_0;y_0)$ là điểm cực tiểu của đồ thị hàm số đã cho. Tính giá trị $6x_0 + y_0$.
+		\dapan{10}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định, liên tục trên $\mathbb{R}$ và có bảng biến thiên như sau:
+	
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.0]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, 0, +, 0, -, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$2$, -/$1$, +/$2$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	
+	Giá trị điểm cực tiểu của đồ thị hàm số đã cho bằng bao nhiêu?
+		\dapan{1}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ có bảng xét dấu của đạo hàm như sau:
+	
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=1.8]
+	{$x$ / 1, $f'(x)$ / 1}
+	{$-\infty$, $-2$, $-1$, $1$, $4$, $+\infty$}
+	
+	\tkzTabLine{, -, 0, +, 0, -, 0, +, 0, -, }
+	\end{tikzpicture}
+	\end{center}
+	
+	Tìm số điểm cực trị của hàm số đã cho.
+		\dapan{4}
+
+	\item %@ TH | Đọc tính đơn điệu, cực trị từ đồ thị, bảng biến thiên
+	Cho hàm số $y = f(x)$ xác định, liên tục trên $\mathbb{R}$ và có bảng biến thiên như sau:
+	
+	\begin{center}
+	\begin{tikzpicture}
+	\tkzTabInit[lgt=1.2, espcl=2.0]
+	{$x$ / 1, $y'$ / 1, $y$ / 2.5}
+	{$-\infty$, $0$, $1$, $2$, $+\infty$}
+	
+	\tkzTabLine{, +, 0, -, d, +, 0, -, }
+	
+	\tkzTabVar
+	{-/$-\infty$, +/$3$, -/$-1$, +/$2$, -/$-\infty$}
+	\end{tikzpicture}
+	\end{center}
+	
+	Hàm số $y = f(x)$ có bao nhiêu điểm cực trị?
+		\dapan{3}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Biết hàm số $y = -\dfrac{1}{3}x^3 + 2x^2 + 5x - 44$ đồng biến trên khoảng $(a;b)$. Tính giá trị $a+b$.
+		\dapan{4}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Biết hàm số $y = -x^3 + 3x^2 + 9x + 4$ đồng biến trên khoảng $(a;b)$. Tính giá trị $b-a$.
+		\dapan{4}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Biết hàm số $y = \dfrac{x^2 - 2x + 5}{x - 1}$ đồng biến trên khoảng $(a;+\infty)$. Tính giá trị của $a$.
+		\dapan{3}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = x^3 - 3x^2 + 2$. Đường thẳng đi qua hai điểm cực trị của đồ thị hàm số có dạng $y = ax + b$. Tính giá trị $b-a$.
+		\dapan{4}
+
+	\item %@ TH | Xét tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y = \dfrac{3x^2 + 13x + 19}{x + 3}$. Đường thẳng đi qua hai điểm cực trị của đồ thị hàm số có dạng $y = ax + b$. Tính giá trị $a+b$.
+		\dapan{19}
+
+	\item %@ VD | Xét tính đơn điệu và cực trị của hàm số
+	Biết hàm số $y = ax^3 + bx^2 + cx + d$ có hai điểm cực trị là $(-1;18)$ và $(3;-16)$. Tính giá trị biểu thức $P = a + b + c + d$.
+		\dapan{1}
+
+	\item %@ VD | Bài toán thực tế về tính đơn điệu
+	Để giảm nhiệt độ trong phòng từ $28^\circ\text{C}$, một hệ thống làm mát được phép hoạt động trong 10 phút. Gọi $T$ (đơn vị $^\circ\text{C}$) là nhiệt độ phòng ở phút thứ $t$ được cho bởi công thức $T = -0{,}008t^3 - 0{,}16t + 28$ với $t \in [1;10]$. Biết rằng trong khoảng thời gian này nhiệt độ trong phòng luôn giảm. Hỏi nhiệt độ phòng ở phút thứ $10$ thấp hơn ở phút thứ nhất bao nhiêu độ C (làm tròn kết quả đến hàng phần trăm)?
+		\dapan{9,43}
+
+	\item %@ VD | Bài toán thực tế về tính đơn điệu
+	Độ giảm huyết áp của một bệnh nhân được cho bởi công thức $G(x) = 0{,}025x^2(30-x)$ trong đó $x$ là liều lượng thuốc được tiêm cho bệnh nhân ($x$ được tính bằng miligam). Biết liều lượng thuốc cần tiêm cho bệnh nhân nằm trong khoảng $(a;b)$ thì độ giảm huyết áp $G(x)$ tăng. Tính giá trị $a+b$.
+		\dapan{20}
+
+	\item %@ VD | Bài toán thực tế về tính đơn điệu
+	Một con cá hồi bơi ngược dòng để vượt khoảng cách là $300\text{ km}$. Vận tốc dòng nước là $6\text{ km/h}$. Nếu vận tốc bơi của cá khi nước đứng yên là $v\text{ (km/h)}$ thì năng lượng tiêu hao của cá trong $t$ giờ được cho bởi công thức $E(v) = cv^3t$, trong đó $c$ là hằng số và $E$ tính bằng Joules. Biết vận tốc bơi của cá khi nước đứng yên nằm ở khoảng $(a;b)$ thì năng lượng tiêu hao của cá giảm. Tính giá trị $a+b$.
+		\dapan{15}
+
+	\item %@ VD | Bài toán thực tế về tính đơn điệu
+	Kính viễn vọng không gian Hubble được đưa vào vũ trụ ngày 24/4/1990 bằng tàu con thoi Discovery. Vận tốc của tàu con thoi trong sứ mệnh này, từ lúc cất cánh tại thời điểm $t=0\text{ (s)}$ cho đến khi tên lửa đẩy được phóng đi tại thời điểm $t=126\text{ (s)}$ cho bởi hàm số sau đây: $v(t) = 0{,}001302t^3 - 0{,}09029t^2 + 23$, ($v$ được tính bằng ft/s, $1\text{ feet} = 0{,}3048\text{ m}$).
+	
+	Gọi $(a;b)$ là khoảng thời gian gia tốc của tàu con thoi sẽ tăng tính từ thời điểm cất cánh cho đến khi tên lửa đẩy được phóng đi. Tính $T = a+b$ (làm tròn kết quả đến hàng phần trăm).
+		\dapan{149,12}
+
+	\item %@ TH | Bài toán thực tế về tính đơn điệu
+	Công suất $P$ (đơn vị $\text{W}$) của một mạch điện được xác định bởi công thức $P = 12I - 0{,}5I^2$ với $I$ ($I > 0$, đơn vị $\text{A}$) là cường độ dòng điện. Biết công suất $P$ tăng khi cường độ dòng điện $I$ ở trong khoảng $(a;b)$. Tính giá trị $a+b$.
+		\dapan{12}
+
+	\item %@ VD | Bài toán thực tế về tính đơn điệu
+	Một hợp tác xã nuôi cá thí nghiệm trong hồ. Người ta thấy rằng nếu trên mỗi đơn vị diện tích của mặt hồ có $n$ con cá thì trung bình mỗi con cá sau một vụ cân nặng $P(n) = 480 - 20n\text{ (gam)}$. Biết rằng khi số cá thả trên mỗi đơn vị diện tích mặt hồ thuộc khoảng $(0;a)$ thì tổng khối lượng cá thu được sau một vụ tăng theo số cá thả. Tìm giá trị lớn nhất của $a$.
+		\dapan{12}
+
+\end{enumerate}
+
