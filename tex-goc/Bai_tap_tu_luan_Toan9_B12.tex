@@ -1,0 +1,261 @@
+%============================================================
+% BÀI TẬP TỰ LUẬN TOÁN 9 – MỘT SỐ HỆ THỨC GIỮA CẠNH, GÓC TRONG TAM GIÁC VUÔNG VÀ ỨNG DỤNG
+% Phân loại mức độ bằng nhãn %@ ở từng câu
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ NB | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$ vuông tại $A$, có $B = 30^\circ, AC = \sqrt{3}\text{ cm}$. Tính độ dài các cạnh $BC$ và $AB$.
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Tìm chiều cao của tháp canh trong hình bên dưới \textit{(kết quả làm tròn đến hàng phần trăm)}.
+	    
+	    \begin{center}
+	        \begin{tikzpicture}[scale=0.6, >=stealth]
+	            \coordinate (B) at (0,0);
+	            \coordinate (C) at (-3.5,0);
+	            \coordinate (A) at (0,6);
+	
+	            \draw[thick, fill=brown!20] (-0.6,0) -- (-0.4,2.8) -- (0.4,2.8) -- (0.6,0) -- cycle;
+	            \draw[thick] (-0.5,0.9) -- (0.5,0.9);
+	            \draw[thick] (-0.45,1.8) -- (0.45,1.8);
+	            \draw[thick] (-0.55,0) -- (0.45,1.8);
+	            \draw[thick] (0.55,0) -- (-0.45,1.8);
+	            \draw[thick] (-0.45,1.8) -- (0.4,2.8);
+	            \draw[thick] (0.45,1.8) -- (-0.4,2.8);
+	
+	            \draw[thick, fill=yellow!30] (-0.8,2.8) rectangle (0.8,4.2);
+	            \draw[thick, fill=blue!30] (-0.3,3.2) rectangle (0.3,3.8);
+	            \draw[thick] (0,3.2) -- (0,3.8);
+	            \draw[thick] (-0.3,3.5) -- (0.3,3.5);
+	
+	            \draw[thick, fill=red!70!black] (-1.1,4.2) -- (0,5.2) -- (1.1,4.2) -- cycle;
+	            
+	            \draw[thick] (0,5.2) -- (0,6);
+	
+	            \draw[thick, blue!80!black] (A) -- (B) -- (C) -- cycle;
+	
+	            \node[above] at (A) {$A$};
+	            \node[below right] at (B) {$B$};
+	            \node[below left] at (C) {$C$};
+	            
+	            \draw (C) ++(0:0.8) arc (0:60:0.8);
+	            \node at (-2.3,0.5) {\small $60^\circ$};
+	
+	            \draw (0,0.3) -- (-0.3,0.3) -- (-0.3,0);
+	
+	            \node[below, blue!80!black] at (-1.75,0) {$5{,}8\text{ m}$};
+	            
+	            \fill (A) circle (1.5pt);
+	            \fill (B) circle (1.5pt);
+	            \fill (C) circle (1.5pt);
+	        \end{tikzpicture}
+	    \end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cái cây cao $6\text{m}$ đang có bóng dài $3{,}2\text{m}$ \textit{(như hình vẽ)}. Tính góc hợp bởi tia nắng với thân cây \\\textit{(Biết thân cây vuông góc với mặt đất)}.
+	
+	        \begin{center}
+	        \begin{tikzpicture}[scale=0.5, >=stealth]
+	            \draw[thick] (-1,0) -- (4,0);
+	            
+	            \draw[thick, fill=brown!80!black] (0.8,0) rectangle (1.2,2.5);
+	            \draw[thick, fill=green!60!black] (1,3.5) circle (1.2);
+	
+	            \node[circle, fill=orange!80, inner sep=6pt] (sun) at (2.5,7) {};
+	            \foreach \a in {0,45,...,315} {
+	                \draw[orange, thick] (sun) -- ++(\a:0.5);
+	            }
+	
+	            \draw[dashed] (2.5,7) -- (1,3.5);
+	            \draw[thick, red!80!black] (1,3.5) -- (-0.5,0);
+	            \draw[dashed] (2.5,7) -- (2.5,0);
+	
+	            \draw[<->] (2.5,0) -- (2.5,3.5) node[midway, right] {$6\text{ m}$};
+	            \draw[<->] (-0.5,-0.6) -- (1,-0.6) node[midway, below] {$3{,}2\text{ m}$};
+	
+	            \node at (0.7,2.2) {\small $x$};
+	        \end{tikzpicture}
+	    \end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cột đèn $AB$ cao $6\text{m}$ có bóng in trên mặt đất là $AC$ dài $3{,}5\text{m}$. Tính góc $\widehat{BCA}$ \textit{(làm tròn đến độ)} mà tia sáng mặt trời tạo với mặt đất.
+	        
+	        \begin{center}
+	            \begin{tikzpicture}[scale=0.6, >=stealth]
+	                \coordinate (A) at (0,0);
+	                \coordinate (B) at (0,4);
+	                \coordinate (C) at (4.5,0);
+	
+	                \draw[thick] (-0.5,0) -- (5,0);
+	                \fill[pattern=north east lines, pattern color=gray] (-0.5,-0.3) rectangle (5,0);
+	
+	                \draw[ultra thick] (A) -- (B);
+	                \draw[fill=red!80!black] (B) circle (4pt);
+	
+	                \draw[thick] (B) -- (C);
+	
+	                \node[left] at (A) {$A$};
+	                \node[above left] at (B) {$B$};
+	                \node[right] at (C) {$C$};
+	
+	                \node[left] at (0,2) {$6\text{m}$};
+	                \node[above] at (2.25,0) {$3{,}5\text{m}$};
+	
+	                \draw (0,0.3) -- (0.3,0.3) -- (0.3,0);
+	
+	                \draw (C) ++(180:0.8) arc (180:138:0.8);
+	            \end{tikzpicture}
+	        \end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cột đèn cao $10\text{ m}$ có bóng in trên mặt đất là dài $6\text{ m}$. Tính góc \textit{(làm tròn đến độ)} mà tia sáng mặt trời tạo với mặt đất.
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Tia nắng chiếu qua nóc của một tòa nhà hợp với mặt đất góc $\alpha$. Cho biết tòa nhà cao $21\text{ m}$ và bóng của nó trên mặt đất dài $15\text{ m}$. Tính góc $\alpha$ \textit{(kết quả làm tròn đến độ)}.
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một vận động viên đánh quần vợt đang giao banh. Từ độ cao $h$, anh ta muốn banh rơi ở vị trí cách lưới $6\text{ m}$ như hình bên dưới.
+	
+	\begin{enumerate}
+	    \item Tìm góc tạo bởi mặt sân và đường bay của banh ở hình bên dưới, biết banh bay chạm mép lưới.
+	    \item Tìm độ cao $h$ khi giao banh để banh không chạm lưới.
+	\end{enumerate}
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.65, >=stealth]
+	    \coordinate (A) at (0,0);       % Vị trí banh rơi trên mặt sân
+	    \coordinate (B) at (6,0);       % Chân lưới
+	    \coordinate (C) at (6,1.8);     % Đỉnh lưới (chiều cao 0.9m)
+	    \coordinate (D) at (18,0);      % Chân vận động viên
+	    \coordinate (E) at (18,5.4);    % Vị trí banh khi giao (độ cao h)
+	
+	    \draw[thick, color=blue!80!black] (-1,0) -- (19,0);
+	
+	    \draw[very thick, color=blue!80!black] (A) -- (E);
+	
+	    \draw[ultra thick, color=blue!90!black] (B) -- (C);
+	    \node[left, font=\small, rotate=90] at (B|-C) {Lưới};
+	    \node[right, font=\small] at (6, 0.9) {$0{,}9\text{ m}$};
+	    \fill[red!80!black] (B) circle (2.5pt);
+	    \fill[red!80!black] (C) circle (2.5pt);
+	
+	    \draw[thick, color=blue!80!black] (D) -- (E);
+	    \node[left, font=\small] at (18, 3.2) {$h\text{ m}$};
+	    \fill[yellow!90!black, draw=orange, thick] (E) circle (4pt); % Trái banh tennis
+	    \fill[red!80!black] (D) circle (2.5pt);
+	    \fill[red!80!black] (A) circle (2.5pt);
+	
+	    \draw[color=cyan!80!black] (17.2,0) -- (17.2,0.8) -- (18,0.8);
+	
+	    \draw[<->, color=cyan!80!black] (0,-0.8) -- (6,-0.8) node[midway, fill=white] {$6\text{ m}$};
+	    \draw[color=cyan!80!black] (0,-0.3) -- (0,-1.3);
+	    \draw[color=cyan!80!black] (6,-0.3) -- (6,-1.3);
+	
+	    \draw[<->, color=cyan!80!black] (6,-0.8) -- (18,-0.8) node[midway, fill=white] {$12\text{ m}$};
+	    \draw[color=cyan!80!black] (18,-0.3) -- (18,-1.3);
+	
+	\end{tikzpicture}
+	\end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một khúc sông rộng khoảng $250\text{ m}$. Một chiếc đò chèo qua sông bị dòng nước đẩy xiên nên phải chèo khoảng $320\text{ m}$ mới sang được bờ bên kia. Hỏi dòng nước đã đẩy chiếc đò lệch đi một góc $\alpha$ bằng bao nhiêu độ?
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8, >=stealth]
+	    \draw[thick] (-1, 0) -- (6, 0);
+	    \draw[thick] (-1, 3) -- (6, 3);
+	    
+	    \coordinate (A) at (1,0);       % Vị trí xuất phát
+	    \coordinate (B) at (1,3);       % Bờ đối diện (vuông góc)
+	    \coordinate (C) at (4.5,3);     % Vị trí cập bờ thực tế
+	    
+	    \draw[thick] (A) -- (B) node[midway, left] {$250\text{ m}$};
+	    \draw[thick] (A) -- (C) node[midway, right=2pt] {$320\text{ m}$};
+	    
+	    \draw (1,2.7) -- (1.3,2.7) -- (1.3,3);
+	
+	    \begin{scope}[shift={(2.75,1.5)}, rotate=40, scale=0.8]
+	        \draw[fill=brown!60, draw=black] (-0.3,-0.1) -- (0.3,-0.1) -- (0.4,0.1) -- (-0.4,0.1) -- cycle;
+	        \draw[thick] (0,0.1) -- (0,0.4);
+	        \draw[thick] (-0.2,0.25) -- (0.2,0.25);
+	    \end{scope}
+	\end{tikzpicture}
+	\end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cầu thủ sút bóng bị va vào góc trên bên phải của cầu môn và bị bật ngược lại. Biết cầu môn cao $2{,}4\text{ m}$ và khoảng cách từ vị trí sút bóng đến chân cầu môn là $25\text{ m}$. Tính góc tạo bởi đường đi của bóng so với mặt đất \textit{(số đo góc làm tròn đến độ)}.
+	
+	\begin{center}
+	\begin{tikzpicture}[scale=0.22, >=stealth]
+	    \coordinate (S) at (0,0);       % Vị trí sút bóng
+	    \coordinate (H) at (25,0);      % Chân cầu môn
+	    
+	    \draw[thick, red!80!black] (25,0) -- (25,6) -- (31,6) -- (31,0) -- cycle;
+	    \draw[thick, red!80!black] (25,6) -- (22,9) -- (28,9) -- (31,6);
+	    \draw[thick, red!80!black] (28,9) -- (28,3) -- (31,0);
+	    \draw[dashed, red!60!black] (22,9) -- (22,3) -- (28,3);
+	    \draw[dashed, red!60!black] (22,3) -- (25,0);
+	
+	    \draw[dashed, color=red!60!black] (S) -- (H) node[midway, below=4pt] {$25\text{ m}$};
+	    \draw[dashed, color=red!60!black] (S) -- (25,6);
+	    
+	    \foreach \t in {0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0} {
+	        \fill[blue!70!black] ($\t*(25,6)$) circle (12pt);
+	    }
+	    
+	    \draw[<->, red!80!black] (20,0) -- (20,6) node[midway, fill=white] {$2{,}4\text{ m}$};
+	    \draw[dotted, red!80!black] (20,6) -- (25,6);
+	    \draw[dotted, red!80!black] (20,0) -- (25,0);
+	
+	    \draw[red!80!black] (24,0) -- (24,1) -- (25,1);
+	\end{tikzpicture}
+	\end{center}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$ có $\widehat{B} = 65^\circ$, $\widehat{C} = 45^\circ$ và $AB = 2{,}8\text{ cm}$. Tính các góc và cạnh còn lại của tam giác đó (gọi là giải tam giác $ABC$).
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$, trong đó $BC = 11\text{ cm}$, $\widehat{ABC} = 38^\circ$, $\widehat{ACB} = 30^\circ$. Gọi điểm $N$ là chân của đường vuông góc kẻ từ $A$ đến cạnh $BC$. Hãy tính độ dài đoạn thẳng $AN$.
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$ có $BC = 6\text{ cm}$, $\widehat{B} = 60^\circ$, $\widehat{C} = 40^\circ$. Hãy tính:
+	    \begin{enumerate}
+	        \item Chiều cao $CH$ và cạnh $AC$.
+	        \item Diện tích tam giác $ABC$.
+	    \end{enumerate}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Giải tam giác $ABC$ biết $\widehat{B} = 65^\circ$, $\widehat{C} = 40^\circ$ và $BC = 4{,}2\text{ cm}$.
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Giải tam giác nhọn $ABC$ biết $AB = 2{,}1$, $AC = 3{,}8$ và $\widehat{B} = 70^\circ$.
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$ nhọn. Đặt $BC = a$; $AC = b$; $AB = c$.
+	    \par Chứng minh rằng $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$.
+
+	\item %@ VD | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác $ABC$. Chứng minh rằng diện tích tam giác $ABC$ có diện tích là 
+	    $$S = \dfrac{1}{2} \cdot AB \cdot AC \cdot \sin A$$
+
+	\item %@ VDC | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Cho tam giác nhọn $ABC$ có $AB < AC$, đường cao $AH = h$, đường trung tuyến $AM$, đặt $\widehat{HAM} = \alpha$. Chứng minh rằng:
+	    \begin{enumerate}
+	        \item $HC - HB = 2h \cdot \tan \alpha$;
+	        \item $\tan \alpha = \dfrac{\cot C - \cot B}{2}$.
+	    \end{enumerate}
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cột đèn $AB$ cao $6\text{ m}$ có bóng in trên mặt đất là $AC$ dài $3{,}5\text{ m}$. Hãy tính $\widehat{BCA}$ (làm tròn đến phút) mà tia sáng mặt trời tạo với mặt đất.
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Một cầu trượt trong công viên có độ dốc là $28^\circ$ và có độ cao là $2{,}1\text{ m}$. Tính độ dài của mặt cầu trượt (làm tròn đến chữ số thập phân thứ nhất).
+
+	\item %@ TH | Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng
+	Trong trò chơi đánh đu của một lễ hội vào mùa xuân, khi người chơi nhún đều. Cây đu sẽ đưa người chơi dao động quanh vị trí cân bằng. Hình bên minh họa người chơi đang ở vị trí $A$ với $OA = 5\text{ m}$ và dây $OA$ tạo với phương thẳng đứng một góc $\widehat{AOI} = 16^\circ$. Tính khoảng cách $AI$ (làm tròn kết quả đến hàng phần trăm của mét)?
+
+\end{enumerate}

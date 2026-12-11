@@ -63,7 +63,7 @@ THI_KY = [('giua-ki-1', 'Đề thi giữa học kì 1'), ('hoc-ki-1', 'Đề thi
           ('hoc-ki-2', 'Đề thi học kì 2'), ('khao-sat', 'Đề khảo sát chất lượng'), ('thi-thu', 'Đề thi thử')]
 THI_TRUONG = [('le-viet-thuat', 'THPT Lê Viết Thuật'), ('ha-huy-tap', 'THPT Hà Huy Tập'), ('huynh-thuc-khang', 'THPT Huỳnh Thúc Kháng'),
               ('chuyen-dh-vinh', 'THPT Chuyên Đại học Vinh'), ('chuyen-phan-boi-chau', 'THPT Chuyên Phan Bội Châu'),
-              ('nghi-loc-1', 'THPT Nghi Lộc 1'), ('nghi-loc-3', 'THPT Nghi Lộc 3')]
+              ('nghi-loc-1', 'THPT Nghi Lộc 1'), ('nghi-loc-3', 'THPT Nghi Lộc 3'), ('on-tap-tiep', 'Đề ôn tập của thầy Tiệp')]
 THI_NAM = ['2024-2025', '2025-2026', '2026-2027', '2027-2028']
 # Nhánh "Đề thi thử": Lớp -> Đề thi thử -> Trường -> Giai đoạn -> Năm học
 # (k, tên, các khối có giai đoạn này; None = mọi khối)
@@ -103,6 +103,23 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
  **{f'de-thi-thu-cki-htk-2026-2027-de{k}-toan10': {'t': ['thi-thu', 'huynh-thuc-khang', 'hoc-ki-1', '2026-2027'],
      'note': 'Đề thi thử cuối học kì I, soạn theo cấu trúc đề kiểm tra của trường THPT Huỳnh Thúc Kháng. Có lời giải chi tiết.',
      'title': f'Đề thi thử học kì 1 Toán 10 – Đề số {k}', 'topic': 'Thi thử học kì 1 · THPT Huỳnh Thúc Kháng · 2026 – 2027'} for k in range(1, 6)},
+ 'bai-tap-tu-luan-toan9-b01': {'p': [9, 1, 'b1']},
+ 'bai-tap-tu-luan-toan9-b02': {'p': [9, 1, 'b2']},
+ 'bai-tap-tu-luan-toan9-b03': {'p': [9, 1, 'b3']},
+ 'bai-tap-tu-luan-toan9-b04': {'p': [9, 2, 'b4']},
+ 'bai-tap-tu-luan-toan9-b05': {'p': [9, 2, 'b5']},
+ 'bai-tap-tu-luan-toan9-b06': {'p': [9, 2, 'b6']},
+ 'bai-tap-tu-luan-toan9-b07': {'p': [9, 3, 'b7']},
+ 'bai-tap-tu-luan-toan9-b08': {'p': [9, 3, 'b8']},
+ 'bai-tap-tu-luan-toan9-b09': {'p': [9, 3, 'b9']},
+ 'bai-tap-tu-luan-toan9-b10': {'p': [9, 3, 'b10']},
+ 'bai-tap-tu-luan-toan9-b11': {'p': [9, 4, 'b11']},
+ 'bai-tap-tu-luan-toan9-b12': {'p': [9, 4, 'b12']},
+ 'de-on-tap-hk1-toan9-de1': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
+ 'de-on-tap-hk1-toan9-de2': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
+ 'de-on-tap-hk1-toan9-de3': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
+ 'de-on-tap-hk1-toan9-de4': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
+ 'de-tong-hop-on-tap-hk1-toan9': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề lớn gộp toàn bộ 4 đề ôn tập học kì I (48 câu trắc nghiệm, 36 câu tự luận có lời giải).'},
  'chuyen-de-tinh-don-dieu-cuc-tri-toan12': {'p': [12, 1, 'b1']},
  'chuyen-de-gtln-gtnn-toan12':          {'p': [12, 1, 'b2']},
  'chuyen-de-tiem-can-toan12':           {'p': [12, 1, 'b3']},
@@ -122,6 +139,9 @@ def bai_of(q):
     g, sub, s = q['grade'], q['sub'], q['stem_tex']
     lo = (sub + ' ' + q['topic']).lower()
     if g == 9:
+        for _c, _cn, _bs in SGK[9]:
+            for _b, _bn in _bs:
+                if sub == _bn: return 9, _b
         if 'mở đầu' in lo: return 9, 13
         if 'vị trí tương đối' in lo: return 9, 16
         if 'cung' in lo or 'quạt' in lo: return 9, 15

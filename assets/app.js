@@ -243,7 +243,7 @@ const LVC={nb:'#2f8f5b',th:'#2b6f8f',vd:'#c47a00',vdc:'#c0182f','th-hop':'#6b3fa
 let EF={text:''};
 const KYB={'giua-ki-1':'GK1','hoc-ki-1':'HK1','giua-ki-2':'GK2','hoc-ki-2':'HK2','khao-sat':'KS','thi-thu':'TT'};
 const GDB={'giua-ki-1':'GK1','hoc-ki-1':'HK1','giua-ki-2':'GK2','hoc-ki-2':'HK2','khao-sat':'KS','vao-10':'V10','thpt-qg':'QG'};
-const TRB={'le-viet-thuat':'LVT','ha-huy-tap':'HHT','huynh-thuc-khang':'HTK','chuyen-dh-vinh':'ĐHV','chuyen-phan-boi-chau':'PBC','nghi-loc-1':'NL1','nghi-loc-3':'NL3'};
+const TRB={'le-viet-thuat':'LVT','ha-huy-tap':'HHT','huynh-thuc-khang':'HTK','chuyen-dh-vinh':'ĐHV','chuyen-phan-boi-chau':'PBC','nghi-loc-1':'NL1','nghi-loc-3':'NL3','on-tap-tiep':'GV'};
 function ePath(e){return e.path||(e.tree?null:[e.grade,'khac'])}
 function eTree(e){return e.tree||'t'}
 function treeKids(tr,path){
@@ -253,7 +253,7 @@ function treeKids(tr,path){
     if(path.length===1){const k=(D.ky||[]).map(x=>({k:x.k,name:x.name,badge:KYB[x.k]||x.name.split(' ').pop()}));
       if(customE.some(e=>!e.tree&&e.grade===g))k.push({k:'khac',name:'Đề giáo viên tự nhập',badge:'+',sub:'Chưa phân loại kỳ thi, trường'});return k}
     if(path[1]==='khac')return null;
-    if(path.length===2)return (D.truong||[]).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));
+    if(path.length===2)return (D.truong||[]).filter(x=>x.k!=='on-tap-tiep'||examsUnder(tr,[...path,x.k]).length).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));
     const tt=path[1]==='thi-thu',NAM=()=>(D.nam||[]).map(n=>({k:n,name:'Năm học '+n.replace('-',' – '),badge:n.slice(2,4)+'–'+n.slice(7,9)}));
     if(path.length===3)return tt?(D.giaidoan||[]).filter(x=>!x.grades||x.grades.includes(g)).map(x=>({k:x.k,name:x.name,badge:GDB[x.k]||x.name[0]})):NAM();
     if(path.length===4&&tt)return NAM();

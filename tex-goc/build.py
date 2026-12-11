@@ -40,6 +40,22 @@ FILES = [
  ('De_thi_thu_CKI_HTK_2026_2027_de3_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 3', 'de-thi'),
  ('De_thi_thu_CKI_HTK_2026_2027_de4_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 4', 'de-thi'),
  ('De_thi_thu_CKI_HTK_2026_2027_de5_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 5', 'de-thi'),
+ ('Bai_tap_tu_luan_Toan9_B01.tex', 9, 'Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn', 'Bài tập tự luận: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B02.tex', 9, 'Giải hệ hai phương trình bậc nhất hai ẩn', 'Bài tập tự luận: Giải hệ hai phương trình bậc nhất hai ẩn', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B03.tex', 9, 'Giải bài toán bằng cách lập hệ phương trình', 'Bài tập tự luận: Giải bài toán bằng cách lập hệ phương trình', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B04.tex', 9, 'Phương trình quy về phương trình bậc nhất một ẩn', 'Bài tập tự luận: Phương trình quy về phương trình bậc nhất một ẩn', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B05.tex', 9, 'Bất đẳng thức và tính chất', 'Bài tập tự luận: Bất đẳng thức và tính chất', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B06.tex', 9, 'Bất phương trình bậc nhất một ẩn', 'Bài tập tự luận: Bất phương trình bậc nhất một ẩn', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B07.tex', 9, 'Căn bậc hai và căn thức bậc hai', 'Bài tập tự luận: Căn bậc hai và căn thức bậc hai', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B08.tex', 9, 'Khai căn bậc hai với phép nhân và phép chia', 'Bài tập tự luận: Khai căn bậc hai với phép nhân và phép chia', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B09.tex', 9, 'Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai', 'Bài tập tự luận: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B10.tex', 9, 'Căn bậc ba và căn thức bậc ba', 'Bài tập tự luận: Căn bậc ba và căn thức bậc ba', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B11.tex', 9, 'Tỉ số lượng giác của góc nhọn', 'Bài tập tự luận: Tỉ số lượng giác của góc nhọn', 'co-ban'),
+ ('Bai_tap_tu_luan_Toan9_B12.tex', 9, 'Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng', 'Bài tập tự luận: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng', 'co-ban'),
+ ('De_on_tap_HK1_Toan9_de1.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 1', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de2.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 2', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de3.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 3', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de4.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 4', 'de-thi'),
  ('De_GK1_LVT_2025_2026_Toan12.tex', 12, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Lê Viết Thuật (2025 – 2026)', 'de-thi'),
 ]
 
@@ -59,7 +75,7 @@ CKI_LEVEL = {'tn': ['NB','NB','NB','TH','TH','NB','NB','TH','NB','NB','NB','TH']
 
 # ---------------- TikZ -> SVG ----------------
 PRE = r'''\documentclass[border=4pt]{standalone}
-\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows,arrows.meta}\usepackage{pgfplots}\pgfplotsset{compat=1.18}\usepackage{tkz-tab}
+\usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows,arrows.meta,angles,quotes}\usepackage{pgfplots}\pgfplotsset{compat=1.18}\usepackage{tkz-tab}
 \definecolor{myviolet}{RGB}{90,0,110}\definecolor{lightgraybg}{RGB}{240,240,240}
 \tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
 \newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
@@ -210,9 +226,10 @@ def block_html(s):
             inner2 = re.sub(r'^\{[^}]*\}', '', inner.strip(), count=1)
             out.append(tabular_html(inner2))
         elif env == 'enumerate':
+            mc = re.match(r'^\[cols=(\d)\]', inner.strip())
             inner2 = re.sub(r'^\[[^\]]*\]', '', inner.strip(), count=1)
             items = [x for x in re.split(r'\\item\b', inner2)][1:]
-            out.append('<ol class="sub">' + ''.join('<li>' + block_html(x) + '</li>' for x in items) + '</ol>')
+            out.append(f'<ol class="sub{" c"+mc.group(1) if mc else ""}">' + ''.join('<li>' + block_html(x) + '</li>' for x in items) + '</ol>')
         pos = end
     h = ''.join(out)
     h = re.sub(r'(\s*\n\s*){2,}', '<br>', h)
@@ -493,6 +510,17 @@ def build():
 
 if __name__ == '__main__':
     exams, questions = build()
+    # đề gộp: ghép các phần cùng loại của nhiều đề thành một đề lớn (dùng chung câu hỏi, không tạo câu mới)
+    COMPOSITE = [('de-tong-hop-on-tap-hk1-toan9', 'Đề tổng hợp ôn tập học kì 1 Toán 9', [f'de-on-tap-hk1-toan9-de{k}' for k in range(1, 5)])]
+    EX = {e['id']: e for e in exams}
+    for cid, ctitle, srcs in COMPOSITE:
+        src = [EX[s] for s in srcs]
+        secs = []
+        for t in ('tn', 'ds', 'tln', 'tl'):
+            ids = [i for e in src for s in e['sections'] if s['type'] == t for i in s['qs']]
+            if ids: secs.append({'type': t, 'title': next(s['title'] for e in src for s in e['sections'] if s['type'] == t), 'qs': ids})
+        exams.append({'id': cid, 'title': ctitle, 'grade': src[0]['grade'], 'topic': src[0]['topic'], 'kind': src[0]['kind'],
+                      'sections': secs, 'tex': '\n'.join(e['tex'] for e in src)})
     from phanloai import classify
     meta, miss, ngen = classify(exams, questions)
     print('phân loại: tạo', ngen, 'đề theo bài/mức độ; câu chưa gắn bài:', len(miss), miss[:8])
