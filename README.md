@@ -54,3 +54,12 @@ Kiểu trình bày giống preamble LaTeX của thầy:
 - Thi thử: `#thi-on-tap` · `#thi-phan-dang` · `#lich-su` · `#xep-hang` · `#lam-bai`
 - Tạo đề thi: `#ma-tran` · `#soan-de` · `#de-cua-toi` · `#nhap-lieu`
 - Tool chấm thi: `#cham-thi` · Giới thiệu: `#gioi-thieu`
+
+
+## Ảnh xem trước khi gửi link (Open Graph)
+- Ảnh: `og-image.jpg` (1200×630). Các thẻ `og:*` và `twitter:*` nằm trong `<head>` của `index.html`.
+- Zalo, Facebook, Messenger cần đường dẫn ảnh đầy đủ. Khi đưa web lên tên miền riêng, sửa `content="og-image.jpg"` thành `https://ten-mien-cua-thay/og-image.jpg` (2 chỗ: og:image và twitter:image) và thêm `<meta property="og:url" content="https://ten-mien-cua-thay/">`.
+- Sau khi sửa, dán link vào https://developers.facebook.com/tools/debug/ và bấm "Scrape Again" để Facebook/Zalo lấy ảnh mới.
+
+## Tài khoản, hộp thư hỏi bài
+Tài khoản, hộp thư và bảng xếp hạng chung dùng cơ sở dữ liệu của claude.ai, nên chỉ hoạt động trên bản Tiệp Math mở qua đường dẫn claude.ai. Bản chạy riêng trên máy vẫn dùng được mọi phần khác.

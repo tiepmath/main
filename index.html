@@ -3,7 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiệp Math</title>
+<title>Tiệp Math – Website của thầy Tiệp dạy Toán</title>
+<meta name="description" content="Website của thầy Nguyễn Đức Tiệp dạy Toán: kho đề thi, câu hỏi có đáp án, thi thử trực tuyến Toán 9–12 miễn phí.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệp Math">
+<meta property="og:title" content="Tiệp Math – Website của thầy Tiệp dạy Toán">
+<meta property="og:description" content="Kho đề thi, câu hỏi có đáp án và thi thử Toán 9–12 miễn phí. Hỏi bài trực tiếp thầy Tiệp.">
+<!-- Khi đưa web lên tên miền riêng, thay og-image.jpg bằng đường dẫn đầy đủ, ví dụ https://tiepmath.vn/og-image.jpg -->
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Tiệp Math – Website của thầy Tiệp dạy Toán">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tiệp Math – Website của thầy Tiệp dạy Toán">
+<meta name="twitter:description" content="Kho đề thi, câu hỏi có đáp án và thi thử Toán 9–12 miễn phí.">
+<meta name="twitter:image" content="og-image.jpg">
 <meta name="claude:search" content="Ngân hàng đề thi và ngân hàng câu hỏi Toán lớp 9 đến 12 có đáp án, công thức hiển thị bằng MathJax. Giáo viên lọc câu hỏi, soạn đề hoặc sinh đề theo ma trận, xuất LaTeX và chấm phiếu trắc nghiệm, đúng sai, trả lời ngắn bằng cách tô ô; học sinh làm bài trực tuyến có đồng hồ, bảng câu hỏi và xem điểm. Giao diện học thuật kiểu bảng đen phấn trắng, giấy kẻ ô, bút đỏ chấm bài.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,14 +42,11 @@
    <div class="mn" data-g="ma-tran soan-de de-cua-toi nhap-lieu tron-de"><button class="mb m3" aria-expanded="false" aria-haspopup="true">Tạo đề thi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="dd d3"><a href="#ma-tran" data-r="ma-tran"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></i><b>Sinh đề theo ma trận</b><span>Bốc ngẫu nhiên, trộn mã đề</span></a><a href="#soan-de" data-r="soan-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>Đề đang soạn</b><span>Sắp xếp câu, xem trước, xuất LaTeX</span></a><a href="#de-cua-toi" data-r="de-cua-toi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></i><b>Đề của tôi</b><span>Các đề đã lưu</span></a><a href="#nhap-lieu" data-r="nhap-lieu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></i><b>Nhập câu hỏi</b><span>Dán LaTeX để thêm vào kho</span></a><a href="#tron-de" data-r="tron-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></i><b>Trộn đề từ file</b><span>Tải đề LaTeX/Word, xuất nhiều mã đề</span></a></div></div>
    <a class="mb m4" href="#cham-thi" data-r="cham-thi">Tool chấm thi</a>
-   <a class="about-l" href="#gioi-thieu" data-r="gioi-thieu">Giới thiệu</a>
+   <a class="about-l" href="#hoi-bai" data-r="hoi-bai">Hỏi bài</a><a class="about-l" href="#gioi-thieu" data-r="gioi-thieu">Giới thiệu</a>
   </nav>
-  <div class="hist">
-   <button class="ib" id="bk" aria-label="Quay lại" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-   <button class="ib" id="fw" aria-label="Tiến tới" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
+  <div class="hist" id="bellw"><button class="ib bell" id="bellb" aria-label="Thông báo" title="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="n z" id="belln">0</span></button><div class="bellp" id="bellp"></div></div>
   <form class="srch" id="srch" role="search" autocomplete="off"><button type="button" class="ib sbtn" id="sbtn" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><div class="spanel"><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Nhập đề thi hoặc tên trường, cách nhau bởi dấu phẩy" aria-label="Tìm kiếm"></div><div class="sres" id="sres"></div></div></form>
-  <a class="cartb" id="cartb" href="#chua-luu" aria-label="Mục chưa lưu"><span class="lb">Mục chưa lưu</span> <span class="n" id="cartn">0</span></a>
+  <a class="cartb acctb" id="acctb" href="#tai-khoan" aria-label="Đăng nhập"><span class="lb">Đăng nhập</span></a>
  </div>
 </header>
 
