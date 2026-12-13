@@ -130,6 +130,8 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
                                          'note': 'Đề kiểm tra chính thức của trường, mã đề 485.'},
  'de-gk1-htk-2024-2025-toan12':         {'t': ['giua-ki-1', 'huynh-thuc-khang', '2024-2025'],
                                          'note': 'Đề kiểm tra chính thức của trường, mã đề 111. Đáp án do thầy Tiệp soạn.'},
+ 'de-kscl-hk1-toan12-de1': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có lời giải phần trả lời ngắn.'},
+ 'de-kscl-hk1-toan12-de2': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có lời giải phần trả lời ngắn.'},
  'de-gk1-lvt-2025-2026-toan12':         {'t': ['giua-ki-1', 'le-viet-thuat', '2025-2026'],
                                          'note': 'Đề kiểm tra chính thức của trường, mã đề 111.'},
 }

@@ -1,0 +1,377 @@
+% Đề ôn tập học kì 1 – Toán 12 – Đề số 1
+% Nguồn: thầy Nguyễn Đức Tiệp. Đáp án đã được kiểm tra lại bằng tính toán.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+	
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Hàm số $y=x^3-3x^2+2$ nghịch biến trên khoảng nào dưới đây?
+	\begin{tn}
+		\task $(-\infty;0)$
+		\task  $(0;2)$
+		\task $(2;+\infty)$
+		\task $(-2;0)$
+	\end{tn} % ĐA: B
+	
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau. Giá trị cực tiểu của hàm số đã cho bằng
+	\begin{center}
+		\begin{tikzpicture}
+			\tkzTabInit[lgt=1.2,espcl=2.4]{$x$/0.8,$y'$/0.8,$y$/2}{$-\infty$,$-1$,$2$,$+\infty$}
+			\tkzTabLine{,+,0,-,0,+,}
+			\tkzTabVar{-/$-\infty$,+/$3$,-/$-4$,+/$+\infty$}
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $-1$
+		\task $2$
+		\task $3$
+		\task  $-4$
+	\end{tn} % ĐA: D
+	
+	\item %@ TH | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Giá trị nhỏ nhất của hàm số $y=x+\dfrac{4}{x}$ trên đoạn $[1;3]$ bằng
+	\begin{tn}
+		\task $5$
+		\task $\dfrac{13}{3}$
+		\task  $4$
+		\task $2$
+	\end{tn} % ĐA: C
+	
+	\item %@ NB | Đường tiệm cận của đồ thị hàm số
+	Tâm đối xứng của đồ thị hàm số $y=\dfrac{2x-1}{x+3}$ là điểm
+	\begin{tn}
+		\task  $I(-3;2)$
+		\task $I(2;-3)$
+		\task $I(3;2)$
+		\task $I(-3;-2)$
+	\end{tn} % ĐA: A
+	
+	\item %@ NB | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	Đường cong trong hình vẽ bên là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,scale=0.8]
+			\draw[->] (-3,0)--(3,0) node[below]{$x$};
+			\draw[->] (0,-2.4)--(0,4.4) node[left]{$y$};
+			\node[below left] at (0,0) {$O$};
+			\foreach \t in {-2,-1,1,2} \draw (\t,0.07)--(\t,-0.07) node[below]{\scriptsize $\t$};
+			\foreach \t in {-2,-1,1,2,3} \draw (0.07,\t)--(-0.07,\t) node[left]{\scriptsize $\t$};
+			\draw[thick,smooth,samples=100,domain=-2.1:2.1] plot (\x,{\x*\x*\x-3*\x+1});
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $y=x^4-2x^2+1$
+		\task $y=-x^3+3x+1$
+		\task  $y=x^3-3x+1$
+		\task $y=x^3-3x^2+1$
+	\end{tn} % ĐA: C
+	
+	\item %@ NB | Vectơ trong không gian
+	Cho hình hộp $ABCD.A'B'C'D'$. Đẳng thức nào dưới đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC'}$
+		\task  $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\overrightarrow{AC'}$
+		\task $\overrightarrow{AB}+\overrightarrow{BB'}=\overrightarrow{AD'}$
+		\task $\overrightarrow{AA'}+\overrightarrow{A'C'}=\overrightarrow{AC}$
+	\end{tn} % ĐA: B
+	
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $\overrightarrow{a}=(1;-2;3)$ và $\overrightarrow{b}=(2;0;-1)$. Tọa độ của vectơ $\overrightarrow{a}+2\overrightarrow{b}$ là
+	\begin{tn}
+		\task $(3;-2;2)$
+		\task $(5;-2;5)$
+		\task $(4;-2;1)$
+		\task  $(5;-2;1)$
+	\end{tn} % ĐA: D
+	
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $\overrightarrow{a}=(1;2;-1)$ và $\overrightarrow{b}=(3;-1;2)$. Tích vô hướng $\overrightarrow{a}\cdot\overrightarrow{b}$ bằng
+	\begin{tn}
+		\task  $-1$
+		\task $1$
+		\task $3$
+		\task $7$
+	\end{tn} % ĐA: A
+	
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho ba điểm $A(1;0;2)$, $B(3;1;0)$, $C(2;3;1)$. Điểm $D$ sao cho $ABCD$ là hình bình hành có tọa độ là
+	\begin{tn}
+		\task $(2;-2;1)$
+		\task $(4;4;-1)$
+		\task  $(0;2;3)$
+		\task $(-1;2;1)$
+	\end{tn} % ĐA: C
+	
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Thời gian đi từ nhà đến trường (đơn vị: phút) của $40$ học sinh lớp 12A được thống kê ở bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[10;15)$ & $[15;20)$ & $[20;25)$ & $[25;30)$ & $[30;35)$\\
+			\hline
+			Số học sinh & $4$ & $10$ & $12$ & $10$ & $4$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu ghép nhóm trên là
+	\begin{tn}
+		\task $20$
+		\task  $25$
+		\task $30$
+		\task $35$
+	\end{tn} % ĐA: B
+	
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Với mẫu số liệu ghép nhóm ở Câu 10, khoảng tứ phân vị của mẫu số liệu là
+	\begin{tn}
+		\task $10$
+		\task $8$
+		\task $18$
+		\task  $9$
+	\end{tn} % ĐA: D
+	
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Thời gian tập thể dục mỗi ngày (đơn vị: phút) của $16$ học sinh được cho ở bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;5)$ & $[5;10)$ & $[10;15)$ & $[15;20)$\\
+			\hline
+			Số học sinh & $3$ & $5$ & $5$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Độ lệch chuẩn của mẫu số liệu ghép nhóm trên bằng
+	\begin{tn}
+		\task  $5$
+		\task $25$
+		\task $10$
+		\task $2{,}5$
+	\end{tn} % ĐA: A
+	
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+	
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=x^3-3x^2-9x+5$. Xét tính đúng sai của các mệnh đề sau:
+	
+	\begin{dsaibang}
+		\yitem{Đạo hàm của hàm số là $f'(x)=3x^2-6x-9$.} % Đ
+		\yitem{Hàm số đồng biến trên khoảng $(-1;3)$.} % S
+		\yitem{Giá trị nhỏ nhất của hàm số trên đoạn $[0;4]$ bằng $-22$.} % Đ
+		\yitem{Có $30$ giá trị nguyên của tham số $m$ để phương trình $f(x)=m$ có ba nghiệm phân biệt.} % S
+	\end{dsaibang}
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Từ một tấm bìa hình vuông cạnh $12$ cm, người ta cắt bỏ bốn hình vuông nhỏ cạnh $x$ cm ở bốn góc rồi gập lại để được một chiếc hộp không nắp (như hình vẽ). Xét tính đúng sai của các mệnh đề sau:
+	\begin{center}
+		\begin{tikzpicture}[scale=0.55]
+			\draw (0,0) rectangle (8,8);
+			\foreach \a/\b in {0/0,7/0,0/7,7/7}{
+				\fill[violet!35] (\a,\b) rectangle (\a+1,\b+1);
+				\draw (\a,\b) rectangle (\a+1,\b+1);
+			}
+			\draw[dashed] (1,1) rectangle (7,7);
+			\node at (0.5,0.5) {\scriptsize $x$};
+			\draw[<->] (0,-0.7)--(8,-0.7) node[midway,below]{\small $12$ cm};
+		\end{tikzpicture}
+	\end{center}
+	\begin{dsaibang}
+		\yitem{Thể tích của hộp là $V(x)=x(12-2x)^2$ (cm$^3$) với $0<x<6$.} % Đ
+		\yitem{Phương trình $V'(x)=0$ có hai nghiệm thuộc khoảng $(0;6)$.} % S
+		\yitem{Hàm số $V(x)$ đồng biến trên khoảng $(0;6)$.} % S
+		\yitem{Khi thể tích hộp lớn nhất thì diện tích xung quanh của hộp bằng $64$ cm$^2$.} % Đ
+	\end{dsaibang}
+	
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị: mét), một chiếc flycam xuất phát từ điểm $A(2;1;0)$, bay thẳng đến điểm $B(5;5;12)$, sau đó đổi hướng bay thẳng đến điểm $C(5;9;12)$. Xét tính đúng sai của các mệnh đề sau:
+	
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}=(3;4;12)$.} % Đ
+		\yitem{Quãng đường flycam bay từ $A$ đến $B$ dài $15$ m.} % S
+		\yitem{Tổng quãng đường flycam bay từ $A$ qua $B$ rồi đến $C$ là $17$ m.} % Đ
+		\yitem{Góc $\widehat{ABC}$ là góc tù và $\cos\widehat{ABC}=-\dfrac{4}{13}$.} % Đ
+	\end{dsaibang}
+	
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Khảo sát thời gian tự học ở nhà (đơn vị: giờ/tuần) của $20$ học sinh lớp 12A thu được bảng số liệu ghép nhóm sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$\\
+			\hline
+			Số học sinh & $2$ & $4$ & $8$ & $4$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Biết lớp 12B cũng khảo sát tương tự và có độ lệch chuẩn thời gian tự học là $2{,}5$ giờ. Xét tính đúng sai của các mệnh đề sau:
+	
+	\begin{dsaibang}
+		\yitem{Mẫu số liệu của lớp 12A có cỡ mẫu $n=20$.} % Đ
+		\yitem{Khoảng biến thiên của mẫu số liệu của lớp 12A là $8$ giờ.} % S
+		\yitem{Khoảng tứ phân vị của mẫu số liệu của lớp 12A là $3$.} % Đ
+		\yitem{Dựa vào độ lệch chuẩn, thời gian tự học của lớp 12A đồng đều hơn lớp 12B.} % Đ
+	\end{dsaibang}
+	
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+	
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Một phòng chiếu phim mini có dạng hình hộp chữ nhật $OABC.O'A'B'C'$ với $OA=OC=6$ m, $OO'=3$ m. Chọn hệ trục tọa độ $Oxyz$ sao cho $A\in Ox$, $C\in Oy$, $O'\in Oz$ (đơn vị: mét). Camera được gắn tại đỉnh $B'$, còn cảm biến chuyển động được gắn tại điểm $G$ là trọng tâm của tam giác $ACO'$ (như hình vẽ). Khoảng cách giữa camera và cảm biến bằng bao nhiêu mét?
+	\begin{center}
+		\begin{tikzpicture}[x={(0.5cm,0cm)},y={(0.6cm,0.28cm)},z={(0cm,1cm)},>=stealth,line join=round]
+			\coordinate (O) at (0,0,0);
+			\coordinate (A) at (6,0,0);
+			\coordinate (B) at (6,6,0);
+			\coordinate (C) at (0,6,0);
+			\coordinate (O1) at (0,0,3);
+			\coordinate (A1) at (6,0,3);
+			\coordinate (B1) at (6,6,3);
+			\coordinate (C1) at (0,6,3);
+			\coordinate (G) at (2,2,1);
+			\node[anchor=center] at (B1) {\includegraphics[width=0.8cm,trim=60 60 60 60,clip]{camera.pdf}};
+			\fill[pattern=north east lines, pattern color=violet!55]   (O1)--(A)--(C)--cycle;
+			\draw (O)--(A)--(B) (O)--(O1) (A)--(A1) (B)--(B1) (O1)--(A1)--(B1)--(C1)--cycle;
+			\draw[dashed] (O)--(C)--(B) (C)--(C1);
+			\draw[dashed,violet] (A)--(C)--(O1);
+			\draw[blue] (A)--(O1);
+			\draw[violet,thick] (B1)--(G);
+			\fill[red] (G) circle (1.6pt);
+			\fill[red] (B1) circle (1.6pt);
+			\node[below left] at (O) {$O$};
+			\node[below] at (A) {$A$};
+			\node[right] at (B) {$B$};
+			\node[below right] at (C) {$C$};
+			\node[left] at (O1) {$O'$};
+			\node[above] at (A1) {$A'$};
+
+			\node[above right] at (B1) {$B'$};
+			\node[above] at (C1) {$C'$};
+			\node[red,below] at (G) {\small $G$};
+
+		\end{tikzpicture}
+	\end{center}
+	\dapan{6}
+	\textbf{Lời giải.} Ta có $B'(6;6;3)$, $A(6;0;0)$, $C(0;6;0)$, $O'(0;0;3)$ nên $G(2;2;1)$. Khoảng cách $B'G=\sqrt{4^2+4^2+2^2}=6$ (m).
+	
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Một ứng dụng theo dõi sức khỏe ghi lại số bước chân mỗi ngày của một người trong $40$ ngày và biểu diễn bằng biểu đồ tần số dưới đây (đơn vị trên trục hoành: nghìn bước). Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm này (đơn vị: nghìn bước).
+	\begin{center}
+		\begin{tikzpicture}[xscale=0.8,yscale=0.2,>=stealth]
+			\draw[->] (1.5,0)--(12.8,0) node[below right]{\scriptsize nghìn bước};
+			\draw[->] (1.5,0)--(1.5,17) node[above]{\scriptsize số ngày};
+			\foreach \a/\hh in {2/3,4/7,6/15,8/10,10/5}{
+				\draw[fill=violet!25] (\a,0) rectangle (\a+2,\hh);
+				\node[above] at (\a+1,\hh) {\small \hh};
+			}
+			\foreach \t in {2,4,6,8,10,12} \draw (\t,0.4)--(\t,-0.4) node[below]{\small \t};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{3}
+	\textbf{Lời giải.} Cỡ mẫu $n=40$. Nhóm chứa $Q_1$ là $[4;6)$: $Q_1=4+\dfrac{10-3}{7}\cdot 2=6$. Nhóm chứa $Q_3$ là $[8;10)$: $Q_3=8+\dfrac{30-25}{10}\cdot 2=9$. Vậy $\Delta_Q=Q_3-Q_1=3$.
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một người chèo thuyền từ vị trí $A$ trên biển, cách bờ $AB=4$ km, muốn đến điểm $C$ trên bờ với $BC=10$ km (hình vẽ). Người đó chèo thuyền thẳng đến một điểm $D$ trên đoạn $BC$ với vận tốc $3$ km/h, rồi đi bộ dọc bờ từ $D$ đến $C$ với vận tốc $5$ km/h. Hỏi thời gian ngắn nhất để người đó đến $C$ là bao nhiêu phút?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth]
+
+			\fill[violet!30] (-0.8,0) rectangle (6,-0.5);
+			\draw[very thick,violet!70!black] (-0.8,0)--(6,0);
+			\coordinate (A) at (0,2);
+			\coordinate (B) at (0,0);
+			\coordinate (D) at (1.3,0);
+			\coordinate (C) at (5,0);
+			\draw[dashed] (A)--(B) node[midway,left]{$4$ km};
+			\draw[thick,violet!60!black] (A)--(D);
+			\draw[thick,red!70!black] (D)--(C);
+			\draw[<->] (0,-0.9)--(5,-0.9) node[midway,below]{$10$ km};
+			\foreach \p in {A,B,D,C} \fill (\p) circle (1.6pt);
+			\node[above] at (A) {$A$};
+			\node[below left] at (B) {$B$};
+			\node[below] at (D) {$D$};
+			\node[below right] at (C) {$C$};
+
+		\end{tikzpicture}
+	\end{center}
+	\dapan{184}
+	\textbf{Lời giải.} Đặt $BD=x$ ($0\le x\le 10$). Thời gian $T(x)=\dfrac{\sqrt{x^2+16}}{3}+\dfrac{10-x}{5}$. $T'(x)=0\Leftrightarrow 5x=3\sqrt{x^2+16}\Leftrightarrow x=3$. $T_{\min}=T(3)=\dfrac{46}{15}$ giờ $=184$ phút.
+	
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Một chiếc đèn chùm có trọng lượng $48$ N được treo vào trần nhà bởi bốn sợi xích giống nhau, các sợi xích có lực căng bằng nhau. Chọn hệ trục tọa độ $Oxyz$ có gốc $O$ trùng vị trí đèn khi cân bằng, mặt phẳng trần song song với mặt phẳng $(Oxy)$ và bốn điểm treo là $A(3;0;4)$, $B(0;3;4)$, $C(-3;0;4)$, $D(0;-3;4)$ (đơn vị: dm). Tính độ lớn lực căng của mỗi sợi xích (đơn vị: N).
+	\begin{center}
+		\begin{tikzpicture}[x={(0.45cm,0cm)},y={(0.5cm,0.2cm)},z={(0cm,0.5cm)},>=stealth,line join=round]
+			\coordinate (O) at (0,0,0);
+			\coordinate (A) at (3,0,4);
+			\coordinate (B) at (0,3,4);
+			\coordinate (C) at (-3,0,4);
+			\coordinate (D) at (0,-3,4);
+			\fill[gray!25] (A)--(B)--(C)--(D)--cycle;
+			\draw[gray] (A)--(B)--(C)--(D)--cycle;
+			\draw[soi xich] (O)--(A) (O)--(B) (O)--(C) (O)--(D);
+			\draw[->,very thick,violet] (O)--(0,0,-3) node[below]{\small $48$ N};
+			\fill[violet] (O) circle (2.5pt);
+			\node[right] at (A) {$A$};
+			\node[above] at (B) {$B$};
+			\node[left] at (C) {$C$};
+			\node[below] at (D) {$D$};
+			\node[right] at (O) {\small $O$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{15}
+	\textbf{Lời giải.} Mỗi sợi xích có hướng $\dfrac{1}{5}(\pm3;0;4)$ hoặc $\dfrac{1}{5}(0;\pm3;4)$. Thành phần thẳng đứng của mỗi lực căng là $\dfrac{4}{5}T$. Cân bằng: $4\cdot\dfrac{4}{5}T=48\Rightarrow T=15$ (N).
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một cột đèn $OP$ cao $h$ (m) được dựng thẳng đứng trên mặt đất, bóng đèn đặt tại $P$. Độ sáng tại điểm $A$ trên mặt đất, với $OA=6$ m, được tính bởi công thức $E=k\cdot\dfrac{\sin\alpha}{r^2}$, trong đó $k$ là hằng số dương, $r=PA$ và $\alpha$ là góc giữa tia sáng $PA$ với mặt đất (hình vẽ). Để độ sáng tại $A$ lớn nhất thì cần đặt bóng đèn ở độ cao $h$ bằng bao nhiêu mét (làm tròn kết quả đến hàng phần mười)?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth]
+			\node[anchor=center] at (0,1.5) {\includegraphics[width=0.7cm]{lamp.pdf}};
+			\draw[thick] (-0.6,0)--(7,0);
+			\draw[very thick] (0,0)--(0,3);
+			\fill[yellow] (0,3) circle (3.5pt);
+			\draw (0,3) circle (3.5pt);
+			\draw[dashed,violet,thick] (0,3)--(6,0);
+			\draw (4.8,0) arc[start angle=180,end angle=153.4,radius=1.2];
+			\node at (4.45,0.28) {\small $\alpha$};
+			\node[left] at (0,1.5) {$h$};
+			\node[above left] at (0,3) {$P$};
+			\node[above,left] at (0,0) {$O$};
+			\node[below] at (6,0) {$A$};
+			\draw[<->] (0,-0.6)--(6,-0.6) node[midway,below]{$6$ m};
+			\node[above right] at (3,1.7) {\small $r$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{4,2}
+	\textbf{Lời giải.} $\sin\alpha=\dfrac{h}{r}$, $r^2=h^2+36$ nên $E=\dfrac{kh}{(h^2+36)^{3/2}}$. $E'(h)=0\Leftrightarrow h^2+36=3h^2\Leftrightarrow h=3\sqrt2\approx 4{,}2$ (m).
+	
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Trong phòng tập múa, một tấm gương phẳng được đặt nằm ngang trên sàn, chính là mặt phẳng $(Oxy)$ của hệ trục tọa độ $Oxyz$ (đơn vị: mét). Một đèn laser đặt tại $A(0;0;3)$ chiếu một tia sáng tới điểm $M$ trên mặt gương, tia sáng phản xạ theo định luật phản xạ ánh sáng rồi đi qua điểm $B(4;4;4)$ (hình vẽ). Tính tổng quãng đường mà tia sáng đã đi từ $A$ đến $B$ (đơn vị: mét).
+	\begin{center}
+		\begin{tikzpicture}[x={(0.5cm,0cm)},y={(0.4cm,0.25cm)},z={(0cm,0.45cm)},>=stealth,line join=round]
+			\fill[violet!15] (-1,-1,0)--(6,-1,0)--(6,6,0)--(-1,6,0)--cycle;
+			\draw[violet!60!black] (-1,-1,0)--(6,-1,0)--(6,6,0)--(-1,6,0)--cycle;
+			\coordinate (A) at (0,0,3);
+			\coordinate (B) at (4,4,4);
+			\coordinate (M) at (1.714,1.714,0);
+			\draw[violet,thick,->] (A)--(M);
+			\draw[violet,thick,->] (M)--(B);
+			\draw[dashed] (B)--(4,4,0);
+			\draw[dashed] (A)--(0,0,0);
+			\fill (A) circle (1.6pt) node[left] {$A$};
+			\fill (B) circle (1.6pt) node[right] {$B$};
+			\fill (M) circle (1.6pt) node[below right] {$M$};
+
+		\end{tikzpicture}
+	\end{center}
+	\dapan{9}
+	\textbf{Lời giải.} Gọi $B'(4;4;-4)$ là điểm đối xứng của $B$ qua $(Oxy)$. Theo định luật phản xạ, $A$, $M$, $B'$ thẳng hàng nên $AM+MB=AB'=\sqrt{16+16+49}=9$ (m).
+	
+\end{enumerate}

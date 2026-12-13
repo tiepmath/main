@@ -2,7 +2,6 @@ import re, json, os, subprocess, hashlib, base64, sys
 
 SRC = '.'
 FIG = './fig'
-os.makedirs(FIG, exist_ok=True)
 
 FILES = [
  ('De_Duong_tron_Toan9.tex', 9, 'Đường tròn', 'Ôn tập Đường tròn – Học kì I', 'co-ban'),
@@ -35,6 +34,8 @@ FILES = [
  ('Chuyen_de_Nguyen_ham_thuc_te_Toan12.tex', 12, 'Nguyên hàm – bài toán thực tế', 'Nguyên hàm – bài toán thực tế (chuyển động, tăng trưởng, kinh tế)', 'co-ban'),
  ('De_HK1_Chuyen_DHV_2025_2026_Toan12.tex', 12, 'Đề kiểm tra học kì I', 'Đề kiểm tra học kì I – THPT Chuyên Đại học Vinh (2025 – 2026)', 'de-thi'),
  ('De_GK1_HTK_2024_2025_Toan12.tex', 12, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Huỳnh Thúc Kháng (2024 – 2025)', 'de-thi'),
+ ('De_KSCL_HK1_Toan12_de1.tex', 12, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 12 – Đề số 1', 'de-thi'),
+ ('De_KSCL_HK1_Toan12_de2.tex', 12, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 12 – Đề số 2', 'de-thi'),
  ('De_thi_thu_CKI_HTK_2026_2027_de1_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 1', 'de-thi'),
  ('De_thi_thu_CKI_HTK_2026_2027_de2_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 2', 'de-thi'),
  ('De_thi_thu_CKI_HTK_2026_2027_de3_Toan10.tex', 10, 'Ôn tập cuối học kì I', 'Đề thi thử học kì 1 Toán 10 – Đề số 3', 'de-thi'),
@@ -78,9 +79,13 @@ PRE = r'''\documentclass[border=4pt]{standalone}
 \usepackage{fontspec}\usepackage{amsmath,amssymb}\usepackage{tikz}\usetikzlibrary{calc,patterns,arrows,arrows.meta,angles,quotes}\usepackage{pgfplots}\pgfplotsset{compat=1.18}\usepackage{tkz-tab}
 \definecolor{myviolet}{RGB}{90,0,110}\definecolor{lightgraybg}{RGB}{240,240,240}
 \tikzset{diem/.style={circle,fill,inner sep=1.2pt}}
+\usetikzlibrary{decorations.markings,decorations.pathmorphing}
+\tikzset{soi xich/.style={decoration={markings,mark=between positions 0 and 1 step 5.5pt with {\draw[thick, gray!55!black, fill=white] (-2.2pt,-1.2pt) rectangle (2.2pt,1.2pt);\draw[very thick, black!80] (1.6pt,0) -- (4.2pt,0);}},postaction={decorate}}}
+\graphicspath{{IMGDIR/}}
 \newcommand{\goc}[3]{\path ($(#1)!0.18cm!(#2)$) coordinate (g1) ($(#1)!0.18cm!(#3)$) coordinate (g2); \draw (g1) -- ($(g1)+(g2)-(#1)$) -- (g2);}
 \begin{document}
 '''
+PRE = PRE.replace('IMGDIR', os.path.abspath(os.path.join(SRC, 'img')).replace(os.sep, '/'))
 figcache = {}
 def tikz_svg(code):
     h = hashlib.md5(code.encode()).hexdigest()[:10]

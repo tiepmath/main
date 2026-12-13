@@ -64,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(
 
 /* ---------- router with directional transitions ---------- */
 let stack=[],ptr=-1;
-const routes={'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'quan-ly':vManage,'tim-kiem':vSearch};
+const routes={'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'khoa-hoc':vCourse,'quan-ly':vManage,'tim-kiem':vSearch};
 function cur(){return (location.hash||'#trang-chu').slice(1)||'trang-chu'}
 function render(){const r=cur(),base=r.split('/')[0];let f=routes[base];
   if(!f&&r.startsWith('de-'))f=()=>vExam(r.slice(3));
@@ -118,13 +118,14 @@ function updAcct(){const b=document.getElementById('acctb');if(!b)return;b.inner
 async function loadProfiles(){if(!db)return PROF;try{const s=await db.collection('profiles').get();PROF={};s.docs.forEach(d=>{const x=d.data();if(x&&x.name)PROF[d.id]={name:String(x.name),key:String(x.key||''),at:x.at||0}})}catch(e){}
   try{const s=await db.collection('banned').get();BANNED={};s.docs.forEach(d=>BANNED[d.id]=true)}catch(e){}return PROF}
 async function findByName(n){const k=nkey(n);try{const s=await db.collection('profiles').where('key','==',k).limit(3).get();if(s.docs.length)return{uid:s.docs[0].id,...s.docs[0].data()}}catch(e){await loadProfiles();const u=Object.keys(PROF).find(id=>PROF[id].key===k);if(u)return{uid:u,...PROF[u]}}return null}
-function needDB(box,what){box.innerHTML=`<div class="empty"><h2 style="font-size:24px;color:var(--ink)">${what} cần kết nối</h2><p>Tính năng này hoạt động khi mở Tiệp Math qua đường dẫn trên claude.ai và bạn đã đăng nhập claude.ai. Khi mở bản chạy riêng trên máy, tài khoản và hộp thư không dùng được.</p></div>`}
+function needDB(box,what){if(FBERR||(window.TIEP_FB&&!FBM)){box.innerHTML=`<div class="empty"><h2 style="font-size:24px;color:var(--ink)">${what} chưa được bật</h2><p>${esc(FBERR||'File firebase-config.js chưa có apiKey.')} Quản trị viên cần kiểm tra file firebase-config.js rồi tải web lên lại.</p></div>`;return}if(FBM){box.innerHTML=`<div class="empty"><h2 style="font-size:24px;color:var(--ink)">Chưa kết nối được máy chủ</h2><p>${esc(FBERR||'Kiểm tra kết nối mạng rồi tải lại trang.')}</p></div>`;return}box.innerHTML=`<div class="empty"><h2 style="font-size:24px;color:var(--ink)">${what} cần kết nối</h2><p>Tính năng này hoạt động khi mở Tiệp Math qua đường dẫn trên claude.ai và bạn đã đăng nhập claude.ai. Khi mở bản chạy riêng trên máy, tài khoản và hộp thư không dùng được.</p></div>`}
 const fld=(id,label,type='text',extra='')=>`<div class="fld"><label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" type="${type}" ${extra}></div>`;
 const msg=(el,t,ok)=>{el.textContent=t;el.className='amsg '+(ok?'ok':'bad')};
 
 function vAccount(){
   V.innerHTML=`<section class="band"><div class="wrap narrow" id="accw"><div class="loading">Đang tải…</div></div></section>`;const W=$('#accw');
   if(!db){if(window._capsReady)needDB(W,'Tài khoản');else setTimeout(()=>{if(cur()==='tai-khoan')render()},1500);return}
+  if(FBM)return fbAccount(W);
   if(ACC&&ACC.uid!==uid)setAcc(null);
   if(ACC)return accHome(W);
   const tab=sessionStorage.getItem('acctab')||'in';
@@ -171,11 +172,11 @@ async function accHome(W){
   const avg=res.length?res.reduce((a,x)=>a+x.s,0)/res.length:0;const since=PROF[uid]?.at||ACC.at;
   W.innerHTML=`<div class="acard"><div class="ahead"><span class="bigav">${esc(ACC.name.slice(0,1).toUpperCase())}</span><div><h1>${esc(ACC.name)}</h1><p>Thành viên từ ${new Date(since).toLocaleDateString('vi-VN')}${isAdmin?' · <b style="color:var(--pen)">Quản trị viên</b>':''}</p></div></div>
      <div class="astat"><div><b>${res.length}</b><span>đề đã làm</span></div><div><b>${res.length?fmt(avg):'–'}</b><span>điểm trung bình</span></div><div><b>${it.length}</b><span>mục chưa lưu</span></div></div>
-     <div class="alinks"><a class="btn" href="#chua-luu">Mục chưa lưu (${it.length})</a><a class="btn" href="#hoi-bai">Hộp thư hỏi bài</a><a class="btn" href="#xep-hang">Bảng xếp hạng</a>${isAdmin?'<a class="btn red" href="#quan-ly">Quản lý tài khoản</a>':''}</div></div>
+     <div class="alinks"><a class="btn" href="#chua-luu">Mục chưa lưu (${it.length})</a><a class="btn" href="#hoi-bai">Hộp thư hỏi đáp</a><a class="btn" href="#xep-hang">Bảng xếp hạng</a>${isAdmin?'<a class="btn red" href="#quan-ly">Quản lý tài khoản</a>':''}</div></div>
    <div class="acard"><h3>Kết quả gần đây</h3>${res.length?`<div class="scroll"><table class="rtab"><tr><th>Đề</th><th>Điểm cao nhất</th><th>Ngày</th></tr>${res.slice(0,12).map(r=>`<tr><td>${r.e?`<a href="#de-${esc(r.e.id)}">${esc(r.e.title)}</a>`:'Đề đã xóa'}</td><td><b>${fmt(r.p)}/${fmt(r.m)}</b></td><td>${new Date(r.at).toLocaleDateString('vi-VN')}</td></tr>`).join('')}</table></div>`:'<p class="cnt">Bạn chưa làm đề thi thử nào. <a href="#thi-on-tap">Vào thi thử</a></p>'}</div>
    <div class="acard"><h3>Đổi mật khẩu</h3><form id="fpw"><div class="row2">${fld('op','Mật khẩu hiện tại','password','required autocomplete="current-password"')}<div></div>${fld('np','Mật khẩu mới','password','minlength="6" required autocomplete="new-password"')}${fld('np2','Nhập lại mật khẩu mới','password','required autocomplete="new-password"')}</div><div class="amsg" id="pm"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pr">Đổi mật khẩu</button><button type="button" class="btn" id="lout">Đăng xuất</button></div></form></div>`;
-  $('#lout').onclick=()=>{setAcc(null);sessionStorage.setItem('acctab','in');toast('Đã đăng xuất');vAccount()};
-  $('#fpw').onsubmit=async e=>{e.preventDefault();const m=$('#pm');try{const a=await db.doc('accounts/'+uid).get();const d=JSON.parse(JSON.stringify(a.data()));if(await pbk($('#op').value,d.salt)!==d.hash)return msg(m,'Mật khẩu hiện tại chưa đúng.');
+  $('#lout').onclick=async()=>{if(FBM){await fbAuth.signOut().catch(()=>{});setAcc(null);location.reload();return}setAcc(null);sessionStorage.setItem('acctab','in');toast('Đã đăng xuất');vAccount()};
+  $('#fpw').onsubmit=async e=>{e.preventDefault();const m=$('#pm');if(FBM){if($('#np').value.length<6)return msg(m,'Mật khẩu mới cần ít nhất 6 kí tự.');if($('#np').value!==$('#np2').value)return msg(m,'Hai lần nhập mật khẩu mới chưa khớp.');try{await fbChangePw($('#op').value,$('#np').value);msg(m,'Đã đổi mật khẩu.',true);e.target.reset()}catch(err){msg(m,fbErr(err))}return}try{const a=await db.doc('accounts/'+uid).get();const d=JSON.parse(JSON.stringify(a.data()));if(await pbk($('#op').value,d.salt)!==d.hash)return msg(m,'Mật khẩu hiện tại chưa đúng.');
       if($('#np').value.length<6)return msg(m,'Mật khẩu mới cần ít nhất 6 kí tự.');if($('#np').value!==$('#np2').value)return msg(m,'Hai lần nhập mật khẩu mới chưa khớp.');d.hash=await pbk($('#np').value,d.salt);d.at2=Date.now();await db.doc('accounts/'+uid).set(d);msg(m,'Đã đổi mật khẩu.',true);e.target.reset()}catch(err){msg(m,'Lỗi: '+(err.message||'không kết nối được'))}}}
 
 /* ---- quản lý tài khoản (chỉ thầy) ---- */
@@ -188,7 +189,7 @@ async function vManage(){V.innerHTML=`<section class="band"><div class="wrap"><d
     $('#mgq').oninput=e=>{const v=e.target.value,p=e.target.selectionStart;draw(v);const i=$('#mgq');i.focus();i.setSelectionRange(p,p)};
     $('#mgcsv').onclick=()=>saveBlob('tai_khoan_tiep_math.csv',new Blob(['﻿Tên đăng nhập,Ngày tạo,Số đề đã làm,Điểm TB,Trạng thái\n'+rows.map(r=>`${r.name},${new Date(r.at).toLocaleDateString('vi-VN')},${r.n},${r.avg==null?'':fmt(r.avg)},${r.ban?'Đã khóa':'Hoạt động'}`).join('\n')],{type:'text/csv'}));
     $$('[data-ban]',B).forEach(b=>b.onclick=async()=>{const r=rows.find(x=>x.id===b.dataset.ban);try{if(r.ban)await db.doc('banned/'+r.id).delete();else await db.doc('banned/'+r.id).set({at:Date.now()});r.ban=!r.ban;BANNED[r.id]=r.ban||undefined;if(!r.ban)delete BANNED[r.id];toast((r.ban?'Đã khóa ':'Đã mở khóa ')+r.name);draw($('#mgq').value)}catch(e){toast('Chưa thực hiện được')}});
-    $$('[data-del]',B).forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.del);modal('Xóa tài khoản '+r.name+'?','Tên đăng nhập, mật khẩu và điểm số trên bảng xếp hạng của tài khoản này sẽ bị xóa và không khôi phục được. Học sinh có thể tạo tài khoản mới.',[['Giữ lại',''],['Xóa tài khoản','red',async()=>{try{await db.doc('profiles/'+r.id).delete();await db.doc('accounts/'+r.id).delete();await db.doc('scores/'+r.id).delete().catch(()=>{});rows.splice(rows.indexOf(r),1);delete PROF[r.id];toast('Đã xóa '+r.name);draw($('#mgq')?.value||'')}catch(e){toast('Chưa xóa được')}}]])})};
+    $$('[data-del]',B).forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===b.dataset.del);modal('Xóa tài khoản '+r.name+'?','Tên đăng nhập, mật khẩu và điểm số trên bảng xếp hạng của tài khoản này sẽ bị xóa và không khôi phục được. Học sinh có thể tạo tài khoản mới.',[['Giữ lại',''],['Xóa tài khoản','red',async()=>{try{await db.doc('profiles/'+r.id).delete();await db.doc('accounts/'+r.id).delete();await db.doc('scores/'+r.id).delete().catch(()=>{});if(FBM){await db.doc('usernames/'+r.name).delete().catch(()=>{});await db.doc('recovery/'+r.name).delete().catch(()=>{});await db.doc('banned/'+r.id).set({at:Date.now(),deleted:true}).catch(()=>{})}rows.splice(rows.indexOf(r),1);delete PROF[r.id];toast('Đã xóa '+r.name);draw($('#mgq')?.value||'')}catch(e){toast('Chưa xóa được')}}]])})};
   draw()}
 
 /* ---- hộp thư hỏi bài ---- */
@@ -196,31 +197,31 @@ async function shrinkImg(file,max,q){const im=await new Promise((ok,no)=>{const 
   const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
   return new Promise(ok=>c.toBlob(b=>ok({blob:b,url:c.toDataURL('image/jpeg',q)}),'image/jpeg',q))}
 const imgSrc=x=>{if(x&&typeof x==='object'&&/^[\w-]+$/.test(x.id||''))return '/_blob/'+x.id;if(typeof x==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x))return x;return ''};
-function bubbles(list,me){return list.map(m=>`<div class="bub ${m.from===me?'me':'them'}"><div class="msgb">${m.from==='a'?'<b class="who">Thầy Tiệp</b>':''}${m.text?`<div class="bt">${esc(m.text).replace(/\n/g,'<br>')}</div>`:''}${(m.imgs||[]).map(imgSrc).filter(Boolean).map(s=>`<img src="${esc(s)}" alt="Ảnh đính kèm" data-zoomimg>`).join('')}<time>${new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</time></div></div>`).join('')}
+function bubbles(list,me){return list.map(m=>`<div class="bub ${m.from===me?'me':'them'}"><div class="msgb">${m.from==='a'?'<b class="who">Thầy Tiệp</b>':''}${m.text?`<div class="bt">${esc(m.text).replace(/\n/g,'<br>')}</div>`:''}${(m.imgs||[]).map(x=>x&&typeof x==='object'&&/^fs_[A-Za-z0-9]+_[a-f0-9]+$/.test(x.id||'')?`<img data-fs="${x.id}" alt="Ảnh đính kèm" data-zoomimg>`:(imgSrc(x)?`<img src="${esc(imgSrc(x))}" alt="Ảnh đính kèm" data-zoomimg>`:'')).join('')}<time>${new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</time></div></div>`).join('')}
 function composer(id){return `<form class="mcmp" id="${id}"><textarea class="inp" id="${id}t" rows="4" placeholder="Nhập câu hỏi hoặc lời nhắn. Có thể dùng công thức LaTeX trong dấu $…$"></textarea><div class="cimgs" id="${id}i"></div>
   <div class="cbar"><label class="btn"><input type="file" accept="image/*" multiple hidden id="${id}f"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg> Đính kèm ảnh</label><span class="cnt">Tối đa 4 ảnh</span><span style="flex:1"></span><button class="btn red">Gửi</button></div></form>`}
 function bindComposer(id,send){const P=[];const draw=()=>{$('#'+id+'i').innerHTML=P.map((p,i)=>`<span><img src="${p.url}" alt=""><button type="button" data-rm="${i}" aria-label="Bỏ ảnh">×</button></span>`).join('');$$('#'+id+'i [data-rm]').forEach(b=>b.onclick=()=>{P.splice(+b.dataset.rm,1);draw()})};
-  $('#'+id+'f').onchange=async e=>{for(const f of [...e.target.files]){if(P.length>=4){toast('Tối đa 4 ảnh mỗi lần gửi');break}if(!/^image\//.test(f.type))continue;try{P.push(await shrinkImg(f,assetsCap?1600:900,assetsCap?.85:.7))}catch(_){toast('Không đọc được ảnh '+f.name)}}e.target.value='';draw()};
+  $('#'+id+'f').onchange=async e=>{for(const f of [...e.target.files]){if(P.length>=4){toast('Tối đa 4 ảnh mỗi lần gửi');break}if(!/^image\//.test(f.type))continue;try{P.push(await shrinkImg(f,FBM?1400:assetsCap?1600:900,FBM?.78:assetsCap?.85:.7))}catch(_){toast('Không đọc được ảnh '+f.name)}}e.target.value='';draw()};
   $('#'+id).onsubmit=async e=>{e.preventDefault();const t=$('#'+id+'t').value.trim();if(!t&&!P.length)return toast('Hãy nhập nội dung hoặc đính kèm ảnh');const b=$('#'+id+' .btn.red');b.disabled=true;b.textContent='Đang gửi…';
     try{const imgs=[];for(const p of P){if(assetsCap){const r=await assetsCap.upload(p.blob);imgs.push({id:r.id})}else imgs.push(p.url)}P.length=0;const ta=$('#'+id+'t');if(ta)ta.value='';await send({text:t.slice(0,4000),imgs,at:Date.now()})}catch(err){toast('Chưa gửi được: '+(err.message||'lỗi kết nối'))}finally{if(b.isConnected){b.disabled=false;b.textContent='Gửi';draw()}}}}
 async function pushMsg(owner,m,from){const ref=db.doc('inbox/'+owner);const s=await ref.get();const d=s.exists?JSON.parse(JSON.stringify(s.data())):{msgs:[],uA:0,uU:0};d.msgs=(d.msgs||[]).concat({...m,from}).slice(-120);d.at=m.at;d.last=(m.text||'[ảnh]').slice(0,120);
   if(from==='u'){d.uA=(d.uA||0)+1;d.name=ACC?.name||d.name||''}else d.uU=(d.uU||0)+1;await ref.set(d);return d}
 async function markRead(owner,field){try{const ref=db.doc('inbox/'+owner);const s=await ref.get();if(s.exists&&s.data()[field]){const d=JSON.parse(JSON.stringify(s.data()));d[field]=0;await ref.set(d)}}catch(e){}}
-function zoomImgs(root){$$('[data-zoomimg]',root).forEach(im=>im.onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box" style="max-width:92vw;max-height:92vh;overflow:auto;padding:10px"><img src="${esc(im.src)}" style="max-width:100%;display:block" alt=""><button class="btn" style="margin-top:8px">Đóng</button></div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()}})}
+function zoomImgs(root){if(FBM)fsImgs(root);$$('[data-zoomimg]',root).forEach(im=>im.onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box" style="max-width:92vw;max-height:92vh;overflow:auto;padding:10px"><img src="${esc(im.src)}" style="max-width:100%;display:block" alt=""><button class="btn" style="margin-top:8px">Đóng</button></div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()}})}
 async function vInbox(){
-  V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>${isAdmin?'Hộp thư học sinh':'Hỏi bài thầy Tiệp'}</h1><p>${isAdmin?'Các câu hỏi học sinh gửi đến. Bấm vào một học sinh để xem và trả lời.':'Gửi bài tập cần giải hoặc câu hỏi cho thầy, có thể chụp ảnh đề bài đính kèm. Khi thầy trả lời, chuông thông báo sẽ báo cho bạn.'}</p></div></div><div id="ibx"><div class="loading">Đang tải…</div></div></div></section>`;const B=$('#ibx');
+  V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>${isAdmin?'Hộp thư học sinh':'Hỏi đáp cùng thầy Tiệp'}</h1><p>${isAdmin?'Các câu hỏi học sinh gửi đến. Bấm vào một học sinh để xem và trả lời.':'Gửi bài tập cần giải hoặc câu hỏi cho thầy, có thể chụp ảnh đề bài đính kèm. Khi thầy trả lời, chuông thông báo sẽ báo cho bạn.'}</p></div></div><div id="ibx"><div class="loading">Đang tải…</div></div></div></section>`;const B=$('#ibx');
   if(!db){if(window._capsReady)needDB(B,'Hộp thư');else setTimeout(()=>{if(cur().startsWith('hoi-bai'))render()},1500);return}
   if(isAdmin){const sel=cur().split('/')[1]||'';await loadProfiles();
     const list=ADMIN_IN.slice().sort((a,b)=>(b.at||0)-(a.at||0));
     B.innerHTML=`<div class="ibg"><aside class="box thl">${list.length?list.map(t=>`<a href="#hoi-bai/${esc(t.id)}" class="${t.id===sel?'on':''}"><span class="av">${esc((PROF[t.id]?.name||t.name||'?').slice(0,1).toUpperCase())}</span><span class="tx"><b>${esc(PROF[t.id]?.name||t.name||'Học sinh')}</b><em>${esc(t.last||'')}</em></span>${t.uA?`<i class="ub">${t.uA}</i>`:''}</a>`).join(''):'<p class="cnt" style="padding:12px">Chưa có thư nào.</p>'}</aside><div class="box thv" id="thv">${sel?'<div class="loading">Đang tải…</div>':'<p class="cnt">Chọn một học sinh ở cột bên trái.</p>'}</div></div>`;
     if(sel){const ref=db.doc('inbox/'+sel);const s=await ref.get().catch(()=>null);const d=s?.exists?s.data():{msgs:[]};const T=$('#thv');if(!T)return;
-      T.innerHTML=`<h3 style="margin-top:0">${esc(PROF[sel]?.name||d.name||'Học sinh')}</h3><div class="thr" id="thr">${bubbles(d.msgs||[],'a')||'<p class="cnt">Chưa có tin nhắn.</p>'}</div>${composer('rpl')}`;
+      MSG_OWNER=sel;T.innerHTML=`<h3 style="margin-top:0">${esc(PROF[sel]?.name||d.name||'Học sinh')}</h3><div class="thr" id="thr">${bubbles(d.msgs||[],'a')||'<p class="cnt">Chưa có tin nhắn.</p>'}</div>${composer('rpl')}`;
       typeset(T);zoomImgs(T);const th=$('#thr');th.scrollTop=th.scrollHeight;
       bindComposer('rpl',async m=>{await pushMsg(sel,m,'a');toast('Đã gửi trả lời');vInbox()});if(d.uA)markRead(sel,'uA')}
     return}
   if(!ACC){B.innerHTML=`<div class="empty"><h2 style="font-size:24px;color:var(--ink)">Hãy đăng nhập để gửi câu hỏi</h2><p>Thầy cần biết câu hỏi là của ai để trả lời đúng người.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn red" href="#tai-khoan" onclick="sessionStorage.setItem('acctab','in')">Đăng nhập</a><a class="btn" href="#tai-khoan" onclick="sessionStorage.setItem('acctab','up')">Tạo tài khoản</a></div></div>`;return}
   let d=INBOX;if(!d){try{const s=await db.doc('inbox/'+uid).get();d=s.exists?s.data():{msgs:[]}}catch(e){d={msgs:[]}}}
-  B.innerHTML=`<div class="box thv solo"><div class="thr" id="thr">${(d.msgs||[]).length?bubbles(d.msgs,'u'):'<div class="cnt" style="text-align:center;padding:30px 10px">Chưa có tin nhắn. Hãy gửi câu hỏi đầu tiên cho thầy!</div>'}</div>${composer('ask')}</div>`;
+  MSG_OWNER=uid;B.innerHTML=`<div class="box thv solo"><div class="thr" id="thr">${(d.msgs||[]).length?bubbles(d.msgs,'u'):'<div class="cnt" style="text-align:center;padding:30px 10px">Chưa có tin nhắn. Hãy gửi câu hỏi đầu tiên cho thầy!</div>'}</div>${composer('ask')}</div>`;
   typeset(B);zoomImgs(B);const th=$('#thr');th.scrollTop=th.scrollHeight;
   bindComposer('ask',async m=>{INBOX=await pushMsg(uid,m,'u');toast('Đã gửi câu hỏi cho thầy');vInbox()});if(d.uU)markRead(uid,'uU')}
 
@@ -239,13 +240,90 @@ function updBell(){const b=$('#bellb');if(!b)return;const L=notiList(),n=L.filte
   const cl=$('#bclr');if(cl)cl.onclick=e=>{e.stopPropagation();LS.set('seenE',allE().filter(x=>!x.gen).map(x=>x.id));updBell()}}
 (function(){const b=$('#bellb'),p=$('#bellp');if(!b)return;b.onclick=e=>{e.stopPropagation();updBell();p.classList.toggle('on')};p.addEventListener('click',e=>{const a=e.target.closest('a');if(a){p.classList.remove('on');if(/^#de-/.test(a.getAttribute('href'))){const s=LS.get('seenE',[]);s.push(a.getAttribute('href').slice(4));LS.set('seenE',s)}}});document.addEventListener('click',e=>{if(!e.target.closest('#bellw'))p.classList.remove('on')})})();
 async function hookAcct(){window._capsReady=true;
-  try{isAdmin=!!(await user?.isOwner?.())}catch(e){isAdmin=false}
-  try{assetsCap=await window.claude?.use?.('assets')}catch(e){assetsCap=null}
+  if(!FBM){try{isAdmin=!!(await user?.isOwner?.())}catch(e){isAdmin=false}
+  try{assetsCap=await window.claude?.use?.('assets')}catch(e){assetsCap=null}}
   if(ACC&&ACC.uid!==uid)setAcc(null);updAcct();
   if(db){loadProfiles().then(()=>{if(ACC&&BANNED[ACC.uid]){setAcc(null);toast('Tài khoản của bạn đang bị khóa')}if(cur()==='xep-hang')render()});
     if(isAdmin){try{db.collection('inbox').onSnapshot(s=>{ADMIN_IN=s.docs.map(d=>{const x=d.data();return{id:d.id,at:x.at||0,last:String(x.last||''),uA:+x.uA||0,name:String(x.name||'')}});updBell();if(cur().startsWith('hoi-bai')&&!document.activeElement?.closest?.('.mcmp'))vInbox()},()=>{})}catch(e){}}
     else if(uid){try{db.doc('inbox/'+uid).onSnapshot(s=>{const old=INBOX?.uU||0;INBOX=s.exists?s.data():null;updBell();if((INBOX?.uU||0)>old&&old>=0&&INBOX)toast('Thầy Tiệp vừa trả lời câu hỏi của bạn');if(cur()==='hoi-bai'&&!document.activeElement?.closest?.('.mcmp'))vInbox()},()=>{})}catch(e){}}}
   updBell();if(['tai-khoan','hoi-bai','quan-ly'].includes(cur().split('/')[0]))render()}
+
+/* ================= CHẾ ĐỘ WEBSITE RIÊNG (Firebase) ================= */
+let FBM=!!(window.TIEP_FB&&window.TIEP_FB.apiKey),FBERR='';let fbAuth=null,MSG_OWNER=null;
+/* đọc firebase-config.js dạng chữ: chấp nhận cả khi dán nguyên đoạn mã Firebase (import…, const firebaseConfig = {…}) */
+async function fbDetect(){if(FBM||window.claude?.use||location.protocol==='file:'||/claude|claudeusercontent/.test(location.hostname))return;
+  let t='';try{const r=await fetch('firebase-config.js',{cache:'no-store'});if(!r.ok){FBERR='Không tìm thấy file firebase-config.js trên máy chủ.';return}t=await r.text()}catch(e){return}
+  t=t.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:])\/\/.*$/gm,'$1');
+  const g=k=>{const m=t.match(new RegExp('["\']?'+k+'["\']?\\s*:\\s*["\'`]([^"\'`]+)["\'`]'));return m?m[1].trim():''};
+  const c={apiKey:g('apiKey'),authDomain:g('authDomain'),projectId:g('projectId'),storageBucket:g('storageBucket'),messagingSenderId:g('messagingSenderId'),appId:g('appId')};
+  if(!c.apiKey){FBERR='File firebase-config.js chưa có apiKey.';window.TIEP_FB=window.TIEP_FB||{};return}
+  c.admin=g('admin')||'thaytiepadmin';c.emailDomain=g('emailDomain')||'hs.tiepmath.io.vn';Object.keys(c).forEach(k=>{if(!c[k])delete c[k]});window.TIEP_FB=c;FBM=true}
+const FBV='10.12.2',FBDOM=()=>(window.TIEP_FB.emailDomain||'hs.tiepmath.io.vn'),FBADMIN=()=>nkey(window.TIEP_FB.admin||'thaytiepadmin');
+const fbMail=u=>nkey(u)+'@'+FBDOM();
+async function fbInit(){
+  for(const m of['app','auth','firestore'])await loadLib(`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}-compat.js`);
+  const cfg={...window.TIEP_FB};delete cfg.admin;delete cfg.emailDomain;
+  if(!firebase.apps.length)firebase.initializeApp(cfg);fbAuth=firebase.auth();db=firebase.firestore();
+  const u=await new Promise(ok=>{const off=fbAuth.onAuthStateChanged(x=>{off();ok(x)})});
+  uid=u?u.uid:null;const name=u?String(u.email||'').split('@')[0]:'';
+  isAdmin=!!u&&name===FBADMIN();canEdit=isAdmin;
+  if(u){if(!ACC||ACC.uid!==u.uid)LS.set('acct',ACC={uid:u.uid,name,at:Date.now()})}else if(ACC){ACC=null;LS.set('acct',null)}
+  assetsCap={upload:async blob=>{const owner=MSG_OWNER||uid;const d=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(blob)});const rid=rnd().slice(0,16);await db.doc('inbox/'+owner+'/imgs/'+rid).set({d,at:Date.now()});return{id:'fs_'+owner+'_'+rid}}}}
+/* mã hóa phục hồi mật khẩu bằng câu hỏi phụ */
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdfKey(pass,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aesKey(raw){return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])}
+async function seal(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes);return b64(iv)+'.'+b64(ct)}
+async function open_(key,s){const[iv,ct]=s.split('.');return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv)},key,unb64(ct)))}
+const ansKey=(a1,a2,salt)=>kdfKey(nans(a1)+'|'+nans(a2),salt);
+const fbErr=e=>{const c=e&&e.code||'';return{'auth/wrong-password':'Mật khẩu chưa đúng.','auth/invalid-credential':'Mật khẩu chưa đúng.','auth/invalid-login-credentials':'Mật khẩu chưa đúng.','auth/user-not-found':'Tên đăng nhập không tồn tại.','auth/too-many-requests':'Bạn nhập sai quá nhiều lần, hãy đợi vài phút rồi thử lại.','auth/network-request-failed':'Không có kết nối mạng.','auth/weak-password':'Mật khẩu cần ít nhất 6 kí tự.','auth/email-already-in-use':'Tên đăng nhập này đã có người dùng.','permission-denied':'Không có quyền thực hiện thao tác này.'}[c]||(e&&e.message)||'Lỗi không xác định'};
+async function fbRegister(u,pw,q1,q2,a1,a2){
+  if((await db.doc('usernames/'+u).get()).exists)throw{message:'Tên đăng nhập này đã có người dùng.'};
+  const cr=await fbAuth.createUserWithEmailAndPassword(fbMail(u),pw);const id=cr.user.uid;
+  try{await db.doc('usernames/'+u).set({uid:id,at:Date.now()})}catch(e){await cr.user.delete().catch(()=>{});throw{message:'Tên đăng nhập vừa có người dùng, hãy chọn tên khác.'}}
+  const DK=crypto.getRandomValues(new Uint8Array(32)),dk=await aesKey(DK),saltR=rnd(),saltP=rnd();
+  await db.doc('recovery/'+u).set({uid:id,q1,q2,saltR,wrapA:await seal(await ansKey(a1,a2,saltR),DK),encPw:await seal(dk,new TextEncoder().encode(pw)),at:Date.now()});
+  await db.doc('accounts/'+id).set({saltP,wrapP:await seal(await kdfKey(pw,saltP),DK),at:Date.now()});
+  await db.doc('profiles/'+id).set({name:u,key:u,at:Date.now()});return id}
+async function fbReset(u,a1,a2,npw){const r=await db.doc('recovery/'+u).get();if(!r.exists)throw{message:'Tên đăng nhập không tồn tại.'};const d=r.data();
+  let DK;try{DK=await open_(await ansKey(a1,a2,d.saltR),d.wrapA)}catch(e){throw{message:'Câu trả lời câu hỏi phụ chưa đúng.'}}
+  const dk=await aesKey(DK),old=new TextDecoder().decode(await open_(dk,d.encPw));const cr=await fbAuth.signInWithEmailAndPassword(fbMail(u),old);
+  await cr.user.updatePassword(npw);await fbRewrap(u,cr.user.uid,DK,npw)}
+async function fbRewrap(u,id,DK,npw){const dk=await aesKey(DK);const r=JSON.parse(JSON.stringify((await db.doc('recovery/'+u).get()).data()));r.encPw=await seal(dk,new TextEncoder().encode(npw));r.at2=Date.now();await db.doc('recovery/'+u).set(r);
+  const saltP=rnd();await db.doc('accounts/'+id).set({saltP,wrapP:await seal(await kdfKey(npw,saltP),DK),at:Date.now()})}
+async function fbChangePw(old,npw){const u=fbAuth.currentUser;const cred=firebase.auth.EmailAuthProvider.credential(u.email,old);await u.reauthenticateWithCredential(cred);
+  const a=(await db.doc('accounts/'+u.uid).get()).data();const DK=await open_(await kdfKey(old,a.saltP),a.wrapP);await u.updatePassword(npw);await fbRewrap(ACC.name,u.uid,DK,npw)}
+function fbAccount(W){
+  if(ACC)return accHome(W);
+  const tab=sessionStorage.getItem('acctab')||'in';const go=()=>{sessionStorage.setItem('acctab','in');location.reload()};
+  W.innerHTML=`<div class="acard"><div class="ahead">${$('.brand svg')?.outerHTML||''}<div><h1>${tab==='up'?'Tạo tài khoản':tab==='fg'?'Lấy lại mật khẩu':'Đăng nhập'}</h1><p>Tài khoản Tiệp Math dùng để lưu điểm, hiện tên trên bảng xếp hạng và gửi câu hỏi cho thầy.</p></div></div>
+    <div class="atabs"><button data-t="in" class="${tab==='in'?'on':''}">Đăng nhập</button><button data-t="up" class="${tab==='up'?'on':''}">Tạo tài khoản</button><button data-t="fg" class="${tab==='fg'?'on':''}">Quên mật khẩu</button></div><div id="af"></div></div>`;
+  $$('.atabs button',W).forEach(b=>b.onclick=()=>{sessionStorage.setItem('acctab',b.dataset.t);vAccount()});const F=$('#af',W);
+  if(tab==='in'){F.innerHTML=`<form id="fin">${fld('lu','Tên đăng nhập','text','autocomplete="username" required')}${fld('lp','Mật khẩu','password','autocomplete="current-password" required')}<div class="amsg" id="lm"></div><button class="btn red wide">Đăng nhập</button></form>`;
+    $('#fin').onsubmit=async e=>{e.preventDefault();const m=$('#lm'),b=$('#fin .btn'),u=nkey($('#lu').value);b.disabled=true;msg(m,'Đang kiểm tra…',true);
+      try{const n=await db.doc('usernames/'+u).get();if(!n.exists)return msg(m,'Tên đăng nhập không tồn tại.');if((await db.doc('banned/'+n.data().uid).get()).exists)return msg(m,'Tài khoản này đã bị khóa. Liên hệ thầy Tiệp để được mở lại.');
+        await fbAuth.signInWithEmailAndPassword(fbMail(u),$('#lp').value);go()}catch(err){msg(m,fbErr(err))}finally{b.disabled=false}}}
+  if(tab==='up'){const qs=(id,def)=>`<select class="inp" id="${id}">${SECQ.map((q,i)=>`<option value="${i}" ${i===def?'selected':''}>${q}</option>`).join('')}</select>`;
+    F.innerHTML=`<form id="fup" autocomplete="off"><div class="fld"><label class="lbl" for="ru">Tên đăng nhập</label><input class="inp" id="ru" required maxlength="20" placeholder="3–20 kí tự: chữ thường không dấu, số, _ hoặc ."><div class="hint" id="rum"></div></div>
+      <div class="row2">${fld('rp','Mật khẩu','password','minlength="6" required autocomplete="new-password" placeholder="Ít nhất 6 kí tự"')}${fld('rp2','Nhập lại mật khẩu','password','required autocomplete="new-password"')}</div>
+      <div class="fld"><label class="lbl" for="q1">Câu hỏi phụ 1 (dùng khi quên mật khẩu)</label>${qs('q1',0)}<input class="inp" id="a1" required placeholder="Câu trả lời" style="margin-top:6px"></div>
+      <div class="fld"><label class="lbl" for="q2">Câu hỏi phụ 2</label>${qs('q2',1)}<input class="inp" id="a2" required placeholder="Câu trả lời" style="margin-top:6px"></div>
+      <div class="amsg" id="rm"></div><button class="btn red wide">Tạo tài khoản</button></form>`;
+    let tm;const chk=async()=>{const v=$('#ru').value,m=$('#rum');if(!v){m.textContent='';return}if(!okName(v)){m.className='hint bad';m.textContent='Chỉ dùng 3–20 kí tự: chữ thường không dấu, số, dấu _ hoặc dấu chấm.';return}
+      m.className='hint';m.textContent='Đang kiểm tra…';let ex=false;try{ex=(await db.doc('usernames/'+nkey(v)).get()).exists}catch(e){}if($('#ru').value!==v)return;m.className='hint '+(ex?'bad':'ok');m.textContent=ex?'✗ Tên này đã có người dùng, hãy chọn tên khác.':'✓ Tên đăng nhập dùng được.'};
+    $('#ru').oninput=()=>{clearTimeout(tm);tm=setTimeout(chk,350)};
+    $('#fup').onsubmit=async e=>{e.preventDefault();const m=$('#rm');const u=nkey($('#ru').value),p1=$('#rp').value,p2=$('#rp2').value,q1=+$('#q1').value,q2=+$('#q2').value,a1=$('#a1').value,a2=$('#a2').value;
+      if(!okName(u))return msg(m,'Tên đăng nhập chưa hợp lệ.');if(p1.length<6)return msg(m,'Mật khẩu cần ít nhất 6 kí tự.');if(p1!==p2)return msg(m,'Hai lần nhập mật khẩu chưa khớp.');if(q1===q2)return msg(m,'Hãy chọn hai câu hỏi phụ khác nhau.');if(!nans(a1)||!nans(a2))return msg(m,'Hãy trả lời cả hai câu hỏi phụ.');
+      const b=$('#fup .btn');b.disabled=true;msg(m,'Đang tạo tài khoản…',true);
+      try{await fbRegister(u,p1,SECQ[q1],SECQ[q2],a1,a2);toast('Đã tạo tài khoản '+u);go()}catch(err){msg(m,'Chưa tạo được tài khoản: '+fbErr(err))}finally{b.disabled=false}}}
+  if(tab==='fg'){F.innerHTML=`<form id="ffg">${fld('fu','Tên đăng nhập','text','required')}<div id="fq"></div><div class="amsg" id="fm"></div><button class="btn red wide" id="fgo">Tiếp tục</button></form>`;let rec=null;
+    $('#ffg').onsubmit=async e=>{e.preventDefault();const m=$('#fm'),u=nkey($('#fu').value);
+      try{if(!rec){const r=await db.doc('recovery/'+u).get();if(!r.exists)return msg(m,'Tên đăng nhập không tồn tại.');rec=r.data();$('#fu').disabled=true;
+          $('#fq').innerHTML=fld('fa1',esc(rec.q1),'text','required')+fld('fa2',esc(rec.q2),'text','required')+`<div class="row2">${fld('fn1','Mật khẩu mới','password','minlength="6" required')}${fld('fn2','Nhập lại mật khẩu mới','password','required')}</div>`;$('#fgo').textContent='Đặt lại mật khẩu';m.textContent='';return}
+        if($('#fn1').value.length<6)return msg(m,'Mật khẩu mới cần ít nhất 6 kí tự.');if($('#fn1').value!==$('#fn2').value)return msg(m,'Hai lần nhập mật khẩu chưa khớp.');
+        msg(m,'Đang kiểm tra…',true);await fbReset(u,$('#fa1').value,$('#fa2').value,$('#fn1').value);toast('Đã đặt lại mật khẩu');go()}catch(err){msg(m,fbErr(err))}}}}
+async function fsImgs(root){for(const im of $$('img[data-fs]',root||document)){const[,o,r]=im.dataset.fs.split('_');try{const s=await db.doc('inbox/'+o+'/imgs/'+r).get();const d=s.exists?s.data().d:'';if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d))im.src=d}catch(e){}im.removeAttribute('data-fs')}}
 
 /* ---------- tìm kiếm ---------- */
 const nrm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
@@ -279,7 +357,7 @@ function vSearch(){const q=decodeURIComponent(cur().split('/').slice(1).join('/'
 
 /* ---------- helpers on data ---------- */
 const allQ=()=>D.questions.concat(customQ);
-const allE=()=>D.exams.concat(customE);
+const allE=()=>{const seen=new Set();return D.exams.concat(customE).filter(e=>e&&!seen.has(e.id)&&seen.add(e.id))};
 function grades(){return [9,10,11,12]}
 function topicsOf(g){const m={};allQ().filter(q=>!g||q.grade===g).forEach(q=>m[q.topic]=(m[q.topic]||0)+1);return m}
 function subsOf(g,t){const m={};allQ().filter(q=>(!g||q.grade===g)&&(!t||q.topic===t)).forEach(q=>m[q.sub]=(m[q.sub]||0)+1);return m}
@@ -351,10 +429,14 @@ function teacherSVG(){return `<svg class="teach" viewBox="0 0 260 230" role="img
     <circle cx="51" cy="62" r="6" fill="none" stroke="#2a2320" stroke-width="2"/><circle cx="68" cy="62" r="6" fill="none" stroke="#2a2320" stroke-width="2"/><path d="M57 62h5" stroke="#2a2320" stroke-width="2"/>
     <circle cx="51" cy="62" r="1.8" fill="#2a2320" class="t-eye"/><circle cx="68" cy="62" r="1.8" fill="#2a2320" class="t-eye"/><path d="M53 73 Q59 78 66 73" stroke="#b5654a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
   </g></svg>`}
+function vCourse(){const g=+(cur().split('/')[1])||12;
+  V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>Khóa học Toán ${g}</h1><p>Các khóa học trực tuyến theo chương trình Toán ${g} của thầy Tiệp.</p></div></div>
+   <div class="ktabs">${[9,10,11,12].map(x=>`<a href="#khoa-hoc/${x}" class="${x===g?'on':''}">Toán ${x}</a>`).join('')}</div>
+   <div class="empty kempty"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg><h2>Chưa có khóa học nào</h2><p>Các khóa học Toán ${g} đang được thầy Tiệp chuẩn bị và sẽ cập nhật sớm. Trong lúc chờ, em có thể luyện đề hoặc gửi câu hỏi cho thầy.</p><div class="kact"><a class="btn red" href="#thi-on-tap">Vào thi thử</a><a class="btn" href="#hoi-bai">Hỏi đáp với thầy</a></div></div></div></section>`}
 function aboutHTML(){return `<section class="ab2"><div class="wrap"><h2 class="ab2h">Giới thiệu</h2>
  <div class="ab2g">
   <div class="ab2c ab2me">${teacherSVG()}<h3>Thầy Tiệp</h3><p>Giáo viên Toán · Thạc sĩ Lý thuyết xác suất và thống kê Toán học</p>
-   <a class="zalo" href="https://zalo.me/0928968909" target="_blank" rel="noopener">Nhắn Zalo · 0928 968 909</a><p class="ph2">Điện thoại / Zalo: <b>0928 968 909</b></p></div>
+   <a class="zalo" href="https://zalo.me/0928968909" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Nhắn Zalo · 0928 968 909</a><a class="fbk" href="https://fb.me/tiepkcdhv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg>Facebook · fb.me/tiepkcdhv</a><p class="ph2">Điện thoại / Zalo: <b>0928 968 909</b></p></div>
   <div class="ab2r">
    <div class="ab2c ab2xp"><div class="big"><b>8</b><span>năm kinh nghiệm<br>ôn thi THPT Quốc gia</span></div>
     <ul class="ach"><li>Nhiều học sinh đạt kết quả cao trong kì thi THPT Quốc gia</li><li>Nhiều học sinh đỗ vào các trường đại học top đầu</li></ul>
@@ -411,6 +493,7 @@ const GDB={'giua-ki-1':'GK1','hoc-ki-1':'HK1','giua-ki-2':'GK2','hoc-ki-2':'HK2'
 const TRB={'le-viet-thuat':'LVT','ha-huy-tap':'HHT','huynh-thuc-khang':'HTK','chuyen-dh-vinh':'ĐHV','chuyen-phan-boi-chau':'PBC','nghi-loc-1':'NL1','nghi-loc-3':'NL3','on-tap-tiep':'GV'};
 function ePath(e){return e.path||(e.tree?null:[e.grade,'khac'])}
 function eTree(e){return e.tree||'t'}
+function extraTruong(){const have=new Set((D.truong||[]).map(x=>x.k)),out=[];allE().forEach(e=>{if(e.tree==='t'&&e.path&&e.path[2]&&e.truongName){const k=String(e.path[e.path[1]==='thi-thu'?2:2]);if(!have.has(k)){have.add(k);out.push({k,name:String(e.truongName)})}}});return out}
 function treeKids(tr,path){
   if(!path.length)return grades().map(g=>({k:String(g),name:'Toán '+g,badge:g}));
   const g=+path[0];
@@ -418,8 +501,8 @@ function treeKids(tr,path){
     if(path.length===1){const k=(D.ky||[]).map(x=>({k:x.k,name:x.name,badge:KYB[x.k]||x.name.split(' ').pop()}));
       if(customE.some(e=>!e.tree&&e.grade===g))k.push({k:'khac',name:'Đề giáo viên tự nhập',badge:'+',sub:'Chưa phân loại kỳ thi, trường'});return k}
     if(path[1]==='khac')return null;
-    if(path.length===2)return (D.truong||[]).filter(x=>x.k!=='on-tap-tiep'||examsUnder(tr,[...path,x.k]).length).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));
-    const tt=path[1]==='thi-thu',NAM=()=>(D.nam||[]).map(n=>({k:n,name:'Năm học '+n.replace('-',' – '),badge:n.slice(2,4)+'–'+n.slice(7,9)}));
+    if(path.length===2)return (D.truong||[]).concat(extraTruong()).filter(x=>x.k!=='on-tap-tiep'||examsUnder(tr,[...path,x.k]).length).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));
+    const tt=path[1]==='thi-thu',NAM=()=>[...new Set((D.nam||[]).concat(allE().filter(e=>e.tree==='t'&&e.path).map(e=>String(e.path[e.path.length-1])).filter(n=>/^\d{4}-\d{4}$/.test(n))))].sort().map(n=>({k:n,name:'Năm học '+n.replace('-',' – '),badge:n.slice(2,4)+'–'+n.slice(7,9)}));
     if(path.length===3)return tt?(D.giaidoan||[]).filter(x=>!x.grades||x.grades.includes(g)).map(x=>({k:x.k,name:x.name,badge:GDB[x.k]||x.name[0]})):NAM();
     if(path.length===4&&tt)return NAM();
     return null}
@@ -853,8 +936,22 @@ function vImport(){
     <div class="fld"><label class="lbl" for="itp">Chủ đề</label><input class="inp" id="itp" list="itpl" placeholder="Ví dụ: Hàm số mũ và lôgarit"><datalist id="itpl">${tps.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
     <div class="fld"><label class="lbl" for="isb">Dạng toán</label><input class="inp" id="isb" placeholder="Ví dụ: Tính đạo hàm"></div>
     <div class="fld"><label class="lbl" for="isrc">Mã LaTeX</label><textarea class="inp" id="isrc" placeholder="\\begin{enumerate}[label=\\textbf{Câu \\arabic*.},leftmargin=*]&#10;\t\\item Giá trị của ...&#10;\t\\begin{tn}&#10;\t\t\\task ...&#10;\t\\end{tn}&#10;\\end{enumerate}&#10;% 1A"></textarea></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pr" id="ipar">Đọc và xem trước</button><label pathLength="1" class="sw"><input type="checkbox" id="iex"> Lưu thành một đề trong ngân hàng đề</label></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pr" id="ipar">Đọc và xem trước</button><label class="sw"><input type="checkbox" id="iex"> Lưu thành một đề trong ngân hàng đề</label></div>
+    <div id="iplace" class="iplace" hidden><h3>Đặt đề vào mục nào?</h3>
+     <div class="row2"><div class="fld"><label class="lbl" for="ipt">Loại đề</label><select class="inp" id="ipt"><option value="ct">Đề thi chính thức của trường</option><option value="tt">Đề thi thử</option><option value="khac">Chưa phân loại (Đề giáo viên tự nhập)</option></select></div>
+      <div class="fld"><label class="lbl" for="ipk">Kỳ thi</label><select class="inp" id="ipk"></select></div>
+      <div class="fld"><label class="lbl" for="ips">Trường</label><select class="inp" id="ips">${(D.truong||[]).concat(extraTruong()).map(x=>`<option value="${esc(x.k)}">${esc(x.name)}</option>`).join('')}<option value="__new">+ Trường khác…</option></select><input class="inp" id="ipsn" placeholder="Tên trường mới, ví dụ: THPT Nguyễn Du" hidden style="margin-top:6px"></div>
+      <div class="fld"><label class="lbl" for="ipn">Năm học</label><input class="inp" id="ipn" list="ipnl" value="2026-2027" placeholder="2026-2027"><datalist id="ipnl">${(D.nam||[]).map(n=>`<option value="${n}">`).join('')}</datalist></div></div>
+     <p class="cnt" id="ipwhere"></p></div></div>
    <div class="pv" id="ipv"><div class="empty">Phần xem trước sẽ hiện ở đây. Bạn sửa đáp án, mức độ, dạng toán của từng câu trước khi lưu.</div></div></div></div></section>`;
+  const slug=t=>nrm(t).replace(/^thpt\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'truong';
+  const kyOpts=()=>{const g=+$('#ig').value,tt=$('#ipt').value==='tt';$('#ipk').innerHTML=(tt?(D.giaidoan||[]):(D.ky||[]).filter(x=>x.k!=='thi-thu')).filter(x=>!x.grades||x.grades.includes(g)).map(x=>`<option value="${esc(x.k)}">${esc(x.name)}</option>`).join('');where()};
+  const where=()=>{const p=placeOf();if(!p){$('#ipwhere').textContent=$('#ipt').value==='khac'?'Đề sẽ nằm ở mục “Đề giáo viên tự nhập” của khối đã chọn.':'Hãy nhập tên trường mới.';return}const tt=p.path[1]==='thi-thu',on=(L,k)=>((L||[]).find(x=>x.k===k)||{}).name||k,sch=p.truongName||on((D.truong||[]).concat(extraTruong()),p.path[2]);
+    $('#ipwhere').textContent='Đề sẽ nằm ở: Đề thi các trường → Toán '+p.path[0]+' → '+(tt?['Đề thi thử',sch,on(D.giaidoan,p.path[3]),'Năm học '+p.path[4]]:[on(D.ky,p.path[1]),sch,'Năm học '+p.path[3]]).join(' → ')};
+  const placeOf=()=>{const t=$('#ipt').value;if(t==='khac')return null;const g=+$('#ig').value,nm=$('#ipn').value.trim().replace(/\s*[–—]\s*/,'-');let sk=$('#ips').value,sn=null;if(sk==='__new'){sn=$('#ipsn').value.trim();if(!sn)return null;sk=slug(sn)}
+    const path=t==='tt'?[g,'thi-thu',sk,$('#ipk').value,nm]:[g,$('#ipk').value,sk,nm];return{path,truongName:sn}};
+  $('#iex').onchange=()=>{$('#iplace').hidden=!$('#iex').checked;kyOpts()};$('#ipt').onchange=kyOpts;$('#ig').addEventListener('change',kyOpts);
+  $('#ips').onchange=()=>{$('#ipsn').hidden=$('#ips').value!=='__new';where()};['ipk','ipn','ipsn'].forEach(i=>$('#'+i).addEventListener('input',where));$('#ipk').addEventListener('change',where);
   $('#ipar').onclick=()=>{const def={grade:+$('#ig').value,level:$('#il').value,topic:$('#itp').value.trim()||'Chưa phân loại',sub:$('#isb').value.trim()||$('#itp').value.trim()||'Chưa phân loại'};IMP=parseTex($('#isrc').value,def);drawImp()};
   const drawImp=()=>{const box=$('#ipv');if(!IMP.length){box.innerHTML='<div class="empty">Chưa đọc được câu nào. Kiểm tra lại khối \\begin{enumerate} … \\end{enumerate}.</div>';return}
     box.innerHTML=`<div class="tools"><b>${IMP.length} câu đọc được</b><span style="flex:1"></span><input class="inp" id="iet" placeholder="Tên đề (nếu lưu thành đề)" style="max-width:260px"><button class="btn red" id="isave">Lưu vào ngân hàng</button></div>`+IMP.map((q,k)=>{q.id='tmp'+k;q.num=k+1;delete q.stem;delete q.opts;const ed=q.type==='tn'?`<select data-i="${k}" data-f="ans" aria-label="Đáp án">${'ABCD'.split('').slice(0,q.opts_tex.length).map((l,x)=>`<option value="${x}" ${q.ans===x?'selected':''}>Đáp án ${l}</option>`).join('')}</select>`:q.type==='ds'?`<input data-i="${k}" data-f="ans" value="${esc(q.ans.join(''))}" aria-label="Đáp án Đ/S" placeholder="ĐSĐĐ" style="width:110px">`:q.type==='tln'?`<input data-i="${k}" data-f="ans" value="${esc(q.ans)}" aria-label="Đáp án" placeholder="Đáp án" style="width:120px">`:'';
@@ -867,7 +964,8 @@ function vImport(){
     if(db&&canEdit){try{for(const r of recs)await db.doc('questions/'+r.id).set(r);shared=true}catch(e){}}
     if(!shared){customQ=customQ.concat(recs);LS.set('customQ',customQ)}
     recs.forEach(r=>{Q[r.id]=r});if(shared)customQ=customQ.concat(recs);
-    if(asExam){const ex={id:'u'+stamp,title:$('#iet')?.value.trim()||'Đề tự nhập',grade:recs[0].grade,topic:recs[0].topic,kind:'tu-nhap',sections:ORDER.filter(t=>recs.some(r=>r.type===t)).map(t=>({type:t,title:secTitle(t),qs:recs.filter(r=>r.type===t).map(r=>r.id)})),tex:$('#isrc').value,at:stamp};
+    if(asExam){const pl=$('#iplace')&&!$('#iplace').hidden?(()=>{const t=$('#ipt').value;if(t==='khac')return null;const g=+$('#ig').value,nm=$('#ipn').value.trim().replace(/\s*[–—]\s*/,'-');let sk=$('#ips').value,sn=null;if(sk==='__new'){sn=$('#ipsn').value.trim();if(!sn)return null;sk=nrm(sn).replace(/^thpt\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'truong'}return{path:t==='tt'?[g,'thi-thu',sk,$('#ipk').value,nm]:[g,$('#ipk').value,sk,nm],truongName:sn}})():null;
+      const ex={id:'u'+stamp,title:$('#iet')?.value.trim()||'Đề tự nhập',grade:recs[0].grade,topic:recs[0].topic,kind:pl?'de-thi':'tu-nhap',...(pl?{tree:'t',path:pl.path,...(pl.truongName?{truongName:pl.truongName}:{})}:{}),sections:ORDER.filter(t=>recs.some(r=>r.type===t)).map(t=>({type:t,title:secTitle(t),qs:recs.filter(r=>r.type===t).map(r=>r.id)})),tex:$('#isrc').value,at:stamp};
       let ok=false;if(db&&canEdit){try{await db.doc('exams/'+ex.id).set(ex);ok=true}catch(e){}}if(!ok){customE=customE.concat(ex);LS.set('customE',customE)}else customE=customE.concat(ex)}
     toast(shared?`Đã đưa ${recs.length} câu vào kho chung`:`Đã lưu ${recs.length} câu trên trình duyệt này`);IMP=[];location.hash='cau-hoi'};
 }
@@ -1500,8 +1598,10 @@ async function boot(){
 }
 async function hookCaps(){
   try{dl=await window.claude?.use?.('downloads')}catch(e){dl=null}
+  await fbDetect();
+  if(FBM){try{await fbInit()}catch(e){console.error(e);db=null;FBERR='Không tải được Firebase: '+(e&&e.message||e);toast('Chưa kết nối được máy chủ tài khoản')}}else{
   try{user=await window.claude?.use?.('user');if(user){canEdit=!!(await user.canEdit().catch(()=>false));uid=await user.id().catch(()=>null)}}catch(e){}
-  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}}
   if(db){const tm=setTimeout(()=>{},10000);
     try{db.collection('questions').onSnapshot(s=>{clearTimeout(tm);const rem=s.docs.map(d=>({...d.data(),id:d.id}));const local=LS.get('customQ',[]);customQ=local.concat(rem.filter(r=>!local.some(l=>l.id===r.id)));customQ.forEach(q=>Q[q.id]=q);if(['cau-hoi','trang-chu','ma-tran'].includes(cur()))render()},()=>clearTimeout(tm))}catch(e){}
     try{db.collection('exams').onSnapshot(s=>{const rem=s.docs.map(d=>({...d.data(),id:d.id}));const local=LS.get('customE',[]);customE=local.concat(rem.filter(r=>!local.some(l=>l.id===r.id)));if(['de-thi','thi-on-tap'].includes(cur().split('/')[0]))render()},()=>{})}catch(e){}}

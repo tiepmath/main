@@ -1,0 +1,349 @@
+% Đề ôn tập học kì 1 – Toán 12 – Đề số 2
+% Nguồn: thầy Nguyễn Đức Tiệp. Đáp án đã được kiểm tra lại bằng tính toán.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+	
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho đồng biến trên khoảng nào dưới đây?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,scale=1.1]
+			\draw[->] (-2.2,0)--(2.2,0) node[below]{$x$};
+			\draw[->] (0,-2.5)--(0,1.8) node[left]{$y$};
+			\node[above right] at (0,0) {$O$};
+			\foreach \t in {-1,1} \draw (\t,0.07)--(\t,-0.07) node[above]{\scriptsize $\t$};
+			\foreach \t in {-2,-1,1} \draw (0.07,\t)--(-0.07,\t) node[left]{\scriptsize $\t$};
+			\draw[thick,smooth,samples=100,domain=-1.65:1.65] plot (\x,{\x*\x*\x*\x-2*\x*\x-1});
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $(-\infty;-1)$
+		\task $(0;1)$
+		\task  $(-1;0)$
+		\task $(-1;1)$
+	\end{tn} % ĐA: C
+	
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=x(x-1)^2(x+2)$ với mọi $x\in\mathbb{R}$. Số điểm cực trị của hàm số đã cho là
+	\begin{tn}
+		\task $1$
+		\task  $2$
+		\task $3$
+		\task $4$
+	\end{tn} % ĐA: B
+	
+	\item %@ TH | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Giá trị nhỏ nhất của hàm số $y=\dfrac{2x+1}{x-1}$ trên đoạn $[2;4]$ bằng
+	\begin{tn}
+		\task $5$
+		\task $\dfrac{7}{2}$
+		\task  $3$
+		\task $2$
+	\end{tn} % ĐA: C
+	
+	\item %@ TH | Đường tiệm cận của đồ thị hàm số
+	Đường tiệm cận xiên của đồ thị hàm số $y=\dfrac{x^2+x+1}{x-1}$ là đường thẳng
+	\begin{tn}
+		\task $y=x-1$
+		\task $y=x+1$
+		\task $y=x$
+		\task  $y=x+2$
+	\end{tn} % ĐA: D
+	
+	\item %@ VD | Tính đơn điệu và cực trị của hàm số
+	Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\dfrac{mx+4}{x+m}$ nghịch biến trên từng khoảng xác định của nó?
+	\begin{tn}
+		\task  $3$
+		\task $2$
+		\task $4$
+		\task $5$
+	\end{tn} % ĐA: A
+	
+	\item %@ NB | Vectơ trong không gian
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Khẳng định nào dưới đây đúng?
+	\begin{tn}(2)
+		\task  $\overrightarrow{SA}+\overrightarrow{SC}=\overrightarrow{SB}+\overrightarrow{SD}$
+		\task $\overrightarrow{SA}+\overrightarrow{SB}=\overrightarrow{SC}+\overrightarrow{SD}$
+		\task $\overrightarrow{SA}+\overrightarrow{SC}=2\overrightarrow{SB}$
+		\task $\overrightarrow{SA}-\overrightarrow{SB}=\overrightarrow{SC}-\overrightarrow{SD}$
+	\end{tn} % ĐA: A
+	
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $\overrightarrow{a}=(1;2;-3)$. Vectơ nào dưới đây cùng phương với $\overrightarrow{a}$?
+	\begin{tn}
+		\task $(2;4;6)$
+		\task  $(-2;-4;6)$
+		\task $(1;2;3)$
+		\task $(-1;-2;-3)$
+	\end{tn} % ĐA: B
+	
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $\overrightarrow{u}=(1;0;1)$ và $\overrightarrow{v}=(0;1;1)$. Góc giữa hai vectơ $\overrightarrow{u}$ và $\overrightarrow{v}$ bằng
+	\begin{tn}
+		\task $30^\circ$
+		\task $45^\circ$
+		\task  $60^\circ$
+		\task $90^\circ$
+	\end{tn} % ĐA: C
+	
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho tam giác $ABC$ với $A(1;0;2)$, $B(-2;3;1)$, $C(4;3;0)$. Tọa độ trọng tâm $G$ của tam giác $ABC$ là
+	\begin{tn}
+		\task $(3;6;3)$
+		\task $(-1;-2;-1)$
+		\task $(1;1;2)$
+		\task  $(1;2;1)$
+	\end{tn} % ĐA: D
+	
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Điểm kiểm tra môn Toán của $40$ học sinh được thống kê ở bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Điểm & $[5;6)$ & $[6;7)$ & $[7;8)$ & $[8;9)$ & $[9;10)$\\
+			\hline
+			Số học sinh & $2$ & $8$ & $14$ & $12$ & $4$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu ghép nhóm trên là
+	\begin{tn}
+		\task $4$
+		\task  $5$
+		\task $10$
+		\task $0{,}5$
+	\end{tn} % ĐA: B
+	
+	\item %@ TH | Khoảng biến thiên và khoảng tứ phân vị
+	Với mẫu số liệu ghép nhóm ở Câu 10, khoảng tứ phân vị của mẫu số liệu là
+	\begin{tn}
+		\task $1$
+		\task $1{,}4$
+		\task  $1{,}5$
+		\task $2$
+	\end{tn} % ĐA: C
+	
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Số tin nhắn rác mà $16$ người nhận được trong một tuần được thống kê ở bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Số tin nhắn & $[0;3)$ & $[3;6)$ & $[6;9)$ & $[9;12)$\\
+			\hline
+			Số người & $3$ & $5$ & $5$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Độ lệch chuẩn của mẫu số liệu ghép nhóm trên bằng
+	\begin{tn}
+		\task  $3$
+		\task $9$
+		\task $1{,}5$
+		\task $4{,}5$
+	\end{tn} % ĐA: A
+	
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+	
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=x^4-4x^2+3$. Xét tính đúng sai của các mệnh đề sau:
+	
+	\begin{dsaibang}
+		\yitem{Hàm số có ba điểm cực trị.} % Đ
+		\yitem{Hàm số đồng biến trên khoảng $(0;\sqrt{2})$.} % S
+		\yitem{Hàm số có giá trị lớn nhất trên $\mathbb{R}$ bằng $3$.} % S
+		\yitem{Phương trình $f(x)=m$ có bốn nghiệm phân biệt khi và chỉ khi $-1<m<3$.} % Đ
+	\end{dsaibang}
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một bể cá không nắp có dạng hình hộp với đáy là hình vuông cạnh $x$ (m), chiều cao $h$ (m) và thể tích bằng $8$ m$^3$ (hình vẽ). Giá vật liệu làm đáy bể là $300$ nghìn đồng/m$^2$, giá vật liệu làm bốn mặt bên là $150$ nghìn đồng/m$^2$. Gọi $C(x)$ (nghìn đồng) là chi phí vật liệu để làm bể. Xét tính đúng sai của các mệnh đề sau:
+	\begin{center}
+		\begin{tikzpicture}[x={(0.5cm,0cm)},y={(0.4cm,0.25cm)},z={(0cm,0.5cm)},line join=round]
+			\draw (0,0,0)--(4,0,0)--(4,4,0)--(4,4,3)--(4,0,3)--(0,0,3)--cycle;
+			\draw (4,0,0)--(4,0,3);
+			\draw (0,0,3)--(0,4,3)--(4,4,3);
+			\draw[dashed] (0,0,0)--(0,4,0)--(4,4,0) (0,4,0)--(0,4,3);
+			\node[below] at (2,0,0) {$x$};
+			\node[below right] at (4,2,0) {$x$};
+			\node[left] at (0,0,1.5) {$h$};
+		\end{tikzpicture}
+	\end{center}
+	\begin{dsaibang}
+		\yitem{Chiều cao của bể là $h=\dfrac{8}{x^2}$.} % Đ
+		\yitem{Chi phí vật liệu là $C(x)=300x^2+\dfrac{4800}{x}$ (nghìn đồng).} % Đ
+		\yitem{Hàm số $C(x)$ đồng biến trên khoảng $(0;2)$.} % S
+		\yitem{Chi phí vật liệu nhỏ nhất để làm bể là $3\,600\,000$ đồng.} % Đ
+	\end{dsaibang}
+	
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Một vật được giữ cân bằng dưới tác dụng của ba lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$, $\overrightarrow{F_3}$ (đơn vị: N) trong hệ trục tọa độ $Oxyz$. Biết $\overrightarrow{F_1}=(2;1;2)$ và $\overrightarrow{F_2}=(2;-2;1)$. Xét tính đúng sai của các mệnh đề sau:
+	\begin{dsaibang}
+		\yitem{Độ lớn của lực $\overrightarrow{F_1}$ bằng $3$ N.} % Đ
+		\yitem{$\overrightarrow{F_1}\cdot\overrightarrow{F_2}=4$.} % Đ
+		\yitem{$\cos(\overrightarrow{F_1},\overrightarrow{F_2})=\dfrac{2}{3}$.} % S
+		\yitem{Lực $\overrightarrow{F_3}$ có độ lớn bằng $\sqrt{26}$ N.} % Đ
+	\end{dsaibang}
+	
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Chiều cao (đơn vị: cm) của $40$ cây con trong một vườn ươm được thống kê ở bảng sau:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Chiều cao & $[20;30)$ & $[30;40)$ & $[40;50)$ & $[50;60)$\\
+			\hline
+			Số cây & $10$ & $10$ & $10$ & $10$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Xét tính đúng sai của các mệnh đề sau:
+	
+	\begin{dsaibang}
+		\yitem{Cỡ mẫu của mẫu số liệu là $n=40$.} % Đ
+		\yitem{Khoảng tứ phân vị của mẫu số liệu bằng $15$.} % S
+		\yitem{Độ lệch chuẩn của mẫu số liệu xấp xỉ $12{,}5$.} % S
+		\yitem{Sau một tháng, nếu mỗi cây cao thêm đúng $5$ cm thì khoảng biến thiên và độ lệch chuẩn của mẫu số liệu không thay đổi.} % Đ
+	\end{dsaibang}
+	
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+	
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Ở một góc phòng, ba bức tường đôi một vuông góc với nhau và giao nhau tại điểm $O$. Chọn hệ trục tọa độ $Oxyz$ với $Ox$, $Oy$, $Oz$ là ba giao tuyến của các bức tường (đơn vị: mét). Một con nhện giăng một tấm lưới hình tam giác $ABC$ với $A(3;0;0)$, $B(0;6;0)$, $C(0;0;6)$ và đậu tại trọng tâm $G$ của tam giác $ABC$ (hình vẽ). Tính khoảng cách từ con nhện đến góc phòng $O$ (đơn vị: mét).
+	\begin{center}
+		\begin{tikzpicture}[x={(-0.5cm,-0.25cm)},y={(0.6cm,0cm)},z={(0cm,0.6cm)},>=stealth,line join=round]
+			\fill[violet!15] (0,0,0)--(4,0,0)--(4,7,0)--(0,7,0)--cycle;
+			\fill[violet!8] (0,0,0)--(0,7,0)--(0,7,7)--(0,0,7)--cycle;
+			\fill[violet!22] (0,0,0)--(4,0,0)--(4,0,7)--(0,0,7)--cycle;
+			\coordinate (O) at (0,0,0);
+			\coordinate (A) at (3,0,0);
+			\coordinate (B) at (0,6,0);
+			\coordinate (C) at (0,0,6);
+			\coordinate (G) at (1,2,2);
+			\fill[violet!30,opacity=0.7] (A)--(B)--(C)--cycle;
+			\draw[violet!70!black] (A)--(B)--(C)--cycle;
+			\draw[thick,->] (O)--(4.4,0,0) node[left]{$x$};
+			\draw[thick,->] (O)--(0,7.4,0) node[right]{$y$};
+			\draw[thick,->] (O)--(0,0,7.4) node[above]{$z$};
+			\fill[violet] (G) circle (2pt);
+			\node[above left] at (G) {\small $G$};
+			\node[below] at (A) {$A$};
+			\node[below right] at (B) {$B$};
+			\node[left] at (C) {$C$};
+			\node[below left] at (O) {$O$};
+			\draw[red,dashed] (O)--(G);
+		\end{tikzpicture}
+	\end{center}
+	\dapan{3}
+	\textbf{Lời giải.} Trọng tâm $G(1;2;2)$ nên $OG=\sqrt{1+4+4}=3$ (m).
+	
+	\item %@ VD | Khoảng biến thiên và khoảng tứ phân vị
+	Một bến xe buýt thống kê thời gian chờ xe (đơn vị: phút) của $40$ lượt khách và biểu diễn bằng biểu đồ tần số dưới đây. Rất tiếc một cột bị nhòe mực nên chỉ còn biết tần số của cột đó là $x$. Tính khoảng tứ phân vị của mẫu số liệu ghép nhóm này (đơn vị: phút).
+	\begin{center}
+		\begin{tikzpicture}[xscale=0.3,yscale=0.3,>=stealth]
+			\draw[->] (-0.5,0)--(21.5,0) node[below right]{\scriptsize phút};
+			\draw[->] (0,0)--(0,16) node[above]{\scriptsize số lượt khách};
+			\foreach \a/\hh in {0/4,8/14,12/8,16/2}{
+				\draw[fill=violet!20] (\a,0) rectangle (\a+4,\hh);
+				\node[above] at (\a+2,\hh) {\small \hh};
+			}
+			\draw[fill=violet!50] (4,0) rectangle (8,12);
+			\node at (6,6) {\Large $x$};
+			\foreach \t in {0,4,8,12,16,20} \draw (\t,0.5)--(\t,-0.5) node[below]{\small \t};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{6}
+	\textbf{Lời giải.} $4+x+14+8+2=40\Rightarrow x=12$. $Q_1=4+\dfrac{10-4}{12}\cdot4=6$; $Q_3=8+\dfrac{30-16}{14}\cdot4=12$. Vậy $\Delta_Q=6$.
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một cổng chào có dạng parabol, cao $9$ m và chân cổng rộng $6$ m. Người ta treo một tấm biển quảng cáo hình chữ nhật có hai đỉnh phía trên nằm trên parabol và hai đỉnh phía dưới nằm trên mặt đất (hình vẽ). Để tấm biển có diện tích lớn nhất thì chiều cao của tấm biển bằng bao nhiêu mét?
+	\begin{center}
+		\begin{tikzpicture}[xscale=0.8,yscale=0.5,>=stealth]
+			\draw[->] (-4,0)--(4,0) node[right]{$x$};
+			\draw[->] (0,0)--(0,10) node[above]{$y$};
+			\draw[thick,domain=-3:3,samples=80,smooth] plot (\x,{9-\x*\x});
+			\draw[thick,fill=violet!25] (-1.5,0) rectangle (1.5,6.75);
+			\fill (-1.5,6.75) circle (1.5pt);
+			\fill (1.5,6.75) circle (1.5pt);
+			\draw[<->] (-3,-0.9)--(3,-0.9) node[midway,below]{\small $6$ m};
+			\draw[<->] (3.6,0)--(3.6,9) node[midway,right]{\small $9$ m};
+			\draw[dashed] (0,9)--(3.6,9);
+		\end{tikzpicture}
+	\end{center}
+	\dapan{6}
+	\textbf{Lời giải.} Chọn hệ trục sao cho parabol là $y=9-x^2$. Biển có hai đỉnh trên $(\pm a;9-a^2)$, diện tích $S(a)=2a(9-a^2)$. $S'(a)=0\Leftrightarrow a=\sqrt3$, khi đó chiều cao $9-a^2=6$ (m).
+	
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Hai flycam $P$ và $Q$ cùng bay đều trong hệ trục tọa độ $Oxyz$ (đơn vị: mét, giây). Lúc $t=0$, flycam $P$ ở $(0;0;30)$ bay với vận tốc $(3;4;0)$ m/s, còn flycam $Q$ ở $(60;0;44)$ bay với vận tốc $(0;8;0)$ m/s. Trong quá trình bay, khoảng cách ngắn nhất giữa hai flycam bằng bao nhiêu mét?
+	\begin{center}
+		\begin{tikzpicture}[x={(0.05cm,0cm)},y={(0.03cm,0.02cm)},z={(0cm,0.05cm)},>=stealth,line join=round, scale=1.5]
+			\draw[->,gray] (0,0,0)--(80,0,0) node[right]{\small $x$};
+			\draw[->,gray] (0,0,0)--(0,50,0) node[above right]{\small $y$};
+			\draw[->,gray] (0,0,0)--(0,0,55) node[above]{\small $z$};
+			\coordinate (P) at (-0.5,0,30);
+			\coordinate (Q) at (60,0,44);
+			\draw[->,very thick,violet] (P)--(12,16,30) node[right]{\scriptsize $(3;4;0)$};
+			\draw[->,very thick,violet] (Q)--(60,32,44) node[right]{\scriptsize $(0;8;0)$};
+			\node[anchor=center] at (P) {\includegraphics[width=1cm]{drone.pdf}};
+			\node[anchor=center] at (Q) {\includegraphics[width=1cm]{drone.pdf}};
+			\draw[dashed,gray] (P)--(Q);
+			\node[below left] at (0,0,0) {$O$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{50}
+	\textbf{Lời giải.} Sau $t$ giây: $P(3t;4t;30)$, $Q(60;8t;44)$. $PQ^2=(60-3t)^2+16t^2+196=25t^2-360t+3796$, nhỏ nhất tại $t=7{,}2$ và bằng $2500$. Vậy khoảng cách nhỏ nhất là $50$ m.
+	
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một hãng sữa muốn thiết kế hộp sữa dạng hình trụ có dung tích $1$ lít ($1000$ cm$^3$). Để tiết kiệm vật liệu nhất (tổng diện tích toàn phần của hộp nhỏ nhất) thì chiều cao của hộp bằng bao nhiêu xăng-ti-mét (làm tròn kết quả đến hàng phần mười)?
+	\begin{center}
+		\begin{tikzpicture}[>=stealth]
+			\draw (-1.2,0)--(-1.2,3) (1.2,0)--(1.2,3);
+			\draw (-1.2,0) arc[start angle=180,end angle=360,x radius=1.2,y radius=0.35];
+			\draw[dashed] (-1.2,0) arc[start angle=180,end angle=0,x radius=1.2,y radius=0.35];
+			\draw[fill=violet!20] (0,3) ellipse (1.2 and 0.35);
+			\draw[dashed] (0,3)--(1.2,3) node[midway,above]{\small $r$};
+			\fill (0,3) circle (1pt);
+			\draw[<->] (1.6,0)--(1.6,3) node[midway,right]{$h$};
+			\node at (0,1.5) {\small $V=1000$ cm$^3$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan{10,8}
+	\textbf{Lời giải.} $\pi r^2h=1000\Rightarrow h=\dfrac{1000}{\pi r^2}$. $S=2\pi r^2+\dfrac{2000}{r}$, $S'=0\Leftrightarrow r^3=\dfrac{500}{\pi}$, khi đó $h=2r=2\sqrt[3]{\dfrac{500}{\pi}}\approx10{,}8$ (cm).
+	
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Tuyến cáp treo đi từ ga $A$ ở chân núi đến ga $B$ trên đỉnh núi. Trong hệ trục tọa độ $Oxyz$ có mặt đất là mặt phẳng $(Oxy)$ (đơn vị: chục mét), ga $A$ trùng gốc tọa độ $O$ và ga $B$ có tọa độ $(12;16;15)$ (hình vẽ). Gọi $B'$ là hình chiếu vuông góc của $B$ trên mặt đất. Góc nâng $\alpha$ của tuyến cáp là góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{AB'}$. Tính $\alpha$ theo đơn vị độ (làm tròn kết quả đến hàng đơn vị).
+	\begin{center}
+		\begin{tikzpicture}[x={(0.22cm,0cm)},y={(0.15cm,0.1cm)},z={(0cm,0.15cm)},>=stealth,line join=round]
+			\draw[->,gray] (0,0,0)--(17,0,0) node[right]{\small $x$};
+			\draw[->,gray] (0,0,0)--(0,22,0) node[above right]{\small $y$};
+			\draw[->,gray] (0,0,0)--(0,0,20) node[above]{\small $z$};
+			\coordinate (A) at (0,0,0);
+			\coordinate (B) at (12,16,15);
+			\coordinate (B1) at (12,16,0);
+			\draw[very thick,violet] (A)--(B);
+			\node[anchor=north] at (6,8,7.5) {\includegraphics[width=0.75cm]{cable.png}};
+			\draw[dashed] (A)--(B1);
+			\draw[dashed] (B)--(B1);
+			\draw[dashed,gray] (B1)--(12,0,0) (B1)--(0,16,0);
+			\fill (A) circle (1.6pt);
+			\fill (B) circle (1.6pt) node[above] {$B$};
+			\fill (B1) circle (1.6pt) node[below right] {$B'$};
+			\node[below left] at (A) {$A\equiv O$};
+			\begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)}]
+				\draw (1.144,0.363) arc[start angle=17.6,end angle=37.4,radius=1.2];
+				\node at (1.65,0.6) {\small $\alpha$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+	\dapan{37}
+	\textbf{Lời giải.} $\overrightarrow{AB}=(12;16;15)$, $\overrightarrow{AB'}=(12;16;0)$. $\cos\alpha=\dfrac{144+256}{25\cdot20}=0{,}8\Rightarrow\alpha\approx37^\circ$.
+	
+\end{enumerate}

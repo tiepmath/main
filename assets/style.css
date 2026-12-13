@@ -806,3 +806,18 @@ body.pg-home #view .btn{font-family:"Lexend",sans-serif;font-weight:600}
 .cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.cbar label.btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .cimgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cimgs span{position:relative}.cimgs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .cimgs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--pen);color:#fff;cursor:pointer;line-height:1}
+
+.iplace{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.iplace h3{margin:0 0 8px;font-size:17px}
+
+/* thanh công cụ một tông xanh */
+.nav .mb.m1,.nav .mb.m2,.nav .mb.m3,.nav .mb.m4,.nav .mb.m5{background:light-dark(rgba(230,236,251,.85),rgba(26,34,56,.75));color:light-dark(#2343a0,#9db4ff);border-color:light-dark(#c3d0f3,#2e3b63)}
+.nav .mn.on .mb,.nav .mn.open .mb,.nav .mb.on{background:#2343a0!important;color:#fff!important;border-color:#2343a0!important}
+.nav .mb:hover{box-shadow:0 6px 16px rgba(35,67,160,.18)}
+@media(min-width:1101px){.nav{gap:6px}.nav .mb{padding:0 14px;font-size:15px}}
+.about-l{color:light-dark(#2343a0,#9db4ff)}.about-l:hover,.about-l.on{color:light-dark(#142a6b,#cdd9ff)}
+.dd.d5 a i{background:light-dark(#e6ecfb,#1a2238);color:light-dark(#2343a0,#9db4ff)}.dd.d5 a i svg{width:20px;height:20px}
+.ktabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.ktabs a{padding:8px 16px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;background:var(--paper)}.ktabs a.on{background:#2343a0;color:#fff;border-color:#2343a0}
+.kempty{padding:48px 18px}.kempty svg{color:#2343a0;margin-bottom:6px}.kempty h2{font-size:26px;color:var(--ink);margin:6px 0}.kact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.zalo svg,.fbk svg{flex:none}
+.fbk{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;border-radius:12px;background:linear-gradient(135deg,#1877f2,#0b4fb3);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:transform .15s,box-shadow .2s;box-shadow:0 8px 20px #1877f240}
+.fbk:hover{transform:translateY(-2px);box-shadow:0 12px 26px #1877f266}
