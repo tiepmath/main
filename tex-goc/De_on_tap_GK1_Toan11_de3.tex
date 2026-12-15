@@ -1,0 +1,194 @@
+% Đề ôn tập giữa học kì I Toán 11 – Đề số 3
+% Thầy Nguyễn Đức Tiệp. Đáp án đã được giải và kiểm tra lại.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+\begin{enumerate}
+\item %@ NB | Dãy số
+Cho dãy số $(u_n)$ xác định bởi $\begin{cases} u_1 = 2 \\ u_n = u_{n-1} + n, n \ge 2 \end{cases}$. Số hạng thứ 3 là
+    \begin{tn}
+        \task $3$.
+        \task $6$.
+        \task $7$.
+        \task $4$.
+    \end{tn} % ĐA: C
+
+\item %@ NB | Giá trị lượng giác của góc lượng giác
+Cho $\sin\alpha = \dfrac{3}{5}$ với $\dfrac{\pi}{2} < \alpha < \pi$, giá trị của $\cos\alpha$ bằng
+    \begin{tn}
+        \task $\cos\alpha = \dfrac{4}{5}$.
+        \task $\cos\alpha = \dfrac{2}{5}$.
+        \task $\cos\alpha = -\dfrac{2}{5}$.
+        \task $\cos\alpha = -\dfrac{4}{5}$.
+    \end{tn} % ĐA: D
+
+\item %@ NB | Cấp số cộng
+Cho cấp số cộng có $u_2 = -1; u_3 = 2$. Công sai $d$ của cấp số cộng bằng
+    \begin{tn}
+        \task $3$.
+        \task $-1$.
+        \task $1$.
+        \task $-3$.
+    \end{tn} % ĐA: A
+
+\item %@ NB | Hàm số lượng giác
+Tập xác định của hàm số $y = \tan x$ là
+    \begin{tn}(2)
+        \task $D = \mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi, k \in \mathbb{Z}\right\}$.
+        \task $D = \mathbb{R} \setminus \{0\}$.
+        \task $D = \mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k2\pi, k \in \mathbb{Z}\right\}$.
+        \task $D = \mathbb{R} \setminus \{k\pi, k \in \mathbb{Z}\}$.
+    \end{tn} % ĐA: A
+
+\item %@ NB | Hàm số lượng giác
+Đây là một phần đồ thị của hàm số nào?
+    \begin{center}
+\begin{tikzpicture}
+    \begin{axis}[
+        xmin=-4.2, xmax=4.2,
+        ymin=-1.8, ymax=1.8,
+        axis lines=middle,
+        axis on top,
+        xlabel={$x$},
+        ylabel={$y$},
+        xtick={-3.14159, -1.5708, 1.5708, 3.14159},
+        xticklabels={$-\pi$, $-\dfrac{\pi}{2}$, $\dfrac{\pi}{2}$, $\pi$},
+        ytick={1},
+        yticklabels={$1$},
+        every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+        every axis y label/.style={at={(current axis.above origin)},anchor=south east},
+        samples=150,
+        domain=-3.8:3.8
+    ]
+        \addplot[teal, thick] {cos(deg(x))};
+        \draw[dashed, thin] (axis cs:-3.14159,0) -- (axis cs:-3.14159,-1);
+        \draw[dashed, thin] (axis cs:3.14159,0) -- (axis cs:3.14159,-1);
+        \draw[dashed, thin] (axis cs:-3.14159,-1) -- (axis cs:3.14159,-1);
+        \node at (axis cs:0,0) [below left] {$O$};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+    \begin{tn}
+        \task $y = \cos x$.
+        \task $y = \cot x$.
+        \task $y = \sin x$.
+        \task $y = \tan x$.
+    \end{tn} % ĐA: A
+
+\item %@ NB | Giá trị lượng giác của góc lượng giác
+Khẳng định nào dưới đây \textbf{sai}?
+    \begin{tn}(2)
+        \task $\cos(\pi - \alpha) = -\cos\alpha$.
+        \task $\tan(\pi + \alpha) = \tan\alpha$.
+        \task $\sin\left(\dfrac{\pi}{2} - \alpha\right) = \cos\alpha$.
+        \task $\cos(-\alpha) = -\cos\alpha$.
+    \end{tn} % ĐA: D
+
+\item %@ NB | Công thức lượng giác
+Khẳng định nào dưới đây \textbf{sai}?
+    \begin{tn}(2)
+        \task $\cos 2a = 2\cos^2 a - 1$.
+        \task $\sin 2a = 2\sin a \cos a$.
+        \task $\sin(a + b) = \sin a \cos b + \sin b \cos a$.
+        \task $\cos x + \cos y = 2\cos(x + y) \cdot \cos(x - y)$.
+    \end{tn} % ĐA: D
+
+\item %@ TH | Phương trình lượng giác cơ bản
+Công thức nghiệm của phương trình $\sin x = \sin\alpha$ là
+    \begin{tn}(2)
+        \task $\begin{cases} x = \alpha + k2\pi \\ x = -\alpha + k2\pi \end{cases}, k \in \mathbb{Z}$.
+        \task $\begin{cases} x = \alpha + k\pi \\ x = \pi - \alpha + k\pi \end{cases}, k \in \mathbb{Z}$.
+        \task $\begin{cases} x = \alpha + k2\pi \\ x = \pi - \alpha + k2\pi \end{cases}, k \in \mathbb{Z}$.
+        \task $x = \alpha + k2\pi, k \in \mathbb{Z}$.
+    \end{tn} % ĐA: C
+
+\item %@ TH | Hàm số lượng giác
+Trong các hàm số sau, hàm số nào là hàm số chẵn?
+    \begin{tn}
+        \task $y = \tan x$.
+        \task $y = \cos x$.
+        \task $y = \cot x$.
+        \task $y = \sin x$.
+    \end{tn} % ĐA: B
+
+\item %@ TH | Cấp số cộng
+Cho cấp số cộng có $u_1 = -2; d = 3$. Số hạng thứ 10 là
+    \begin{tn}
+        \task $31$.
+        \task $25$.
+        \task $28$.
+        \task $10$.
+    \end{tn} % ĐA: B
+
+\item %@ TH | Giá trị lượng giác của góc lượng giác
+Cho $0 < \alpha < \dfrac{\pi}{2}$. Khẳng định nào sau đây đúng?
+    \begin{tn}
+        \task $\cot\alpha < 0$.
+        \task $\sin\alpha > 0$.
+        \task $\tan\alpha < 0$.
+        \task $\cos\alpha < 0$.
+    \end{tn} % ĐA: B
+
+\item %@ TH | Dãy số
+Cho dãy số $(u_n)$ có $u_n = -n^2 + n + 1$. Số $-19$ là số hạng thứ mấy của dãy $(u_n)$?
+    \begin{tn}
+        \task $5$.
+        \task $6$.
+        \task $7$.
+        \task $4$.
+    \end{tn} % ĐA: A
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+\begin{enumerate}
+\item %@ TH | Phương trình lượng giác cơ bản
+Cho phương trình lượng giác $2\cos\left(x + \dfrac{\pi}{4}\right) + \sqrt{3} = 0 \quad (*)$. Khi đó:
+    \begin{dsaibang}
+\yitem{Phương trình có đúng 2 nghiệm phân biệt thuộc khoảng $(-\pi; \pi)$.} % Đ
+\yitem{Phương trình $(*)$ tương đương $\cos\left(x + \dfrac{\pi}{4}\right) = \cos\left(\dfrac{\pi}{6}\right)$.} % S
+\yitem{Nghiệm của phương trình $(*)$ là $\begin{cases} x = -\dfrac{\pi}{12} + k2\pi \\ x = \dfrac{7\pi}{12} + k2\pi \end{cases}, k \in \mathbb{Z}$.} % S
+\yitem{Tổng các nghiệm của phương trình trong khoảng $(-\pi; \pi)$ bằng $\dfrac{3\pi}{2}$.} % Đ
+\end{dsaibang}
+
+\item %@ TH | Cấp số cộng
+Người ta trồng 3240 cây theo một hình tam giác như sau: hàng thứ nhất trồng 1 cây, hàng thứ hai trồng 2 cây, hàng thứ ba trồng 3 cây, ...
+    \begin{dsaibang}
+\yitem{Số cây mỗi hàng lập thành một cấp số cộng $(u_n)$ có số hạng đầu là $u_1 = 1$.} % Đ
+\yitem{Số cây mỗi hàng lập thành một cấp số cộng $(u_n)$ có công sai là $d = 2$.} % S
+\yitem{Có tất cả 80 hàng cây.} % Đ
+\yitem{Hàng thứ 20 trồng được 40 cây.} % S
+\end{dsaibang}
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+\begin{enumerate}
+\item %@ VD | Công thức lượng giác
+Cho $\sin a + \cos a = \dfrac{1}{3}$. Biết $\sin 2a = \dfrac{m}{n}$, với $\dfrac{m}{n}$ là phân số tối giản và $m \in \mathbb{Z}, n \in \mathbb{N}$. Tính giá trị của biểu thức $S = m^2 + n^2$.
+\dapan{145}
+
+\item %@ VD | Cấp số cộng
+Cho cấp số cộng $(u_n)$ với $u_2 = 3$ và $u_5 = 12$. Giá trị 759 là tổng của bao nhiêu số hạng đầu của cấp số cộng?
+\dapan{23}
+
+\item %@ VD | Cấp số nhân
+Một loại vi khuẩn được nuôi cấy trong ống nghiệm, cứ 20 phút lại phân đôi một lần. Nếu ban đầu có 200 vi khuẩn, tính số lượng vi khuẩn có trong ống nghiệm sau 2 giờ (làm tròn kết quả đến hàng phần chục, đơn vị con).
+\dapan{12800}
+
+\item %@ VD | Phương trình lượng giác cơ bản
+Cối xay gió là một loại máy chạy bằng sức gió. Một điểm $M$ nằm trên cánh của cối xay gió. Khi cánh quay thuận chiều kim đồng hồ, vị trí thấp nhất và cao nhất của $M$ so với mặt đất lần lượt là $8\text{ m}$ và $22\text{ m}$. Xét vòng quay của $M$ bắt đầu từ vị trí thấp nhất tương ứng thời điểm $t = 0$. Khi cánh quay đều, khoảng cách $h$ (mét) từ $M$ đến mặt đất được tính theo công thức $h = A\cos\left(\dfrac{2\pi}{5}t\right) + C$, với $t$ (giây) là thời gian quay của điểm $M$ ($t \ge 0$). Hỏi lần thứ 2025 điểm $M$ cách mặt đất $18,5\text{ m}$ là vào thời điểm bao nhiêu giây (làm tròn đến hàng đơn vị)?
+\dapan{5062}
+\end{enumerate}
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+\begin{enumerate}
+\item %@ VD | Công thức lượng giác
+Cho $\sin\alpha = -\dfrac{3}{5}, \pi < \alpha < \dfrac{3\pi}{2}$. Tính:
+    \\
+\textbf{a)} $\cos\alpha$ \\
+\textbf{b)} $\cos\left(\alpha + \dfrac{\pi}{3}\right)$\\
+
+\item %@ VD | Phương trình lượng giác cơ bản
+Lượng mưa trung bình trên tháng tại địa điểm rừng quốc gia Chư Yang Sin tính trong năm 2025 được cho bởi hàm số: $f(t) = 200 \cdot \cos\left(\dfrac{\pi t}{6} + \dfrac{\pi}{6}\right) + 350\text{ mm}$, với $t$: số tháng. Tháng nào trong năm có lượng mưa lớn nhất? Lượng mưa lớn nhất bằng bao nhiêu mm?
+
+\item %@ VDC | Cấp số cộng
+Để phục hồi một phần của một bức tường cổ có dạng hình thang có đáy lớn rộng $2,4\text{ m}$ và đáy bé rộng $1,2\text{ m}$ (Tham khảo hình vẽ). Thợ thủ công cần đúc các viên gạch hình vuông có kích thước $10\text{ cm} \times 10\text{ cm}$, phải được đặt sao cho mỗi hàng ở phía trên chứa ít hơn một viên so với hàng ở ngay phía dưới nó. Hỏi sẽ cần đúc bao nhiêu viên gạch hình vuông như vậy để ốp hết bức tường đó?
+\end{enumerate}
+
