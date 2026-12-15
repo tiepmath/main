@@ -94,6 +94,9 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
  'trac-nghiem-vecto-toan10':            {'p': [10, 4, 'on']},
  'trac-nghiem-do-phan-tan-toan10':      {'p': [10, 5, 'b14']},
  'trac-nghiem-do-phan-tan-co-ban-toan10': {'p': [10, 5, 'b14']},
+ 'trac-nghiem-goc-luong-giac-toan11': {'p': [11, 1, 'b1']},
+ 'trac-nghiem-cong-thuc-luong-giac-toan11': {'p': [11, 1, 'b2']},
+ 'trac-nghiem-ham-so-luong-giac-toan11': {'p': [11, 1, 'b3']},
  'trac-nghiem-gioi-han-day-so-toan11':  {'p': [11, 5, 'b15']},
  'trac-nghiem-gioi-han-day-so-nang-cao-toan11': {'p': [11, 5, 'b15']},
  'trac-nghiem-mau-so-lieu-ghep-nhom-toan11': {'p': [11, 3, 'on']},
@@ -147,6 +150,10 @@ def bai_of(q):
         if 'mở đầu' in lo: return 9, 13
         if 'vị trí tương đối' in lo: return 9, 16
         if 'cung' in lo or 'quạt' in lo: return 9, 15
+    if g == 11:
+        for _c, _cn, _bs in SGK[11]:
+            for _b, _bn in _bs:
+                if sub == _bn: return 11, _b
     if g == 10:
         if 'giá trị lượng giác' in lo: return 10, 5
         if 'hệ bất phương trình' in lo: return 10, 4

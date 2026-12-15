@@ -61,5 +61,5 @@ Kiểu trình bày giống preamble LaTeX của thầy:
 - Zalo, Facebook, Messenger cần đường dẫn ảnh đầy đủ. Khi đưa web lên tên miền riêng, sửa `content="og-image.jpg"` thành `https://ten-mien-cua-thay/og-image.jpg` (2 chỗ: og:image và twitter:image) và thêm `<meta property="og:url" content="https://ten-mien-cua-thay/">`.
 - Sau khi sửa, dán link vào https://developers.facebook.com/tools/debug/ và bấm "Scrape Again" để Facebook/Zalo lấy ảnh mới.
 
-## Tài khoản, hộp thư hỏi bài
+## Tài khoản, hộp thư hỏi đáp
 Tài khoản, hộp thư và bảng xếp hạng chung dùng cơ sở dữ liệu của claude.ai, nên chỉ hoạt động trên bản Tiệp Math mở qua đường dẫn claude.ai. Bản chạy riêng trên máy vẫn dùng được mọi phần khác.
