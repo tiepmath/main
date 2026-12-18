@@ -76,6 +76,8 @@
 }
 @media(max-width:600px){.tlinks .about-l{font-size:12.5px;padding:5px 9px}.top .wrap{gap:6px;padding-inline:10px}.brand{font-size:17px}}
 @media(max-width:520px){.top .brand{font-size:0!important;gap:0}.top .tlinks .about-l{font-size:12px;padding:5px 8px}.top .wrap>*{flex-shrink:0}.top .tlinks{display:flex!important;gap:4px}.top .wrap{flex-wrap:nowrap!important;gap:5px!important;padding-inline:8px!important}.top .ib,.top .cartb{width:36px;height:36px;min-width:36px;padding:0!important;justify-content:center}.top .brand svg{width:34px;height:34px}.top .tlinks .about-l{display:inline-block!important}}
+.shtp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shtc{display:flex;flex-direction:column;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--paper);font-size:13px;line-height:1.35}.shtc input{position:absolute;opacity:0;pointer-events:none}.shtc canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}.shtc span{color:var(--mute)}.shtc.on{border-color:#2f5bd3;box-shadow:0 0 0 3px #2f5bd333}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}@media(max-width:900px){.wgrid{grid-template-columns:1fr}}
 .optf{margin:4px 0 14px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px}.optf summary{cursor:pointer;font-weight:700}.optf summary em{font-weight:400;color:var(--mute);font-size:13.5px}.optf[open] summary{margin-bottom:10px}
 .gtoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:6px 0 26px}
 .gtoc a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;background:var(--paper)}
@@ -109,28 +111,184 @@
 img.fadein{opacity:0;transition:opacity .5s}img.fadein.ld{opacity:1}
 @media(prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}}
 </style>
+
+<style id="railcss">
+/* ===== Khung kiểu thanh dọc + thanh ngang tách hẳn, tông trắng – xanh nhạt ===== */
+:root{--sw:118px;--toph:68px;color-scheme:light;--blue:#2f5bd3;--blue2:#1f4fbf;--blue3:#e8f0ff;--bline:#d5e3fb}
+html,body{background:linear-gradient(180deg,#f4f8ff 0%,#eaf2ff 45%,#e3eeff 100%) fixed!important}
+body::before{background:#bfdcff!important}body::after{background:#cfe0ff!important}
+.top{margin-left:var(--sw);background:rgba(255,255,255,.74)!important;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--bline)!important;box-shadow:0 6px 18px -14px #1f4fbf55}
+.top .wrap{min-height:var(--toph);padding-inline:14px 18px;gap:10px}
+.top .sidetg{display:grid!important;width:40px;height:40px;border-radius:11px;background:var(--blue3);color:var(--blue2);border:1px solid var(--bline)}
+.top .sidetg svg{width:20px;height:20px;transition:transform .25s}
+body.rail-off .top .sidetg svg{transform:rotate(180deg)}
+.brand{gap:10px;margin-right:6px;color:var(--blue2)}
+.brand svg{width:38px;height:38px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.05}
+.brand .bt b{font:800 22px var(--fh);color:var(--blue2);letter-spacing:.01em}
+.brand .bt small{font:700 10.5px var(--fu);letter-spacing:.14em;text-transform:uppercase;color:#5d7cc0;margin-top:3px}
+.tlinks .about-l{color:var(--blue2)!important;background:#fff!important;border:1px solid var(--bline)!important}
+.tlinks .about-l:hover,.tlinks .about-l.on{background:var(--blue3)!important;color:var(--blue2)!important;border-color:#a9c4f5!important}
+.lside{top:0!important;width:var(--sw)!important;display:flex;flex-direction:column;background:rgba(255,255,255,.82)!important;border-right:1px solid var(--bline)!important;transition:transform .28s ease;z-index:41}
+.rlogo{height:var(--toph);flex:none;display:grid;place-items:center;border-bottom:1px solid var(--bline);background:#fff}
+.rlogo svg{width:46px;height:46px;filter:drop-shadow(0 4px 8px #1f4fbf33)}
+.lside .snav{padding:10px 8px 14px;gap:4px;flex:1;min-height:0}
+.sb{flex-direction:column;justify-content:center;gap:6px;min-height:74px;padding:10px 4px;border:0!important;background:transparent;color:#2b4a8f;font:800 11px var(--fu)!important;text-transform:uppercase;letter-spacing:.03em;text-align:center;border-radius:12px;position:relative}
+.sb span{flex:none!important;line-height:1.25}
+.sb .si{width:26px;height:26px;color:var(--blue)}
+.sb .car{position:absolute;top:7px;right:6px;width:11px!important;height:11px!important}
+.sb:hover{background:var(--blue3);transform:none;box-shadow:none}
+.sg.on>.sb,.sb.solo.on{background:linear-gradient(160deg,#3b6ee6,#2349b8);color:#fff;box-shadow:0 8px 18px -10px #1f4fbf}
+.sg.on>.sb .si,.sb.solo.on .si{color:#fff}
+.sg.open:not(.on)>.sb{background:var(--blue3)}
+.sli{padding-left:0!important;margin-left:0!important;border-left:0!important;gap:2px}
+.sg.open .sli{padding:4px 0 8px}
+.sli a{flex-direction:column;gap:4px;padding:7px 3px;text-align:center;font-size:11px;line-height:1.25;border-radius:10px;color:#24407e}
+.sli a i{width:28px;height:28px;background:#eef4ff}
+.sli a i svg{width:16px;height:16px}
+.sli a b{font-weight:650}
+.sli a.on{background:#dfe9ff;color:var(--blue2)}
+.sb.s6{border:1.5px dashed #b9cff5!important}
+.sidebg{inset:0!important}
+@media(min-width:1001px){body.rail-off .lside{transform:translateX(-102%)}body.rail-off .top,body.rail-off .shell{margin-left:0}.top,.shell{transition:margin-left .28s ease}}
+@media(max-width:1000px){.top{margin-left:0}.lside{width:132px!important}}
+@media(max-width:640px){.brand .bt small{display:none}.brand .bt b{font-size:18px}}
+@media(max-width:470px){.brand .bt{display:none}.brand svg{width:32px;height:32px}}
+/* khu chào mừng nền sáng, chữ và hình màu xanh */
+.board{background:transparent!important;color:var(--blue2);--chalk:#2f5bd3}
+.board::before{background:radial-gradient(90% 70% at 75% 20%,#ffffffb0,transparent 65%)!important}
+.board::after{background-image:linear-gradient(rgba(47,91,211,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,211,.06) 1px,transparent 1px)!important}
+.hero h1{color:#111827!important}
+.hero p{color:#2f56b8!important}
+.board .stats{border-top-color:#2f5bd333}
+.board .stats b{color:var(--blue2)}.board .stats span{color:#4b6fc6!important}
+.hero .btn:not(.red){background:#fff!important;color:var(--blue2)!important;border-color:#bcd3fb!important}
+.hero .btn:not(.red):hover{background:var(--blue3)!important}
+.btn.red{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.red:hover{background:#2349b8;border-color:#2349b8}
+.btn.pr,.cartb{background:linear-gradient(150deg,#2f6fe0,#1f4fbf)!important;border-color:transparent;color:#fff}
+.chalk .s{stroke:var(--blue)!important}.chalk .s.r{stroke:#e0344f!important;stroke-width:2.6}.chalk text{fill:var(--blue2)!important}.chalk .pip{fill:var(--blue)!important}
+.hero .btn.red,.hs .btn.red,.btn.red{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}.btn.red:hover{background:#2349b8!important}
+.hs{border-color:#bcd3fb!important;box-shadow:0 12px 30px -16px #1f4fbf88,0 0 0 4px #2f5bd314!important}.hsh{color:#4b6fc6!important}.hsh a{background:#fff!important;color:var(--blue2)!important;border:1px solid var(--bline)!important}.hsh a:hover{background:var(--blue3)!important}
+.chalk.erase .s{animation:undraw .9s ease forwards!important;animation-delay:0s!important}
+.chalk.erase text,.chalk.erase .pip{animation:fadeo .6s ease forwards!important;animation-delay:0s!important}
+.chalk .fl{fill-opacity:0;animation:draw 1.6s ease forwards,fillin .8s ease forwards!important;animation-delay:inherit}
+.chalk .f-face,.chalk .f-card{fill:#fff!important}.chalk .f-top{fill:#dbe8ff!important}.chalk .f-side{fill:#bcd3fb!important}
+.chalk .f-heart{fill:#f8a5b3!important}.chalk .f-coin{fill:#fde68a!important}
+.chalk .f-bar{fill:#93c5fd!important}.chalk .f-bar2{fill:#f9a8b4!important}
+@keyframes fillin{from{fill-opacity:0}to{fill-opacity:.9}}
+.chalk .fl{animation-name:draw,fillin!important;animation-duration:1.6s,.9s!important;animation-delay:var(--dl,0s),calc(var(--dl,0s) + 1.2s)!important;animation-fill-mode:forwards!important}
+.chalk.erase .fl{animation:undraw .9s ease forwards,fillout .6s ease forwards!important}
+@keyframes fillout{from{fill-opacity:.9}to{fill-opacity:0}}
+@keyframes undraw{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+@keyframes fadeo{from{opacity:.95}to{opacity:0}}
+.hsearch,.gband,.band{background:transparent!important}
+.gband{border-block:0!important}
+footer{background:rgba(255,255,255,.6)!important;border-top:1px solid var(--bline)!important}
+.box,.way,.q,.tnode{background:rgba(255,255,255,.82)}
+/* khối lớp gói gọn */
+.grades{align-items:start}
+.gpk{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--bline),0 10px 26px -16px #1f4fbf66}
+.gpk>summary{list-style:none;cursor:pointer}.gpk>summary::-webkit-details-marker{display:none}
+.gpk>summary h3{background:linear-gradient(150deg,var(--gc),color-mix(in srgb,var(--gc) 70%,#0b1f5c))!important;color:#fff;margin:0;padding:16px 18px!important;display:flex;align-items:center;gap:10px;font-size:26px!important}
+.gpk>summary h3 span{flex:1}.gpk>summary h3 small{font:600 13px var(--fu);color:#ffffffd9}
+.gpk .gcar{width:20px;height:20px;transition:transform .25s}
+.gpk[open] .gcar{transform:rotate(180deg)}
+.gtip{margin:0;padding:10px 18px 14px;font-size:13.5px;color:#4b6fc6;line-height:1.45}
+.gpk[open] .gtip{display:none}
+.gpk[open]{grid-column:1/-1}
+.gpk[open] .gch{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 22px;padding:6px 18px 14px}
+.gpk:not([open]):hover{transform:translateY(-3px)}
+/* xem file đề */
+.dvw{background:rgba(255,255,255,.75);border:1px solid var(--bline);border-radius:18px;padding:14px;box-shadow:0 14px 34px -24px #1f4fbf88}
+.dvt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dvt .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dvb{display:flex;align-items:center;gap:8px}
+.dvs{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:thin}
+.dpg{flex:0 0 min(420px,78%);scroll-snap-align:start;margin:0;background:#fff;border:1px solid #d9e2f2;box-shadow:0 10px 24px -14px #0b1f5c66}
+.dpg img{display:block;width:100%;height:auto;aspect-ratio:210/297;object-fit:cover}
+.dpg figcaption{font-size:12.5px;color:#5d7cc0;text-align:center;padding:6px;border-top:1px solid #eef2fa}
+.dvp{flex:none;width:40px;height:40px;font-size:26px;line-height:1;border-radius:50%;background:#fff;border:1px solid var(--bline);color:var(--blue2)}
+.dvf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+@media(max-width:640px){.dvp{display:none}}
+/* cuộn tới đâu, phần phía trên mờ dần tới đó */
+@supports (animation-timeline:view()){
+ #view :is(.hsearch .wrap,.hero>*,.ph,.way,.gpk,.q,.gstep,.shot,.tnode,.dvw,.gtoc,.ab2c,.box:not(.flt):not(aside .box),.empty,footer .wrap){animation:sblur linear both!important;animation-timeline:view()!important;animation-range:exit 25% exit 100%!important}
+ @keyframes sblur{to{filter:blur(6px) opacity(.2)}}
+}
+
+.rlogo{position:sticky;top:0;z-index:3}
+.sw input:checked{background:var(--blue)!important}
+.tabs button.on::after{background:var(--blue)!important}
+.add:hover{border-color:var(--blue)!important;color:var(--blue)!important}.add.in{background:var(--blue)!important;border-color:var(--blue)!important}
+.bar i{background:var(--blue)!important}
+.gcol a:hover{color:var(--blue)!important}
+:focus-visible{outline-color:color-mix(in srgb,var(--blue) 55%,transparent)!important}
+.kc.on{border-color:var(--blue)!important;background:var(--blue3)!important}
+.jr li.now .ic{background:var(--blue)!important;box-shadow:0 0 0 6px #2f5bd322!important}.jr li.now>div{border-color:#2f5bd377!important;background:var(--blue3)!important}.jr li.now em{color:var(--blue)!important}
+.hsr a.all{color:var(--blue)!important}
+.subl input{accent-color:var(--blue)!important}
+.acctb .av{background:#fff!important;color:var(--blue2)!important}
+.ord li.over{box-shadow:0 -3px 0 var(--blue)!important}
+.btn.red{box-shadow:0 8px 20px -10px #1f4fbf!important}
+.hf3,.h-cur{fill:var(--blue)!important}
+.dot{background:var(--blue)!important}
+.cartb .n{background:#fff!important;color:var(--blue2)!important}
+.mxt input.full{border-color:var(--blue)!important}
+.sheet .hd,.clock{background:linear-gradient(150deg,#2f6fe0,#1f4fbf)!important}
+.ttabs .chip.on{background:var(--blue)!important;border-color:var(--blue)!important}
+
+/* ===== đợt 3: nền kẻ ô toàn trang, tiêu đề đen, chữ phụ xanh ===== */
+html,body{background-color:#eef5ff!important;background-image:linear-gradient(rgba(47,91,211,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,211,.065) 1px,transparent 1px),linear-gradient(180deg,#f4f8ff,#e6f0ff)!important;background-size:32px 32px,32px 32px,100% 100%!important;background-attachment:fixed!important}
+.board::after{display:none!important}.board::before{display:none!important}
+.ph h1,.ab2h,#view .band h1:not(.hero h1){color:#111827!important;font-weight:800!important}
+.way h3,.ab2me h3,.ab2c h4,.gstep h2{color:var(--blue2)!important}
+.way{background:#fff!important;background-image:none!important}
+.way p{color:#475569}
+/* giới thiệu */
+.ab2{background:transparent!important;color:var(--ink)!important}
+.ab2 .ab2c{--paper:#fff;background:#fff!important;backdrop-filter:none!important;border:1px solid var(--bline)!important;box-shadow:0 14px 34px -22px #1f4fbf66!important}
+.ab2xp{background:#fff!important}
+.big b{color:#0ea5e9!important}
+.vals span{background:#38bdf8!important;box-shadow:none!important}
+.vals span:nth-child(2){background:#0ea5e9!important}
+.vals span:nth-child(3){background:#0284c7!important}
+.vals span:nth-child(4){background:#075985!important}
+.ach li::before{background-color:#0ea5e9!important}
+/* khối lớp: tăng dần độ đậm, không gradient */
+.gpk>summary h3{background:var(--gc)!important}.gpk>summary h3 span{white-space:nowrap}.gpk>summary h3 small{white-space:nowrap}
+/* túi đề thi gọn */
+.sheets{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:14px!important}
+.pack{padding:0!important;border:1.5px solid #111827!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;transform:none!important;transition:background .15s!important}
+.pack .flap,.pack .seal{display:none!important}
+.pack .lbl{background:transparent!important;box-shadow:none!important;padding:11px 13px 12px!important;border-radius:10px!important}
+.pack .lk{color:var(--blue2)!important;border-bottom:1px dashed #bcd3fb!important;padding-bottom:6px!important;margin-bottom:7px!important}
+.pack .lk em{background:var(--blue3)!important;color:var(--blue2)!important}
+.pack h3{font-size:15.5px!important;line-height:1.35!important}
+.pack .tp{font-size:13px!important;color:#475569!important}
+.pack:hover,.pack:focus-visible{transform:none!important;box-shadow:none!important;background:#f3f8ff!important;z-index:auto!important}
+.pack .mix{margin-top:8px}
+@media(prefers-reduced-motion:reduce){#view *{animation-timeline:auto!important}}
+</style>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="top">
  <div class="wrap">
-  <button class="ib sidetg" id="sidetg" aria-label="Mở menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="#trang-chu" aria-label="Tiệp Math – trang chủ">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a32"/><stop offset="1" stop-color="#2b6f8f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#tmg)"/><path d="M7 11.5H21M14 11.5V29" stroke="#f2efe4" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M19.5 29V15.5L25.5 23.5L31.5 15.5V29" stroke="#ff5a6e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 33.5H32" stroke="#f2efe4" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></svg>
-   Tiệp Math
-  </a>
+  <button class="ib sidetg" id="sidetg" aria-label="Thu gọn hoặc mở thanh menu" aria-controls="side" aria-expanded="true" title="Thu gọn / mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+  <a class="brand" href="#trang-chu" aria-label="Tiệp Math – trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a32"/><stop offset="1" stop-color="#2b6f8f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#tmg)"/><path d="M7 11.5H21M14 11.5V29" stroke="#f2efe4" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M19.5 29V15.5L25.5 23.5L31.5 15.5V29" stroke="#ff5a6e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 33.5H32" stroke="#f2efe4" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></svg><span class="bt"><b>Tiệp Math</b><small>Ngân hàng đề Toán thông minh</small></span></a>
   <div class="tlinks" id="tlinks"><a class="about-l" href="#gioi-thieu" data-r="gioi-thieu">Giới thiệu</a><a class="about-l" href="#hoi-bai" data-r="hoi-bai">Hỏi đáp</a></div>
   <div class="hist" id="bellw"><button class="ib bell" id="bellb" aria-label="Thông báo" title="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="n z" id="belln">0</span></button><div class="bellp" id="bellp"></div></div>
   <form class="srch" id="srch" role="search" autocomplete="off"><button type="button" class="ib sbtn" id="sbtn" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button><div class="spanel"><div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Nhập đề thi hoặc tên trường, cách nhau bởi dấu phẩy" aria-label="Tìm kiếm"></div><div class="sres" id="sres"></div></div></form>
   <a class="cartb acctb" id="acctb" href="#tai-khoan" aria-label="Đăng nhập"><span class="lb">Đăng nhập</span></a>
  </div>
 </header>
-<aside class="lside" id="side" aria-label="Điều hướng chính"><nav class="snav" id="nav">
+<aside class="lside" id="side" aria-label="Điều hướng chính"><a class="rlogo" href="#trang-chu" aria-label="Tiệp Math"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="tmg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a32"/><stop offset="1" stop-color="#2b6f8f"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#tmg2)"/><path d="M7 11.5H21M14 11.5V29" stroke="#f2efe4" stroke-width="3.6" stroke-linecap="round" fill="none"/><path d="M19.5 29V15.5L25.5 23.5L31.5 15.5V29" stroke="#ff5a6e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 33.5H32" stroke="#f2efe4" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/></svg></a><nav class="snav" id="nav">
  <a class="sb solo s0" href="#trang-chu" data-r="trang-chu"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a>
  <div class="sg s1" data-g="de-thi cau-hoi"><button class="sb" aria-expanded="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Đề thi</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sl"><div class="sli"><a href="#de-thi/t" data-r="de-thi/t"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5M12 9.2v.01"/></svg></i><b>Đề thi các trường</b><span>Khối → kỳ thi → trường → năm học</span></a><a href="#de-thi/p" data-r="de-thi/p"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></i><b>Đề phân dạng</b><span>Chương, bài theo SGK và mức độ</span></a><a href="#cau-hoi" data-r="cau-hoi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M9 9.2a2 2 0 1 1 2.6 1.9c-.5.2-.6.6-.6 1.1M11 14.2v.01"/></svg></i><b>Ngân hàng câu hỏi</b><span>Lọc theo khối, dạng, mức độ</span></a></div></div></div>
  <div class="sg s2" data-g="thi-on-tap thi-phan-dang lich-su xep-hang lam-bai"><button class="sb" aria-expanded="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4"/></svg><span>Làm bài thi</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sl"><div class="sli"><a href="#thi-on-tap" data-r="thi-on-tap"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 12l2 2 4-4M8 17h8"/></svg></i><b>Thi thử đề các trường</b><span>Giữa kì, cuối kì, khảo sát, thi thử</span></a><a href="#thi-phan-dang" data-r="thi-phan-dang"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Luyện đề phân dạng</b><span>Theo chương, bài và mức độ</span></a><a href="#lich-su" data-r="lich-su"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></i><b>Lịch sử thi</b><span>Các bài em đã làm và điểm số</span></a><a href="#xep-hang" data-r="xep-hang"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></i><b>Bảng xếp hạng</b><span>Theo khối lớp và theo từng đề</span></a></div></div></div>
- <div class="sg s3" data-g="ma-tran soan-de de-cua-toi nhap-lieu tron-de"><button class="sb" aria-expanded="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>Soạn đề thi</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sl"><div class="sli"><a href="#ma-tran" data-r="ma-tran"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></i><b>Sinh đề theo ma trận</b><span>Bốc ngẫu nhiên, trộn mã đề</span></a><a href="#soan-de" data-r="soan-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>Đề đang soạn</b><span>Sắp xếp câu, xem trước, xuất LaTeX</span></a><a href="#de-cua-toi" data-r="de-cua-toi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></i><b>Đề của tôi</b><span>Các đề đã lưu</span></a><a href="#nhap-lieu" data-r="nhap-lieu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></i><b>Nhập câu hỏi</b><span>Dán LaTeX để thêm vào kho</span></a><a href="#tron-de" data-r="tron-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></i><b>Trộn đề từ file</b><span>Tải đề LaTeX/Word, xuất nhiều mã đề</span></a></div></div></div>
+ <div class="sg s3" data-g="ma-tran xuat-word soan-de de-cua-toi nhap-lieu tron-de"><button class="sb" aria-expanded="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>Soạn đề thi</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sl"><div class="sli"><a href="#ma-tran" data-r="ma-tran"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></i><b>Sinh đề theo ma trận</b><span>Bốc ngẫu nhiên, trộn mã đề</span></a><a href="#xuat-word" data-r="xuat-word"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12l1.5 6 2-4.5 2 4.5 1.5-6"/></svg></i><b>Sinh đề ra file Word</b><span>Công thức Equation, hình gốc</span></a><a href="#soan-de" data-r="soan-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></i><b>Đề đang soạn</b><span>Sắp xếp câu, xem trước, xuất LaTeX</span></a><a href="#de-cua-toi" data-r="de-cua-toi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></i><b>Đề của tôi</b><span>Các đề đã lưu</span></a><a href="#nhap-lieu" data-r="nhap-lieu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></i><b>Nhập câu hỏi</b><span>Dán LaTeX để thêm vào kho</span></a><a href="#tron-de" data-r="tron-de"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></i><b>Trộn đề từ file</b><span>Tải đề LaTeX/Word, xuất nhiều mã đề</span></a></div></div></div>
  <a class="sb solo s4" href="#cham-thi" data-r="cham-thi"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg><span>Chấm thi</span></a>
  <div class="sg s5" data-g="khoa-hoc"><button class="sb" aria-expanded="false"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 3 9 3 12 0v-5"/></svg><span>Khóa học</span><svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sl"><div class="sli"><a href="#khoa-hoc/9" data-r="khoa-hoc/9"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></i><b>Khóa học Toán 9</b><span>Đang chuẩn bị</span></a><a href="#khoa-hoc/10" data-r="khoa-hoc/10"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></i><b>Khóa học Toán 10</b><span>Đang chuẩn bị</span></a><a href="#khoa-hoc/11" data-r="khoa-hoc/11"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></i><b>Khóa học Toán 11</b><span>Đang chuẩn bị</span></a><a href="#khoa-hoc/12" data-r="khoa-hoc/12"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></i><b>Khóa học Toán 12</b><span>Đang chuẩn bị</span></a></div></div></div>
  <div class="sfill"></div>

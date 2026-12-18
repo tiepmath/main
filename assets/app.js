@@ -64,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(
 
 /* ---------- router with directional transitions ---------- */
 let stack=[],ptr=-1;
-const routes={'huong-dan':vGuide,'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'khoa-hoc':vCourse,'quan-ly':vManage,'tim-kiem':vSearch};
+const routes={'huong-dan':vGuide,'xuat-word':vWord,'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'khoa-hoc':vCourse,'quan-ly':vManage,'tim-kiem':vSearch};
 function cur(){return (location.hash||'#trang-chu').slice(1)||'trang-chu'}
 function render(){const r=cur(),base=r.split('/')[0];let f=routes[base];
   if(!f&&r.startsWith('de-'))f=()=>vExam(r.slice(3));
@@ -88,7 +88,8 @@ function reveal(root){if(!rvIO||matchMedia('(prefers-reduced-motion:reduce)').ma
 function sgOpen(m,o){m.classList.toggle('open',o);m.querySelector('.sb').setAttribute('aria-expanded',String(o));}
 $$('#nav .sg').forEach(m=>{m.querySelector('.sb').onclick=()=>{const o=!m.classList.contains('open');sgOpen(m,o);if(o)delete m.dataset.closed;else m.dataset.closed=1;try{const st=LS.get('sgopen')||{};st[m.dataset.g]=o;LS.set('sgopen',st)}catch(e){}}});
 try{const st=LS.get('sgopen')||{};$$('#nav .sg').forEach(m=>{if(st[m.dataset.g])sgOpen(m,true);else if(st[m.dataset.g]===false)m.dataset.closed=1})}catch(e){}
-$('#sidetg').onclick=()=>{const o=!document.body.classList.contains('side-open');document.body.classList.toggle('side-open',o);$('#sidetg').setAttribute('aria-expanded',String(o))};
+$('#sidetg').onclick=()=>{if(innerWidth>1000){const off=!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#sidetg').setAttribute('aria-expanded',String(!off));try{LS.set('railoff',off)}catch(e){}}else{const o=!document.body.classList.contains('side-open');document.body.classList.toggle('side-open',o);$('#sidetg').setAttribute('aria-expanded',String(o))}};
+try{if(LS.get('railoff',false))document.body.classList.add('rail-off')}catch(e){}
 $('#sidebg').onclick=()=>document.body.classList.remove('side-open');
 addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('side-open')});
 
@@ -387,19 +388,19 @@ function subsOf(g,t){const m={};allQ().filter(q=>(!g||q.grade===g)&&(!t||q.topic
 /* ---------- HOME ---------- */
 function ah(x,y,a,l=10){const c=Math.cos,s=Math.sin;return `M${(x-l*c(a-.45)).toFixed(1)} ${(y-l*s(a-.45)).toFixed(1)}L${x} ${y}L${(x-l*c(a+.45)).toFixed(1)} ${(y-l*s(a+.45)).toFixed(1)}`}
 function chalkSVG(){
-  const d=(t,del,cls='')=>`pathLength="1" class="s ${cls}" style="animation-delay:${del}s"`;
+  const d=(t,del,cls='')=>`pathLength="1" class="s ${cls}" style="animation-delay:${del}s;--dl:${del}s"`;
   // cubic
   let cub='';for(let x=-2.1;x<=2.1001;x+=0.05){const X=115+x*42,Y=82-(x*x*x-3*x)*17;cub+=(cub?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}
   const P=[121.2,93.8];
   return `<svg class="chalk" viewBox="0 0 560 410" role="img" aria-label="Hình vẽ phấn: xúc xắc, lá bài và đồng xu; hệ trục Oxyz với vectơ u; biểu đồ cột; đồ thị hàm số bậc ba">
    <g transform="translate(16,14)">
-    <path ${d(0,0)} d="M20 40 H82 V102 H20 Z"/><path ${d(0,.15)} d="M20 40 L38 26 H100 L82 40"/><path ${d(0,.3)} d="M100 26 V88 L82 102"/>
+    <path ${d(0,0,'fl f-face')} d="M20 40 H82 V102 H20 Z"/><path ${d(0,.15,'fl f-top')} d="M20 40 L38 26 H100 L82 40 Z"/><path ${d(0,.3,'fl f-side')} d="M100 26 V88 L82 102 V40 Z"/>
     ${[[34,54],[68,54],[51,71],[34,88],[68,88]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4.6" class="pip" style="animation-delay:${.6+i*.08}s"/>`).join('')}
     <ellipse cx="60" cy="33" rx="5.5" ry="2.6" class="pip" style="animation-delay:1s"/><ellipse cx="88" cy="50" rx="2.4" ry="4.4" class="pip" style="animation-delay:1.05s"/><ellipse cx="94" cy="78" rx="2.4" ry="4.4" class="pip" style="animation-delay:1.1s"/>
-    <g transform="rotate(10 160 66)"><path ${d(0,.4)} d="M135 22 H183 Q190 22 190 29 V101 Q190 108 183 108 H135 Q128 108 128 101 V29 Q128 22 135 22 Z"/>
+    <g transform="rotate(10 160 66)"><path ${d(0,.4,'fl f-card')} d="M135 22 H183 Q190 22 190 29 V101 Q190 108 183 108 H135 Q128 108 128 101 V29 Q128 22 135 22 Z"/>
      <text x="134" y="42" style="animation-delay:1s;font-style:normal;font-weight:700">A</text><text x="174" y="103" style="animation-delay:1s;font-style:normal;font-weight:700">A</text>
-     <path ${d(0,.9,'r')} d="M159 80 C142 68 146 54 153 54 C156 54 158 56 159 59 C160 56 162 54 165 54 C172 54 176 68 159 80 Z"/></g>
-    <circle ${d(0,.55)} cx="62" cy="152" r="27"/><circle ${d(0,.75)} cx="62" cy="152" r="20"/><text x="56" y="159" style="animation-delay:1.2s;font-style:normal;font-weight:700;font-size:20px">1</text>
+     <path ${d(0,.9,'r fl f-heart')} d="M159 80 C142 68 146 54 153 54 C156 54 158 56 159 59 C160 56 162 54 165 54 C172 54 176 68 159 80 Z"/></g>
+    <circle ${d(0,.55,'fl f-coin')} cx="62" cy="152" r="27"/><circle ${d(0,.75)} cx="62" cy="152" r="20"/><text x="56" y="159" style="animation-delay:1.2s;font-style:normal;font-weight:700;font-size:20px">1</text>
     <text x="104" y="160" style="animation-delay:1.4s">P(A) = ½</text>
    </g>
    <g transform="translate(290,14)">
@@ -413,7 +414,7 @@ function chalkSVG(){
    </g>
    <g transform="translate(24,238)">
     <path ${d(0,.5)} d="M0 140 H236"/><path ${d(0,.5)} d="M0 140 V6"/><path ${d(0,1)} d="${ah(236,140,0)}"/><path ${d(0,1)} d="${ah(0,6,-Math.PI/2)}"/>
-    ${[[38,.8],[72,.92],[110,1.04],[84,1.16],[46,1.28]].map(([h,dl],i)=>`<path ${d(0,dl)} d="M${14+i*42} 140 V${140-h} H${50+i*42} V140"/>`).join('')}
+    ${[[38,.8],[72,.92],[110,1.04],[84,1.16],[46,1.28]].map(([h,dl],i)=>`<path ${d(0,dl,'fl f-bar'+(i===2?' f-bar2':''))} d="M${14+i*42} 140 V${140-h} H${50+i*42} V140 Z"/>`).join('')}
    </g>
    <g transform="translate(300,236)">
     <path ${d(0,.6)} d="M4 82 H234"/><path ${d(0,.6)} d="M115 164 V4"/><path ${d(0,1)} d="${ah(234,82,0)}"/><path ${d(0,1)} d="${ah(115,4,-Math.PI/2)}"/>
@@ -474,9 +475,9 @@ function vAbout(){V.innerHTML=aboutHTML()}
 
 const GUIDE=[
  {id:'tong-quan',t:'Làm quen với giao diện',img:'guide/trang-chu.jpg',cap:'Thanh menu dọc bên trái và thanh ngang phía trên',
-  p:['<b>Thanh menu dọc</b> bên trái gồm các mục chính: Trang chủ, Đề thi, Làm bài thi, Soạn đề thi, Chấm thi, Khóa học và Hướng dẫn ở dưới cùng.',
-     'Bấm vào một mục lớn (có mũi tên ▾) để <b>xổ ra các mục con</b> ngay bên dưới. Các mục con luôn mở cho đến khi em bấm lại vào mục lớn đó lần nữa.',
-     'Trên điện thoại, bấm nút ☰ ở góc trái để mở thanh menu.',
+  p:['<b>Thanh menu dọc</b> bên trái (logo Tiệp Math ở trên cùng) gồm các mục chính: Trang chủ, Đề thi, Làm bài thi, Soạn đề thi, Chấm thi, Khóa học và Hướng dẫn ở dưới cùng.',
+     'Bấm vào một mục lớn (có mũi tên nhỏ) để <b>xổ ra các mục con</b> ngay bên dưới. Các mục con luôn mở cho đến khi em bấm lại vào mục lớn đó lần nữa.',
+     'Nút <b>«</b> ở đầu thanh ngang dùng để thu gọn hoặc mở lại thanh menu dọc. Trên điện thoại, bấm nút này để mở menu.',
      '<b>Thanh ngang</b> phía trên có: Giới thiệu, Hỏi đáp, chuông thông báo, kính lúp tìm kiếm và nút Đăng nhập / tài khoản.']},
  {id:'tai-khoan',t:'Tạo tài khoản và đăng nhập',img:'guide/dang-ky.jpg',cap:'Biểu mẫu tạo tài khoản',
   p:['Bấm nút <b>Đăng nhập</b> ở góc phải trên cùng, chọn thẻ <b>Tạo tài khoản</b>.',
@@ -508,13 +509,15 @@ const GUIDE=[
      '<b>Đề đang soạn</b>: kéo thả sắp xếp câu, đặt tên đề, chọn số mã đề, xem trước và <b>xuất LaTeX</b> kèm bảng đáp án.',
      '<b>Đề của tôi</b> lưu các đề đã soạn. <b>Nhập câu hỏi</b> cho phép dán mã LaTeX để thêm câu vào kho.',
      '<b>Trộn đề từ file</b>: tải đề gốc .tex hoặc .docx có đáp án, hệ thống trộn câu, trộn phương án và xuất từng mã đề.']},
+ {id:'xuat-word',t:'Sinh đề ra file Word',img:'guide/xuat-word.jpg',cap:'Trang Sinh đề ra file Word',
+  p:['Mở <b>Soạn đề thi → Sinh đề ra file Word</b>, hoặc bấm <b>Sinh đề và tải file Word</b> ngay ở trang Sinh đề theo ma trận.','Chọn số mã đề, trộn phương án, cỡ chữ, kèm bảng đáp án hoặc lời giải rồi bấm <b>Tải file Word (.docx)</b>.','Công thức trong file là <b>phương trình (Equation) của Word</b>: bấm vào để sửa; nếu dùng MathType, chọn <i>MathType → Convert Equations</i> để chuyển toàn bộ. Hình vẽ được cắt từ hình TikZ gốc của đề.']},
  {id:'soan-de-2',t:'Xuất đề đã soạn',img:'guide/soan-de.jpg',cap:'Đề đang soạn: danh sách câu và bản xem trước',
   p:['Sau khi gom câu, mở <b>Soạn đề thi → Đề đang soạn</b>. Bên trái là danh sách câu, bên phải là bản xem trước.','Bấm <b>Xuất LaTeX</b> để tải file .tex theo cấu trúc tn / dsaibang / \\dapan, hoặc <b>Lưu đề</b> để dùng lại sau.']},
- {id:'cham-thi',t:'Chấm thi trắc nghiệm',img:'guide/cham-thi.jpg',cap:'Công cụ chấm thi gồm 4 bước',
+ {id:'cham-thi',t:'Chấm thi trắc nghiệm',img:'guide/phieu.jpg',cap:'Công cụ chấm thi gồm 4 bước',
   p:['<b>1. Đáp án mã đề</b>: nhập đáp án cho từng mã đề (hoặc lấy từ đề đã sinh).',
      '<b>2. Chấm bài học sinh</b>: bấm vào các ô để tô phiếu của từng học sinh, điểm tính ngay.',
      '<b>3. Bảng điểm</b>: xem điểm cả lớp, sao chép hoặc tải file CSV để mở bằng Excel.',
-     '<b>4. Chấm bằng ảnh</b>: chụp ảnh phiếu trả lời, hệ thống tự nhận dạng ô tô và chấm điểm.']},
+     '<b>4. Chấm bằng ảnh</b>: chọn mẫu phiếu (SBD 6 hoặc 8 ô, mã đề 3 hoặc 4 số, mẫu theo phiếu thi tốt nghiệp THPT, mẫu 12 câu môn Toán, mẫu 50 câu…), tải PDF để in. Chụp ảnh phiếu đã tô, hệ thống tự nhận ra mẫu phiếu, đọc ô tô và chấm điểm.']},
  {id:'hoi-dap',t:'Hỏi đáp và thông báo',img:'guide/hoi-dap.jpg',cap:'Gửi câu hỏi cho thầy, có thể kèm ảnh',
   p:['Bấm <b>Hỏi đáp</b> ở thanh trên cùng để gửi bài tập hoặc câu hỏi cho thầy, có thể chụp ảnh đề bài đính kèm.',
      'Khi thầy trả lời, <b>chuông thông báo</b> sẽ hiện số tin mới. Bấm chuông để xem.']},
@@ -528,15 +531,47 @@ function vGuide(){
    <div class="box" style="margin-top:20px"><b>Cần giúp thêm?</b> Gửi câu hỏi ở mục <a href="#hoi-bai">Hỏi đáp</a> hoặc nhắn Zalo thầy Tiệp: 0928 968 909.</div></div></section>`;
   $$('.gtoc a',V).forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.to)?.scrollIntoView({behavior:'smooth',block:'start'})});
 }
+function vWord(){C.ids=(C.ids||[]).filter(id=>Q[id]);const o=Object.assign({key:true,sol:false,solInline:false,size:24},LS.get('wordopt',{}));const cnt=t=>C.ids.filter(id=>Q[id].type===t).length;
+  V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>Sinh đề ra file Word</h1><p>Tạo file Word (.docx) từ đề đang soạn hoặc đề sinh theo ma trận. Công thức được chuyển thành <b>phương trình (Equation) của Word</b>, sửa được trực tiếp trong Word hoặc chuyển sang MathType; hình vẽ được cắt từ hình TikZ gốc của đề.</p></div></div>
+   <div class="wgrid"><div class="box"><h3 style="margin-top:0">1. Chọn câu hỏi cho đề</h3>
+     ${C.ids.length?`<p style="margin:0 0 8px"><b>${esc(C.title)}</b></p><div class="sum">${ORDER.map(t=>`<div><b>${cnt(t)}</b><span>${TYPES[t]}</span></div>`).join('')}</div><p class="cnt" style="margin:10px 0 0">Muốn đổi câu hỏi? Mở <a href="#soan-de">Đề đang soạn</a> hoặc sinh lại theo ma trận.</p>`
+      :`<div class="empty" style="padding:18px"><p style="margin:0 0 10px">Chưa có câu hỏi nào trong đề.</p></div>`}
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn red" href="#ma-tran">Sinh đề theo ma trận</a><a class="btn" href="#cau-hoi">Chọn câu từ ngân hàng</a></div></div>
+    <div class="box"><h3 style="margin-top:0">2. Tùy chọn file Word</h3>
+     <div class="row2"><div class="fld"><label class="lbl" for="wt">Tên đề</label><input class="inp" id="wt" value="${esc(C.title||'')}"></div><div class="fld"><label class="lbl" for="ws">Trường / đơn vị</label><input class="inp" id="ws" value="${esc(C.school||'')}" placeholder="Có thể để trống"></div></div>
+     <div class="row2"><div class="fld"><label class="lbl" for="wtm">Thời gian</label><input class="inp" id="wtm" value="${esc(C.time||'90 phút')}"></div><div class="fld"><label class="lbl" for="wv">Số mã đề</label><select class="inp" id="wv">${[1,2,3,4,6,8].map(n=>`<option ${C.versions===n?'selected':''}>${n}</option>`).join('')}</select></div></div>
+     <div class="row2"><div class="fld"><label class="lbl" for="wz">Cỡ chữ</label><select class="inp" id="wz">${[[22,'11'],[24,'12'],[26,'13']].map(([v,l])=>`<option value="${v}" ${o.size==v?'selected':''}>${l} pt</option>`).join('')}</select></div><div class="fld" style="display:flex;flex-direction:column;gap:6px;justify-content:flex-end">
+      <label class="sw"><input type="checkbox" id="wsh" ${C.shuffle?'checked':''}> Trộn phương án A–D</label></div></div>
+     <label class="sw"><input type="checkbox" id="wk" ${o.key?'checked':''}> Kèm bảng đáp án cuối file</label><br>
+     <label class="sw"><input type="checkbox" id="wsl" ${o.sol?'checked':''}> Kèm lời giải chi tiết (với câu có lời giải)</label>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn pr" id="wgo" ${C.ids.length?'':'disabled'}>Tải file Word (.docx)</button></div>
+     <p class="cnt" style="margin:12px 0 0;font-size:13.5px">Mẹo: trong Word, bấm vào công thức để sửa bằng thẻ <i>Equation</i>. Nếu dùng MathType, chọn <i>MathType → Convert Equations</i> để đổi toàn bộ sang đối tượng MathType.</p></div></div>
+  </div></section>`;
+  const sync=()=>{C.title=$('#wt').value;C.school=$('#ws').value;C.time=$('#wtm').value;C.versions=+$('#wv').value;C.shuffle=$('#wsh').checked;saveC();o.key=$('#wk').checked;o.sol=$('#wsl').checked;o.size=+$('#wz').value;LS.set('wordopt',o)};
+  $$('#wt,#ws,#wtm,#wv,#wsh,#wk,#wsl,#wz').forEach(e=>e.onchange=sync);
+  $('#wgo').onclick=()=>{sync();wordExport(C,o)}}
+const DEMOF=[
+ {t:'Đề thi thử giữa kì I · Toán 11',f:'de-thi-thu-gk1-toan11',m:{"title": "Đề thi thử giữa kì I Toán 11 – ma trận THPT Huỳnh Thúc Kháng – Đề số 1", "shuffle": false, "versions": 1, "school": "Tiệp Math", "subject": "Toán", "time": "90 phút", "ids": ["de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn1", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn2", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn3", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn4", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn5", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn6", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn7", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn8", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn9", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn10", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn11", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn12", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn13", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn14", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn15", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tn16", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-ds1", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-ds2", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tln1", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tln2", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tl1", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tl2", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tl3", "de-thi-thu-gk1-htk-2026-2027-toan11-de1-tl4"]},n:4,info:'16 câu trắc nghiệm · 2 câu đúng sai · 2 câu trả lời ngắn · 4 câu tự luận'},
+ {t:'Đề sinh theo ma trận · Toán 12 (2 mã đề)',f:'de-ma-tran-toan12',m:{"title": "Đề kiểm tra Toán 12 – sinh theo ma trận", "shuffle": true, "versions": 2, "school": "Tiệp Math", "subject": "Toán", "time": "90 phút", "ids": ["chuyen-de-tiem-can-toan12-tn16", "chuyen-de-gtln-gtnn-toan12-tn5", "on-tap-vecto-toa-do-khong-gian-toan12-tn8", "on-tap-vecto-toa-do-khong-gian-toan12-tn30", "chuyen-de-tiem-can-toan12-tn27", "chuyen-de-tiem-can-toan12-tn15", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-tn10", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-tn26", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-tn2", "chuyen-de-tiem-can-toan12-tn5", "chuyen-de-gtln-gtnn-toan12-tn26", "chuyen-de-gtln-gtnn-toan12-tn21", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-ds18", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-ds3", "de-kscl-hk1-toan12-de2-ds1", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-ds19", "on-tap-vecto-khong-gian-nang-cao-toan12-tln6", "ung-dung-tich-phan-vdc-toan12-tln20", "chuyen-de-gtln-gtnn-toan12-tln2", "chuyen-de-tinh-don-dieu-cuc-tri-toan12-tln15", "on-tap-vecto-toa-do-khong-gian-toan12-tln3", "on-tap-vecto-toa-do-khong-gian-toan12-tln10"]},n:4,info:'Sinh ngẫu nhiên theo cấu trúc 12 – 4 – 6, đã trộn câu và phương án'},
+ {t:'Đề sinh theo ma trận · Toán 10 (2 mã đề)',f:'de-ma-tran-toan10',m:{"title": "Đề kiểm tra Toán 10 – sinh theo ma trận", "shuffle": true, "versions": 2, "school": "Tiệp Math", "subject": "Toán", "time": "90 phút", "ids": ["de-gk1-htk-2025-2026-toan10-tn12", "chuyen-de-gk1-tap-hop-toan10-tn29", "trac-nghiem-vecto-toan10-tn26", "de-on-tap-cki-toan10-de1-tn8", "de-on-tap-cki-toan10-de3-tn6", "chuyen-de-gk1-tap-hop-toan10-tn21", "de-on-tap-cki-toan10-de4-tn11", "trac-nghiem-menh-de-toan10-tn14", "de-on-tap-cki-toan10-de5-tn8", "de-on-tap-cki-toan10-de4-tn9", "trac-nghiem-tap-hop-toan10-tn2", "trac-nghiem-do-phan-tan-co-ban-toan10-tn26", "de-on-tap-cki-toan10-de4-ds2", "de-on-tap-cki-toan10-de1-ds2", "chuyen-de-gk1-bpt-bac-nhat-hai-an-toan10-ds3", "de-on-tap-cki-toan10-de4-ds1", "de-thi-thu-cki-htk-2026-2027-de2-toan10-tln2", "de-thi-thu-cki-htk-2026-2027-de3-toan10-tln2", "de-thi-thu-cki-htk-2026-2027-de1-toan10-tln1", "chuyen-de-gk1-tap-hop-toan10-tln10", "de-thi-thu-cki-htk-2026-2027-de1-toan10-tln2", "de-on-tap-cki-toan10-de1-tln5"]},n:4,info:'Sinh ngẫu nhiên theo cấu trúc 12 – 4 – 6, đã trộn câu và phương án'}];
+function bindDemoViewer(){const box=$('#dvw');if(!box)return;let cur=0;
+  const show=i=>{cur=i;const d=DEMOF[i];$$('[data-dv]',box).forEach(b=>b.classList.toggle('on',+b.dataset.dv===i));
+    $('#dvs').innerHTML=Array.from({length:d.n},(_,k)=>`<figure class="dpg"><img src="demo/${d.f}-${k+1}.jpg" alt="${esc(d.t)} – trang ${k+1}" loading="lazy" decoding="async"><figcaption>Trang ${k+1}</figcaption></figure>`).join('');$('#dvs').scrollLeft=0;
+    $('#dvf').innerHTML=`<span class="cnt">${esc(d.info)}</span><span style="flex:1"></span><button class="btn sm pr" id="dvdw">Tải file Word</button><a class="btn sm" href="demo/${d.f}.pdf" target="_blank" rel="noopener">Xem file PDF</a>`;$('#dvdw').onclick=()=>wordExport(d.m,{key:true,sol:false})};
+  $$('[data-dv]',box).forEach(b=>b.onclick=()=>show(+b.dataset.dv));
+  $$('.dvp',box).forEach(b=>b.onclick=()=>{const s=$('#dvs');s.scrollBy({left:+b.dataset.dir*(s.firstElementChild?.offsetWidth+16||300),behavior:'smooth'})});
+  show(0)}
+function chalkLoop(){clearInterval(window._chalkT);window._chalkT=setInterval(()=>{const sv=document.querySelector('#view .chalk');if(!sv){clearInterval(window._chalkT);return}if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  sv.classList.add('erase');setTimeout(()=>{if(!sv.isConnected)return;const n=sv.cloneNode(true);n.classList.remove('erase');sv.replaceWith(n)},1000)},8000)}
 function demoQs(){const Q=allQ();const pick=(f)=>Q.find(f);const a=pick(q=>q.type==='tn'&&q.grade===11&&q.sub==='Cấp số cộng'&&q.level==='TH')||pick(q=>q.type==='tn');const b=pick(q=>q.type==='ds'&&q.grade===11)||pick(q=>q.type==='ds');const c=pick(q=>q.type==='tln'&&q.grade===11&&!(q.stem||'').includes('<img'))||pick(q=>q.type==='tln');return [a,b,c].filter(Boolean)}
 function vHome(){
   const qs=allQ(),es=allE().filter(e=>!e.gen),tps=new Set(qs.map(q=>q.grade+q.sub)),figs=qs.filter(q=>(q.stem||'').includes('<img')).length;
-  const GCOL={9:'#2b6f8f',10:'#1d3a32',11:'#a86f00',12:'#b3172f'};
+  const GCOL={9:'#60a5fa',10:'#3b82f6',11:'#2563eb',12:'#1e3a8a'};
   V.innerHTML=`<section class="hsearch"><div class="wrap"><form class="hs" id="hs" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hsq" placeholder="Nhập đề thi hoặc tên trường mà bạn muốn tìm kiếm" aria-label="Tìm đề thi"><button class="btn red">Tìm kiếm</button><div class="hsr" id="hsr"></div></form>
    <div class="hsh">Có thể nhập nhiều điều kiện, cách nhau bởi dấu phẩy. Thử: ${['giữa kì, huỳnh thúc kháng','học kì 1, toán 12','chuyên đại học vinh','toán 9, ôn tập'].map(x=>`<a href="#tim-kiem/${encodeURIComponent(x)}">${x}</a>`).join('')}</div></div></section>
   <section class="board"><div class="wrap hero">
    <div class="st"><h1>Chào mừng bạn đến với website của thầy Tiệp dạy Toán</h1>
-    <p>Kho lưu trữ đề thi, câu hỏi và làm bài thi thử Toán miễn phí, có đáp án đầy đủ cho lớp 9 – 12. Giáo viên soạn đề theo ma trận, xuất LaTeX và chấm phiếu trắc nghiệm nhanh chóng.</p>
+    <p>Kho lưu trữ đề thi, câu hỏi và làm bài thi thử Toán miễn phí, có đáp án đầy đủ cho lớp 9 – 12. Giáo viên soạn đề theo ma trận, xuất file Word, LaTeX và chấm phiếu trắc nghiệm nhanh chóng.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#thi-on-tap">Vào làm bài thi</a><a class="btn" href="#de-thi/t">Xem kho đề thi</a></div>
     <div class="stats"><div><b data-n="${es.length}">0</b><span>đề thi, đề ôn</span></div><div><b data-n="${qs.length}">0</b><span>câu hỏi<br>có đáp án</span></div><div><b data-n="${tps.size}">0</b><span>dạng toán</span></div><div><b data-n="${figs}">0</b><span>câu có hình vẽ</span></div></div></div>
    ${chalkSVG()}</div></section>
@@ -547,20 +582,25 @@ function vHome(){
     <a class="way" href="#cau-hoi"><svg class="ic" viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M30 30l10 10" stroke="#d4213d" stroke-width="3" stroke-linecap="round"/></svg><h3>Ngân hàng câu hỏi</h3><p>Lọc theo khối, chủ đề, dạng toán, loại câu và mức độ; gom câu vào đề đang soạn.</p></a>
     <a class="way" href="#thi-on-tap"><svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 26V16M20 6h8" stroke="#d4213d" stroke-width="2.6" stroke-linecap="round"/></svg><h3>Thi thử trực tuyến</h3><p>Làm đề ngay trên trang, tự chọn thứ tự câu, đặt đồng hồ, nộp bài xem điểm và đáp án.</p></a>
     <a class="way" href="#ma-tran"><svg class="ic" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 18h36M6 30h36M18 6v36M30 6v36" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="4" fill="#d4213d"/></svg><h3>Tạo đề theo ma trận</h3><p>Điền số câu cho từng dạng và mức độ, bốc ngẫu nhiên, trộn phương án, tạo nhiều mã đề.</p></a>
-    <a class="way" href="#cham-thi"><svg class="ic" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="17" r="3.4" fill="currentColor"/><circle cx="27" cy="17" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="28" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="27" cy="28" r="3.4" fill="#d4213d"/></svg><h3>Tool chấm thi</h3><p>Nhập đáp án theo mã đề, tô phiếu của học sinh bằng chuột, điểm hiện ngay, xuất bảng điểm.</p></a>
+    <a class="way" href="#cham-thi"><svg class="ic" viewBox="0 0 48 48"><rect x="8" y="6" width="32" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17" cy="17" r="3.4" fill="currentColor"/><circle cx="27" cy="17" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="28" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="27" cy="28" r="3.4" fill="#d4213d"/></svg><h3>Chấm thi</h3><p>Nhập đáp án theo mã đề, tô phiếu của học sinh bằng chuột, điểm hiện ngay, xuất bảng điểm.</p></a>
    </div></div></section>
 <section class="band dband"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Demo giao diện câu hỏi</h1><p>Mỗi câu trong kho đều có nhãn loại câu, mức độ, khối lớp và dạng toán. Bật “Hiện đáp án” để xem đáp án và lời giải; bấm dấu cộng để gom câu vào đề đang soạn.</p></div><label class="sw"><input type="checkbox" id="dqa"> Hiện đáp án</label></div>
    <div class="demo dq st" id="dq">${demoQs().map(q=>qHTML(q,{add:true})).join('')}</div>
    <p style="margin-top:12px"><a class="btn" href="#cau-hoi">Mở ngân hàng câu hỏi →</a></p></div></section>
-  <section class="band"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Demo giao diện đề thi</h1><p>Khi làm bài, đề hiện ở giữa, bảng câu hỏi và đồng hồ ở bên cạnh. Nộp bài là có điểm ngay, kèm đáp án từng câu và vị trí trên bảng xếp hạng.</p></div></div>
+  <section class="band"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Demo giao diện đề thi</h1><p>Một số đề được sinh tự động từ kho rồi xuất ra file Word: công thức là phương trình của Word (chuyển sang MathType được), hình vẽ cắt từ hình TikZ gốc, cuối file có bảng đáp án. Lướt để xem từng trang, hoặc tải file Word/PDF về.</p></div></div>
+   <div class="dvw" id="dvw"><div class="dvt">${DEMOF.map((d,i)=>`<button class="chip ${i?'':'on'}" data-dv="${i}">${esc(d.t)}</button>`).join('')}</div>
+    <div class="dvb"><button class="ib dvp" data-dir="-1" aria-label="Trang trước">‹</button><div class="dvs" id="dvs"></div><button class="ib dvp" data-dir="1" aria-label="Trang sau">›</button></div>
+    <div class="dvf" id="dvf"></div></div>
+   <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn pr" href="#xuat-word">Tự sinh đề ra file Word</a><a class="btn" href="#ma-tran">Sinh đề theo ma trận</a></p></div></section>
+  <section class="band"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Demo giao diện thi thử</h1><p>Khi làm bài, đề hiện ở giữa, bảng câu hỏi và đồng hồ ở bên cạnh. Nộp bài là có điểm ngay, kèm đáp án từng câu và vị trí trên bảng xếp hạng.</p></div></div>
    <div class="demo dx">${[['guide/lam-bai.jpg','Màn hình làm bài: chọn câu ở bảng câu hỏi, đồng hồ đếm giờ'],['guide/ket-qua.jpg','Sau khi nộp bài: điểm số, câu đúng sai và đáp án'],['guide/de-thi.jpg','Xem đề: bật đáp án như bút đỏ chấm bài, tải mã LaTeX']].map(([src,c])=>`<figure class="shot"><div class="bbar"><i></i><i></i><i></i><span>tiepmath.io.vn</span></div><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(c)}" loading="lazy" decoding="async"></a><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="#thi-on-tap">Thử làm một đề</a><a class="btn" href="#huong-dan">Xem hướng dẫn sử dụng</a></p></div></section>
-  <section class="band gband"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Câu hỏi theo khối lớp</h1><p>Mỗi khối gồm các chương theo SGK. Bấm vào một chương để xem các dạng toán bên trong, bấm vào dạng để mở danh sách câu hỏi.</p></div></div>
+  <section class="band gband"><div class="wrap"><div class="ph"><div><h1 style="font-size:clamp(26px,3vw,34px)">Câu hỏi theo khối lớp</h1><p>Bấm vào một khối lớp để mở các chương, bấm tiếp vào chương để xem các dạng toán, bấm vào dạng để mở danh sách câu hỏi.</p></div></div>
    <div class="grades st">${grades().map(g=>{const Q=qs.filter(q=>q.grade===g);const S=((D.sgk||{})[g]||[]);const chs=S.map(ch=>{const m={};Q.forEach(q=>{const p=Array.isArray(q.pd)?q.pd:null;if(p&&+p[1]===ch.c)m[q.sub]=(m[q.sub]||0)+1});return{ch,m,n:Object.values(m).reduce((a,b)=>a+b,0)}}).filter(x=>x.n);
-     return `<div class="gcol" style="--gc:${GCOL[g]}"><h3>Lớp ${g} <small>${Q.length} câu</small></h3><div class="gch">${chs.map(({ch,m,n})=>`<details class="chp"><summary><span class="t">${esc(ch.name)}</span><span class="c">${n}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="gl">${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<a href="#cau-hoi" data-go='${esc(JSON.stringify({grade:g,sub:k}))}'><span class="t">${esc(k)}</span><span class="c">${v}</span></a>`).join('')}</div></details>`).join('')||'<p class="cnt">Chưa có câu hỏi</p>'}</div></div>`}).join('')}</div>
+     return `<details class="gcol gpk" style="--gc:${GCOL[g]}"><summary><h3><span>Lớp ${g}</span><small>${Q.length} câu · ${chs.length} chương</small><svg class="gcar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></h3><p class="gtip">${chs.slice(0,3).map(x=>esc(x.ch.name)).join(' · ')}${chs.length>3?' …':''}</p></summary><div class="gch">${chs.map(({ch,m,n})=>`<details class="chp"><summary><span class="t">${esc(ch.name)}</span><span class="c">${n}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="gl">${Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<a href="#cau-hoi" data-go='${esc(JSON.stringify({grade:g,sub:k}))}'><span class="t">${esc(k)}</span><span class="c">${v}</span></a>`).join('')}</div></details>`).join('')||'<p class="cnt">Chưa có câu hỏi</p>'}</div></details>`}).join('')}</div>
   </div></section>${aboutHTML()}`;
   $$('.stats b',V).forEach(b=>{const n=+b.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
-  {const c=$('#dqa');if(c)c.onchange=()=>$('#dq').classList.toggle('show',c.checked)}
+  {const c=$('#dqa');if(c)c.onchange=()=>$('#dq').classList.toggle('show',c.checked)}bindDemoViewer();chalkLoop();
   $$('[data-go]',V).forEach(a=>a.onclick=()=>{const g=JSON.parse(a.dataset.go);Object.assign(F,{grade:g.grade,topic:'',subs:[g.sub],types:[],levels:[],text:'',page:1});LS.set('flt',F)});
   {const f=$('#hs'),i=$('#hsq'),r=$('#hsr');let tm;
    const show=()=>{const q=i.value.trim();if(q.length<2){r.classList.remove('on');return}const all=searchE(q),es=all.slice(0,7);
@@ -627,7 +667,7 @@ function vTree(base,tr,mode){
     if(kids){body.innerHTML=`<p class="tlv">${LV}</p><div class="tnodes st ${path.length===3&&tr==='p'?'lv':''}">${kids.map(k=>{const n=examsUnder(tr,[...path,k.k],take).length;
       return `<a class="tnode ${n?'':'zero'}" href="${treeHref(base,tr,[...path,k.k])}" ${k.col?`style="--nc:${k.col}"`:''}><span class="tb">${esc(String(k.badge??''))}</span><span class="tt"><b>${esc(k.name)}</b><small>${n?n+' đề':'Chưa có đề'}${k.sub?' · '+esc(k.sub):''}</small></span></a>`}).join('')}</div>`;return}
     const list=examsUnder(tr,path,take),notes=[...new Set(list.map(e=>e.note).filter(Boolean))];
-    body.innerHTML=(notes.length?`<div class="tnote">${notes.map(esc).join('<br>')}</div>`:'')+(list.length?`<div class="sheets st">${take?takeCards(list.map(e=>({e,n:examItems(e).length,t:tlOf(e).length}))):list.map(sheetCard).join('')}</div>`:`<div class="empty">Mục này chưa có đề. Thầy sẽ cập nhật thêm sau.</div>`);
+    body.innerHTML=(list.length?`<div class="sheets st">${take?takeCards(list.map(e=>({e,n:examItems(e).length,t:tlOf(e).length}))):list.map(sheetCard).join('')}</div>`:`<div class="empty">Mục này chưa có đề. Thầy sẽ cập nhật thêm sau.</div>`);
     if(take)bindTake()};
   drawTree();
   if($('#et'))$('#et').oninput=e=>{EF.text=e.target.value;drawTree();typeset(body)};
@@ -645,7 +685,7 @@ function vExam(id){
   V.innerHTML=`<section class="band"><div class="wrap">
    <div class="bar2"><a class="btn sm" href="${back}">← Quay lại danh mục</a><label pathLength="1" class="sw"><input type="checkbox" id="sa"> Hiện đáp án</label><span style="flex:1"></span>
     <button class="btn sm red" id="etake">Làm bài này</button><button class="btn sm" id="ea">Đưa cả đề vào đề đang soạn</button><label class="sw" title="Chèn sẵn preamble, header, footer để biên dịch thẳng bằng XeLaTeX"><input type="checkbox" class="xpre" ${texPre()?'checked':''}> Kèm preamble</label><button class="btn sm" id="ec">Sao chép LaTeX</button>${dl?'<button class="btn sm pr" id="ed">Tải file .tex</button>':''}</div>
-   ${crumb?`<p class="ecrumb">${esc(crumb)}</p>`:''}<div class="paper" id="pp"><div class="xh"><h2>${esc(e.title)}</h2><p>Môn Toán · Lớp ${e.grade} · ${esc(e.topic)} · ${ids.length} câu</p>${e.note?`<p class="enote">${esc(e.note)}</p>`:''}</div>
+   ${crumb?`<p class="ecrumb">${esc(crumb)}</p>`:''}<div class="paper" id="pp"><div class="xh"><h2>${esc(e.title)}</h2><p>Môn Toán · Lớp ${e.grade} · ${esc(e.topic)} · ${ids.length} câu</p></div>
    ${e.sections.map(s=>`<div pathLength="1" class="sec">${esc(s.title)}</div>`+s.qs.filter(x=>Q[x]).map(x=>qHTML(qv(x),{num:nOf(x),tags:false,add:true})).join('')).join('')}
    <div pathLength="1" class="sec">Bảng đáp án</div>${keyTable(ids.map(x=>({q:Q[x],num:nOf(x)})))}</div></div></section>`;
   $('#sa').onchange=ev=>$('#pp').classList.toggle('show',ev.target.checked);
@@ -716,7 +756,7 @@ function vComp(){
     <div class="box"><h3>Thứ tự câu</h3><ol class="ord" id="ord">${C.ids.map((id,i)=>{const q=Q[id];return `<li draggable="true" data-id="${esc(id)}"><span class="tag">${TYPES[q.type]}</span><span class="t">${esc((q.stem_tex||'').replace(/\\[a-zA-Z]+|[{}$]/g,'').slice(0,80))}</span><button class="x" data-rm="${esc(id)}" aria-label="Bỏ câu">×</button></li>`}).join('')}</ol></div>
     <div class="box"><h3>Trộn đề</h3><label pathLength="1" class="sw"><input type="checkbox" id="csh" ${C.shuffle?'checked':''}> Trộn phương án A–D</label>
      <div class="fld" style="margin-top:8px"><label class="lbl" for="cv">Số mã đề</label><select class="inp" id="cv">${[1,2,3,4,6,8].map(n=>`<option ${C.versions===n?'selected':''}>${n}</option>`).join('')}</select></div>
-     <div class="acts"><button class="btn red" id="ctry">Làm thử đề này</button><button class="btn" id="cgr">Tạo đáp án để chấm thi</button><button class="btn pr" id="csave">Lưu vào Đề của tôi</button><label class="sw" title="Chèn sẵn preamble, header, footer để biên dịch thẳng bằng XeLaTeX"><input type="checkbox" class="xpre" ${texPre()?'checked':''}> Kèm preamble (XeLaTeX)</label><button class="btn" id="ccopy">Sao chép LaTeX tất cả mã đề</button>${dl?'<button class="btn" id="cdl">Tải file .tex</button>':''}<button class="btn" id="cclr" style="color:var(--pen)">Xóa đề đang soạn</button></div></div>
+     <div class="acts"><button class="btn red" id="ctry">Làm thử đề này</button><button class="btn" id="cgr">Tạo đáp án để chấm thi</button><button class="btn pr" id="csave">Lưu vào Đề của tôi</button><label class="sw" title="Chèn sẵn preamble, header, footer để biên dịch thẳng bằng XeLaTeX"><input type="checkbox" class="xpre" ${texPre()?'checked':''}> Kèm preamble (XeLaTeX)</label><button class="btn pr" id="cword">Tải file Word (.docx)</button><button class="btn" id="ccopy">Sao chép LaTeX tất cả mã đề</button>${dl?'<button class="btn" id="cdl">Tải file .tex</button>':''}<button class="btn" id="cclr" style="color:var(--pen)">Xóa đề đang soạn</button></div></div>
     ${pdfBox()}
    </aside><div><div class="bar2"><div class="vers" id="vers"></div><span style="flex:1"></span><label pathLength="1" class="sw"><input type="checkbox" id="cans"> Hiện đáp án</label></div><div class="paper" id="cp"></div></div></div>`
    :`<div class="empty st"><h2 style="font-size:26px;color:var(--ink)">Đề đang soạn còn trống</h2><p>Vào ngân hàng câu hỏi để chọn từng câu, hoặc để hệ thống sinh đề theo ma trận.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn pr" href="#cau-hoi">Chọn câu hỏi</a><a class="btn" href="#ma-tran">Sinh đề theo ma trận</a></div></div>`}</div></section>`;
@@ -737,6 +777,7 @@ function vComp(){
   bindPre();const ctex=()=>{const b=allVersionsTex(texPre());return texPre()?texDoc(b,{L:C.pdfL||C.title,R:C.pdfR||('Toán '+gradeGuess()).trim()}):b};$('#ccopy').onclick=()=>copy(ctex());if($('#cdl'))$('#cdl').onclick=()=>save(slug(C.title)+'.tex',ctex());
   $('#cclr').onclick=()=>{if($('#cclr').dataset.sure){C.ids=[];saveC();render()}else{$('#cclr').dataset.sure=1;$('#cclr').textContent='Bấm lần nữa để xóa hẳn'}};
   $('#csave').onclick=saveExam;
+  $('#cword').onclick=()=>wordExport(C,LS.get('wordopt',{key:true,sol:false}));
   bindPdfBox();
   $('#ctry').onclick=()=>{const items=compItems(C.versions>1?C.ver+1:0);const tl=C.ids.filter(id=>Q[id]?.type==='tl');if(!items.length&&!tl.length){toast('Đề chưa có câu hỏi');return}startAttempt(C.title+(C.versions>1?' – Mã '+(101+C.ver):''),items,{tl})};
   $('#cgr').onclick=()=>{location.hash='cham-thi';setTimeout(()=>$('#gfc')?.click(),500)};
@@ -745,6 +786,194 @@ function vComp(){
     li.ondrop=e=>{e.preventDefault();const to=li.dataset.id;if(!dragId||dragId===to)return;if(Q[dragId].type!==Q[to].type){toast('Chỉ sắp xếp trong cùng một loại câu');return}const a=C.ids.filter(x=>x!==dragId);a.splice(a.indexOf(to),0,dragId);C.ids=a;saveC();render()}});
 }
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'de';
+
+/* ================= XUẤT ĐỀ RA WORD (.docx) =================
+   Công thức: LaTeX → MathML (MathJax) → OMML (phương trình của Word, sửa được bằng Equation/MathType)
+   Hình: ảnh SVG vẽ từ TikZ gốc → PNG độ phân giải cao */
+const WX=(()=>{
+  const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const INV=/[\u2061\u2062\u2063\u2064\u200b]/g;
+  const NARY=/^[∑∏∐∫∬∭∮∯∰⋃⋂⋁⋀]$/;
+  const ACC={'→':'⃗','⟶':'⃗','⃗':'⃗','←':'⃖','¯':'̅','‾':'̅','_':'̲','^':'̂','ˆ':'̂','̂':'̂','~':'̃','˜':'̃','̃':'̃','˙':'̇','¨':'̈','ˇ':'̌','´':'́','`':'̀','˘':'̆','⌢':'⌒','⌒':'⌒','⏜':'⌒'};
+  const DS={R:'ℝ',N:'ℕ',Z:'ℤ',Q:'ℚ',C:'ℂ',P:'ℙ',H:'ℍ'};
+  const MF='<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr>';
+  const TF='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/></w:rPr>';
+  const mr=(t,sty,nor)=>{t=String(t).replace(INV,'').replace(/\u2225/g,'\u2215\u2215');if(!t)return '';const p=(sty||nor)?`<m:rPr>${nor?'<m:nor/>':''}${sty?`<m:sty m:val="${sty}"/>`:''}</m:rPr>`:'';return `<m:r>${p}${nor?TF:MF}<m:t xml:space="preserve">${X(t)}</m:t></m:r>`};
+  const K=n=>[...n.children];
+  const tc=n=>(n.getAttribute&&n.getAttribute('data-mjx-texclass'))||'';
+  const isMo=(n,ch)=>n&&n.localName==='mo'&&(ch==null||n.textContent.replace(INV,'').trim()===ch);
+  const naryBase=n=>{if(!n)return null;if(n.localName==='mo'&&NARY.test(n.textContent.trim()))return n.textContent.trim();if(['msubsup','munderover','msub','msup','munder','mover'].includes(n.localName)){const b=K(n)[0];if(b&&b.localName==='mo'&&NARY.test(b.textContent.trim()))return b.textContent.trim()}return null};
+  function nary(n,rest){const ch=naryBase(n);let sub='',sup='';const k=K(n);
+    if(n.localName==='msubsup'||n.localName==='munderover'){sub=cv(k[1]);sup=cv(k[2])}else if(n.localName==='msub'||n.localName==='munder')sub=cv(k[1]);else if(n.localName==='msup'||n.localName==='mover')sup=cv(k[1]);
+    const lim=(n.localName==='munderover'||n.localName==='munder'||n.localName==='mover')?'undOvr':'subSup';
+    return `<m:nary><m:naryPr><m:chr m:val="${X(ch)}"/><m:limLoc m:val="${lim}"/>${sub?'':'<m:subHide m:val="1"/>'}${sup?'':'<m:supHide m:val="1"/>'}</m:naryPr><m:sub>${sub}</m:sub><m:sup>${sup}</m:sup><m:e>${row(rest)}</m:e></m:nary>`}
+  function table(t,mode){const rows=K(t).filter(r=>r.localName==='mtr'||r.localName==='mlabeledtr');
+    if(mode==='eq')return `<m:eqArr>${rows.map(r=>`<m:e>${K(r).filter(c=>c.localName==='mtd').map(c=>row(K(c))).join(mr(' ','p'))}</m:e>`).join('')}</m:eqArr>`;
+    const nc=Math.max(1,...rows.map(r=>K(r).filter(c=>c.localName==='mtd').length));
+    return `<m:m><m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="${nc}"/><m:mcJc m:val="center"/></m:mcPr></m:mc></m:mcs></m:mPr>${rows.map(r=>`<m:mr>${Array.from({length:nc},(_,i)=>{const c=K(r).filter(c=>c.localName==='mtd')[i];return `<m:e>${c?row(K(c)):''}</m:e>`}).join('')}</m:mr>`).join('')}</m:m>`}
+  const OPN='([{⟨⌊⌈',CLS=')]}⟩⌋⌉';
+  const unwrap=n=>{while(n&&(n.localName==='mrow'||n.localName==='TeXAtom')&&n.children.length===1&&n.firstElementChild.localName==='mo')n=n.firstElementChild;return n};
+  const brk=(n,set)=>n&&n.localName==='mo'&&n.getAttribute('stretchy')!=='true'&&set.includes(n.textContent.trim())&&n.textContent.trim().length===1;
+  function row(list){let out='';list=list.filter(n=>n.nodeType===1).map(unwrap);
+    for(let i=0;i<list.length;i++){const n=list[i];
+      if(naryBase(n)){out+=nary(n,list.slice(i+1));break}
+      // \left( ... \right) hoặc ngoặc mở/đóng cùng cấp
+      if(n.localName==='mo'&&tc(n)==='OPEN'&&(n.getAttribute('fence')==='true'||n.getAttribute('stretchy')==='true')){let d=0,j=i+1;for(;j<list.length;j++){const m=list[j];if(m.localName==='mo'&&tc(m)==='OPEN'&&(m.getAttribute('fence')==='true'||m.getAttribute('stretchy')==='true'))d++;if(m.localName==='mo'&&tc(m)==='CLOSE'&&(m.getAttribute('fence')==='true'||m.getAttribute('stretchy')==='true')){if(!d)break;d--}}
+        if(j<list.length){out+=fence(n.textContent.trim(),list[j].textContent.trim(),list.slice(i+1,j));i=j;continue}}
+      if(isMo(n,'/')&&isMo(list[i+1],'/')){out+=mr('\u2215\u2215','p');i++;continue}
+      if(brk(n,OPN)){let d=0,j=i+1;for(;j<list.length;j++){if(brk(list[j],OPN))d++;else if(brk(list[j],CLS)){if(!d)break;d--}}
+        if(j<list.length){out+=fence(n.textContent.trim(),list[j].textContent.trim(),list.slice(i+1,j));i=j;continue}}
+      if(isMo(n,'|')&&n.getAttribute('stretchy')!=='true'){let j=i+1;for(;j<list.length;j++)if(isMo(list[j],'|'))break;if(j<list.length&&j>i+1){out+=fence('|','|',list.slice(i+1,j));i=j;continue}}
+      out+=cv(n)}
+    return out}
+  function fence(b,e,inner){const one=inner.length===1&&inner[0].localName==='mtable';const body=one?table(inner[0],b==='{'&&!e?'eq':'m'):row(inner);
+    return `<m:d><m:dPr><m:begChr m:val="${X(b)}"/><m:endChr m:val="${X(e)}"/><m:grow m:val="1"/></m:dPr><m:e>${body}</m:e></m:d>`}
+  function cv(n){if(!n||n.nodeType!==1)return '';const k=K(n),N=n.localName;
+    switch(N){
+      case 'math':case 'mrow':case 'mstyle':case 'mpadded':case 'menclose':case 'mlabeledtr':case 'mtd':case 'TeXAtom':
+        if(N==='mrow'&&k.length>=2&&isMo(k[0])&&tc(k[0])==='OPEN'&&isMo(k[k.length-1])&&tc(k[k.length-1])==='CLOSE'&&tc(n)==='INNER')return fence(k[0].textContent.trim(),k[k.length-1].textContent.trim(),k.slice(1,-1));
+        return row(k);
+      case 'semantics':return cv(k[0]);
+      case 'mphantom':return '';
+      case 'mi':{let t=n.textContent;const v=n.getAttribute('mathvariant');if(v==='double-struck'){return mr([...t].map(c=>DS[c]||c).join(''),'p')}
+        if(v==='bold'||v==='bold-italic')return mr(t,v==='bold'?'b':'bi');if(v==='normal'||t.replace(INV,'').length>1)return mr(t,'p');return mr(t)}
+      case 'mn':return mr(n.textContent,'p');
+      case 'mo':{const t=n.textContent;return mr(t,'p')}
+      case 'mtext':case 'ms':return mr(n.textContent.replace(/\u00a0/g,' '),'p',true);
+      case 'mspace':{const w=parseFloat(n.getAttribute('width')||'0');return w>=0.9?mr('\u2003','p'):w>=0.45?mr('\u2002','p'):w>=0.2?mr('\u2005','p'):''}
+      case 'mfrac':{const lt=n.getAttribute('linethickness');return `<m:f>${lt==='0'||lt==='0px'?'<m:fPr><m:type m:val="noBar"/></m:fPr>':''}<m:num>${cv(k[0])}</m:num><m:den>${cv(k[1])}</m:den></m:f>`}
+      case 'msqrt':return `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${row(k)}</m:e></m:rad>`;
+      case 'mroot':return `<m:rad><m:deg>${cv(k[1])}</m:deg><m:e>${cv(k[0])}</m:e></m:rad>`;
+      case 'msup':return `<m:sSup><m:e>${cv(k[0])}</m:e><m:sup>${cv(k[1])}</m:sup></m:sSup>`;
+      case 'msub':return `<m:sSub><m:e>${cv(k[0])}</m:e><m:sub>${cv(k[1])}</m:sub></m:sSub>`;
+      case 'msubsup':return `<m:sSubSup><m:e>${cv(k[0])}</m:e><m:sub>${cv(k[1])}</m:sub><m:sup>${cv(k[2])}</m:sup></m:sSubSup>`;
+      case 'mover':{const a=k[1],at=a&&a.textContent.trim();
+        if(a&&a.localName==='mo'&&ACC[at]!=null)return (at==='¯'||at==='‾')&&a.getAttribute('stretchy')==='true'&&false?'':`<m:acc><m:accPr><m:chr m:val="${X(ACC[at])}"/></m:accPr><m:e>${cv(k[0])}</m:e></m:acc>`;
+        return `<m:limUpp><m:e>${cv(k[0])}</m:e><m:lim>${cv(a)}</m:lim></m:limUpp>`}
+      case 'munder':{const a=k[1],at=a&&a.textContent.trim();if(a&&a.localName==='mo'&&(at==='_'||at==='‾'||at==='¯'))return `<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr><m:e>${cv(k[0])}</m:e></m:bar>`;
+        return `<m:limLow><m:e>${cv(k[0])}</m:e><m:lim>${cv(a)}</m:lim></m:limLow>`}
+      case 'munderover':return `<m:limUpp><m:e><m:limLow><m:e>${cv(k[0])}</m:e><m:lim>${cv(k[1])}</m:lim></m:limLow></m:e><m:lim>${cv(k[2])}</m:lim></m:limUpp>`;
+      case 'mtable':return table(n,'m');
+      case 'merror':return mr(n.textContent,'p');
+      default:return row(k)}}
+  let mjOK=null;
+  async function mj(){if(mjOK!==null)return mjOK;for(let i=0;i<100&&!(window.MathJax&&MathJax.startup&&MathJax.startup.promise);i++)await new Promise(r=>setTimeout(r,100));
+    try{await MathJax.startup.promise;mjOK=typeof MathJax.tex2mml==='function'}catch(e){mjOK=false}return mjOK}
+  function omml(tex,disp){tex=String(tex).trim();if(!tex)return '';
+    if(!mjOK)return `<m:oMath>${mr(tex)}</m:oMath>`;
+    try{const s=MathJax.tex2mml(tex,{display:!!disp});const d=new DOMParser().parseFromString(s,'application/xml');const m=d.documentElement;if(m.querySelector('parsererror'))throw 0;return `<m:oMath>${cv(m)}</m:oMath>`}
+    catch(e){return `<m:oMath>${mr(tex)}</m:oMath>`}}
+  // ---------- văn bản ----------
+  const wr=(t,f={})=>{if(!t)return '';return `<w:r><w:rPr>${f.b?'<w:b/>':''}${f.i?'<w:i/>':''}${f.u?'<w:u w:val="single"/>':''}${f.color?`<w:color w:val="${f.color}"/>`:''}${f.sz?`<w:sz w:val="${f.sz}"/><w:szCs w:val="${f.sz}"/>`:''}${f.sup?'<w:vertAlign w:val="superscript"/>':''}${f.sub?'<w:vertAlign w:val="subscript"/>':''}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`};
+  const TAB='<w:r><w:tab/></w:r>';
+  const P=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.tabs?`<w:tabs>${o.tabs.map(t=>`<w:tab w:val="left" w:pos="${t}"/>`).join('')}</w:tabs>`:''}<w:spacing w:before="${o.before||0}" w:after="${o.after==null?40:o.after}" w:line="${o.line||276}" w:lineRule="auto"/>${o.ind?`<w:ind w:left="${o.ind}"${o.hang?` w:hanging="${o.hang}"`:''}/>`:''}${o.align?`<w:jc w:val="${o.align}"/>`:''}</w:pPr>${runs}</w:p>`;
+  // ---------- hình ----------
+  function mkCtx(){return{imgs:[],id:1}}
+  async function raster(src){return new Promise(ok=>{const im=new Image();im.onload=()=>{let w=im.naturalWidth||300,h=im.naturalHeight||200;
+      const m=decodeURIComponent(src).match(/<svg[^>]*\swidth=['"]([\d.]+)(pt|px)?['"][^>]*\sheight=['"]([\d.]+)(pt|px)?['"]/);let wpt=w*0.75,hpt=h*0.75;if(m){wpt=+m[1]*(m[2]==='px'?0.75:1);hpt=+m[3]*(m[4]==='px'?0.75:1)}
+      const sc=Math.min(4,2400/Math.max(wpt,hpt));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(wpt*sc*1.3333));cv.height=Math.max(1,Math.round(hpt*sc*1.3333));const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+      cv.toBlob(b=>ok({blob:b,wpt,hpt}),'image/png')};im.onerror=()=>ok(null);im.src=src})}
+  async function imgRun(ctx,src,maxCm=15.5){const r=await raster(src);if(!r||!r.blob)return '';const id=ctx.id++,rid='rIdI'+id;ctx.imgs.push({rid,name:`image${id}.png`,blob:r.blob});
+    let cx=Math.round(r.wpt*12700),cy=Math.round(r.hpt*12700);const mx=maxCm*360000;if(cx>mx){cy=Math.round(cy*mx/cx);cx=mx}
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Hinh ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="image${id}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`}
+  // ---------- HTML của câu hỏi → các đoạn Word ----------
+  const MRE=/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\$((?:\\\$|[^$])+?)\$|\\\(([\s\S]+?)\\\)/g;
+  async function blocks(ctx,html,opt={}){
+    const doc=new DOMParser().parseFromString(`<div id="r">${html||''}</div>`,'text/html');const root=doc.getElementById('r');
+    const out=[];let cur='';let first=true;const pre=opt.prefix||'';
+    const flush=(o={})=>{if(!cur.trim()&&!o.force){cur='';return}out.push(P((first?pre:'')+cur,Object.assign({ind:opt.ind,hang:opt.hang},o)));first=false;cur=''};
+    const text=(t,f)=>{t=t.replace(/\s+/g,' ');let last=0,m;MRE.lastIndex=0;
+      while((m=MRE.exec(t))){cur+=wr(t.slice(last,m.index),f);const disp=m[1]!=null||m[2]!=null;const tex=m[1]??m[2]??m[3]??m[4];
+        if(disp){flush();out.push(P(`<m:oMathPara>${omml(tex,true)}</m:oMathPara>`,{align:'center'}));first=false}else cur+=omml(tex);last=m.index+m[0].length}
+      cur+=wr(t.slice(last),f)};
+    const BLK=/^(div|p|figure|ol|ul|li|table|center|h\d|section)$/;
+    async function walk(n,f){for(const c of [...n.childNodes]){
+      if(c.nodeType===3){text(c.nodeValue,f);continue}if(c.nodeType!==1)continue;const t=c.localName;
+      if(t==='br'){flush();continue}
+      if(t==='img'){const centered=!!c.closest('.ctr,figure');const run=await imgRun(ctx,c.getAttribute('src'),centered?15.5:5);if(centered){flush();out.push(P(run,{align:'center',after:80}));first=false}else cur+=run;continue}
+      if(t==='table'){flush();out.push(await tbl(ctx,c));first=false;continue}
+      if(t==='li'){flush();const ol=c.parentElement&&c.parentElement.localName==='ol';const idx=[...c.parentElement.children].indexOf(c);cur+=wr(ol?`${idx+1}. `:'– ',f);await walk(c,f);flush({ind:(opt.ind||0)+284});continue}
+      const nf=Object.assign({},f);if(t==='b'||t==='strong')nf.b=1;if(t==='i'||t==='em')nf.i=1;if(t==='u')nf.u=1;if(t==='sup')nf.sup=1;if(t==='sub'&&!c.classList.contains('sub'))nf.sub=1;
+      if(BLK.test(t)){flush();await walk(c,nf);flush({align:c.classList.contains('ctr')?'center':undefined});continue}
+      await walk(c,nf)}}
+    await walk(root,{});flush();
+    if(first&&pre)out.push(P(pre,{ind:opt.ind,hang:opt.hang}));
+    return out}
+  async function tbl(ctx,t){const rows=[...t.querySelectorAll('tr')];const nc=Math.max(1,...rows.map(r=>[...r.children].reduce((s,c)=>s+(+c.getAttribute('colspan')||1),0)));
+    const W=9600,cw=Math.floor(W/nc);let x=`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:jc w:val="center"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')}</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${Array.from({length:nc},()=>`<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>`;
+    for(const r of rows){x+='<w:tr>';for(const c of [...r.children]){const sp=+c.getAttribute('colspan')||1;const bl=await blocks(ctx,c.innerHTML);x+=`<w:tc><w:tcPr><w:tcW w:w="${cw*sp}" w:type="dxa"/>${sp>1?`<w:gridSpan w:val="${sp}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${(bl.length?bl:[P('')]).map(p=>p.replace('<w:pPr>','<w:pPr><w:jc w:val="center"/>')).join('')}</w:tc>`}x+='</w:tr>'}
+    return x+'</w:tbl>'+P('',{after:0})}
+  // ---------- dựng đề ----------
+  const BLUE='0B3D91',RED='C00000';
+  const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent||''};
+  const hasBlock=h=>/<(img|table|div|figure|br|ol|ul)\b/i.test(h||'');
+  async function optsTN(ctx,it){const o=it.opts||[];const lens=o.map(h=>plain(h).replace(/\$[^$]*\$/g,m=>'x'.repeat(Math.ceil(m.length*0.55))).length);const mx=Math.max(0,...lens);
+    let cols=hasBlock(o.join(''))?(o.some(h=>/<img/i.test(h))?2:1):(mx<=22?4:mx<=48?2:1);if(it.q.cols&&it.q.cols<cols)cols=it.q.cols;
+    const lab=i=>wr('ABCD'[i]+'. ',{b:1,color:BLUE});const out=[];
+    if(cols>1&&!hasBlock(o.join('').replace(/<img[^>]*>/g,''))){const step=Math.floor(9638/cols),tabs=Array.from({length:cols-1},(_,i)=>284+step*(i+1));
+      for(let r=0;r<o.length;r+=cols){let runs='';for(let i=r;i<Math.min(o.length,r+cols);i++){if(i>r)runs+=TAB;const b=await blocks(ctx,o[i]);runs+=lab(i)+b.map(p=>p.replace(/^<w:p><w:pPr>[\s\S]*?<\/w:pPr>/,'').replace(/<\/w:p>$/,'')).join(' ')}
+        out.push(P(runs,{tabs,ind:284}))}}
+    else for(let i=0;i<o.length;i++)out.push(...await blocks(ctx,o[i],{prefix:lab(i),ind:568,hang:284}));
+    return out}
+  const SECT={tn:'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.',ds:'PHẦN II. Câu trắc nghiệm đúng sai.',tln:'PHẦN III. Câu trắc nghiệm trả lời ngắn.',tl:'PHẦN IV. Tự luận.'};
+  const SECD={tn:' Thí sinh trả lời từ câu 1 đến câu {n}. Mỗi câu hỏi thí sinh chỉ chọn một phương án.',ds:' Thí sinh trả lời từ câu 1 đến câu {n}. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.',tln:' Thí sinh trả lời từ câu 1 đến câu {n}.',tl:''};
+  function header(meta,code){const L=[],R=[];
+    L.push(P(wr((meta.school||'TIỆP MATH').toUpperCase(),{b:1}),{align:'center',after:0}));L.push(P(wr('—————————',{sz:20}),{align:'center',after:0}));
+    R.push(P(wr(String(meta.title||'ĐỀ KIỂM TRA').toUpperCase(),{b:1}),{align:'center',after:0}));R.push(P(wr(`Môn: ${meta.subject||'Toán'}`,{b:1}),{align:'center',after:0}));R.push(P(wr(`Thời gian làm bài: ${meta.time||''}`,{i:1}),{align:'center',after:0}));
+    const cell=(ps,w)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr>${ps.join('')}</w:tc>`;
+    const nb=`<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')}</w:tblBorders>`;
+    let x=`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${nb}</w:tblPr><w:tblGrid><w:gridCol w:w="3800"/><w:gridCol w:w="5838"/></w:tblGrid><w:tr>${cell(L,3800)}${cell(R,5838)}</w:tr></w:tbl>`;
+    x+=P('',{after:0});
+    x+=P(wr('Họ và tên thí sinh: ..................................................   Số báo danh: ....................')+(code?TAB+`<w:r><w:rPr><w:b/><w:bdr w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:rPr><w:t xml:space="preserve"> Mã đề ${code} </w:t></w:r>`:''),{tabs:[8000],after:120});
+    return x}
+  async function examBody(ctx,meta,its,o){let x='';
+    for(const t of ['tn','ds','tln','tl']){const g=its.filter(i=>i.q.type===t);if(!g.length)continue;
+      x+=P(wr(SECT[t],{b:1})+wr(SECD[t].replace('{n}',g.length)),{before:120,after:60,keep:true});
+      for(const it of g){const q=it.q,stem=it.stem||q.stem;
+        const bl=await blocks(ctx,stem,{prefix:wr(`Câu ${it.num}. `,{b:1,color:BLUE})});x+=bl.join('');
+        if(t==='tn')x+=(await optsTN(ctx,it)).join('');
+        if(t==='ds')for(let k=0;k<(q.opts||[]).length;k++)x+=(await blocks(ctx,q.opts[k],{prefix:wr('abcd'[k]+') ',{b:1,color:BLUE}),ind:568,hang:284})).join('');
+        if(o.solInline&&q.sol){x+=(await blocks(ctx,q.sol,{prefix:wr('Lời giải. ',{b:1,i:1,color:RED})})).join('')}}}
+    x+=P(wr('------------- HẾT -------------',{b:1}),{align:'center',before:200});
+    return x}
+  function keyTable(its){const tn=its.filter(i=>i.q.type==='tn');let x='';
+    if(tn.length){const per=10;const cw=Math.floor(9638/per);const bd=`<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')}</w:tblBorders>`;
+      x+=P(wr('Phần I',{b:1}),{keep:true});x+=`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/>${bd}</w:tblPr><w:tblGrid>${Array.from({length:per},()=>`<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>`;
+      for(let r=0;r<tn.length;r+=per){const sl=tn.slice(r,r+per);const cell=t=>`<w:tc><w:tcPr><w:tcW w:w="${cw}" w:type="dxa"/></w:tcPr>${P(t,{align:'center',after:0})}</w:tc>`;
+        x+=`<w:tr>${Array.from({length:per},(_,i)=>cell(sl[i]?wr(String(sl[i].num),{b:1}):''))}</w:tr><w:tr>${Array.from({length:per},(_,i)=>cell(sl[i]?wr('ABCD'[sl[i].ans],{b:1,color:RED}):''))}</w:tr>`.replace(/>,</g,'><')}
+      x+='</w:tbl>'+P('')}
+    const ds=its.filter(i=>i.q.type==='ds');if(ds.length){x+=P(wr('Phần II',{b:1}),{keep:true});ds.forEach(i=>{x+=P(wr(`Câu ${i.num}: `,{b:1})+(i.q.ans||[]).map((a,k)=>wr(`${'abcd'[k]}) ${a==='Đ'?'Đúng':a==='S'?'Sai':a}`+(k<3?';   ':''))).join(''))})}
+    const tl=its.filter(i=>i.q.type==='tln');if(tl.length){x+=P(wr('Phần III',{b:1}),{keep:true});x+=P(tl.map(i=>wr(`Câu ${i.num}: `,{b:1})+wr(String(i.q.ans??'')+'     ')).join(''))}
+    return x}
+  async function solutions(ctx,its){let x='';const g=its.filter(i=>i.q.sol);if(!g.length)return '';
+    x+=P(wr('LỜI GIẢI CHI TIẾT',{b:1,color:BLUE}),{align:'center',before:200,after:120});
+    for(const t of ['tn','ds','tln','tl'])for(const it of g.filter(i=>i.q.type===t))x+=(await blocks(ctx,it.q.sol,{prefix:wr(`${{tn:'Phần I',ds:'Phần II',tln:'Phần III',tl:'Tự luận'}[t]} – Câu ${it.num}. `,{b:1,color:BLUE})})).join('');
+    return x}
+  const PB='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  // meta: {title,school,subject,time,ids,shuffle,versions}; o: {key,sol,solInline,size}
+  async function build(meta,o={}){await mj();await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+    const ctx=mkCtx();const n=Math.max(1,meta.versions||1);let body='';const vers=[];
+    for(let v=0;v<n;v++){const vi=n>1?v+1:0,code=n>1?100+vi:'';const its=version(meta.ids,vi,meta.shuffle);vers.push({code,its});
+      if(v)body+=PB;body+=header(meta,code)+await examBody(ctx,meta,its,o)}
+    if(o.key!==false){body+=PB+P(wr('ĐÁP ÁN',{b:1,sz:28,color:BLUE}),{align:'center',after:120});
+      for(const V of vers){if(V.code)body+=P(wr('Mã đề '+V.code,{b:1,u:1}),{before:120,keep:true});body+=keyTable(V.its)}}
+    if(o.sol)body+=PB+await solutions(ctx,vers[0].its);
+    const sz=o.size||24;
+    const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"';
+    const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1021" w:right="1134" w:bottom="1021" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/><w:lang w:val="vi-VN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="276" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/></w:style></w:styles>`;
+    const settings=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:defaultTabStop w:val="720"/><m:mathPr><m:mathFont m:val="Cambria Math"/><m:brkBin m:val="before"/><m:smallFrac m:val="0"/><m:dispDef/><m:lMargin m:val="0"/><m:rMargin m:val="0"/><m:defJc m:val="centerGroup"/><m:intLim m:val="subSup"/><m:naryLim m:val="undOvr"/></m:mathPr><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`;
+    const footer=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">Trang </w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve"> · Tiệp Math</w:t></w:r></w:p></w:ftr>`;
+    const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdT" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/><Relationship Id="rIdF1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>${ctx.imgs.map(i=>`<Relationship Id="${i.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${i.name}"/>`).join('')}</Relationships>`;
+    const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+    const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(meta.title||'Đề thi')}</dc:title><dc:creator>Tiệp Math</dc:creator></cp:coreProperties>`;
+    const z=new JSZip();z.file('[Content_Types].xml',ct);z.file('_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
+    z.file('docProps/core.xml',core);z.file('word/document.xml',docXml);z.file('word/styles.xml',styles);z.file('word/settings.xml',settings);z.file('word/footer1.xml',footer);z.file('word/_rels/document.xml.rels',rels);
+    ctx.imgs.forEach(i=>z.file('word/media/'+i.name,i.blob));
+    return {blob:await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),mathOK:mjOK,imgs:ctx.imgs.length}}
+  return{build,omml:async t=>{await mj();return omml(t)}}})();
+window.TiepWX={WX,allE:()=>allE(),allQ:()=>allQ()};
+async function wordExport(meta,o){toast('Đang tạo file Word…');try{const r=await WX.build(meta,o);await saveBlob(slug(meta.title||'de')+'.docx',r.blob);if(!r.mathOK)toast('Chưa tải được bộ chuyển công thức – công thức được ghi dạng chữ')}catch(e){console.error(e);toast('Chưa tạo được file Word: '+(e.message||'lỗi'))}}
 
 /* ---------- LaTeX export ---------- */
 function examTex(meta,v,pre){
@@ -953,7 +1182,7 @@ function vMatrix(){
       <div><label class="lbl" for="dtu">Số câu tự luận</label><input class="inp" id="dtu" type="number" min="0" value="0"></div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pr sm" id="dgo">Phân bổ vào ma trận</button><button class="btn sm" data-pre="12,4,6">Cấu trúc 2025: 12 – 4 – 6</button><button class="btn sm" data-pre="20,0,0">20 câu TN</button><button class="btn sm" data-pre="0,0,0">Xóa ma trận</button></div></div></div>
    <div class="mx"><div class="mxs"><table class="mxt" id="mxt"></table></div></div>
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center"><button class="btn red" id="mgo">Sinh đề ngẫu nhiên</button><span class="cnt" id="mmsg"></span></div></div></section>`;
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center"><button class="btn red" id="mgo">Sinh đề ngẫu nhiên</button><button class="btn pr" id="mgw">Sinh đề và tải file Word</button><span class="cnt" id="mmsg"></span></div></div></section>`;
   const subs=()=>Object.keys(subsOf(M.grade,'')).filter(s=>allQ().some(q=>q.grade===M.grade&&q.sub===s&&(!M.topics.length||M.topics.includes(q.topic))));
   const table=()=>{const S=subs();LS.set('mx',M);
     $('#mxt').innerHTML=`<thead><tr><th>Dạng toán</th>${COLS.map(c=>`<th>${colName(c)}</th>`).join('')}<th>Cộng</th></tr></thead><tbody>${S.map(s=>`<tr><td>${esc(s)}</td>${COLS.map(c=>{const k=s+'|'+c.join(':'),av=pool(s,c).length,v=M.cells[k]||0;return `<td>${av?`<input type="number" min="0" max="${av}" value="${v||''}" data-k="${esc(k)}" aria-label="${esc(s)} ${colName(c)}" class="${v>=av&&v?'full':''}"><small>/ ${av}</small>`:'<small>–</small>'}</td>`}).join('')}<td data-row="${esc(s)}"></td></tr>`).join('')}</tbody><tfoot><tr><td>Tổng</td>${COLS.map((c,i)=>`<td data-col="${i}"></td>`).join('')}<td id="mtot"></td></tr></tfoot>`;
@@ -978,7 +1207,8 @@ function vMatrix(){
     S.forEach(s=>COLS.forEach(c=>{const n=M.cells[s+'|'+c.join(':')]||0;if(!n)return;const p=shuffle(pool(s,c));short+=Math.max(0,n-p.length);ids=ids.concat(p.slice(0,n).map(q=>q.id))}));
     if(!ids.length){toast('Ma trận đang trống');return}
     const w=document.createElement('div');w.className='shuf';w.innerHTML='<div><div class="deck"><div class="cd">A</div><div class="cd">B</div><div class="cd">C</div></div><p>Đang bốc ngẫu nhiên '+ids.length+' câu…</p></div>';document.body.appendChild(w);
-    setTimeout(()=>{w.remove();C.ids=ordered(ids);C.title=`Đề kiểm tra Toán ${M.grade}${M.topics.length===1?' – '+M.topics[0]:''}`;C.ver=0;saveC();if(short)toast('Một số ô thiếu câu, đã lấy tối đa có thể');location.hash='soan-de'},1100)};
+    setTimeout(()=>{w.remove();C.ids=ordered(ids);C.title=`Đề kiểm tra Toán ${M.grade}${M.topics.length===1?' – '+M.topics[0]:''}`;C.ver=0;saveC();if(short)toast('Một số ô thiếu câu, đã lấy tối đa có thể');location.hash='soan-de';if(window._mword){window._mword=0;setTimeout(()=>wordExport(C,LS.get('wordopt',{key:true,sol:false})),700)}},1100)};
+  $('#mgw').onclick=()=>{window._mword=1;$('#mgo').click()};
 }
 
 /* ---------- SAVED EXAMS ---------- */
@@ -1296,41 +1526,63 @@ function vGrade(){
 async function saveBlob(name,blob){if(dl){try{await dl.save({filename:name,data:blob});toast('Đã gửi file '+name)}catch(e){toast(e&&e.code==='declined'?'Bạn đã hủy tải file':'Chưa tải được file, thử lại sau')}return}
   const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 const OMR=(()=>{
-  const R=1.75,MK=[[12,10],[198,10],[12,280],[198,280]],MS=7;
-  // ---- bố cục phiếu (đơn vị mm, khổ A4) ----
-  const B=[];// {g:'sbd'|'ma'|'tn'|'ds'|'tln', q, c, v, x, y, t}
-  for(let c=0;c<6;c++)for(let d=0;d<10;d++)B.push({g:'sbd',c,v:d,x:128+c*5,y:31+d*4.6,t:String(d)});
-  for(let c=0;c<3;c++)for(let d=0;d<10;d++)B.push({g:'ma',c,v:d,x:173+c*5,y:31+d*4.6,t:String(d)});
-  for(let q=0;q<40;q++){const b=Math.floor(q/10),r=q%10;for(let j=0;j<4;j++)B.push({g:'tn',q,v:j,x:20+b*46+12+j*6.6,y:85+r*4.8,t:'ABCD'[j]})}
-  for(let q=0;q<8;q++){const b=q%4,row=Math.floor(q/4),top=row?164:138.5;for(let j=0;j<4;j++)for(let k=0;k<2;k++)B.push({g:'ds',q,c:j,v:k,x:20+b*46+17+k*9,y:top+8+j*4.8,t:k?'S':'Đ'})}
+  const R=1.75,MK=[[12,10],[198,10],[12,280],[198,280]],MS=7,BITS=[[24,10],[30,10],[36,10]],BS=3.4;
+  const TPL=[
+    {id:0,name:'Phiếu chuẩn · SBD 6 ô · mã đề 3 số',sbd:6,ma:3,tn:40,ds:8,tln:6},
+    {id:1,name:'SBD 6 ô · mã đề 4 số',sbd:6,ma:4,tn:40,ds:8,tln:6},
+    {id:2,name:'SBD 8 ô · mã đề 3 số',sbd:8,ma:3,tn:40,ds:8,tln:6},
+    {id:3,name:'SBD 8 ô · mã đề 4 số',sbd:8,ma:4,tn:40,ds:8,tln:6},
+    {id:4,name:'Mẫu theo phiếu thi tốt nghiệp THPT (SBD 6 ô, mã đề 3 số)',sbd:6,ma:3,tn:40,ds:8,tln:6,qg:true},
+    {id:5,name:'Môn Toán: 12 trắc nghiệm · 4 đúng sai · 6 trả lời ngắn (ô to, thoáng)',sbd:6,ma:3,tn:12,ds:4,tln:6},
+    {id:6,name:'Chỉ trắc nghiệm ABCD · 50 câu · SBD 6, mã 3',sbd:6,ma:3,tn:50,ds:0,tln:0},
+    {id:7,name:'Chỉ trắc nghiệm ABCD · 50 câu · SBD 8, mã 4',sbd:8,ma:4,tn:50,ds:0,tln:0}];
   const TS=['-',',','0','1','2','3','4','5','6','7','8','9'];
-  for(let q=0;q<6;q++)for(let c=0;c<4;c++)TS.forEach((s,k)=>{if(s==='-'&&c>0)return;if(s===','&&(c===0||c===3))return;B.push({g:'tln',q,c,v:s,x:20+q*30.5+6+c*5,y:209+k*4.6,t:s==='-'?'−':s})});
+  const CACHE={};
+  function layout(id){id=+id||0;if(CACHE[id])return CACHE[id];const T=TPL.find(t=>t.id===id)||TPL[0];const B=[],L={T,B};
+    L.sbdW=T.sbd*5+4;L.sbdL=158-L.sbdW;L.sbdX=L.sbdL+4;L.maW=T.ma*5+3;L.maL=169;
+    for(let c=0;c<T.sbd;c++)for(let d=0;d<10;d++)B.push({g:'sbd',c,v:d,x:L.sbdX+c*5,y:31+d*4.6,t:String(d)});
+    for(let c=0;c<T.ma;c++)for(let d=0;d<10;d++)B.push({g:'ma',c,v:d,x:173+c*5,y:31+d*4.6,t:String(d)});
+    let y=77;
+    if(T.tn){const big=T.tn<=12,rows=big?4:10,cols=Math.ceil(T.tn/rows),cw=cols>=5?34.4:cols===4?46:58,rh=big?6.5:4.8,bx=cols>=5?10:cols===4?12:14,bs=cols>=5?6.2:cols===4?6.6:8;
+      L.tn={title:y,y0:y+8,rows,cols,cw,rh,bx,bs};
+      for(let q=0;q<T.tn;q++){const b=Math.floor(q/rows),r=q%rows;for(let j=0;j<4;j++)B.push({g:'tn',q,v:j,x:20+b*cw+bx+j*bs,y:y+8+r*rh,t:'ABCD'[j]})}
+      y=y+8+rows*rh}
+    if(T.ds){const nr=Math.ceil(T.ds/4);L.ds={title:y,tops:[]};for(let r=0;r<nr;r++)L.ds.tops.push(y+5.5+r*25.5);
+      for(let q=0;q<T.ds;q++){const b=q%4,top=L.ds.tops[Math.floor(q/4)];for(let j=0;j<4;j++)for(let k=0;k<2;k++)B.push({g:'ds',q,c:j,v:k,x:20+b*46+17+k*9,y:top+8+j*4.8,t:k?'S':'Đ'})}
+      y=L.ds.tops[nr-1]+28}
+    if(T.tln){L.tln={title:y};for(let q=0;q<T.tln;q++)for(let c=0;c<4;c++)TS.forEach((s,k)=>{if(s==='-'&&c>0)return;if(s===','&&(c===0||c===3))return;B.push({g:'tln',q,c,v:s,x:20+q*30.5+6+c*5,y:y+17+k*4.6,t:s==='-'?'−':s})})}
+    return CACHE[id]=L}
   // ---- vẽ phiếu lên canvas ----
-  function draw(g,s,o={}){const W=210*s,H=297*s;g.fillStyle='#fff';g.fillRect(0,0,W,H);const F=(px,b)=>`${b?'700 ':''}${px*s}px "Be Vietnam Pro",Arial,sans-serif`;
+  function draw(g,s,o={}){const L=layout(o.tpl),T=L.T,W=210*s,H=297*s;g.fillStyle='#fff';g.fillRect(0,0,W,H);const F=(px,b)=>`${b?'700 ':''}${px*s}px "Be Vietnam Pro",Arial,sans-serif`;
     g.fillStyle='#000';MK.forEach(([x,y])=>g.fillRect((x-MS/2)*s,(y-MS/2)*s,MS*s,MS*s));
-    g.textAlign='center';g.textBaseline='middle';g.font=F(4.2,1);g.fillText(o.title||'PHIẾU TRẢ LỜI TRẮC NGHIỆM',105*s,12*s);
-    g.font=F(2.6);g.fillStyle='#333';g.fillText(o.sub||'Tô kín ô tròn bằng bút chì đậm hoặc bút bi đen. Không tô, viết vào 4 ô vuông đen ở góc phiếu.',105*s,17.5*s);
-    g.textAlign='left';g.font=F(3.2);g.fillStyle='#000';['Họ và tên: ....................................................','Lớp: ........................  Phòng thi: ...............','Môn thi: ..................................................','Chữ kí giám thị: .........................................'].forEach((t,i)=>g.fillText(t,20*s,(30+i*9)*s));
-    g.font=F(2.8,1);g.textAlign='center';g.fillText('Số báo danh',140.5*s,22*s);g.fillText('Mã đề',178*s,22*s);
-    g.strokeStyle='#444';g.lineWidth=0.25*s;for(let c=0;c<6;c++)g.strokeRect((128+c*5-2.3)*s,24.5*s,4.6*s,4.6*s);for(let c=0;c<3;c++)g.strokeRect((173+c*5-2.3)*s,24.5*s,4.6*s,4.6*s);
-    g.strokeRect(124*s,20*s,34*s,55.5*s);g.strokeRect(169*s,20*s,18*s,55.5*s);
+    BITS.forEach(([x,y],i)=>{if(T.id>>i&1)g.fillRect((x-BS/2)*s,(y-BS/2)*s,BS*s,BS*s)});
+    g.textAlign='center';g.textBaseline='middle';
+    if(T.qg){g.font=F(2.7,1);g.fillText(o.sup||'KỲ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG',105*s,7.2*s,110*s)}
+    g.font=F(4.2,1);g.fillText(o.title||'PHIẾU TRẢ LỜI TRẮC NGHIỆM',105*s,(T.qg?12.4:12)*s,110*s);
+    g.font=F(2.6);g.fillStyle='#333';g.fillText(o.sub||'Tô kín ô tròn bằng bút chì đậm hoặc bút bi đen. Không tô, viết vào các ô vuông đen ở góc phiếu.',105*s,17.5*s,150*s);
+    g.textAlign='left';g.font=F(3.2);g.fillStyle='#000';const xe=L.sbdL-3;
+    const lines=T.qg?[['Hội đồng thi'],['Điểm thi','Phòng thi'],['Họ và tên thí sinh'],['Ngày sinh','Lớp'],['Chữ kí CBCT 1','CBCT 2']]:[['Họ và tên'],['Lớp','Phòng thi'],['Môn thi'],['Chữ kí giám thị']];
+    lines.forEach((ln,i)=>{const yy=(T.qg?28:30)+i*(T.qg?8.6:9),seg=(xe-20)/ln.length;ln.forEach((lb,j)=>{const x0=20+j*seg,t=lb+': ';g.fillText(t,x0*s,yy*s);let x=x0*s+g.measureText(t).width;const dw=g.measureText('.').width;let d='';while(x+dw*(d.length+1)<(x0+seg-2)*s)d+='.';g.fillText(d,x,yy*s)})});
+    g.font=F(2.8,1);g.textAlign='center';g.fillText('Số báo danh',(L.sbdL+L.sbdW/2)*s,22*s);g.fillText('Mã đề',(L.maL+L.maW/2)*s,22*s);
+    g.strokeStyle='#444';g.lineWidth=0.25*s;for(let c=0;c<T.sbd;c++)g.strokeRect((L.sbdX+c*5-2.3)*s,24.5*s,4.6*s,4.6*s);for(let c=0;c<T.ma;c++)g.strokeRect((173+c*5-2.3)*s,24.5*s,4.6*s,4.6*s);
+    g.strokeRect(L.sbdL*s,20*s,L.sbdW*s,55.5*s);g.strokeRect(L.maL*s,20*s,L.maW*s,55.5*s);
     const sec=(t,y)=>{g.fillStyle='#000';g.font=F(3.2,1);g.textAlign='left';g.fillText(t,20*s,y*s);g.fillRect(20*s,(y+2)*s,170*s,0.3*s)};
-    sec('PHẦN I. Trắc nghiệm nhiều phương án lựa chọn',77);sec('PHẦN II. Trắc nghiệm đúng sai',133);sec('PHẦN III. Trắc nghiệm trả lời ngắn',192);
-    g.font=F(2.9,1);g.textAlign='right';g.fillStyle='#000';for(let q=0;q<40;q++){const b=Math.floor(q/10),r=q%10;g.fillText(String(q+1),(20+b*46+7)*s,(85+r*4.8)*s)}
-    g.textAlign='center';for(let q=0;q<8;q++){const b=q%4,top=Math.floor(q/4)?164:138.5;g.font=F(2.9,1);g.fillText('Câu '+(q+1),(20+b*46+6)*s,(top+3)*s);g.font=F(2.5);g.fillText('Đúng',(20+b*46+17)*s,(top+3)*s);g.fillText('Sai',(20+b*46+26)*s,(top+3)*s);g.font=F(2.8,1);for(let j=0;j<4;j++)g.fillText('abcd'[j]+')',(20+b*46+7)*s,(top+8+j*4.8)*s)}
-    for(let q=0;q<6;q++){const x0=20+q*30.5;g.font=F(2.9,1);g.fillText('Câu '+(q+1),(x0+13.5)*s,197.5*s);g.strokeStyle='#444';for(let c=0;c<4;c++)g.strokeRect((x0+6+c*5-2.3)*s,200.2*s,4.6*s,4.6*s);g.strokeRect((x0+2)*s,194.5*s,24*s,72*s)}
-    g.font=F(2.4);g.textAlign='right';g.fillStyle='#555';for(let d=0;d<10;d++){g.fillText(String(d),125.6*s,(31+d*4.6)*s)}
-    B.forEach(b=>{g.beginPath();g.arc(b.x*s,b.y*s,R*s,0,7);g.strokeStyle='#555';g.lineWidth=0.25*s;g.stroke();g.fillStyle='#9a9a9a';g.font=F(2.1);g.textAlign='center';g.fillText(b.t,b.x*s,(b.y+0.1)*s)});
-    g.fillStyle='#666';g.font=F(2.4);g.textAlign='center';g.fillText('Tiệp Math · Phiếu dùng cho tối đa 40 câu trắc nghiệm, 8 câu đúng sai, 6 câu trả lời ngắn',105*s,287*s)}
+    if(L.tn){const P=L.tn;sec('PHẦN I. Trắc nghiệm nhiều phương án lựa chọn',P.title);g.font=F(2.9,1);g.textAlign='right';g.fillStyle='#000';for(let q=0;q<T.tn;q++){const b=Math.floor(q/P.rows),r=q%P.rows;g.fillText(String(q+1),(20+b*P.cw+P.bx-5)*s,(P.y0+r*P.rh)*s)}}
+    if(L.ds){sec('PHẦN II. Trắc nghiệm đúng sai',L.ds.title);g.textAlign='center';for(let q=0;q<T.ds;q++){const b=q%4,top=L.ds.tops[Math.floor(q/4)];g.font=F(2.9,1);g.fillText('Câu '+(q+1),(20+b*46+6)*s,(top+3)*s);g.font=F(2.5);g.fillText('Đúng',(20+b*46+17)*s,(top+3)*s);g.fillText('Sai',(20+b*46+26)*s,(top+3)*s);g.font=F(2.8,1);for(let j=0;j<4;j++)g.fillText('abcd'[j]+')',(20+b*46+7)*s,(top+8+j*4.8)*s)}}
+    if(L.tln){const y=L.tln.title;sec('PHẦN III. Trắc nghiệm trả lời ngắn',y);g.textAlign='center';for(let q=0;q<T.tln;q++){const x0=20+q*30.5;g.font=F(2.9,1);g.fillStyle='#000';g.fillText('Câu '+(q+1),(x0+13.5)*s,(y+5.5)*s);g.strokeStyle='#444';for(let c=0;c<4;c++)g.strokeRect((x0+6+c*5-2.3)*s,(y+8.2)*s,4.6*s,4.6*s);g.strokeRect((x0+2)*s,(y+2.5)*s,24*s,72*s)}}
+    g.font=F(2.4);g.textAlign='right';g.fillStyle='#555';for(let d=0;d<10;d++){g.fillText(String(d),(L.sbdX-2.4)*s,(31+d*4.6)*s)}
+    B_draw(g,s,L.B,F);
+    g.fillStyle='#666';g.font=F(2.4);g.textAlign='center';g.fillText(`Tiệp Math · Mẫu ${T.id}: `+[T.tn&&T.tn+' câu trắc nghiệm',T.ds&&T.ds+' câu đúng sai',T.tln&&T.tln+' câu trả lời ngắn'].filter(Boolean).join(', ')+` · SBD ${T.sbd} ô · mã đề ${T.ma} số`,105*s,287*s,170*s)}
+  function B_draw(g,s,B,F){B.forEach(b=>{g.beginPath();g.arc(b.x*s,b.y*s,R*s,0,7);g.strokeStyle='#555';g.lineWidth=0.25*s;g.stroke();g.fillStyle='#9a9a9a';g.font=F(2.1);g.textAlign='center';g.fillText(b.t,b.x*s,(b.y+0.1)*s)})}
   async function pdf(o){await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');try{await document.fonts.ready}catch(e){}
-    const s=8,cv=document.createElement('canvas');cv.width=210*s;cv.height=297*s;draw(cv.getContext('2d'),s,o);
-    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);return doc.output('blob')}
+    const n=Math.max(1,Math.min(10,o.pages||1)),s=8,cv=document.createElement('canvas');cv.width=210*s;cv.height=297*s;draw(cv.getContext('2d'),s,o);const u=cv.toDataURL('image/jpeg',0.92);
+    const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});for(let i=0;i<n;i++){if(i)doc.addPage();doc.addImage(u,'JPEG',0,0,210,297)}return doc.output('blob')}
   // ---- đọc ảnh ----
   function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let t=b[i];for(let c=i+1;c<n;c++)t-=A[i][c]*x[c];x[i]=t/A[i][i]}return x}
   function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);return(x,y)=>{const w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]}}
   function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),1000)};im.onerror=no;im.src=u})}
   function otsu(v){const s=v.slice().sort((a,b)=>a-b);let best=0.45,bv=-1;for(let t=0.2;t<=0.7;t+=0.01){const a=s.filter(x=>x<t),b=s.filter(x=>x>=t);if(!a.length||!b.length)continue;const ma=a.reduce((p,c)=>p+c,0)/a.length,mb=b.reduce((p,c)=>p+c,0)/b.length,w=a.length*b.length*(mb-ma)**2;if(w>bv){bv=w;best=t}}return best}
-  async function read(file){
+  async function read(file,force){
     const im=await loadImg(file);const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
     const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,w,h);const D=cx.getImageData(0,0,w,h).data;
     const G=new Float32Array(w*h);for(let i=0;i<w*h;i++)G[i]=0.299*D[i*4]+0.587*D[i*4+1]+0.114*D[i*4+2];
@@ -1351,6 +1603,11 @@ const OMR=(()=>{
     const ns=pts.map(p=>p[2]);if(Math.max(...ns)/Math.min(...ns)>4)throw new Error('Các ô vuông góc phiếu không đồng đều — hãy chụp thẳng, đủ cả 4 góc');
     const H=homog(MK,pts.map(p=>[p[0],p[1]]));
     const S=(x,y)=>{const xi=Math.max(0,Math.min(w-2,x)),yi=Math.max(0,Math.min(h-2,y)),x0=Math.floor(xi),y0=Math.floor(yi),fx=xi-x0,fy=yi-y0,i=y0*w+x0;return G[i]*(1-fx)*(1-fy)+G[i+1]*fx*(1-fy)+G[i+w]*(1-fx)*fy+G[i+w+1]*fx*fy};
+    let tid=(force===''||force==null||force==='auto')?null:+force;
+    if(tid==null){tid=0;BITS.forEach(([bx,by],i)=>{let sm=0,n=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const[x,y]=H(bx+dx*0.45,by+dy*0.45);sm+=S(x,y);n++}
+      const ring=[];for(let a=0;a<16;a++){const t=a*Math.PI/8;const[x,y]=H(bx+Math.cos(t)*3.4,by+Math.sin(t)*3.4);ring.push(S(x,y))}ring.sort((a,b)=>a-b);const ref=Math.max(60,ring[Math.floor(ring.length*0.75)]);
+      if(1-(sm/n)/ref>0.45)tid|=1<<i})}
+    const LY=layout(tid),TP=LY.T,B=LY.B.map(b=>({...b}));
     // điểm tô của từng ô
     B.forEach(b=>{let s=0,n=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const r2=dx*dx+dy*dy;if(r2>9)continue;const[x,y]=H(b.x+dx*R*0.2,b.y+dy*R*0.2);s+=S(x,y);n++}
       const ring=[];for(let a=0;a<16;a++){const t=a*Math.PI/8;for(const rr of[1.3,1.45]){const[x,y]=H(b.x+Math.cos(t)*R*rr,b.y+Math.sin(t)*R*rr);ring.push(S(x,y))}}ring.sort((a,b)=>a-b);const ref=Math.max(60,ring[Math.floor(ring.length*0.8)]);
@@ -1359,43 +1616,50 @@ const OMR=(()=>{
     const pick=arr=>{const on=arr.filter(b=>b.s>=T).sort((a,b)=>b.s-a.s);if(!on.length)return{v:null};if(on.length>1&&on[0].s-on[1].s<0.22)return{v:null,amb:true,on};return{v:on[0].v,b:on[0]}};
     const grp=(g,q,c)=>B.filter(b=>b.g===g&&(q==null||b.q===q)&&(c==null||b.c===c));
     const warn=[];const digits=(g,n)=>{let s='';for(let c=0;c<n;c++){const r=pick(grp(g,null,c));s+=r.v==null?(r.amb?'?':'_'):r.v}return s};
-    const sbd=digits('sbd',6),ma=digits('ma',3);
+    const sbd=digits('sbd',TP.sbd),ma=digits('ma',TP.ma);
     const tn=[],ds=[],tln=[],flags=new Set();
-    for(let q=0;q<40;q++){const r=pick(grp('tn',q));tn.push(r.v);if(r.amb){flags.add('tn'+q);warn.push(`TN câu ${q+1}: tô nhiều ô`)}}
-    for(let q=0;q<8;q++){const row=[];for(let j=0;j<4;j++){const r=pick(grp('ds',q,j));row.push(r.v==null?null:(r.v?'S':'Đ'));if(r.amb){flags.add('ds'+q+'_'+j);warn.push(`ĐS câu ${q+1} ý ${'abcd'[j]}: tô cả Đ và S`)}}ds.push(row)}
-    for(let q=0;q<6;q++){let s='';for(let c=0;c<4;c++){const r=pick(grp('tln',q,c));if(r.amb){flags.add('tln'+q);warn.push(`TLN câu ${q+1}: cột ${c+1} tô nhiều ô`)}s+=r.v==null?' ':r.v}tln.push(s.trim().replace(/\s+/g,''))}
+    for(let q=0;q<TP.tn;q++){const r=pick(grp('tn',q));tn.push(r.v);if(r.amb){flags.add('tn'+q);warn.push(`TN câu ${q+1}: tô nhiều ô`)}}
+    for(let q=0;q<TP.ds;q++){const row=[];for(let j=0;j<4;j++){const r=pick(grp('ds',q,j));row.push(r.v==null?null:(r.v?'S':'Đ'));if(r.amb){flags.add('ds'+q+'_'+j);warn.push(`ĐS câu ${q+1} ý ${'abcd'[j]}: tô cả Đ và S`)}}ds.push(row)}
+    for(let q=0;q<TP.tln;q++){let s='';for(let c=0;c<4;c++){const r=pick(grp('tln',q,c));if(r.amb){flags.add('tln'+q);warn.push(`TLN câu ${q+1}: cột ${c+1} tô nhiều ô`)}s+=r.v==null?' ':r.v}tln.push(s.trim().replace(/\s+/g,''))}
     // ảnh đã nắn thẳng để kiểm tra
     const ps=3,out=document.createElement('canvas');out.width=210*ps;out.height=290*ps;const oc=out.getContext('2d'),od=oc.createImageData(out.width,out.height);
     for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++){const[sx,sy]=H(x/ps,y/ps),v=S(sx,sy),i=(y*out.width+x)*4;od.data[i]=od.data[i+1]=od.data[i+2]=v;od.data[i+3]=255}oc.putImageData(od,0,0);
     B.forEach(b=>{const on=b.s>=T;if(!on)return;oc.beginPath();oc.arc(b.x*ps,b.y*ps,R*ps*1.35,0,7);oc.lineWidth=2;oc.strokeStyle='#16a34a';oc.stroke()});
-    return{sbd,ma,tn,ds,tln,warn,flags:[...flags],img:out.toDataURL('image/jpeg',0.8),T}}
-  return{draw,pdf,read,B}})();
+    return{sbd,ma,tn,ds,tln,warn,flags:[...flags],img:out.toDataURL('image/jpeg',0.8),T,tpl:TP.id}}
+  return{draw,pdf,read,B:layout(0).B,layout,TPL}})();
 window.TiepOMR=OMR;
 
 let SCAN=[];
 function keyCode(k){return k.code||((k.name||'').match(/\d{3,4}/)||[''])[0]}
 function scanToAns(k,r){const a=blank(k);a.tn=a.tn.map((_,i)=>r.tn[i]??null);a.ds=a.ds.map((_,i)=>(r.ds[i]||[null,null,null,null]).slice());a.tln=a.tln.map((_,i)=>r.tln[i]||'');return a}
 function scanTab(gb,refresh){
-  const T=LS.get('sheetcfg',{title:'PHIẾU TRẢ LỜI TRẮC NGHIỆM'});
-  gb.innerHTML=`<div class="box" style="margin-bottom:12px"><h3 style="margin-top:0">Bước 1 · In phiếu trả lời</h3><p class="cnt" style="margin:0 0 10px">Phiếu A4 có 4 ô vuông đen ở góc để máy nhận dạng; dùng được cho tối đa 40 câu trắc nghiệm, 8 câu đúng sai, 6 câu trả lời ngắn. Học sinh tô số báo danh và mã đề trên phiếu.</p>
-     <div class="row2"><div class="fld"><label class="lbl" for="shT">Tiêu đề phiếu</label><input class="inp" id="shT" value="${esc(T.title)}"></div><div class="fld" style="display:flex;align-items:flex-end;gap:8px"><button class="btn pr" id="shP">Tải phiếu trả lời (PDF)</button><button class="btn" id="shV">Xem mẫu</button></div></div></div>
+  const T=Object.assign({title:'PHIẾU TRẢ LỜI TRẮC NGHIỆM',tpl:0,rd:'auto'},LS.get('sheetcfg',{}));
+  gb.innerHTML=`<div class="box" style="margin-bottom:12px"><h3 style="margin-top:0">Bước 1 · In phiếu trả lời</h3><p class="cnt" style="margin:0 0 10px">Chọn mẫu phiếu phù hợp với đề. Mỗi phiếu A4 có 4 ô vuông đen ở góc để máy nhận dạng; các ô vuông nhỏ cạnh góc trái trên cho biết đây là mẫu nào, nên khi chấm máy tự nhận ra mẫu phiếu.</p>
+     <div class="shtp" id="shTp">${OMR.TPL.map(t=>`<label class="shtc ${t.id==T.tpl?'on':''}"><input type="radio" name="shtp" value="${t.id}" ${t.id==T.tpl?'checked':''}><canvas width="168" height="238" data-tp="${t.id}"></canvas><b>Mẫu ${t.id}</b><span>${esc(t.name)}</span></label>`).join('')}</div>
+     <div class="row2" style="margin-top:12px"><div class="fld"><label class="lbl" for="shT">Tiêu đề phiếu</label><input class="inp" id="shT" value="${esc(T.title)}"></div><div class="fld"><label class="lbl" for="shN">Số bản trong file</label><input class="inp" id="shN" type="number" min="1" max="10" value="${T.n||1}"></div></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pr" id="shP">Tải phiếu trả lời (PDF)</button><button class="btn" id="shV">Xem mẫu lớn</button></div></div>
    <div class="box" style="margin-bottom:12px"><h3 style="margin-top:0">Bước 2 · Tải ảnh bài làm lên</h3><p class="cnt" style="margin:0 0 10px">Chụp thẳng, đủ sáng, thấy rõ cả 4 ô vuông đen. Có thể chọn nhiều ảnh cùng lúc. Máy tự đọc số báo danh, mã đề và đáp án rồi chấm theo đáp án của mã đề tương ứng (tên mã đề cần chứa số mã, ví dụ “Mã 101”).</p>
-     <label class="upz" id="upz"><input type="file" id="shF" accept="image/*" multiple hidden><b>Chọn ảnh hoặc kéo thả vào đây</b><span>JPG, PNG · ảnh chụp bằng điện thoại</span></label><div id="shProg" class="cnt"></div></div>
+     <div class="fld" style="max-width:520px"><label class="lbl" for="shR">Mẫu phiếu của ảnh</label><select class="inp" id="shR"><option value="auto">Tự nhận dạng mẫu phiếu (khuyên dùng)</option>${OMR.TPL.map(t=>`<option value="${t.id}" ${String(T.rd)===String(t.id)?'selected':''}>Mẫu ${t.id} · ${esc(t.name)}</option>`).join('')}</select></div><label class="upz" id="upz"><input type="file" id="shF" accept="image/*" multiple hidden><b>Chọn ảnh hoặc kéo thả vào đây</b><span>JPG, PNG · ảnh chụp bằng điện thoại</span></label><div id="shProg" class="cnt"></div></div>
    <div id="shRes"></div>`;
-  $('#shT').onchange=e=>LS.set('sheetcfg',{title:e.target.value});
-  $('#shP').onclick=async()=>{try{toast('Đang tạo phiếu…');const b=await OMR.pdf({title:$('#shT').value.trim()||undefined});saveBlob('phieu_tra_loi.pdf',b)}catch(e){toast('Chưa tạo được PDF, kiểm tra kết nối mạng')}};
-  $('#shV').onclick=()=>{const cv=document.createElement('canvas');cv.width=840;cv.height=1188;OMR.draw(cv.getContext('2d'),4,{title:$('#shT').value.trim()||undefined});const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box" style="max-width:640px;max-height:92vh;overflow:auto"><img src="${cv.toDataURL()}" style="width:100%;border:1px solid var(--line)"><button class="btn" style="margin-top:10px">Đóng</button></div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()}};
+  const cfg=()=>({title:$('#shT').value.trim()||undefined,tpl:+(($('input[name=shtp]:checked')||{}).value||0),pages:+$('#shN').value||1});
+  const sv=()=>{const c=cfg();T.title=c.title||'';T.tpl=c.tpl;T.n=c.pages;LS.set('sheetcfg',T)};
+  $$('canvas[data-tp]',gb).forEach(cv=>OMR.draw(cv.getContext('2d'),0.8,{tpl:+cv.dataset.tp}));
+  $$('input[name=shtp]',gb).forEach(r=>r.onchange=()=>{$$('.shtc',gb).forEach(l=>l.classList.toggle('on',l.contains(r)&&r.checked));sv()});
+  $('#shT').onchange=sv;$('#shN').onchange=sv;
+  $('#shP').onclick=async()=>{try{toast('Đang tạo phiếu…');const c=cfg();const b=await OMR.pdf(c);saveBlob(`phieu_tra_loi_mau${c.tpl}.pdf`,b)}catch(e){toast('Chưa tạo được PDF, kiểm tra kết nối mạng')}};
+  $('#shV').onclick=()=>{const cv=document.createElement('canvas');cv.width=840;cv.height=1188;OMR.draw(cv.getContext('2d'),4,cfg());const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="box" style="max-width:640px;max-height:92vh;overflow:auto"><img src="${cv.toDataURL()}" style="width:100%;border:1px solid var(--line)"><button class="btn" style="margin-top:10px">Đóng</button></div>`;document.body.appendChild(m);m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON')m.remove()}};
   const handle=async files=>{files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;
     for(let i=0;i<files.length;i++){$('#shProg').textContent=`Đang đọc ảnh ${i+1}/${files.length}: ${files[i].name}…`;await new Promise(r=>setTimeout(r,30));
-      try{const r=await OMR.read(files[i]);r.file=files[i].name;r.id='s'+Date.now()+i;const k=G.keys.find(x=>keyCode(x)&&keyCode(x)===r.ma)||null;r.key=k?k.id:null;SCAN.push(r)}catch(e){SCAN.push({id:'s'+Date.now()+i,file:files[i].name,err:e.message||'Không đọc được ảnh'})}}
+      try{const r=await OMR.read(files[i],$('#shR').value);r.file=files[i].name;r.id='s'+Date.now()+i;const k=G.keys.find(x=>keyCode(x)&&keyCode(x)===r.ma)||null;r.key=k?k.id:null;SCAN.push(r)}catch(e){SCAN.push({id:'s'+Date.now()+i,file:files[i].name,err:e.message||'Không đọc được ảnh'})}}
     $('#shProg').textContent='';list()};
+  $('#shR').onchange=e=>{T.rd=e.target.value;LS.set('sheetcfg',T)};
   $('#shF').onchange=e=>{handle(e.target.files);e.target.value=''};
   const z=$('#upz');z.ondragover=e=>{e.preventDefault();z.classList.add('on')};z.ondragleave=()=>z.classList.remove('on');z.ondrop=e=>{e.preventDefault();z.classList.remove('on');handle(e.dataTransfer.files)};
   const list=()=>{const box=$('#shRes');if(!SCAN.length){box.innerHTML='';return}
     box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h3 style="margin:0;flex:1">Kết quả đọc ảnh (${SCAN.length})</h3><button class="btn pr" id="shAll">Lưu tất cả vào bảng điểm</button><button class="btn" id="shClr">Xóa danh sách</button></div><div class="scg">${SCAN.map(r=>{
       if(r.err)return `<div class="scc bad"><div class="sci"></div><div class="scb"><b>${esc(r.file)}</b><p style="color:var(--pen)">${esc(r.err)}</p><button class="btn sm" data-sdel="${r.id}">Bỏ</button></div></div>`;
       const k=G.keys.find(x=>x.id===r.key);const g=k?gradeSheet(k,scanToAns(k,r)):null;
-      return `<div class="scc ${r.warn.length||!k?'warn':''}"><img class="sci" src="${r.img}" alt="Ảnh phiếu đã nắn thẳng" data-zoom="${r.id}"><div class="scb"><b>SBD ${esc(r.sbd)} · Mã đề ${esc(r.ma)}</b>
+      return `<div class="scc ${r.warn.length||!k?'warn':''}"><img class="sci" src="${r.img}" alt="Ảnh phiếu đã nắn thẳng" data-zoom="${r.id}"><div class="scb"><b>SBD ${esc(r.sbd)} · Mã đề ${esc(r.ma)}</b><span class="cnt" style="display:block;font-size:12.5px">Mẫu phiếu ${r.tpl??0}</span>
         <div class="fld" style="margin:6px 0"><select class="inp" data-skey="${r.id}"><option value="">— chọn mã đề để chấm —</option>${G.keys.map(x=>`<option value="${esc(x.id)}" ${x.id===r.key?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
         ${g?`<div class="scp"><b>${fmt(g.pts)}</b> / ${fmt(g.max)} điểm · TN đúng ${g.c.tn}/${k.ntn} · TLN đúng ${g.c.tln}/${k.ntln}</div>`:'<p class="cnt" style="margin:4px 0">Chưa khớp mã đề nào — chọn mã đề ở trên.</p>'}
         ${r.warn.length?`<details><summary class="cnt">${r.warn.length} chỗ cần kiểm tra</summary><ul class="cnt">${r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
@@ -1579,12 +1843,12 @@ function vShuffle(){
     catch(e){console.error(e);toast('Trộn đề bị lỗi: '+(e.message||e));return}
     MX.out=out;show()};
   const csv=()=>{let s='\ufeffMã đề,Phần,Câu,Đáp án\n';MX.out.forEach(o=>{o.key.tn.forEach((a,i)=>s+=`${o.code},Trắc nghiệm,${i+1},${a==null?'':'ABCD'[a]}\n`);o.key.ds.forEach((a,i)=>s+=`${o.code},Đúng sai,${i+1},${a?a.join(''):''}\n`);o.key.tln.forEach((a,i)=>s+=`${o.code},Trả lời ngắn,${i+1},"${a??''}"\n`)});return s};
-  const show=()=>{const o=MX.out;$('#mxout').innerHTML=`<div class="box"><h3 style="margin-top:0">4. Kết quả: ${o.length} mã đề</h3><div class="acts" style="margin-bottom:10px"><button class="btn pr" id="mxall">Tải tất cả (.zip)</button><button class="btn" id="mxcsv">Tải bảng đáp án (.csv)</button><button class="btn" id="mxg">Chuyển đáp án sang Tool chấm thi</button></div>
+  const show=()=>{const o=MX.out;$('#mxout').innerHTML=`<div class="box"><h3 style="margin-top:0">4. Kết quả: ${o.length} mã đề</h3><div class="acts" style="margin-bottom:10px"><button class="btn pr" id="mxall">Tải tất cả (.zip)</button><button class="btn" id="mxcsv">Tải bảng đáp án (.csv)</button><button class="btn" id="mxg">Chuyển đáp án sang Chấm thi</button></div>
       <div class="scroll"><table class="rtab"><tr><th>Mã đề</th><th>Trắc nghiệm</th><th>Đúng sai</th><th>Trả lời ngắn</th><th></th></tr>${o.map((x,i)=>{const s=keyStr(x.key);return `<tr><td><b>${x.code}</b></td><td class="mono">${esc(s.tn)}</td><td class="mono">${esc(s.ds)}</td><td class="mono">${esc(s.tln)}</td><td><button class="btn sm" data-mxd="${i}">Tải file</button></td></tr>`}).join('')}</table></div></div>`;
     $$('[data-mxd]').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.mxd];saveBlob(x.name,x.blob)});
     $('#mxcsv').onclick=()=>saveBlob('dap_an_cac_ma_de.csv',new Blob([csv()],{type:'text/csv'}));
     $('#mxall').onclick=async()=>{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=new JSZip();o.forEach(x=>z.file(x.name,x.blob));z.file('dap_an_cac_ma_de.csv',csv());if(MX.kind==='tex')z.file('dap_an_cac_ma_de.tex',o.map(x=>keyTex(x.key,x.code)).join('\n'));saveBlob(MX.name.replace(/\.(tex|docx)$/i,'')+'_tron_de.zip',await z.generateAsync({type:'blob'}))};
-    $('#mxg').onclick=()=>{o.forEach(x=>{const k={id:'k'+Date.now()+x.code,name:'Mã '+x.code,code:String(x.code),ntn:x.key.tn.length,nds:x.key.ds.length,ntln:x.key.tln.length,tn:x.key.tn.slice(),ds:x.key.ds.map(a=>a?a.slice():[null,null,null,null]),tln:x.key.tln.map(a=>a??'')};G.keys=G.keys.filter(y=>y.name!==k.name);G.keys.push(k)});G.cur=G.keys[G.keys.length-o.length].id;G.tab='scan';saveG();location.hash='cham-thi';toast(`Đã chuyển ${o.length} mã đề sang Tool chấm thi`)}};
+    $('#mxg').onclick=()=>{o.forEach(x=>{const k={id:'k'+Date.now()+x.code,name:'Mã '+x.code,code:String(x.code),ntn:x.key.tn.length,nds:x.key.ds.length,ntln:x.key.tln.length,tn:x.key.tn.slice(),ds:x.key.ds.map(a=>a?a.slice():[null,null,null,null]),tln:x.key.tln.map(a=>a??'')};G.keys=G.keys.filter(y=>y.name!==k.name);G.keys.push(k)});G.cur=G.keys[G.keys.length-o.length].id;G.tab='scan';saveG();location.hash='cham-thi';toast(`Đã chuyển ${o.length} mã đề sang Chấm thi`)}};
   keyBox();if(MX&&MX.out)show()}
 window.TiepMix={get MX(){return MX},texPrepare,texOpts,texUnits};
 
