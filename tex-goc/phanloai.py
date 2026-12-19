@@ -63,7 +63,7 @@ THI_KY = [('giua-ki-1', 'Đề thi giữa học kì 1'), ('hoc-ki-1', 'Đề thi
           ('hoc-ki-2', 'Đề thi học kì 2'), ('khao-sat', 'Đề khảo sát chất lượng'), ('thi-thu', 'Đề thi thử')]
 THI_TRUONG = [('le-viet-thuat', 'THPT Lê Viết Thuật'), ('ha-huy-tap', 'THPT Hà Huy Tập'), ('huynh-thuc-khang', 'THPT Huỳnh Thúc Kháng'),
               ('chuyen-dh-vinh', 'THPT Chuyên Đại học Vinh'), ('chuyen-phan-boi-chau', 'THPT Chuyên Phan Bội Châu'),
-              ('nghi-loc-1', 'THPT Nghi Lộc 1'), ('nghi-loc-3', 'THPT Nghi Lộc 3'), ('on-tap-tiep', 'Đề ôn tập của thầy Tiệp')]
+              ('nghi-loc-1', 'THPT Nghi Lộc 1'), ('nghi-loc-3', 'THPT Nghi Lộc 3'), ('on-tap-tiep', 'Đề ôn tập')]
 THI_NAM = ['2024-2025', '2025-2026', '2026-2027', '2027-2028']
 # Nhánh "Đề thi thử": Lớp -> Đề thi thử -> Trường -> Giai đoạn -> Năm học
 # (k, tên, các khối có giai đoạn này; None = mọi khối)
@@ -136,6 +136,9 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
  'de-on-tap-hk1-toan9-de2': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
  'de-on-tap-hk1-toan9-de3': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
  'de-on-tap-hk1-toan9-de4': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì I do thầy Tiệp chọn lọc từ ngân hàng bài tập. Trắc nghiệm được chấm điểm; tự luận có lời giải chi tiết để tự đối chiếu.'},
+ 'de-on-tap-hk1-toan9-de5': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
+ 'de-on-tap-hk1-toan9-de6': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
+ 'de-on-tap-hk1-toan9-de7': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
  'de-tong-hop-on-tap-hk1-toan9': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề lớn gộp toàn bộ 4 đề ôn tập học kì I (48 câu trắc nghiệm, 36 câu tự luận có lời giải).'},
  'chuyen-de-tinh-don-dieu-cuc-tri-toan12': {'p': [12, 1, 'b1']},
  'chuyen-de-gtln-gtnn-toan12':          {'p': [12, 1, 'b2']},

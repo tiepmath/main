@@ -74,6 +74,9 @@ FILES = [
  ('De_on_tap_HK1_Toan9_de2.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 2', 'de-thi'),
  ('De_on_tap_HK1_Toan9_de3.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 3', 'de-thi'),
  ('De_on_tap_HK1_Toan9_de4.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 4', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de5.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 5', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de6.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 6', 'de-thi'),
+ ('De_on_tap_HK1_Toan9_de7.tex', 9, 'Ôn tập học kì I', 'Đề ôn tập học kì 1 Toán 9 – Đề số 7', 'de-thi'),
  ('De_GK1_LVT_2025_2026_Toan12.tex', 12, 'Đề kiểm tra giữa học kì I', 'Đề kiểm tra giữa học kì I – THPT Lê Viết Thuật (2025 – 2026)', 'de-thi'),
 ]
 
