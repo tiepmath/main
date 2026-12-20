@@ -6,7 +6,7 @@
    TYPE Source Serif 4 for titles and numbers + Be Vietnam Pro for text
    LAYOUT slim top bar; full-width board; 1240px content; filters left of results on wide screens, stacked on phones */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#101412);--paper:light-dark(#ffffff,#161b19);--ink:light-dark(#16191d,#e9ece8);--mute:light-dark(#5a6260,#a3aca8);--line:light-dark(#e2e6e3,#2a322f);--grid:light-dark(#eef2ef,#1b2220);--board:#1d3a32;--board2:#244a40;--chalk:#f2efe4;--pen:light-dark(#d4213d,#ff5a6e);--pen2:light-dark(#fde8eb,#3a1a20);--soft:light-dark(#f4f7f5,#1a201e);--green:light-dark(#1d3a32,#7fc7ad)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme],:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light!important}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}html{scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
