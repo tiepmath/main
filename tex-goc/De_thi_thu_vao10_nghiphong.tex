@@ -1,0 +1,183 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Nghi Phong (lần 2) – năm học 2025–2026
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Nam thống kê lại độ dài quãng đường (đơn vị: km) mình đi bộ mỗi ngày trong tháng 9 (Biết tháng 9
+	 có 30 ngày) và biểu diễn dưới dạng biểu đồ tần số tương đối ghép nhóm sau:
+	\begin{center}
+	    \begin{tikzpicture}[scale=0.8]
+	        \draw[->] (0,0) -- (12,0) node[below] {Quãng đường (km)};
+	        \draw[->] (0,0) -- (0,10) node[left] {Tần số tương đối ($\%$)};
+	        \draw[fill=blue!60] (1.5,0) rectangle (3,3.4) node[above] at (2.25,3.4) {17};
+	\draw[fill=orange!60] (3,0) rectangle (4.5,8) 
+	node[above] at (3.75,8) {40};
+	\draw[fill=gray!60] (4.5,0) rectangle (6,5.4) 
+	node[above] at (5.25,5.4) {27};
+	\draw[fill=yellow!60] (6,0) rectangle (7.5,2) 
+	node[above] at (6.75,2) {10};
+	\draw[fill=blue!40] (7.5,0) rectangle (9,1.2) 
+	node[above] at (8.25,1.2) {6};
+	        \foreach \x/\val in {1.5/4, 3/5, 4.5/6, 6/7, 7.5/8, 9/9}
+	            \node[below] at (\x,0) {\val};
+	        \foreach \y/\val in {1/5, 2/10, 3/15, 4/20, 5/25, 6/30, 7/35, 8/40, 9/45}
+	            \draw (0.1,\y) -- (-0.1,\y) node[left] {\val};
+	    \end{tikzpicture}
+	    \end{center}
+	Tìm nhóm có tần số tương đối ghép nhóm lớn nhất. Xác định tần số và tần số tương đối ghép nhóm của nhóm đó.
+
+	\textbf{Lời giải.}
+Nhóm có tần số tương đối lớn nhất là $[5;6)$ với tần số tương đối $40\%$.\\
+Tần số của nhóm đó là $30\cdot40\%=12$ (ngày).
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Trong một trò chơi xúc xắc, một người chơi lần lượt gieo hai viên xúc xắc. Xác định 
+	không gian mẫu của phép thử và tính xác suất cho biến cố B: “Hai viên xúc xắc đều ra số chẵn”.
+
+	\textbf{Lời giải.}
+Không gian mẫu: $\Omega=\{(i;j)\mid i,j\in\{1;2;3;4;5;6\}\}$, trong đó $i$, $j$ là số chấm của viên thứ nhất, thứ hai; $\Omega$ có $6\cdot6=36$ phần tử.\\
+Các kết quả thuận lợi cho $B$: $i,j\in\{2;4;6\}$, có $3\cdot3=9$ kết quả. Vậy $P(B)=\dfrac9{36}=\dfrac14$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính giá trị của biểu thức: $A = 3\sqrt{8} - \sqrt{50} - \sqrt{(1 - \sqrt{2})^2}$
+
+	\textbf{Lời giải.}
+$A=6\sqrt2-5\sqrt2-|1-\sqrt2|=\sqrt2-(\sqrt2-1)=1$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức: $A = \left( \dfrac{1}{\sqrt{x}-1} - \dfrac{1}{x-\sqrt{x}} \right) \cdot 
+	    \dfrac{2026\sqrt{x}}{2027}$ với $x > 0; x \neq 1$
+
+	\textbf{Lời giải.}
+Với $x>0$, $x\ne1$:
+\[\frac1{\sqrt x-1}-\frac1{x-\sqrt x}=\frac{\sqrt x-1}{\sqrt x(\sqrt x-1)}=\frac1{\sqrt x}.\]
+Do đó $A=\dfrac1{\sqrt x}\cdot\dfrac{2026\sqrt x}{2027}=\dfrac{2026}{2027}$.
+
+\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Cho hàm số $y = x^2$ có đồ thị $(P)$ và đường thẳng $(d): y = 2x + b$. Tìm $b$ để $(P)$ và
+	 $(d)$ giao nhau tại 1 điểm duy nhất, xác định tọa độ giao điểm nhau đó.
+
+	\textbf{Lời giải.}
+Phương trình hoành độ giao điểm: $x^2=2x+b\Leftrightarrow x^2-2x-b=0$.\\
+$(P)$ và $(d)$ giao nhau tại một điểm duy nhất khi $\Delta'=1+b=0\Leftrightarrow b=-1$.\\
+Khi đó $x^2-2x+1=0\Leftrightarrow x=1$, $y=1$. Tọa độ giao điểm là $(1;1)$.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Trường THCS Nghi Phong tổ chức cho 140 người tham gia đi trải nghiệm ở khu di tích Đá Bạc – 
+	    Eco ở Hà Tĩnh. Giá vé vào cổng là $100.000$ đồng mỗi người. Giá vé vào cổng cho học sinh được giảm 
+	    $10\%$ nên nhà trường đã trả $12.720.000$ đồng. Hỏi có bao nhiêu giáo viên và bao nhiêu học sinh 
+	    tham gia?
+
+	\textbf{Lời giải.}
+Gọi số giáo viên và số học sinh lần lượt là $x$, $y$ (người, $x,y\in\mathbb N^*$).\\
+Giá vé học sinh: $100\,000\cdot90\%=90\,000$ đồng. Ta có hệ $\begin{cases}x+y=140\\100\,000x+90\,000y=12\,720\,000\end{cases}\Leftrightarrow\begin{cases}x+y=140\\10x+9y=1272\end{cases}\Leftrightarrow\begin{cases}x=12\\y=128\end{cases}$.\\
+Vậy có 12 giáo viên và 128 học sinh.
+
+\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Một xí nghiệp sản xuất nước mắm (Cửa Hội - Nghệ An) dự định thu mua 120 tấn cá trong một 
+	    thời gian nhất định, nhờ đổi mới phương pháp thu mua xí nghiệp đã mua vượt mức 6 tấn mỗi tuần. 
+	    Vì vậy xí nghiệp đã hoàn thành kế hoạch sớm hơn 1 tuần và vượt mức 10 tấn cá. Tính số cá mà xí 
+	    nghiệp phải mua mỗi tuần theo kế hoạch.
+
+	\textbf{Lời giải.}
+Gọi số tấn cá phải mua mỗi tuần theo kế hoạch là $x$ (tấn, $x>0$).\\
+Thời gian theo kế hoạch: $\dfrac{120}{x}$ tuần; thực tế mua $130$ tấn với $x+6$ tấn/tuần trong $\dfrac{130}{x+6}$ tuần.\\
+Ta có $\dfrac{120}{x}-\dfrac{130}{x+6}=1\Leftrightarrow120(x+6)-130x=x(x+6)\Leftrightarrow x^2+16x-720=0\Leftrightarrow x=20$ (nhận) hoặc $x=-36$ (loại).\\
+Vậy theo kế hoạch mỗi tuần xí nghiệp phải mua 20 tấn cá.
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình: $x^2 + 2x - 3 = 0$ có hai nghiệm $x_1, x_2$ ($x_1 < x_2$). 
+	    Không giải phương trình, tính giá trị của biểu thức sau: 
+	    $$P = \frac{\sqrt{7 + 2x_1} + 
+	    \sqrt[3]{7x_2 + 20}}{x_1^2 - 2x_2}$$
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=-2$, $x_1x_2=-3<0$; vì $x_1<x_2$ nên $x_1<0<x_2$.\\
+Ta có $(x_2-x_1)^2=(x_1+x_2)^2-4x_1x_2=16$, nên $x_2-x_1=4$, kết hợp $x_1+x_2=-2$ được $x_2=1$, $x_1=-3$.\\
+Khi đó $\sqrt{7+2x_1}=\sqrt1=1$, $\sqrt[3]{7x_2+20}=\sqrt[3]{27}=3$, $x_1^2-2x_2=9-2=7$.\\
+Vậy $P=\dfrac{1+3}{7}=\dfrac47$.
+
+\item %@ VDC | Tứ giác nội tiếp
+	Cho tam giác $ABC$ nội tiếp đường tròn tâm $O$ ($AB < AC$). 
+	Điểm $K$ nằm trên cung nhỏ $AC$ sao cho $KA < KC$. Gọi $D$ và $E$ là chân đường vuông góc 
+	kẻ từ $K$ lên $AC, BC$; gọi $M$ là trung điểm của $AB, N$ là trung điểm của $DE$.
+	\\
+	\textbf{a)} Chứng minh: Tứ giác $CKDE$ nội tiếp đường tròn.\\
+	\textbf{b)} Chứng minh: $\widehat{DKE} = \widehat{AKB}$ và $KD \cdot AM = KA \cdot DN$\\
+	\textbf{c)} Chứng minh: $MN$ vuông góc với $KN$
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line join=round,font=\small]
+\draw[thick] (0.000,0.000) circle (3.000);
+\draw (-0.521,2.954)--(-2.544,-1.590);
+\draw (-2.544,-1.590)--(2.819,-1.026);
+\draw (2.819,-1.026)--(-0.521,2.954);
+\draw (1.408,2.649)--(0.427,1.825);
+\draw (1.408,2.649)--(1.806,-1.133);
+\draw (1.408,2.649)--(-0.521,2.954);
+\draw (1.408,2.649)--(-2.544,-1.590);
+\draw (0.427,1.825)--(1.806,-1.133);
+\draw (1.408,2.649)--(2.819,-1.026);
+\draw[dashed] (1.408,2.649)--(-1.533,0.682);
+\draw[dashed] (1.408,2.649)--(1.116,0.346);
+\draw[dashed] (-1.533,0.682)--(1.116,0.346);
+\fill (-0.521,2.954) circle (1.2pt) node[above left] {$A$};
+\fill (-2.544,-1.590) circle (1.2pt) node[below left] {$B$};
+\fill (2.819,-1.026) circle (1.2pt) node[right] {$C$};
+\fill (0.000,0.000) circle (1.2pt) node[left] {$O$};
+\fill (1.408,2.649) circle (1.2pt) node[above right] {$K$};
+\fill (0.427,1.825) circle (1.2pt) node[left] {$D$};
+\fill (1.806,-1.133) circle (1.2pt) node[below] {$E$};
+\fill (-1.533,0.682) circle (1.2pt) node[left] {$M$};
+\fill (1.116,0.346) circle (1.2pt) node[right] {$N$};
+\end{tikzpicture}
+\end{center}
+
+a) $\widehat{KDC}=\widehat{KEC}=90^\circ$ nên $D$, $E$ cùng nhìn $KC$ dưới góc vuông. Vậy tứ giác $CKDE$ nội tiếp đường tròn đường kính $KC$.\\
+b) Từ tứ giác nội tiếp $CKDE$: $\widehat{DKE}=\widehat{DCE}=\widehat{ACB}$; mà $\widehat{AKB}=\widehat{ACB}$ (cùng chắn cung $AB$). Do đó $\widehat{DKE}=\widehat{AKB}$.\\
+Lại có $\widehat{KED}=\widehat{KCD}=\widehat{KCA}=\widehat{KBA}$ (cùng chắn cung $KA$). Suy ra $\triangle KDE\backsim\triangle KAB$ (g.g), nên $\dfrac{KD}{KA}=\dfrac{DE}{AB}=\dfrac{DE/2}{AB/2}=\dfrac{DN}{AM}$.\\
+Vậy $KD\cdot AM=KA\cdot DN$.\\
+c) Từ $\triangle KDE\backsim\triangle KAB$: $\widehat{KDN}=\widehat{KAM}$; kết hợp $\dfrac{KD}{KA}=\dfrac{DN}{AM}$ suy ra $\triangle KDN\backsim\triangle KAM$ (c.g.c).\\
+Do đó $\widehat{DKN}=\widehat{AKM}$ và $\dfrac{KN}{KM}=\dfrac{KD}{KA}$. Từ $\widehat{DKN}=\widehat{AKM}$ suy ra $\widehat{NKM}=\widehat{DKA}$; từ $\dfrac{KN}{KM}=\dfrac{KD}{KA}$ suy ra $\dfrac{KN}{KD}=\dfrac{KM}{KA}$.\\
+Vậy $\triangle KNM\backsim\triangle KDA$ (c.g.c), suy ra $\widehat{KNM}=\widehat{KDA}=90^\circ$, tức $MN\perp KN$.
+
+\item %@ TH | Hình cầu
+	Một bồn chứa nước sạch có phần chứa nước dạng hình trụ với bán kính đáy bằng $30 \text{ cm}$ 
+	    và chiều cao bằng $80 \text{ cm}$. Người ta muốn đổ toàn bộ lượng nước trong bồn này sang bể cá 
+	    cảnh có dạng nửa hình cầu với bán kính bằng $48 \text{ cm}$. Hỏi khi đổ như vậy thì nước có bị 
+	    tràn ra ngoài bể cá không? Vì sao?
+	    (Bỏ qua độ dày của thành bồn và bể cá)
+	        
+	\begin{center}\includegraphics{attach/nghiphong1}\end{center}
+
+	\textbf{Lời giải.}
+Thể tích nước trong bồn: $V_1=\pi\cdot30^2\cdot80=72\,000\pi$ (cm$^3$).\\
+Thể tích bể cá nửa hình cầu: $V_2=\dfrac12\cdot\dfrac43\pi\cdot48^3=73\,728\pi$ (cm$^3$).\\
+Vì $V_1<V_2$ nên khi đổ toàn bộ nước sang bể cá thì nước \textbf{không bị tràn} ra ngoài.
+
+\item %@ VDC | Hình trụ và hình nón
+	Một công sản xuất thủ công mỹ nghệ muốn thiết kế một hộp quà bằng gỗ có dạng hình nón.
+	     Bên trong hộp quà, họ đặt một khối gỗ hình trụ chứa tinh dầu có bán kính đáy là $4 \text{ cm}$
+	      và chiều cao là $9 \text{ cm}$. Biết rằng khối gỗ hình trụ được đặt sao cho một đáy nằm trên
+	       mặt đáy của hình nón và tâm đáy trùng với tâm đáy hình nón, đường tròn đáy còn lại của hình
+	        trụ nằm trên mặt xung quanh của hình nón (như hình vẽ). Để tiết kiệm nguyên liệu gỗ nhất, 
+	        công ty đã thiết kế hình nón sao cho thể tích của nó là nhỏ nhất. Tính chiều cao của hộp 
+	        quà hình nón lúc đó.
+	    \begin{center}
+	        \includegraphics{attach/nghiphong2}
+	    \end{center}
+
+	\textbf{Lời giải.}
+Gọi chiều cao và bán kính đáy của hình nón là $H$, $R$ (cm), $H>9$. Mặt cắt qua trục cho hai tam giác đồng dạng: $\dfrac{4}{R}=\dfrac{H-9}{H}$, suy ra $R=\dfrac{4H}{H-9}$.\\
+Thể tích nón: $V=\dfrac13\pi R^2H=\dfrac{16\pi}{3}\cdot\dfrac{H^3}{(H-9)^2}$. Đặt $u=H-9>0$: $\dfrac{H^3}{(H-9)^2}=\dfrac{(u+9)^3}{u^2}$.\\
+Theo bất đẳng thức Cauchy: $u+9=\dfrac u2+\dfrac u2+9\ge3\sqrt[3]{\dfrac{9u^2}{4}}$, nên $(u+9)^3\ge\dfrac{243}{4}u^2$, suy ra $V\ge\dfrac{16\pi}{3}\cdot\dfrac{243}{4}=324\pi$.\\
+Dấu ``='' xảy ra khi $\dfrac u2=9\Leftrightarrow u=18$, tức $H=27$ (khi đó $R=6$).\\
+Vậy chiều cao của hộp quà hình nón là 27 cm.
+
+\end{enumerate}

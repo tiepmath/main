@@ -1,0 +1,50 @@
+%============================================================
+% BÀI TẬP TỰ LUẬN TOÁN 9 – HÌNH TRỤ VÀ HÌNH NÓN
+% Phân loại mức độ bằng nhãn %@ ở từng câu
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Câu \arabic*.},leftmargin=*]
+
+	\item %@ VDC | Hình trụ và hình nón
+	(THCS Bạch Liêu 2026) Một chiếc kem ốc quế có dạng hình nón, với chiều cao $9$ cm và bán kính đáy $6$ cm. Người ta muốn đặt vào trong ốc quế một viên kem có dạng hình trụ, sao cho hình trụ nằm hoàn toàn bên trong hình nón (đáy hình trụ nằm trên đáy hình nón).\\
+	\textbf{a)} Tính diện tích xung quanh và thể tích của hình nón (ốc quế).\\
+	\textbf{b)} Tìm kích thước của hình trụ để thể tích của viên kem là lớn nhất. Tính thể tích lớn nhất đó.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.45,line join=round]
+	\draw[thick] (-6,0) -- (0,-9) -- (6,0); \draw[thick] (0,0) ellipse (6 and 1.2);
+	\fill[pink!40] (-4,0) rectangle (4,-3); \draw (-4,0) -- (-4,-3) (4,0) -- (4,-3); \draw (0,-3) ellipse (4 and 0.8);
+	\draw[dashed] (0,0) -- (0,-9);
+	\fill (0,-9) circle (3pt) node[below] {$S$} (-6,0) circle (3pt) node[left] {$A$} (6,0) circle (3pt) node[right] {$B$} (0,0) circle (3pt) node[above] {$O$} (4,0) circle (3pt) node[above] {$Q$} (4,-3) circle (3pt) node[right] {$M$};
+	\end{tikzpicture}
+	\end{center}
+
+	\textbf{Lời giải.}
+	a) Đường sinh $l=\sqrt{9^2+6^2}=\sqrt{117}=3\sqrt{13}$ (cm). Diện tích xung quanh $S_{xq}=\pi rl=18\sqrt{13}\,\pi\approx203{,}9$ (cm$^2$); thể tích $V=\dfrac13\pi\cdot6^2\cdot9=108\pi\approx339{,}3$ (cm$^3$).\\
+	b) Đặt các điểm như hình vẽ: $SAB$ là mặt cắt qua trục của hình nón ($SO=9$, $OA=OB=6$), $OQ$ là bán kính đáy và $MQ=x$ (cm, $0<x<9$) là chiều cao viên kem hình trụ ($M$ nằm trên $SB$).\\
+	Theo định lí Thalès: $\dfrac{QB}{OB}=\dfrac{MQ}{SO}\Rightarrow QB=\dfrac{6x}{9}=\dfrac{2x}{3}$, nên bán kính viên kem là $OQ=6-\dfrac{2x}{3}$.\\
+	Thể tích viên kem: $V=\pi\left(6-\dfrac{2x}{3}\right)^2x=\dfrac{3\pi}{4}\left(6-\dfrac{2x}{3}\right)\left(6-\dfrac{2x}{3}\right)\cdot\dfrac{4x}{3}$.\\
+	Theo bất đẳng thức Cauchy: $\left(6-\dfrac{2x}{3}\right)\left(6-\dfrac{2x}{3}\right)\dfrac{4x}{3}\le\left(\dfrac{12}{3}\right)^3=64$, nên $V\le48\pi$ (cm$^3$).\\
+	Dấu ``='' xảy ra khi $6-\dfrac{2x}{3}=\dfrac{4x}{3}\Leftrightarrow x=3$, khi đó $OQ=4$ cm.\\
+	Vậy viên kem có chiều cao 3 cm, bán kính đáy 4 cm thì thể tích lớn nhất bằng $48\pi\approx150{,}8$ cm$^3$.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Một lon sữa bò dạng hình trụ có thể tích bằng $314$ ml (giả sử $V\approx100\pi\,\text{cm}^3$). Để tiết kiệm chi phí nguyên liệu làm vỏ lon, người ta cần thiết kế bán kính đáy $R$ và chiều cao $h$ sao cho diện tích toàn phần của lon sữa là nhỏ nhất. Tính tỉ số $\dfrac hR$ khi đó.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Một bồn chứa xăng hình trụ nằm ngang có thể tích $V=16\pi\,\text{m}^3$. Chi phí làm hai nắp tròn ở hai đầu là $400\,000$ đồng/m$^2$, chi phí làm thân hình trụ là $200\,000$ đồng/m$^2$. Tìm bán kính $R$ để chi phí sản xuất bồn chứa là thấp nhất.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Người ta muốn làm một chiếc cốc hình trụ không nắp có thể tích $V=500\pi\,\text{cm}^3$. Tìm bán kính đáy của chiếc cốc để lượng vật liệu tiêu tốn là ít nhất.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Một cái phễu có dạng hình nón có thể tích $V=9\pi\sqrt3\,\text{cm}^3$. Tìm bán kính đáy $R$ và chiều cao $h$ của phễu sao cho diện tích xung quanh của phễu đạt giá trị nhỏ nhất.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Cho một tấm tôn hình tròn có bán kính $R=10$ cm. Người ta cắt đi một hình quạt tròn rồi dán phần còn lại thành một chiếc phễu hình nón. Tính thể tích lớn nhất mà chiếc phễu có thể chứa được.
+
+	\item %@ VDC | Hình trụ và hình nón
+	Một khối đồ chơi gồm một hình trụ nội tiếp trong một hình nón có bán kính đáy $R=6$ cm và chiều cao $H=12$ cm. Tìm kích thước của khối trụ (bán kính $r$ và chiều cao $h$) để thể tích khối trụ đó đạt giá trị lớn nhất.
+
+\end{enumerate}

@@ -1,0 +1,246 @@
+% Tổng hợp từ các đề thi thử tốt nghiệp THPT 2026 – Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Quảng Trị - 2026)} Cho hàm số $f(x) = ax^3 + bx^2 + cx + d$ có đồ thị như hình vẽ và $a, b, c, d$ là các số thực. Khẳng định nào sau đây là đúng?
+	\begin{tn}
+		\task $a+d < 0.$
+		\task $ad < 0.$
+		\task $a+d > 0.$
+		\task $ad > 0.$
+	\end{tn}
+
+	\item %@ NB | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Đồng Nai lần 2 - 2026)} Đường cong trong hình vẽ là đồ thị của hàm số nào?
+	\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{axis}[
+	axis lines=middle,
+	xmin=-2.5, xmax=2.5,
+	ymin=-2.5, ymax=3,
+	xtick={-2,-1,1,2},
+	ytick={-2,-1,1,2},
+	xlabel={$x$},
+	ylabel={$y$},
+	samples=200,
+	domain=-1.8:1.8,
+	smooth,
+	axis equal,
+	clip=false
+]
+
+
+\addplot[thick] {x^3 - 2*x + 1};
+
+
+\addplot[only marks, mark=*, mark size=1.5pt]
+coordinates {
+	(0,1)
+};
+
+
+\draw[dashed] (axis cs:0,1) -- (axis cs:0,0);
+
+\end{axis}
+\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $y = x^3 + 2x^2 + 1$.
+		\task $y = x^3 - 2x^2 + 1$.
+		\task $y = -x^3 + 2x^2 + 1$.
+		\task $y = x^3 - 2x + 1$.
+	\end{tn}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Đồng Nai lần 2 - 2026)} Cho hàm số $y = \dfrac{ax^2 + bx + c}{mx + n}$ (với $a \neq 0; m \neq 0$) có đồ thị như hình vẽ dưới đây.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+	
+	\clip (-4.5,-4.5) rectangle (3.5,4.5);
+	
+	
+	\draw[color=gray!20, thin, step=1] (-4,-4) grid (3,4);
+	
+	
+	\draw[->, thick] (-4.5,0) -- (3.5,0) node[above] {$x$};
+	\draw[->, thick] (0,-4.5) -- (0,4.5) node[right] {$y$};
+	\node[below left] at (0,0) {$O$};
+	
+	
+	\foreach \x in {-4,-3,-2,1,2,3} \draw (\x,0.05) -- (\x,-0.05);
+	\foreach \y in {-4,-3,-2,-1,1,2,3,4} \draw (0.05,\y) -- (-0.05,\y);
+	
+	
+	\node[below left] at (-1,0) {$-1$};
+	\node[below right] at (1,0) {$1$};
+	\node[left] at (0,-1) {$-1$};
+	
+	
+	\filldraw[color=green!50!black, fill=green!20, thick] (1,0) circle (1.5pt);
+	
+	
+	\draw[thick, color=black!70] (-1,-4.5) -- (-1,4.5);
+	
+	
+	\draw[thick, color=black!60, domain=-4.5:3.5] plot (\x, {-\x - 1});
+	
+	
+	\filldraw[red] (-1,0) circle (1.5pt);
+	\filldraw[red] (0,-1) circle (1.5pt);
+	
+	
+	\draw[thick, color=black!80, samples=100, domain=-4.5:-1.22] plot (\x, {(-\x*\x - 2*\x - 2)/(\x + 1)});
+	
+	
+	\draw[thick, color=black!80, samples=100, domain=-0.78:3.5] plot (\x, {(-\x*\x - 2*\x - 2)/(\x + 1)});
+	
+	\end{tikzpicture}
+\end{center}
+	Phương trình đường tiệm cận xiên của đồ thị hàm số đã cho là
+	\begin{tn}
+		\task $y = x + 1$.
+		\task $y = -x - 1$.
+		\task $x = -1$.
+		\task $y = x - 1$.
+	\end{tn}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Huế lần 1 - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 - 5x + 4}{x - 5}$ với $x \neq 5$.
+	\begin{dsaibang}
+		\yitem{$f'(x) = 1 - \dfrac{4}{(x - 5)^2}$ với mọi $x \neq 5$.}
+		\yitem{Đồ thị hàm số cắt trục hoành tại hai điểm phân biệt.}
+		\yitem{Hàm số đạt cực đại tại $x = 3$.}
+		\yitem{Giá trị cực tiểu bằng 3.}
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Hà Tĩnh lần 1 - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 - x + 100}{x}$.
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{0\}$.}
+		\yitem{Tiệm cận xiên của đồ thị hàm số $y = f(x)$ là đường thẳng có phương trình $y = x - 1$.}
+		\yitem{Hàm số $y = f(x)$ không có điểm cực trị.}
+		\yitem{Xí nghiệp $A$ sản xuất $x$ sản phẩm với tổng chi phí được cho bởi công thức $C(x) = x^2 - x + 100$ (đơn vị ngàn đồng, $x > 1$). Khi đó chi phí sản xuất trung bình của một sản phẩm thấp nhất bằng 19 ngàn đồng.}
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Nghệ An lần 1 - 2026)} Cho hàm số $y = -x - \dfrac{1}{x+1}$ có đồ thị là đường cong $(C)$.
+	\begin{dsaibang}
+		\yitem{Đường thẳng $x = -1$ là tiệm cận đứng của đường cong $(C)$.}
+		\yitem{$y' = \dfrac{-x^2 - 2x}{(x+1)^2}, \forall x \neq -1$.}
+		\yitem{Hàm số có điểm cực đại là $N(-1; 0)$.}
+		\yitem{Đường cong $(C)$ có dạng như hình vẽ.}
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Thanh Hóa lần 1 - 2026)} Cho hàm số $y = \dfrac{mx^2 + nx - 1}{px - 2}$ có đồ thị như hình vẽ bên.
+	\begin{dsaibang}
+		\yitem{Đường tiệm cận đứng của đồ thị là đường thẳng $x = 2$.}
+		\yitem{Tâm đối xứng của đồ thị là điểm $I(3; 2)$.}
+		\yitem{Ta có $m + 2n - 3p = -4$.}
+		\yitem{Hàm số nghịch biến trên khoảng $(1; 3)$.}
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Sơn La lần 1 - 2026)} Cho hàm số $y = f(x) = \dfrac{ax^2 + bx + c}{x + d}$ có đồ thị như hình vẽ:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+	axis lines=middle,
+	xmin=-3, xmax=5,
+	ymin=-5, ymax=3,
+	samples=200,
+	domain=-3:5,
+	restrict y to domain=-5:5,
+	xlabel={$x$},
+	ylabel={$y$},
+	xtick={-1,2,3},
+	ytick={-3/2},
+	enlargelimits=true,
+]
+
+
+\addplot[thick, domain=-3:1.9] {(-x^2 + 2*x + 3)/(x - 2)};
+\addplot[thick, domain=2.1:5] {(-x^2 + 2*x + 3)/(x - 2)};
+
+
+\addplot[dashed] coordinates {(2,-5) (2,5)};
+
+
+\addplot[dashed] {-x};
+
+
+\node at (axis cs:0,0) [above right] {$O$};
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+	\begin{dsaibang}
+		\yitem{Đạo hàm của hàm số $y = f(x)$ luôn dương với mọi $x \in \mathbb{R} \setminus \{2\}$.} % S
+		\yitem{Tổng hai hệ số $c$ và $d$ bằng $1$.} % S
+		\yitem{Đồ thị hàm số $y = f(x)$ có tiệm cận xiên là đường thẳng $y = -x$.} % Đ
+		\yitem{Để đường thẳng $y = m$ cắt đồ thị hàm số $y = f(x)$ tại hai điểm phân biệt $A$ và $B$ sao cho $OA \perp OB$ thì $m$ là nghiệm của phương trình $m^2 - 2m - 3 = 0$.} % S
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Quảng Trị lần 1 - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 + x + 2}{x + 1}$.
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{-1\}$.} % Đ
+		\yitem{Đạo hàm của hàm số là $f'(x) = \dfrac{x^2 + 2x - 1}{(x + 1)^2}, \forall x \neq -1$.} % Đ
+		\yitem{Hàm số đạt cực đại tại $x = -1 + \sqrt{2}$.} % S
+		\yitem{Tiệm cận xiên của đồ thị hàm số đi qua điểm $M(0;0)$.} % Đ
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Hải Phòng lần 1 - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 + 3x + 5}{x - 1}$ có đồ thị $(C)$. Khi đó:
+	\begin{dsaibang}
+		\yitem{$y' = f'(x) = \dfrac{x^2 - 2x - 8}{(x - 1)^2}; \forall x \neq 1$.} % Đ
+		\yitem{Tiệm cận xiên của đồ thị hàm số là đường thẳng có phương trình $y = x + 3$.} % S
+		\yitem{Khoảng cách giữa hai điểm cực trị của đồ thị $(C)$ bằng $6\sqrt{5}$.} % Đ
+		\yitem{Gọi $M$ là một điểm trên đồ thị $(C)$. Tiếp tuyến tại $M$ tạo với hai đường tiệm cận của $(C)$ một tam giác có diện tích bằng $18$.} % Đ
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Điện Biên - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 - x + 4}{x - 1}$ có đồ thị là $C$.
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{1\}$.} % Đ
+		\yitem{Đạo hàm của hàm số là $f'(x) = \dfrac{x^2 - 2x - 3}{(x - 1)^2}$.} % Đ
+		\yitem{Điểm cực tiểu của đồ thị hàm số có tọa độ là $A(-1; -3)$.} % S
+		\yitem{Tiếp tuyến của đồ thị $C$ tại giao điểm của $C$ với trục $Oy$ là đường thẳng $y = -3x + 4$.} % S
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Đồng Nai lần 2 - 2026)} Cho hàm số $y = x - 3 + \dfrac{1}{x - 1}$ có đồ thị là $(C)$.
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $D = \mathbb{R} \setminus \{1\}$.} % Đ
+		\yitem{Tiệm cận xiên của $(C)$ là đường thẳng $y = x - 3$.} % Đ
+		\yitem{Điểm $I(1; -2)$ là tâm đối xứng của $(C)$.} % Đ
+		\yitem{Gọi $A, B$ là hai điểm cực trị của $(C)$. Khi đó, ba điểm $A, B$ và $M(3; -2)$ thẳng hàng.} % S
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	\textbf{(Sở Thái Nguyên lần 2 - 2026)} Cho hàm số $y = f(x) = \dfrac{x^2 + x - 1}{x + 2}$.
+	\begin{dsaibang}
+		\yitem{Đồ thị hàm số $y = f(x)$ có hai điểm cực trị nằm cùng phía với trục hoành.} % Đ
+		\yitem{Tâm đối xứng của đồ thị hàm số $y = f(x)$ là điểm $I(2; 1)$.} % S
+		\yitem{Tập xác định của hàm số $y = f(x)$ là $\mathbb{R} \setminus \{-2\}$.} % Đ
+		\yitem{Gọi $M$ là giao điểm của đồ thị hàm số $y = f(x)$ với trục tung. Phương trình tiếp tuyến của đồ thị hàm số $y = f(x)$ tại điểm $M$ là $y = \dfrac{3}{4}x - \dfrac{1}{2}$.} % Đ
+	\end{dsaibang}
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	Cho hàm số $y = f(x) = \dfrac{-x^2 + x - 2}{x + 1}$ có đồ thị $(C)$. Khi đó:
+	\begin{dsaibang}
+		\yitem{$y' = f'(x) = \dfrac{-x^2 - 2x + 3}{(x + 1)^2}; \forall x \neq -1$.}
+		\yitem{Tiệm cận xiên của đồ thị hàm số là đường thẳng có phương trình $y = x - 2$.}
+		\yitem{Khoảng cách giữa hai điểm cực trị của đồ thị $(C)$ bằng 4.}
+		\yitem{Trên đồ thị $(C)$ có đúng 4 điểm $M$ có tung độ và hoành độ là các số nguyên sao cho tiếp tuyến của $(C)$ tại $M$ tạo với hai đường tiệm cận $(C)$ một tam giác có diện tích bằng 8.}
+	\end{dsaibang}
+
+\end{enumerate}
+

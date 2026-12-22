@@ -1,0 +1,174 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – Phường Thái Hòa (lần 3) – năm học 2026–2027
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Để chuẩn bị cho kỳ kiểm tra cuối năm học, thầy giáo phụ trách môn Toán khối 9 của Trường THCS A 
+	đã khảo sát và ghi lại thời gian tự ôn tập tại nhà của 300 học sinh trong ngày Chủ nhật (19/04/2026). 
+	Kết quả được biểu diễn qua biểu đồ tần số tương đối của các nhóm dưới đây:
+	\begin{center}
+	    \begin{tikzpicture}[scale=0.7]
+	        \draw[->] (0,0) -- (12,0) node[below] {Thời gian (giờ)};
+	        \draw[->] (0,0) -- (0,10) node[left] {Tần số tương đối ($\%$)};
+	        \draw[fill=gray!80] (1.5,0) rectangle (3,1) node[above] at (2.25,1) {$5\%$};
+	\draw[fill=gray!60] (3,0) rectangle (4.5,4) node[above] at (3.75,4) {$20\%$};
+	\draw[fill=gray!50] (4.5,0) rectangle (6,9) node[above] at (5.25,9) {$45\%$};
+	\draw[fill=gray!30] (6,0) rectangle (7.5,6) node[above] at (6.75,6) {$30\%$};
+	        \foreach \x/\val in {1.5/1, 3/1.5, 4.5/2, 6/2.5, 7.5/3}
+	            \node[below] at (\x,0) {\val};
+	        \foreach \y/\val in {0/0, 1/5, 2/10, 3/15, 4/20, 5/25, 6/30, 7/35, 8/40, 9/45}
+	            \draw (0.1,\y) -- (-0.1,\y) node[left] {\val};
+	    \end{tikzpicture}
+	    \end{center}
+	Dựa vào biểu đồ, hãy xác định tần số tương đối của nhóm $[2; 2,5)$ và số học sinh của nhóm $[1,5; 2)$?
+
+	\textbf{Lời giải.}
+Tần số tương đối của nhóm $[2;2{,}5)$ là $45\%$.\\
+Nhóm $[1{,}5;2)$ có tần số tương đối $20\%$, nên số học sinh của nhóm đó là $300\cdot20\%=60$ (học sinh).
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Một nhóm học sinh gồm 6 bạn, trong đó có 4 nam và 2 nữ. Cô giáo chọn ngẫu nhiên 2 bạn trong nhóm
+	 lên thuyết trình trước lớp. Tính xác suất của biến cố $E$: ``Trong hai học sinh được chọn có ít nhất
+	  một học sinh nữ''.
+
+	\textbf{Lời giải.}
+Gọi 4 bạn nam là $A_1,A_2,A_3,A_4$, 2 bạn nữ là $B_1,B_2$. Số cách chọn 2 bạn là $\dfrac{6\cdot5}{2}=15$ (mỗi bạn ghép được với 5 bạn còn lại, mỗi cặp được đếm 2 lần).\\
+Số cách chọn 2 bạn đều là nam: $A_1A_2, A_1A_3, A_1A_4, A_2A_3, A_2A_4, A_3A_4$ (6 cách). Do đó số kết quả thuận lợi cho $E$ là $15-6=9$.\\
+Vậy $P(E)=\dfrac9{15}=\dfrac35$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính $A = \sqrt{18} + \sqrt{100} - 3\sqrt{2}$.
+
+	\textbf{Lời giải.}
+$A=3\sqrt2+10-3\sqrt2=10$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức $P = \left( \dfrac{x+1}{x-2\sqrt{x}} - \dfrac{1}{\sqrt{x}-2} + \dfrac{1}{\sqrt{x}} \right) \cdot \dfrac{\sqrt{x}-2}{\sqrt{x}+1}$, với $x > 0$ và $x \neq 4$.
+
+	\textbf{Lời giải.}
+Với $x>0$, $x\ne4$:
+\[\frac{x+1}{\sqrt x(\sqrt x-2)}-\frac1{\sqrt x-2}+\frac1{\sqrt x}=\frac{x+1-\sqrt x+\sqrt x-2}{\sqrt x(\sqrt x-2)}=\frac{x-1}{\sqrt x(\sqrt x-2)}.\]
+Do đó $P=\dfrac{(\sqrt x-1)(\sqrt x+1)}{\sqrt x(\sqrt x-2)}\cdot\dfrac{\sqrt x-2}{\sqrt x+1}=\dfrac{\sqrt x-1}{\sqrt x}$.
+
+\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Tìm $a$ để đường thẳng $y = 2x + a$ cắt đồ thị của hàm số $y = 2x^2$ tại điểm có hoành độ bằng $-1$.
+
+	\textbf{Lời giải.}
+Với $x=-1$ thì $y=2\cdot(-1)^2=2$, giao điểm là $(-1;2)$. Điểm này thuộc đường thẳng $y=2x+a$ nên $2=-2+a\Rightarrow a=4$.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Bác Tư mua một cái quạt máy và một ấm đun siêu tốc tại siêu thị với tổng giá niêm yết là 630\,000 
+	đồng. Nhân tuần lễ tri ân khách hàng, siêu thị giảm giá quạt máy 15\% và giảm giá ấm đun siêu tốc 12\% so
+	 với giá niêm yết. Do đó, bác Tư chỉ phải trả tổng cộng 543\,000 đồng. Tính giá niêm yết của mỗi sản
+	  phẩm khi chưa giảm giá.
+
+	\textbf{Lời giải.}
+Gọi giá niêm yết của quạt máy và ấm đun lần lượt là $x$, $y$ (đồng), $0<x,y<630\,000$.\\
+Ta có hệ $\begin{cases}x+y=630\,000\\0{,}85x+0{,}88y=543\,000\end{cases}$. Thay $y=630\,000-x$: $554\,400-0{,}03x=543\,000\Rightarrow x=380\,000$, $y=250\,000$.\\
+Vậy giá niêm yết của quạt máy là 380\,000 đồng, của ấm đun siêu tốc là 250\,000 đồng.
+
+\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Một công ty dự định thuê một số xe lớn cùng loại để chở vừa hết 210 người đi tắm biển Cửa Lò. 
+	Tuy nhiên, do cung đường đi có đoạn nhỏ hẹp không tiện cho xe lớn di chuyển, công ty đã chuyển sang 
+	thuê hoàn toàn bằng loại xe nhỏ hơn. Biết rằng số xe nhỏ phải thuê nhiều hơn số xe lớn dự định là 2 
+	chiếc và mỗi xe nhỏ chở ít hơn mỗi xe lớn 12 người. Tính số xe nhỏ thực tế công ty đã thuê.
+
+	\textbf{Lời giải.}
+Gọi số xe lớn dự định thuê là $x$ (chiếc, $x\in\mathbb N^*$), số xe nhỏ thực tế là $x+2$.\\
+Ta có $\dfrac{210}{x}-\dfrac{210}{x+2}=12\Leftrightarrow420=12x(x+2)\Leftrightarrow x^2+2x-35=0\Leftrightarrow x=5$ (nhận) hoặc $x=-7$ (loại).\\
+Vậy công ty đã thuê $5+2=7$ xe nhỏ.
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình $2x^2 - 7x - 1 = 0$ có hai nghiệm phân biệt $x_1, x_2$ ($x_1 > x_2$). Không giải
+	 phương trình, hãy tính giá trị của biểu thức $P = \dfrac{\sqrt{\dfrac{23x_1 + 33}{2}} + x_2 + 21}{(x_1 - 
+	 x_2)^2}$.
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=\dfrac72$, $x_1x_2=-\dfrac12<0$, nên $x_1>0>x_2$.\\
+Từ $2x_1^2=7x_1+1$: $(x_1+4)^2=x_1^2+8x_1+16=\dfrac{7x_1+1}{2}+8x_1+16=\dfrac{23x_1+33}{2}$. Vì $x_1+4>0$ nên $\sqrt{\dfrac{23x_1+33}{2}}=x_1+4$.\\
+Tử số: $x_1+4+x_2+21=\dfrac72+25=\dfrac{57}{2}$. Mẫu số: $(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=\dfrac{49}{4}+2=\dfrac{57}{4}$.\\
+Vậy $P=\dfrac{57}{2}:\dfrac{57}{4}=2$.
+
+\item %@ VDC | Tứ giác nội tiếp
+	Cho tam giác $ABC$ có ba góc nhọn ($AB < AC$), có các đường cao $BE, CF$ cắt nhau tại $H$. Gọi $M$ là
+	 trung điểm của cạnh $BC$, $K$ là chân đường vuông góc kẻ từ $H$ xuống $AM$.
+	 \\
+	\textbf{a)} Chứng minh tứ giác $CEFB$ là tứ giác nội tiếp.\\
+	\textbf{b)} Chứng minh $\widehat{AHE} = \widehat{ACM}$ và $BC^2 = 4MK \cdot MA$.\\
+	\textbf{c)} Đường thẳng qua $E$ và vuông góc với $AM$ cắt tia $CF$ tại $S$. Gọi $N$ là giao điểm của $AM$ và $BE$. Gọi $P, Q$ lần lượt là trung điểm của $AB$ và $CS$. Chứng minh $NP \perp EQ$.
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line join=round,font=\small]
+\draw (1.600,4.400)--(0.000,0.000);
+\draw (0.000,0.000)--(6.000,0.000);
+\draw (6.000,0.000)--(1.600,4.400);
+\draw (0.000,0.000)--(3.000,3.000);
+\draw (6.000,0.000)--(0.200,2.109);
+\draw (1.600,4.400)--(3.000,0.000);
+\draw (1.600,1.600)--(2.409,1.857);
+\draw (3.000,3.000)--(0.701,1.927);
+\draw[dashed] (3.000,3.000)--(0.200,2.109);
+\draw[dashed] (2.276,2.276)--(0.800,2.200);
+\draw[dashed] (3.000,3.000)--(3.100,1.055);
+\fill (1.600,4.400) circle (1.2pt) node[above] {$A$};
+\fill (0.000,0.000) circle (1.2pt) node[below left] {$B$};
+\fill (6.000,0.000) circle (1.2pt) node[below right] {$C$};
+\fill (3.000,3.000) circle (1.2pt) node[above right] {$E$};
+\fill (0.701,1.927) circle (1.2pt) node[left] {$F$};
+\fill (1.600,1.600) circle (1.2pt) node[below] {$H$};
+\fill (3.000,0.000) circle (1.2pt) node[below] {$M$};
+\fill (2.409,1.857) circle (1.2pt) node[right] {$K$};
+\fill (0.200,2.109) circle (1.2pt) node[left] {$S$};
+\fill (2.276,2.276) circle (1.2pt) node[right] {$N$};
+\fill (0.800,2.200) circle (1.2pt) node[left] {$P$};
+\fill (3.100,1.055) circle (1.2pt) node[below] {$Q$};
+\end{tikzpicture}
+\end{center}
+
+a) $\widehat{BEC}=\widehat{BFC}=90^\circ$ nên $E$, $F$ cùng nhìn $BC$ dưới góc vuông. Vậy tứ giác $CEFB$ nội tiếp đường tròn đường kính $BC$ (tâm $M$).\\
+b) Tứ giác $AEHF$ có $\widehat{AEH}+\widehat{AFH}=180^\circ$ nên nội tiếp đường tròn đường kính $AH$; gọi $J$ là trung điểm $AH$ (tâm đường tròn này). Do đó $\widehat{AHE}=\widehat{AFE}$; mà $\widehat{AFE}=\widehat{ACB}$ (góc ngoài của tứ giác nội tiếp $CEFB$). Vậy $\widehat{AHE}=\widehat{ACM}$.\\
+Gọi $D$ là giao điểm của $AH$ và $BC$ ($AD\perp BC$). Ta có $ME=MB$ nên $\widehat{MEB}=\widehat{MBE}$; $JE=JH$ nên $\widehat{JEH}=\widehat{JHE}=\widehat{BHD}=90^\circ-\widehat{HBD}$. Suy ra $\widehat{JEM}=\widehat{JEH}+\widehat{HEM}=90^\circ-\widehat{EBC}+\widehat{EBC}=90^\circ$, tức $ME$ là tiếp tuyến của đường tròn $(J)$.\\
+$\widehat{AKH}=90^\circ$ nên $K$ thuộc đường tròn $(J)$. Xét $\triangle MEK$ và $\triangle MAE$: chung $\widehat{M}$, $\widehat{MEK}=\widehat{MAE}$ (góc tạo bởi tiếp tuyến và dây cung và góc nội tiếp cùng chắn cung $EK$). Do đó $\triangle MEK\backsim\triangle MAE$, suy ra $ME^2=MK\cdot MA$.\\
+Mà $ME=\dfrac{BC}{2}$ nên $BC^2=4ME^2=4MK\cdot MA$.\\
+c) Xét $\triangle NAB$ và $\triangle ESC$ có các cặp cạnh tương ứng vuông góc: $NB\perp EC$ (vì $BE\perp AC$), $NA\perp ES$ (vì $ES\perp AM$), $AB\perp SC$ (vì $CF\perp AB$). Do đó các góc tương ứng bằng nhau (góc có cạnh tương ứng vuông góc): $\widehat{NBA}=\widehat{ECS}$, $\widehat{NAB}=\widehat{ESC}$. Suy ra $\triangle NBA\backsim\triangle ECS$ (g.g), $\dfrac{NB}{EC}=\dfrac{BA}{CS}=\dfrac{BP}{CQ}$.\\
+Kết hợp $\widehat{NBP}=\widehat{ECQ}$ suy ra $\triangle NBP\backsim\triangle ECQ$ (c.g.c). Như vậy tam giác $ECQ$ nhận được từ tam giác $NBP$ bằng một phép quay $90^\circ$ (vì $NB\perp EC$, $BP\perp CQ$) rồi phóng to (thu nhỏ) theo tỉ số $\dfrac{EC}{NB}$; do đó cặp cạnh tương ứng còn lại cũng vuông góc: $NP\perp EQ$.
+
+\item %@ TH | Hình trụ và hình nón
+	Bác An dùng một cái thùng đựng nước có dạng hình trụ chiều cao là $h = 35$ cm và bán kính đáy 
+	$r = 15$ cm để múc nước đổ vào bể chứa có dung tích $1$ m$^3$. Hỏi Bác An cần phải đổ ít nhất bao 
+	nhiêu thùng nước thì đầy bể chứa? Biết rằng mỗi lần bác An chỉ đổ đầy 90\% dung tích của thùng để nước
+	 không đổ ra ngoài (Lấy $\pi \approx 3,14$).
+	    
+	\begin{center}\includegraphics{attach/thaihoa1}\end{center}
+
+	\textbf{Lời giải.}
+Thể tích thùng: $V=\pi r^2h\approx3{,}14\cdot15^2\cdot35=24\,727{,}5$ (cm$^3$). Mỗi lần đổ được $90\%V\approx22\,254{,}75$ (cm$^3$).\\
+Bể chứa $1\text{ m}^3=1\,000\,000$ cm$^3$. Ta có $\dfrac{1\,000\,000}{22\,254{,}75}\approx44{,}93$.\\
+Vậy bác An cần đổ ít nhất 45 thùng nước.
+
+\item %@ VDC | Hình cầu
+	Một nhà máy muốn sản xuất loại kẹo Chocolate hình cầu đặc có đường kính 3 cm. Cấu tạo viên kẹo
+	 gồm phần nhân sữa dẻo có dạng hình nón nội tiếp bên trong (Đỉnh và đường tròn đáy nằm trên bề mặt của
+	  quả cầu) và phần vỏ Chocolate bao phủ bên ngoài (như hình vẽ). Vì giá thành nhập nguyên liệu Chocolate
+	   cao hơn sữa dẻo, nhà máy cần thiết kế kích thước phần nhân sao cho lượng Chocolate sử dụng cho mỗi
+	    viên kẹo là ít nhất. Hãy xác định chiều cao của phần nhân hình nón để tối ưu hóa chi phí sản xuất.
+	    
+	\begin{center}\includegraphics{attach/thaihoa2}\end{center}
+	
+	    
+	\begin{center}\includegraphics{attach/thaihoa3}\end{center}
+
+	\textbf{Lời giải.}
+Bán kính viên kẹo $R=1{,}5$ cm. Lượng chocolate ít nhất khi thể tích phần nhân hình nón lớn nhất.\\
+Gọi chiều cao nón là $h$ ($0<h<3$), bán kính đáy $r$. Mặt cắt qua trục: tâm cầu cách mặt đáy nón $|h-R|$, nên $r^2=R^2-(h-R)^2=3h-h^2$.\\
+Thể tích nón: $V=\dfrac13\pi r^2h=\dfrac{\pi}{3}h^2(3-h)=\dfrac{\pi}{6}\cdot h\cdot h\cdot(6-2h)$.\\
+Theo bất đẳng thức Cauchy: $h\cdot h\cdot(6-2h)\le\left(\dfrac{h+h+6-2h}{3}\right)^3=8$, nên $V\le\dfrac{4\pi}{3}$ (cm$^3$). Dấu ``='' xảy ra khi $h=6-2h\Leftrightarrow h=2$.\\
+Vậy chiều cao phần nhân hình nón là 2 cm.
+
+\end{enumerate}

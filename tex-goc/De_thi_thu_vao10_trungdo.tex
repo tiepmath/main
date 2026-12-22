@@ -1,0 +1,177 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Trung Đô – năm học 2026–2027
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Nhân dịp kỷ niệm ngày Giỗ Tổ Hùng Vương nhiều gia đình đi du lịch ngắn ngày. Theo thống kê 
+	từ $100$ khách hàng đi du lịch trong dịp nghỉ lễ, một công ty đã thu được bảng số liệu sau đây và 
+	số tiền trung bình một khách hàng chi tiêu trong một ngày (đơn vị là triệu đồng).
+	    \begin{center}
+	        \begin{tabular}{|l|c|c|c|c|}
+	        \hline
+	        \textbf{Số tiền (triệu đồng)} & $[0 ; 0,5)$ & $[0,5 ; 1)$ & $[1 ; 1,5)$ & $[1,5 ; 2)$ \\ \hline
+	        \textbf{Tỉ lệ} & $50\%$ & $x$ & $15\%$ & $5\%$ \\ \hline
+	        \end{tabular}
+	    \end{center}
+	\\
+	\textbf{a)} Tìm tần số tương đối ghép nhóm của nhóm $[0,5; 1)$.\\
+	\textbf{b)} Trong $100$ khách hàng, số khách hàng chi tiêu không dưới $1$ triệu đồng một ngày là bao nhiêu?
+
+	\textbf{Lời giải.}
+a) Tần số tương đối của nhóm $[0{,}5;1)$ là $x=100\%-50\%-15\%-5\%=30\%$.\\
+b) Tỉ lệ khách hàng chi tiêu không dưới 1 triệu đồng một ngày là $15\%+5\%=20\%$, nên số khách hàng đó là $100\cdot20\%=20$ (người).
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Cho hai túi I và II, mỗi túi chứa ba tấm thẻ được ghi các số $2; 3; 7$. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và ghép thành số có hai chữ số với chữ số trên tấm thẻ rút từ túi I là chữ số hàng chục. Tính xác suất của biến cố B: “Số tạo thành là số nguyên tố”.
+
+	\textbf{Lời giải.}
+Mỗi túi có 3 cách rút nên có $3\cdot3=9$ kết quả đồng khả năng: $22, 23, 27, 32, 33, 37, 72, 73, 77$.\\
+Các số nguyên tố là $23$, $37$, $73$ (các số còn lại chia hết cho 2, 3, 7 hoặc 11). Vậy $P(B)=\dfrac39=\dfrac13$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính giá trị của $A = 5 \sqrt{\dfrac{1}{5}} + \dfrac{1}{2} \sqrt{20} - \sqrt{(1 - \sqrt{5})^2}$
+
+	\textbf{Lời giải.}
+$A=\dfrac{5}{\sqrt5}+\dfrac12\cdot2\sqrt5-|1-\sqrt5|=\sqrt5+\sqrt5-(\sqrt5-1)=\sqrt5+1$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức $B = \dfrac{2\sqrt{x}}{\sqrt{x} + 3} + \dfrac{4}{\sqrt{x} - 3} - \dfrac{x - 4\sqrt{x} + 15}{x - 9}$ với $x \ge 0, x \ne 9$
+
+	\textbf{Lời giải.}
+Với $x\ge0$, $x\ne9$:
+\[B=\frac{2\sqrt x(\sqrt x-3)+4(\sqrt x+3)-(x-4\sqrt x+15)}{(\sqrt x-3)(\sqrt x+3)}=\frac{x+2\sqrt x-3}{(\sqrt x-3)(\sqrt x+3)}=\frac{(\sqrt x+3)(\sqrt x-1)}{(\sqrt x-3)(\sqrt x+3)}=\frac{\sqrt x-1}{\sqrt x-3}.\]
+
+\item %@ TH | Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn
+	Cho đường thẳng $(d) : y = ax + b$ cắt trục hoành tại điểm có hoành độ là $2$ và đi qua điểm $Q(1; -3)$. Tìm $a, b$.
+
+	\textbf{Lời giải.}
+$(d)$ cắt trục hoành tại điểm có hoành độ 2 nên đi qua $(2;0)$: $2a+b=0$. $(d)$ đi qua $Q(1;-3)$: $a+b=-3$.\\
+Giải hệ $\begin{cases}2a+b=0\\a+b=-3\end{cases}$ được $a=3$, $b=-6$.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Giả sử giá tiền điện hàng tháng được tính theo bậc thang như sau:
+	    \\
+	– Bậc 1: Từ $1 \text{ kWh}$ đến $100 \text{ kWh}$ thì giá điện là: $1600 \text{ đồng}/1 \text{ kWh}$.\\
+	– Bậc 2: Từ $101 \text{ kWh}$ đến $200 \text{ kWh}$ thì giá điện là: $2000 \text{ đồng}/1 \text{ kWh}$.\\
+	– Bậc 3: Từ $201 \text{ kWh}$ trở lên thì giá điện là: $4000 \text{ đồng}/1 \text{ kWh}$.\\
+	    (Ví dụ: Nếu dùng $255 \text{ kWh}$ thì có $100 \text{ kWh}$ tính theo giá bậc 1, có $100 \text{ kWh}$ được tính theo giá bậc 2 và $55 \text{ kWh}$ được tính giá bậc 3).
+	    Tháng 3 năm 2025 tổng số tiền điện nhà bạn A và nhà bạn B phải trả là $840.000$ đồng. So với tháng 3 thì tháng 4 tiền điện nhà bạn A tăng $40\%$, nhà bạn B tăng $30\%$, do đó tổng số tiền của cả hai nhà trong tháng 4 phải trả là $1.140.000$ đồng. Hỏi tháng 3 nhà bạn A phải trả bao nhiêu tiền và dùng hết bao nhiêu kWh? (biết rằng số tiền điện ở trên không tính thuế giá trị gia tăng).
+
+	\textbf{Lời giải.}
+Gọi số tiền điện tháng 3 của nhà A, nhà B lần lượt là $x$, $y$ (đồng), $x,y>0$.\\
+Ta có hệ $\begin{cases}x+y=840\,000\\1{,}4x+1{,}3y=1\,140\,000\end{cases}$. Vì $1{,}3(x+y)=1\,092\,000$ nên $0{,}1x=48\,000\Rightarrow x=480\,000$, $y=360\,000$.\\
+Dùng hết 200 kWh đầu thì phải trả $100\cdot1600+100\cdot2000=360\,000$ (đồng) $<480\,000$, nên nhà A dùng bậc 3 thêm $\dfrac{480\,000-360\,000}{4000}=30$ (kWh).\\
+Vậy tháng 3 nhà A trả $480\,000$ đồng và dùng hết $230$ kWh.
+
+\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Bác Tâm đi ca nô xuôi dòng sông từ bến A đến bến B dài $48 \text{ km}$. Khi đến bến B, ca nô nghỉ $30$ phút sau đó lại ngược dòng từ bến B về bến A. Tổng thời gian kể từ lúc bác Tâm đi ca nô từ bến A đến khi ca nô quay trở về bến A là $4$ giờ $6$ phút. Tìm vận tốc riêng của ca nô, biết vận tốc dòng nước là $3 \text{ km/h}$.
+
+	\textbf{Lời giải.}
+Gọi vận tốc riêng của ca nô là $x$ (km/h), $x>3$. Đổi 4 giờ 6 phút $=4{,}1$ giờ, 30 phút $=0{,}5$ giờ.\\
+Thời gian đi và về: $\dfrac{48}{x+3}+\dfrac{48}{x-3}=4{,}1-0{,}5=3{,}6\Leftrightarrow96x=3{,}6(x^2-9)\Leftrightarrow3x^2-80x-27=0$.\\
+$\Delta=80^2+4\cdot3\cdot27=6724$, $\sqrt\Delta=82$, nên $x=27$ (nhận) hoặc $x=-\dfrac13$ (loại).\\
+Vậy vận tốc riêng của ca nô là 27 km/h.
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình $x^2 + 4x - 2 = 0$ có 2 nghiệm $x_1 > x_2$. Tính giá trị biểu thức:$$A = \dfrac{4x_1 - \sqrt[3]{54x_1 + 35} - 2\sqrt{9 - 20x_2}}{x_1^4 - x_2^4}$$
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=-4$, $x_1x_2=-2<0$ nên $x_1>0>x_2$; $(x_1-x_2)^2=16+8=24$, suy ra $x_1-x_2=2\sqrt6$, $x_1=-2+\sqrt6$, $x_2=-2-\sqrt6$.\\
+Từ $x_1^2=2-4x_1$: $x_1^3=2x_1-4x_1^2=18x_1-8$. Do đó $(2x_1+3)^3=8x_1^3+36x_1^2+54x_1+27=8(18x_1-8)+36(2-4x_1)+54x_1+27=54x_1+35$, nên $\sqrt[3]{54x_1+35}=2x_1+3$.\\
+Từ $x_2^2=2-4x_2$: $(1-2x_2)^2=1-4x_2+4x_2^2=9-20x_2$, mà $1-2x_2>0$ nên $\sqrt{9-20x_2}=1-2x_2$.\\
+Tử số: $4x_1-(2x_1+3)-2(1-2x_2)=2(x_1+x_2)+2x_2-5=2x_2-13=-17-2\sqrt6$.\\
+Mẫu số: $x_1^4-x_2^4=(x_1+x_2)(x_1-x_2)(x_1^2+x_2^2)=(-4)\cdot2\sqrt6\cdot20=-160\sqrt6$.\\
+Vậy $A=\dfrac{17+2\sqrt6}{160\sqrt6}=\dfrac{12+17\sqrt6}{960}$.
+
+\item %@ VDC | Tứ giác nội tiếp
+	Cho đường tròn $(O)$ đường kính $AB$ cố định, $C$ là một điểm chạy trên đường tròn $(O)$ không trùng với $A$ và $B$. Các tiếp tuyến của đường tròn $(O)$ tại $A$ và $C$ cắt nhau tại điểm $M$. Đường thẳng $MB$ cắt $AC$ tại $F$ và cắt đường tròn $(O)$ tại $E$ ($E$ khác $B$).
+	\\
+	\textbf{a)} Chứng minh $MAOC$ là tứ giác nội tiếp.\\
+	\textbf{b)} Gọi $H$ là trung điểm của $AC$. Chứng minh $\triangle OEM \sim \triangle BHM$.\\
+	\textbf{c)} Kẻ $CK \perp AB$. Hai đường thẳng $MB$ và $CK$ cắt nhau tại $I$. Tìm vị trí của $C$ để tổng diện tích hai tam giác $IAC$ và $IBC$ lớn nhất.\\
+	\textbf{d)} Chứng minh rằng: $\dfrac{1}{BM} + \dfrac{1}{BF} = \dfrac{2}{BE}$.
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,line join=round,font=\small]
+\draw[thick] (0.000,0.000) circle (3.000);
+\draw (-3.000,0.000)--(3.000,0.000);
+\draw (-3.000,1.911)--(-3.000,0.000);
+\draw (-3.000,1.911)--(-1.268,2.719);
+\draw (-3.000,1.911)--(3.000,0.000);
+\draw (-3.000,0.000)--(-1.268,2.719);
+\draw (-1.268,2.719)--(3.000,0.000);
+\draw (-1.268,2.719)--(-1.268,0.000);
+\draw (-3.000,1.911)--(0.000,0.000);
+\draw[dashed] (0.000,0.000)--(-2.447,1.735);
+\draw[dashed] (-1.268,1.359)--(-3.000,0.000);
+\fill (-3.000,0.000) circle (1.2pt) node[below left] {$A$};
+\fill (3.000,0.000) circle (1.2pt) node[right] {$B$};
+\fill (-1.268,2.719) circle (1.2pt) node[above] {$C$};
+\fill (0.000,0.000) circle (1.2pt) node[below] {$O$};
+\fill (-3.000,1.911) circle (1.2pt) node[left] {$M$};
+\fill (-1.988,1.589) circle (1.2pt) node[right] {$F$};
+\fill (-2.447,1.735) circle (1.2pt) node[above left] {$E$};
+\fill (-2.134,1.359) circle (1.2pt) node[left] {$H$};
+\fill (-1.268,0.000) circle (1.2pt) node[below] {$K$};
+\fill (-1.268,1.359) circle (1.2pt) node[right] {$I$};
+\end{tikzpicture}
+\end{center}
+
+a) $MA$, $MC$ là tiếp tuyến nên $\widehat{MAO}=\widehat{MCO}=90^\circ$, suy ra $\widehat{MAO}+\widehat{MCO}=180^\circ$. Vậy $MAOC$ nội tiếp.\\
+b) $MA=MC$, $OA=OC$ nên $MO$ là trung trực của $AC$, do đó trung điểm $H$ của $AC$ nằm trên $MO$ và $AH\perp MO$.\\
+Tam giác $MAO$ vuông tại $A$, đường cao $AH$: $MA^2=MH\cdot MO$. $\triangle MAE\backsim\triangle MBA$ (chung $\widehat M$, $\widehat{MAE}=\widehat{MBA}$ – góc tạo bởi tiếp tuyến và dây cung) nên $MA^2=ME\cdot MB$.\\
+Suy ra $ME\cdot MB=MH\cdot MO$, tức $\dfrac{ME}{MO}=\dfrac{MH}{MB}$. Kết hợp chung $\widehat{OMB}$ suy ra $\triangle MEO\backsim\triangle MHB$ (c.g.c), hay $\triangle OEM\backsim\triangle BHM$.\\
+c) Gọi $N$ là giao điểm của $BC$ và tiếp tuyến $AM$. $\widehat{ACN}=90^\circ$ và $MA=MC$ nên $\widehat{MCN}=\widehat{MNC}$ (cùng phụ hai góc bằng nhau $\widehat{MCA}=\widehat{MAC}$), suy ra $MC=MN$, tức $M$ là trung điểm $AN$.\\
+$CK\parallel NA$ (cùng vuông góc với $AB$), theo Thalès: $\dfrac{IK}{MA}=\dfrac{BI}{BM}=\dfrac{IC}{MN}$; mà $MA=MN$ nên $IK=IC$, $I$ là trung điểm của $CK$.\\
+Do đó $S_{IAC}+S_{IBC}=S_{ABC}-S_{IAB}=\dfrac12AB\cdot CK-\dfrac12AB\cdot IK=\dfrac12\cdot2R\cdot\dfrac{CK}{2}=\dfrac{R\cdot CK}{2}$.\\
+Mà $CK\le CO=R$, dấu ``='' xảy ra khi $K\equiv O$, tức $C$ là điểm chính giữa cung $AB$. Khi đó tổng diện tích lớn nhất bằng $\dfrac{R^2}{2}$.\\
+d) $\triangle MAE\backsim\triangle MBA$ nên $\dfrac{ME}{MA}=\dfrac{MA}{MB}=\dfrac{AE}{AB}$, suy ra $\dfrac{ME}{MB}=\dfrac{AE^2}{AB^2}$; tương tự $\triangle MCE\backsim\triangle MBC$ cho $\dfrac{ME}{MB}=\dfrac{CE^2}{CB^2}$. Do đó $\dfrac{AE}{AB}=\dfrac{CE}{CB}$. \hfill (1)\\
+Hai dây $AC$, $BE$ cắt nhau tại $F$: $\triangle FAE\backsim\triangle FBC$ cho $\dfrac{FE}{FC}=\dfrac{AE}{BC}$; $\triangle FCE\backsim\triangle FBA$ cho $\dfrac{FE}{FA}=\dfrac{CE}{AB}$. Nhân vế theo vế và dùng $FA\cdot FC=FE\cdot FB$:
+\[\frac{FE}{FB}=\frac{AE\cdot CE}{AB\cdot CB}\overset{(1)}{=}\frac{AE^2}{AB^2}=\frac{ME}{MB}.\]
+Đặt $BE=b$, $EM=m$, $EF=f$ thì $BM=b+m$, $BF=b-f$ và $\dfrac{m}{b+m}=\dfrac{f}{b-f}$, tức $b(m-f)=2mf$.\\
+Khi đó $\dfrac1{BM}+\dfrac1{BF}=\dfrac{2b+m-f}{(b+m)(b-f)}$ và $(b+m)(b-f)=b^2+b(m-f)-mf=b^2+\dfrac{b(m-f)}{2}=\dfrac{b(2b+m-f)}{2}$.\\
+Vậy $\dfrac1{BM}+\dfrac1{BF}=\dfrac2b=\dfrac2{BE}$.
+
+\item %@ TH | Hình cầu
+	Giả sử một quả dưa hấu không hạt ruột đỏ dạng hình cầu có đường kính $25 \text{ cm}$ và phần vỏ dày $2 \text{ cm}$. Coi phần ruột màu đỏ 
+	cũng có dạng hình cầu và đặc. Người ta ép phần ruột màu đỏ của quả dưa hấu trên thì thể tích nước 
+	ép thu được bằng $80\%$ thể tích phần ruột. Nước ép được rót vào các ly thủy tinh, mỗi ly có dung 
+	tích chứa $200 \text{ ml}$ (coi $1 \text{ lít} = 1 \text{ dm}^3$). Hỏi: Thể tích phần ruột quả dưa là bao nhiêu? (làm tròn đến chữ số thập phân thứ hai)? Từ lượng nước ép thu được, có thể rót được tối đa bao nhiêu ly như vậy?
+	\begin{center}
+	    \includegraphics{attach/duahau}
+	\end{center}
+
+	\textbf{Lời giải.}
+Bán kính quả dưa $12{,}5$ cm, bán kính phần ruột $r=12{,}5-2=10{,}5$ cm.\\
+Thể tích phần ruột: $V=\dfrac43\pi r^3=\dfrac43\pi\cdot10{,}5^3=1543{,}5\pi\approx4849{,}05$ (cm$^3$) $\approx4{,}85$ dm$^3$.\\
+Lượng nước ép: $80\%\cdot4849{,}05\approx3879{,}24$ (cm$^3$) $=3879{,}24$ ml. Ta có $3879{,}24:200\approx19{,}4$.\\
+Vậy rót được tối đa 19 ly.
+
+\item %@ VDC | Bất đẳng thức và tính chất
+	Một nhóm học sinh trong câu lạc bộ khoa học muốn thiết kế một bồn chứa nước mưa bằng inox để
+	 sử dụng trong trường học. Bồn có dạng hình hộp chữ nhật, không có nắp với đáy là hình vuông và 
+	 có thể tích bằng $18 \text{ m}^3$. Biết rằng trên thị trường:
+	 \\
+	– Giá inox làm phần đáy bồn là 
+	 $120.000 \text{ đồng/m}^2$.\\
+	– Giá inox làm các mặt xung quanh bồn là $90.000 \text{ đồng/m}^2$.\\
+	    
+	\begin{center}\includegraphics{attach/benuoc}\end{center}
+	
+	 Hỏi các em học sinh nên chọn kích thước đáy bồn bằng bao nhiêu (tính bằng m) để tổng chi phí làm bồn
+	  là ít nhất? (Coi như phần mép hàn không đáng kể).
+
+	\textbf{Lời giải.}
+Gọi cạnh đáy là $x$ (m), chiều cao $h$ (m), $x,h>0$. Thể tích $x^2h=18\Rightarrow h=\dfrac{18}{x^2}$.\\
+Chi phí: $T=120\,000x^2+90\,000\cdot4xh=120\,000x^2+\dfrac{6\,480\,000}{x}=60\,000\left(2x^2+\dfrac{54}{x}+\dfrac{54}{x}\right)$.\\
+Theo bất đẳng thức Cauchy: $2x^2+\dfrac{54}{x}+\dfrac{54}{x}\ge3\sqrt[3]{2\cdot54\cdot54}=54$, nên $T\ge3\,240\,000$ (đồng).\\
+Dấu ``='' xảy ra khi $2x^2=\dfrac{54}{x}\Leftrightarrow x=3$ (khi đó $h=2$).\\
+Vậy nên chọn đáy bồn là hình vuông cạnh 3 m (chi phí ít nhất 3\,240\,000 đồng).
+
+\end{enumerate}

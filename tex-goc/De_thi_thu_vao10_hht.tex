@@ -1,0 +1,211 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Hà Huy Tập – năm học 2025–2026
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Trong lần khám sức khỏe đầu năm, thống kê cân nặng của học sinh hai lớp 9A và 9B ta có 
+	    biểu đồ tần số tương đối ghép nhóm sau:
+	\begin{center}
+	\begin{tikzpicture}
+	\begin{axis}[
+	ybar,
+	bar width=45pt,
+	width=15cm,
+	height=8cm,
+	ylabel={Tần số (\%)},
+	xlabel={Cân nặng (kg)},
+	symbolic x coords={
+	[40;45),
+	[45;50),
+	[50;55),
+	[55;60),
+	[60;65),
+	[65;70),
+	[70;75),
+	[75;80)
+	},
+	xtick=data,
+	ymin=0,
+	ymax=30,
+	nodes near coords,
+	nodes near coords align={vertical},
+	grid=major,
+	title={Biểu đồ thống kê cân nặng học sinh lớp 9A, 9B}
+	]
+	\addplot coordinates {
+	([40;45),12.5)
+	([45;50),7.5)
+	([50;55),12.5)
+	([55;60),25)
+	([60;65),7.5)
+	([65;70),25)
+	([70;75),6.25)
+	([75;80),3.75)
+	};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	    Nếu số học sinh có cân nặng thuộc nhóm $(50; 55]$ là 10 em thì số học sinh có cân nặng thuộc nhóm $(75; 80]$ là bao nhiêu em?
+
+	\textbf{Lời giải.}
+Nhóm $(50;55]$ chiếm $12{,}5\%$ và có 10 học sinh nên tổng số học sinh hai lớp là $10:12{,}5\%=80$ (em).\\
+Nhóm $(75;80]$ chiếm $3{,}75\%$ nên có $80\cdot3{,}75\%=3$ (em).
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Một túi có 15 viên bi, trong đó có 6 viên bi xanh, 5 viên bi màu đỏ và 4 viên bi vàng. 
+	    Lấy ngẫu nhiên một viên bi từ túi. Tính xác suất của biến cố E: "Viên bi được lấy ra không phải màu đỏ".
+
+	\textbf{Lời giải.}
+Số viên bi không phải màu đỏ là $6+4=10$.\\
+Vậy $P(E)=\dfrac{10}{15}=\dfrac23$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính: $A = \sqrt{64} - 2\sqrt{25} + \sqrt{49}$.
+
+	\textbf{Lời giải.}
+$A=8-2\cdot5+7=5$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức: $B = \left( \dfrac{2}{\sqrt{x}+2} - \dfrac{1}{\sqrt{x}} \right) \cdot 
+	    \left( \sqrt{x} + \dfrac{4\sqrt{x}}{\sqrt{x}-2} \right)$, với $x > 0, x \neq 4$.
+
+	\textbf{Lời giải.}
+Với $x>0$, $x\ne4$:
+\[\frac{2}{\sqrt x+2}-\frac1{\sqrt x}=\frac{2\sqrt x-\sqrt x-2}{\sqrt x(\sqrt x+2)}=\frac{\sqrt x-2}{\sqrt x(\sqrt x+2)};\qquad \sqrt x+\frac{4\sqrt x}{\sqrt x-2}=\frac{x-2\sqrt x+4\sqrt x}{\sqrt x-2}=\frac{\sqrt x(\sqrt x+2)}{\sqrt x-2}.\]
+Do đó $B=\dfrac{\sqrt x-2}{\sqrt x(\sqrt x+2)}\cdot\dfrac{\sqrt x(\sqrt x+2)}{\sqrt x-2}=1$.
+
+\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Xác định hệ số $a$ của hàm số bậc hai $y = f(x) = ax^2$, biết đồ thị hàm số đã cho cắt đường 
+	    thẳng $d: x = -2$ tại điểm có tung độ bằng 4.
+
+	\textbf{Lời giải.}
+Đồ thị cắt đường thẳng $x=-2$ tại điểm $(-2;4)$ nên $4=a\cdot(-2)^2$, suy ra $a=1$.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Để đảm bảo sức khỏe cho cuộc ôn thi THPT, bạn Hà chọn hai hình thức thể dục thể thao là 
+	    bơi lội và đi bộ. Mỗi ngày bạn Hà dành 60 phút cho hai hoạt động trên để tiêu thụ $840$ calo. Hỏi 
+	    bạn Hà đã dành bao nhiêu phút cho mỗi hoạt động đó biết mỗi phút bơi lội tiêu thụ $10,5$ calo và 
+	    $16,5$ calo cho mỗi phút chạy bộ.
+
+	\textbf{Lời giải.}
+Gọi thời gian bơi và đi bộ mỗi ngày lần lượt là $x$, $y$ (phút), $0<x,y<60$.\\
+Ta có hệ $\begin{cases}x+y=60\\10{,}5x+16{,}5y=840\end{cases}$. Từ phương trình đầu, $y=60-x$; thay vào: $10{,}5x+990-16{,}5x=840\Rightarrow x=25$, $y=35$.\\
+Vậy mỗi ngày Hà bơi 25 phút và đi bộ 35 phút.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Một doanh nghiệp sản xuất có tỷ lệ tăng số lượng sản phẩm trước kia là $2\%$, với số lượng 
+	    sản phẩm đầu năm 2025 là $2$ triệu sản phẩm (Gồm sản phẩm loại 1 và sản phẩm loại 2). Do tỷ lệ tăng 
+	    sản phẩm đã giảm chỉ còn $1,8\%$ đối với sản phẩm loại 1 và giảm đi $1000$ sản phẩm so với đạt được 
+	    với tỷ lệ $2\%$ đối với sản phẩm loại 2, nên số sản phẩm đầu năm 2026 của doanh nghiệp đó là $2.038.400$ 
+	    sản phẩm. Hãy tính số sản phẩm loại 1 của doanh nghiệp đó vào đầu năm 2026?
+
+	\textbf{Lời giải.}
+Gọi số sản phẩm loại 1, loại 2 đầu năm 2025 lần lượt là $x$, $y$ (sản phẩm, $x,y\in\mathbb N^*$).\\
+Ta có $x+y=2\,000\,000$ và $1{,}018x+(1{,}02y-1000)=2\,038\,400$, tức $1{,}018x+1{,}02y=2\,039\,400$.\\
+Mà $1{,}02(x+y)=2\,040\,000$ nên trừ vế theo vế: $0{,}002x=600\Rightarrow x=300\,000$, $y=1\,700\,000$.\\
+Số sản phẩm loại 1 đầu năm 2026 là $300\,000\cdot1{,}018=305\,400$ (sản phẩm).
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình $x^2 - 3x + 1 = 0$ có hai nghiệm $x_1$ và $x_2$. Không giải phương trình, 
+	    hãy tính giá trị của biểu thức:
+	    \[ T = \left( \frac{x_1}{x_2} + \frac{3}{x_1} \right) \left( \sqrt{5x_1} + \sqrt{4x_2^2 - 7x_2 + 4}
+	     \right) \]
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=3$, $x_1x_2=1$ nên $x_1,x_2>0$. Vì $x_1,x_2$ là nghiệm nên $x_1^2=3x_1-1$, $x_2^2=3x_2-1$.\\
+Ta có $\dfrac{x_1}{x_2}=\dfrac{x_1^2}{x_1x_2}=x_1^2=3x_1-1$ và $\dfrac{3}{x_1}=\dfrac{3x_2}{x_1x_2}=3x_2$, nên $\dfrac{x_1}{x_2}+\dfrac3{x_1}=3(x_1+x_2)-1=8$.\\
+Lại có $4x_2^2-7x_2+4=4(3x_2-1)-7x_2+4=5x_2$. Đặt $S=\sqrt{5x_1}+\sqrt{5x_2}>0$ thì
+\[S^2=5(x_1+x_2)+10\sqrt{x_1x_2}=15+10=25\Rightarrow S=5.\]
+Vậy $T=8\cdot5=40$.
+
+\item %@ VDC | Tứ giác nội tiếp
+	Cho tam giác $ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Kẻ $HE \perp AB$ ($E \in AB$),
+	 kẻ $HF \perp AC$ ($F \in AC$).
+	\\
+	\textbf{a)} Chứng minh tứ giác $AEHF$ nội tiếp đường tròn.\\
+	\textbf{b)} Chứng minh $EF$ là tiếp tuyến của đường tròn tâm $O$ đường kính $HC$.\\
+	\textbf{c)} Qua $C$ kẻ đường thẳng $d$ là tiếp tuyến của đường tròn $(O)$. Đường thẳng đi qua $H$ và vuông góc với $OA$ cắt đường thẳng $d$ tại $M$. Chứng minh 3 điểm $E, F, M$ thẳng hàng.\\
+	\textbf{d)} Qua $E$ kẻ tiếp tuyến thứ 2 với đường tròn $(O)$ cắt đường thẳng $d$ tại $N$. $EH$ cắt đường thẳng $d$ tại $D$. Chứng minh $ND = CM$.
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.55,line join=round,font=\small]
+\draw[thick] (3.200,0.000) circle (3.200);
+\draw (0.000,3.200)--(-1.600,0.000);
+\draw (-1.600,0.000)--(6.400,0.000);
+\draw (6.400,0.000)--(0.000,3.200);
+\draw (0.000,3.200)--(0.000,0.000);
+\draw (0.000,0.000)--(-1.280,0.640);
+\draw (0.000,0.000)--(1.280,2.560);
+\draw (-1.280,0.640)--(6.400,6.400);
+\draw (6.400,6.400)--(6.400,-9.600);
+\draw (-1.280,0.640)--(6.400,-9.600);
+\draw[dashed] (3.200,0.000)--(0.000,3.200);
+\draw[dashed] (0.000,0.000)--(6.400,6.400);
+\draw[dashed] (-1.280,0.640)--(6.400,-3.200);
+\fill (0.000,3.200) circle (1.2pt) node[above] {$A$};
+\fill (-1.600,0.000) circle (1.2pt) node[below left] {$B$};
+\fill (6.400,0.000) circle (1.2pt) node[below right] {$C$};
+\fill (0.000,0.000) circle (1.2pt) node[below] {$H$};
+\fill (-1.280,0.640) circle (1.2pt) node[above left] {$E$};
+\fill (1.280,2.560) circle (1.2pt) node[above right] {$F$};
+\fill (3.200,0.000) circle (1.2pt) node[below] {$O$};
+\fill (6.400,6.400) circle (1.2pt) node[right] {$M$};
+\fill (6.400,-9.600) circle (1.2pt) node[right] {$N$};
+\fill (6.400,-3.200) circle (1.2pt) node[right] {$D$};
+\end{tikzpicture}
+\end{center}
+
+a) Tứ giác $AEHF$ có $\widehat{AEH}+\widehat{AFH}=90^\circ+90^\circ=180^\circ$ nên nội tiếp đường tròn (đường kính $EF$).\\
+b) $\widehat{HFC}=90^\circ$ nên $F$ thuộc đường tròn $(O)$ đường kính $HC$. Tứ giác $AEHF$ có ba góc vuông nên là hình chữ nhật; gọi $I$ là giao điểm của $AH$ và $EF$ thì $IF=IH$.\\
+Do đó $\widehat{IFH}=\widehat{IHF}$; lại có $\widehat{OFH}=\widehat{OHF}$ ($OF=OH$). Suy ra $\widehat{IFO}=\widehat{IHF}+\widehat{FHO}=\widehat{AHC}=90^\circ$.\\
+Vậy $EF\perp OF$ tại $F\in(O)$ nên $EF$ là tiếp tuyến của $(O)$.\\
+c) Gọi $M'$ là giao điểm của đường thẳng $EF$ với $d$. Khi đó $M'F$, $M'C$ là hai tiếp tuyến của $(O)$ nên $OM'\perp FC$ tại trung điểm $P$ của $FC$; tam giác $OCM'$ vuông tại $C$, đường cao $CP$ cho $OP\cdot OM'=OC^2$.\\
+$AH\perp HC$ nên $AH$ là tiếp tuyến của $(O)$ tại $H$. Gọi $Q$ là hình chiếu của $H$ trên $OA$: tam giác $OHA$ vuông tại $H$ cho $OQ\cdot OA=OH^2$.\\
+Vì $OC=OH$ nên $OP\cdot OM'=OQ\cdot OA$, suy ra $\triangle OPQ\backsim\triangle OAM'$ (c.g.c), do đó $\widehat{OQP}=\widehat{OM'A}$, tứ giác $APQM'$ nội tiếp.\\
+Mà $\widehat{APM'}=90^\circ$ ($A\in FC$) nên $\widehat{AQM'}=90^\circ$, tức $M'Q\perp OA$. Cùng với $HQ\perp OA$ suy ra $M'$ thuộc đường thẳng qua $H$ vuông góc với $OA$, nghĩa là $M'\equiv M$.\\
+Vậy $E$, $F$, $M$ thẳng hàng.\\
+d) Gọi $K$ là tiếp điểm của $EN$ với $(O)$. Đường tròn $(O)$ tiếp xúc với ba cạnh của tam giác $EMN$ tại $F$, $K$, $C$. Đặt $p$ là nửa chu vi tam giác $EMN$, $t=EF=EK$. Theo tính chất hai tiếp tuyến cắt nhau: $MC=MF$, $NC=NK$, suy ra $t=p-MN$ và $CM=EM-t=p-EN$.\\
+Đường thẳng $AH$ tiếp xúc $(O)$ tại $H$ và song song với $d$ (cùng vuông góc với $BC$); nó cắt $EM$, $EN$ tại $I$, $L$. Ta có $IH=IF=t-EI$, $LH=LK=t-EL$.\\
+Vì $IL\parallel MN$, theo định lí Thalès: $\dfrac{EI}{EM}=\dfrac{EL}{EN}=\dfrac{IL}{MN}=k$. Từ $IL=IH+HL=2t-k(EM+EN)$ và $IL=k\cdot MN$ suy ra $2t=k\cdot2p$, tức $k=\dfrac tp$.\\
+Mặt khác $H\in IL$, $D\in MN$ và $E,H,D$ thẳng hàng nên $\dfrac{LH}{ND}=\dfrac{EL}{EN}=k$, suy ra $ND=\dfrac{t-k\cdot EN}{k}=\dfrac tk-EN=p-EN$.\\
+Vậy $ND=CM$.
+
+\item %@ TH | Hình trụ và hình nón
+	Một thùng kín dạng hình trụ có diện tích toàn phần là $90\pi \, \text{dm}^2$ và chiều cao
+	     là $12 \, \text{dm}$. Hỏi thùng đó chứa được tối đa bao nhiêu lít nước? (Lấy $\pi \approx 3,14$).
+	    \begin{center}
+	        \begin{tikzpicture}[scale=0.9,line join=round]
+	\fill[blue!8] (-1.3,0) -- (-1.3,3) arc (180:360:1.3 and 0.4) -- (1.3,0) arc (0:-180:1.3 and 0.4) -- cycle;
+	\draw[thick] (0,3) ellipse (1.3 and 0.4);
+	\draw[thick] (-1.3,3)--(-1.3,0) (1.3,3)--(1.3,0);
+	\draw[thick] (-1.3,0) arc (180:360:1.3 and 0.4); \draw[dashed] (1.3,0) arc (0:180:1.3 and 0.4);
+	\draw[<->] (1.65,0)--(1.65,3) node[midway,right] {$12$ dm};
+	\fill (0,0) circle (1pt) (0,3) circle (1pt); \draw[dashed] (0,0)--(1.3,0) node[midway,below] {$r$};
+\end{tikzpicture}
+	    \end{center}
+
+	\textbf{Lời giải.}
+Gọi bán kính đáy là $r$ (dm). Diện tích toàn phần: $2\pi r^2+2\pi r\cdot12=90\pi\Leftrightarrow r^2+12r-45=0\Leftrightarrow r=3$ (nhận) hoặc $r=-15$ (loại).\\
+Thể tích thùng: $V=\pi\cdot3^2\cdot12=108\pi\approx339{,}12$ (dm$^3$).\\
+Vậy thùng chứa được tối đa khoảng 339,12 lít nước.
+
+\item %@ VDC | Hình trụ và hình nón
+	Một nghệ nhân tạo một chiếc nón trang trí hình nón từ tấm bìa hình vuông cạnh $a$ (diện tích $81 
+	    \, \text{cm}^2$). Nghệ nhân cắt bỏ các phần xung quanh để tạo hình nón sao cho đỉnh nón nằm ở tâm
+	     tấm bìa. Chiều cao của nón bằng 3 lần khoảng cách $x$ từ cạnh tấm bìa đến vành miệng nón. 
+	     Tìm $x$ để thể tích nón lớn nhất.
+
+	\textbf{Lời giải.}
+Tấm bìa có diện tích $81$ cm$^2$ nên cạnh $a=9$ cm. Đỉnh nón nằm ở tâm tấm bìa nên đường tròn đáy (vành miệng nón) có tâm trùng tâm hình vuông, bán kính $r=\dfrac92-x$ (cm), chiều cao $h=3x$, với $0<x<4{,}5$.\\
+Thể tích nón: $V=\dfrac13\pi\left(\dfrac92-x\right)^2\cdot3x=\pi x\left(\dfrac92-x\right)^2=\dfrac{\pi}{2}\cdot2x\cdot\left(\dfrac92-x\right)\left(\dfrac92-x\right)$.\\
+Áp dụng bất đẳng thức Cauchy: $2x\left(\dfrac92-x\right)\left(\dfrac92-x\right)\le\left(\dfrac{2x+9-2x}{3}\right)^3=27$, nên $V\le\dfrac{27\pi}{2}\approx42{,}41$ (cm$^3$).\\
+Dấu ``='' xảy ra khi $2x=\dfrac92-x\Leftrightarrow x=1{,}5$.\\
+Vậy $x=1{,}5$ cm thì thể tích nón lớn nhất, bằng $\dfrac{27\pi}{2}$ cm$^3$.
+
+\end{enumerate}

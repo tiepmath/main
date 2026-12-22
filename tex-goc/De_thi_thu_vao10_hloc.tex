@@ -1,0 +1,207 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Hưng Lộc (lần 1) – năm học 2025–2026
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Một cửa hàng sách thống kê số tiền (đơn vị: nghìn đồng) mà $60$ khách hàng mua sách 
+	ở cửa hàng đó trong một ngày. Số liệu được ghi lại trong biểu đồ tần số ghép nhóm dưới đây.
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+	\begin{axis}[
+	    width=12cm,
+	    height=8cm,
+	    ybar,
+	    bar width=10, 
+	    bar shift=0pt,
+	    axis lines=left,
+	    ylabel={Tần số ($n$)},
+	    xlabel={Số tiền (nghìn đồng)},
+	    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+	    ylabel style={at={(ticklabel* cs:1)}, anchor=south east, rotate=-90},
+	    xmin=35, xmax=100,
+	    ymin=0, ymax=28,
+	    xtick={40, 50, 60, 70, 80, 90},
+	    ytick={0, 5, 10, 15, 20, 25},
+	    nodes near coords,
+	    every node near coord/.append style={font=\small},
+	    area legend,
+	]
+	\addplot[
+	    fill=gray!60, 
+	    draw=black,
+	] coordinates {
+	    (45, 3) 
+	    (55, 6) 
+	    (65, 19) 
+	    (75, 23) 
+	    (85, 9)
+	};
+	\end{axis}
+	\end{tikzpicture}
+	\end{center}
+	Tìm tần số ghép nhóm và tần số tương đối ghép nhóm của nhóm $[40;50)$.
+
+	\textbf{Lời giải.}
+Nhóm $[40;50)$ có tần số $n=3$, tần số tương đối $f=\dfrac{3}{60}\cdot100\%=5\%$.
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Một túi đựng $5$ viên bi có cùng khối lượng và kích thước như nhau, 
+	được đánh số $1;2;3;4;5$. Xét phép thử: ``Lấy ngẫu nhiên hai viên bi từ trong túi'' và biến cố $A$:
+	 ``Tích của hai số ghi trên hai viên bi lớn hơn 10''. Tính xác suất của biến cố $A$.
+
+	\textbf{Lời giải.}
+Các cách lấy hai viên bi: $\{1;2\},\{1;3\},\{1;4\},\{1;5\},\{2;3\},\{2;4\},\{2;5\},\{3;4\},\{3;5\},\{4;5\}$, gồm 10 kết quả đồng khả năng.\\
+Các kết quả thuận lợi cho $A$ (tích lớn hơn 10): $\{3;4\},\{3;5\},\{4;5\}$, gồm 3 kết quả.\\
+Vậy $P(A)=\dfrac{3}{10}$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức:
+	$$A=\sqrt{(-3)^2\cdot 2}-\frac{\sqrt{6}}{\sqrt{3}}.$$
+
+	\textbf{Lời giải.}
+$A=\sqrt{9\cdot2}-\sqrt{\dfrac63}=3\sqrt2-\sqrt2=2\sqrt2$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức:
+	$$P=\frac{3\sqrt{x}}{\sqrt{x}+2}+\frac{\sqrt{x}}{2-\sqrt{x}}+\frac{4\sqrt{x}}{x-4}\quad (x\ge0; x\ne4).$$
+
+	\textbf{Lời giải.}
+Với $x\ge0$, $x\ne4$:
+\[P=\frac{3\sqrt x(\sqrt x-2)-\sqrt x(\sqrt x+2)+4\sqrt x}{(\sqrt x-2)(\sqrt x+2)}=\frac{2x-4\sqrt x}{(\sqrt x-2)(\sqrt x+2)}=\frac{2\sqrt x(\sqrt x-2)}{(\sqrt x-2)(\sqrt x+2)}=\frac{2\sqrt x}{\sqrt x+2}.\]
+
+\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Xác định giá trị $m$ trong hàm số $y=(2m-1)x^2$ biết đồ thị hàm số đã cho cắt đường thẳng $7x-y=2$ tại
+	điểm có hoành độ bằng $2$.
+
+	\textbf{Lời giải.}
+Với $x=2$, từ $7x-y=2$ suy ra $y=12$, nên giao điểm là $(2;12)$.\\
+Điểm $(2;12)$ thuộc đồ thị $y=(2m-1)x^2$ nên $12=(2m-1)\cdot4\Leftrightarrow 2m-1=3\Leftrightarrow m=2$ (thỏa mãn $2m-1\ne0$).
+
+\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Hai tổ sản xuất cùng làm chung một công việc thì sau $12$ giờ xong. 
+	Nếu tổ một làm một mình trong $2$ giờ, tổ hai làm một mình trong $7$ giờ thì cả hai làm xong một nửa
+	 công việc. Hỏi mỗi tổ làm một mình trong bao lâu thì xong công việc đó?
+
+	\textbf{Lời giải.}
+Gọi thời gian tổ một, tổ hai làm một mình xong công việc lần lượt là $x$, $y$ (giờ), $x,y>12$.\\
+Mỗi giờ tổ một làm được $\dfrac1x$, tổ hai làm được $\dfrac1y$ công việc. Ta có hệ
+\[\begin{cases}\dfrac1x+\dfrac1y=\dfrac1{12}\\[2mm]\dfrac2x+\dfrac7y=\dfrac12\end{cases}\]
+Nhân phương trình đầu với 2 rồi trừ cho phương trình sau: $\dfrac5y=\dfrac12-\dfrac16=\dfrac13\Rightarrow y=15$; suy ra $\dfrac1x=\dfrac1{12}-\dfrac1{15}=\dfrac1{60}\Rightarrow x=60$.\\
+Vậy tổ một làm một mình xong trong 60 giờ, tổ hai trong 15 giờ.
+
+\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Một đội xe cần chở 480 tấn hàng. Khi sắp khởi hành đội được điều thêm $3$ xe nữa nên 
+	mỗi xe chở ít hơn dự định $8$ tấn. Hỏi lúc đầu đội có bao nhiêu chiếc xe? Biết rằng các xe chở số tấn hàng như nhau.
+
+	\textbf{Lời giải.}
+Gọi số xe lúc đầu là $x$ (chiếc, $x\in\mathbb N^*$). Theo dự định mỗi xe chở $\dfrac{480}{x}$ tấn, thực tế mỗi xe chở $\dfrac{480}{x+3}$ tấn.\\
+Ta có phương trình $\dfrac{480}{x}-\dfrac{480}{x+3}=8\Leftrightarrow 1440=8x(x+3)\Leftrightarrow x^2+3x-180=0\Leftrightarrow x=12$ (nhận) hoặc $x=-15$ (loại).\\
+Vậy lúc đầu đội có 12 xe.
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình
+	$$x^2-5x+1=0.$$
+	Gọi $x_1, x_2$ là 2 nghiệm của phương trình, không giải phương trình, tính giá trị của biểu thức:
+	$$A=\frac{x_1^2-5}{x_2}+\frac{x_2^2-5}{x_1}.$$
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=5$, $x_1x_2=1$. Vì $x_1^2=5x_1-1$ nên $x_1^2-5=5x_1-6$; tương tự $x_2^2-5=5x_2-6$.
+\[A=\frac{5x_1-6}{x_2}+\frac{5x_2-6}{x_1}=\frac{5(x_1^2+x_2^2)-6(x_1+x_2)}{x_1x_2}=\frac{5\left[(x_1+x_2)^2-2x_1x_2\right]-30}{1}=5\cdot23-30=85.\]
+
+\item %@ VDC | Tứ giác nội tiếp
+	Cho $(O;R)$ đường kính $AB$. Bán kính $CO$ vuông góc với $AB$, $M$ là điểm bất kì trên cung nhỏ $AC$ 
+	$(M$ khác $A$ và $C)$, $MB$ cắt $AC$ tại $H$. Gọi $K$ là hình chiếu của $H$ trên $AB$.
+	\\
+	\textbf{a)} Chứng minh bốn điểm $C, B, H, K$ cùng thuộc một đường tròn.\\
+	\textbf{b)} $CK$ cắt $MB$ tại $G$. Chứng minh $CA$ là phân giác $\widehat{MCK}$ và $MH\cdot GB = HG\cdot MB$.\\
+	\textbf{c)} Kẻ $Ax$ là tiếp tuyến của nửa đường tròn tại $A$. Lấy $P \in Ax$ sao cho $\dfrac{AP\cdot MB}{MA}=R.$
+	Chứng minh $PB$ đi qua trung điểm của đoạn thẳng $HK$.
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,line join=round,font=\small]
+\draw (-3.000,0.000)--(3.000,0.000);
+\draw (-3.000,0.000)--(0.000,3.000);
+\draw (0.000,3.000)--(3.000,0.000);
+\draw (-1.721,2.457)--(3.000,0.000);
+\draw (-0.946,2.054)--(-0.946,0.000);
+\draw (0.000,3.000)--(-0.946,0.000);
+\draw (-1.721,2.457)--(0.000,3.000);
+\draw (-1.721,2.457)--(-3.000,0.000);
+\draw (-3.000,1.562)--(3.000,0.000);
+\draw[dashed] (0.000,0.000)--(0.000,3.000);
+\draw[thick] (3.000,0) arc (0:180:3.000);
+\draw (-3.000,-0.4)--(-3.000,2.162) node[above] {$x$};
+\fill (-3.000,0.000) circle (1.2pt) node[below left] {$A$};
+\fill (3.000,0.000) circle (1.2pt) node[below right] {$B$};
+\fill (0.000,3.000) circle (1.2pt) node[above] {$C$};
+\fill (0.000,0.000) circle (1.2pt) node[below] {$O$};
+\fill (-1.721,2.457) circle (1.2pt) node[above left] {$M$};
+\fill (-0.946,2.054) circle (1.2pt) node[above right] {$H$};
+\fill (-0.946,0.000) circle (1.2pt) node[below] {$K$};
+\fill (-0.390,1.764) circle (1.2pt) node[right] {$G$};
+\fill (-3.000,1.562) circle (1.2pt) node[left] {$P$};
+\fill (-0.946,1.027) circle (1.2pt) node[right] {$I$};
+\end{tikzpicture}
+\end{center}
+
+a) $\widehat{ACB}=90^\circ$ (góc nội tiếp chắn nửa đường tròn) nên $\widehat{HCB}=90^\circ$; $\widehat{HKB}=90^\circ$ (giả thiết).\\
+Hai điểm $C$, $K$ cùng nhìn $HB$ dưới góc vuông nên $C$, $B$, $H$, $K$ cùng thuộc đường tròn đường kính $HB$.\\
+b) $\widehat{MCA}=\widehat{MBA}$ (cùng chắn cung $MA$ của $(O)$); $\widehat{ACK}=\widehat{HCK}=\widehat{HBK}$ (cùng chắn cung $HK$ của đường tròn đường kính $HB$). Mà $\widehat{MBA}=\widehat{HBK}$ nên $\widehat{MCA}=\widehat{ACK}$, tức $CA$ là tia phân giác của $\widehat{MCK}$.\\
+Trong tam giác $MCG$: $CH$ là phân giác trong, mà $CB\perp CH$ nên $CB$ là phân giác ngoài tại đỉnh $C$. Theo tính chất đường phân giác: $\dfrac{HM}{HG}=\dfrac{CM}{CG}=\dfrac{BM}{BG}$.\\
+Do đó $MH\cdot GB=HG\cdot MB$.\\
+c) Từ $\dfrac{AP\cdot MB}{MA}=R$ suy ra $\dfrac{AP}{AO}=\dfrac{MA}{MB}$. Xét $\triangle PAO$ và $\triangle AMB$: $\widehat{PAO}=\widehat{AMB}=90^\circ$ và $\dfrac{AP}{MA}=\dfrac{AO}{MB}$, nên $\triangle PAO\backsim\triangle AMB$ (c.g.c). Suy ra $\widehat{POA}=\widehat{ABM}$, do đó $PO\parallel BM$.\\
+Gọi $Q$ là giao điểm của $BM$ với $Ax$. Tam giác $ABQ$ có $O$ là trung điểm $AB$, $OP\parallel BQ$ nên $P$ là trung điểm của $AQ$.\\
+Gọi $I$ là giao điểm của $PB$ và $HK$. Vì $HK\parallel QA$ (cùng vuông góc với $AB$), theo định lí Thalès: $\dfrac{KI}{AP}=\dfrac{BI}{BP}=\dfrac{HI}{QP}$. Mà $AP=QP$ nên $KI=HI$.\\
+Vậy $PB$ đi qua trung điểm $I$ của $HK$.
+
+\item %@ TH | Hình trụ và hình nón
+	Một hộp kem hình trụ có đường kính $12\,\text{cm}$ và chiều cao $15\,\text{cm}$ đựng đầy 
+	kem được đặt trên mặt bàn phẳng. Tính thể tích hộp kem?
+
+	\textbf{Lời giải.}
+Bán kính đáy hộp $r=6$ cm. Thể tích hộp kem: $V=\pi r^2h=\pi\cdot6^2\cdot15=540\pi\approx1696{,}46$ (cm$^3$).
+
+\item %@ VDC | Bất đẳng thức và tính chất
+	Bác Hà muốn xây một cái bể chứa nước có dạng hình hộp chữ nhật có đáy là hình vuông
+	 (như hình bên) có thể tích $13{,}5\,\text{m}^3$. Hãy tính cạnh $MN$ và đường cao $AM$ của bể nước sao cho 
+	 tổng diện tích các mặt bên và mặt đáy (không tính mặt nắp) của bể nước nhỏ nhất.
+	\begin{center}
+	    \begin{tikzpicture}[scale=1.5, >=stealth, font=\small]
+	\coordinate (M) at (0,0);
+	\coordinate (Q) at (3,0);
+	\coordinate (P) at ($(Q)+(1,1)$); 
+	\coordinate (N) at ($(P)+(-3,0)$); 
+	\coordinate (A) at ($(M)+(0,2)$);
+	\coordinate (D) at ($(Q)+(0,2)$);
+	\coordinate (C) at ($(P)+(0,2)$);
+	\coordinate (B) at ($(N)+(0,2)$);
+	\draw[dashed] (M) -- (N) -- (P);
+	\draw[dashed] (B) -- (N);
+	\draw (M) -- (Q) -- (D) -- (A) -- cycle; 
+	\draw (Q) -- (P) -- (C) -- (D);          
+	\draw (A) -- (B) -- (C);                 
+	\node[below left] at (M) {$M$};
+	\node[below right] at (Q) {$Q$};
+	\node[right] at (P) {$P$};
+	\node[left, xshift=-0.1cm] at (N) {$N$}; 
+	\node[left] at (A) {$A$};
+	\node[below, yshift=-0.1cm] at (D) {$D$}; 
+	\node[above right] at (C) {$C$};
+	\node[above left] at (B) {$B$};
+	\end{tikzpicture}
+	\end{center}
+
+	\textbf{Lời giải.}
+Gọi cạnh đáy $MN=x$ (m), chiều cao $AM=h$ (m), $x,h>0$. Ta có $x^2h=13{,}5$, suy ra $h=\dfrac{13{,}5}{x^2}$.\\
+Tổng diện tích các mặt bên và mặt đáy: $S=x^2+4xh=x^2+\dfrac{54}{x}=x^2+\dfrac{27}{x}+\dfrac{27}{x}$.\\
+Áp dụng bất đẳng thức Cauchy cho ba số dương: $S\ge3\sqrt[3]{x^2\cdot\dfrac{27}{x}\cdot\dfrac{27}{x}}=3\sqrt[3]{729}=27$.\\
+Dấu ``='' xảy ra khi $x^2=\dfrac{27}{x}\Leftrightarrow x=3$, khi đó $h=\dfrac{13{,}5}{9}=1{,}5$.\\
+Vậy $MN=3$ m, $AM=1{,}5$ m thì tổng diện tích nhỏ nhất (bằng 27 m$^2$).
+
+\end{enumerate}

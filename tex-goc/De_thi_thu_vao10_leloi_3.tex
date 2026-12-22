@@ -1,0 +1,167 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Lê Lợi (lần 3) – năm học 2026–2027
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Biểu đồ bên thống kê tỉ lệ đại biểu tham dự hội nghị theo độ tuổi. Biết rằng có $160$ đại biểu tham dự hội nghị.
+	\begin{center}
+	\textbf{Tỉ lệ đại biểu theo độ tuổi}
+	\end{center}
+	\begin{center}
+	    \begin{tikzpicture}[scale=0.8]
+	        \draw[->] (0,0) -- (10,0) node[below] {Độ tuổi};
+	        \draw[->] (0,0) -- (0,9) node[left] {Tần số tương đối ($\%$)};
+	        \draw[fill=violet!80] (1.5,0) rectangle (3,6.75) node[above] at (2.25,6.75) {$33,75\%$};
+	\draw[fill=violet!60] (3,0) rectangle (4.5,5.75) node[above] at (3.75,5.75) {$28,75\%$};
+	\draw[fill=violet!50] (4.5,0) rectangle (6,5.25) node[above] at (5.25,5.25) {$26,25\%$};
+	\draw[fill=violet!30] (6,0) rectangle (7.5,2.25) node[above] at (6.75,2.25) {$11,25\%$};
+	        \foreach \x/\val in {1.5/25, 3/35, 4.5/45, 6/55, 7.5/65}
+	            \node[below] at (\x,0) {\val};
+	        \foreach \y/\val in {1/5, 2/10, 3/15, 4/20, 5/25, 6/30, 7/35, 8/40}
+	            \draw (0.1,\y) -- (-0.1,\y) node[left] {\val};
+	    \end{tikzpicture}
+	\end{center}
+	Hãy tìm tần số tương đối ghép nhóm và tần số ghép nhóm của nhóm $[25; 35)$.
+
+	\textbf{Lời giải.}
+Tần số tương đối ghép nhóm của nhóm $[25;35)$ là $33{,}75\%$.\\
+Tần số ghép nhóm của nhóm đó là $160\cdot33{,}75\%=54$ (đại biểu).
+
+\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Một túi đựng $25$ tấm thẻ ghi các số $1; 3; 5; 7; \dots; 49$. Lấy ngẫu nhiên một tấm thẻ, tính xác suất của biến cố $E$: ``Số được ghi trên tấm thẻ là số nguyên tố''.
+
+	\textbf{Lời giải.}
+Có 25 kết quả đồng khả năng. Các số nguyên tố trong dãy $1;3;5;\dots;49$ là: $3;5;7;11;13;17;19;23;29;31;37;41;43;47$ (14 số).\\
+Vậy $P(E)=\dfrac{14}{25}$.
+
+\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính: $P = \sqrt{27} - \sqrt{(1-\sqrt{3})^2} - \sqrt{48}$.
+
+	\textbf{Lời giải.}
+$P=3\sqrt3-|1-\sqrt3|-4\sqrt3=3\sqrt3-(\sqrt3-1)-4\sqrt3=1-2\sqrt3$.
+
+\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức: $Q = \left( \dfrac{1}{\sqrt{x}-2} + \dfrac{1}{\sqrt{x}+2} \right) \cdot \dfrac{\sqrt{x}+2}{\sqrt{x}}$ với $x > 0; x \ne 4$.
+
+	\textbf{Lời giải.}
+Với $x>0$, $x\ne4$:
+\[Q=\frac{\sqrt x+2+\sqrt x-2}{(\sqrt x-2)(\sqrt x+2)}\cdot\frac{\sqrt x+2}{\sqrt x}=\frac{2\sqrt x}{(\sqrt x-2)(\sqrt x+2)}\cdot\frac{\sqrt x+2}{\sqrt x}=\frac{2}{\sqrt x-2}.\]
+
+\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Xác định hệ số $a$ của hàm số bậc hai $y = f(x) = ax^2$, biết đồ thị hàm số đã cho cắt đường thẳng $d: x = -2$ tại điểm có tung độ bằng $4$.
+
+	\textbf{Lời giải.}
+Đồ thị cắt đường thẳng $x=-2$ tại điểm $(-2;4)$ nên $4=a\cdot(-2)^2\Rightarrow a=1$.
+
+\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Nhân dịp ngày lễ 30 tháng 4, siêu thị điện máy Xanh đã giảm giá nhiều mặt hàng để kích cầu mua sắm. Giá niêm yết của một chiếc tủ lạnh và một chiếc máy giặt có tổng số tiền là $25,4$ triệu đồng. Tuy nhiên, trong dịp này tủ lạnh giảm $40\%$ giá niêm yết và máy giặt giảm $25\%$ giá niêm yết. Vì thế, cô Bình đã mua hai mặt hàng trên với tổng số tiền là $16,77$ triệu đồng. Hỏi giá sau giảm của mỗi mặt hàng trên là bao nhiêu?
+
+	\textbf{Lời giải.}
+Gọi giá niêm yết của tủ lạnh và máy giặt lần lượt là $x$, $y$ (triệu đồng), $0<x,y<25{,}4$.\\
+Ta có hệ $\begin{cases}x+y=25{,}4\\0{,}6x+0{,}75y=16{,}77\end{cases}$. Thay $y=25{,}4-x$: $19{,}05-0{,}15x=16{,}77\Rightarrow x=15{,}2$, $y=10{,}2$.\\
+Giá sau giảm: tủ lạnh $15{,}2\cdot60\%=9{,}12$ triệu đồng; máy giặt $10{,}2\cdot75\%=7{,}65$ triệu đồng.
+
+\item %@ VD | Bất phương trình bậc nhất một ẩn
+	Trong cuộc thi ``Học vui, vui học'', mỗi thí sinh phải trả lời $10$ câu hỏi. Mỗi câu trả lời đúng được $10$ điểm, mỗi câu trả lời sai bị trừ $5$ điểm. Ban tổ chức tặng cho mỗi thí sinh $10$ điểm và theo quy định mỗi thí sinh phải trả lời được ít nhất $60$ điểm mới được vào vòng thi tiếp theo. Hỏi để được vào vòng thi tiếp theo thì thí sinh cần trả lời đúng ít nhất bao nhiêu câu hỏi?
+
+	\textbf{Lời giải.}
+Gọi số câu trả lời đúng là $x$ ($x\in\mathbb N$, $x\le10$), số câu sai là $10-x$.\\
+Tổng điểm: $10+10x-5(10-x)=15x-40$. Để vào vòng tiếp theo: $15x-40\ge60\Leftrightarrow x\ge\dfrac{20}{3}\approx6{,}67$.\\
+Vì $x$ nguyên nên $x\ge7$. Vậy thí sinh cần trả lời đúng ít nhất 7 câu.
+
+\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình $x^2 - 7x + 11 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, hãy tính giá trị của biểu thức 
+	\[
+	A = \frac{\sqrt{x_1 + 4x_2 - 14} - 2x_2}{2x_1^2x_2 + 3x_1x_2^2 - 12x_1x_2}
+	\]
+
+	\textbf{Lời giải.}
+Theo định lí Viète: $x_1+x_2=7$, $x_1x_2=11$ nên $x_1,x_2>0$.\\
+Ta có $x_1+4x_2-14=7-x_2+4x_2-14=3x_2-7$ và $(x_2-2)^2=x_2^2-4x_2+4=(7x_2-11)-4x_2+4=3x_2-7$.\\
+Vì $\Delta=5$, $x_2\ge\dfrac{7-\sqrt5}{2}>2$ nên $\sqrt{x_1+4x_2-14}=x_2-2$. Tử số bằng $x_2-2-2x_2=-(x_2+2)$.\\
+Mẫu số: $x_1x_2(2x_1+3x_2-12)=11\left(2(7-x_2)+3x_2-12\right)=11(x_2+2)$.\\
+Vậy $A=\dfrac{-(x_2+2)}{11(x_2+2)}=-\dfrac1{11}$.
+
+\item %@ VDC | Tứ giác nội tiếp
+	Từ điểm $M$ nằm ngoài đường tròn $(O)$, kẻ các tiếp tuyến $MA, MB$ với $(O)$ ($B, C$ là các tiếp điểm). Kẻ
+	 đường kính $AC$ của $(O)$. Đoạn thẳng $MC$ cắt $AB$ tại $K$ và cắt đường tròn $(O)$ tại điểm thứ hai 
+	 $D$. Gọi $I, H$ lần lượt là các giao điểm của $MO$ với $BD, AB$.
+	 \\
+	\textbf{a)} Chứng minh tứ giác $MAOB$ nội tiếp.\\
+	\textbf{b)} Chứng minh $MO \mathbin{//} BC$ và $IM^2 = ID \cdot IB$.\\
+	\textbf{c)} Gọi $L$ là giao điểm của $IK$ và $HC$. Chứng minh ba điểm $M, B, L$ thẳng hàng.
+
+	\textbf{Lời giải.}
+\begin{center}
+\begin{tikzpicture}[scale=0.8,line join=round,font=\small]
+\draw[thick] (0.000,0.000) circle (2.400);
+\draw (6.000,0.000)--(0.960,2.200);
+\draw (6.000,0.000)--(0.960,-2.200);
+\draw (0.960,2.200)--(-0.960,-2.200);
+\draw (6.000,0.000)--(-0.960,-2.200);
+\draw (0.960,2.200)--(0.960,-2.200);
+\draw (6.000,0.000)--(0.000,0.000);
+\draw (0.960,-2.200)--(-0.960,-2.200);
+\draw (0.960,-2.200)--(2.050,-1.248);
+\draw[dashed] (3.480,0.000)--(-2.142,-3.553);
+\draw[dashed] (0.960,0.000)--(-0.960,-2.200);
+\draw[dashed] (0.960,-2.200)--(-2.142,-3.553);
+\fill (6.000,0.000) circle (1.2pt) node[right] {$M$};
+\fill (0.960,2.200) circle (1.2pt) node[above] {$A$};
+\fill (0.960,-2.200) circle (1.2pt) node[below] {$B$};
+\fill (0.000,0.000) circle (1.2pt) node[below left] {$O$};
+\fill (-0.960,-2.200) circle (1.2pt) node[below left] {$C$};
+\fill (0.960,-1.593) circle (1.2pt) node[above right] {$K$};
+\fill (2.050,-1.248) circle (1.2pt) node[above] {$D$};
+\fill (0.960,0.000) circle (1.2pt) node[below right] {$H$};
+\fill (3.480,0.000) circle (1.2pt) node[below] {$I$};
+\fill (-2.142,-3.553) circle (1.2pt) node[below] {$L$};
+\end{tikzpicture}
+\end{center}
+
+a) $MA$, $MB$ là tiếp tuyến nên $\widehat{MAO}=\widehat{MBO}=90^\circ$, suy ra $\widehat{MAO}+\widehat{MBO}=180^\circ$. Vậy tứ giác $MAOB$ nội tiếp.\\
+b) $MA=MB$, $OA=OB$ nên $MO$ là đường trung trực của $AB$, $MO\perp AB$ tại $H$. $\widehat{ABC}=90^\circ$ (góc nội tiếp chắn nửa đường tròn) nên $BC\perp AB$. Do đó $MO\parallel BC$.\\
+$\widehat{IMD}=\widehat{BCD}$ (so le trong, $MO\parallel BC$); $\widehat{IBM}=\widehat{DBM}=\widehat{BCD}$ (góc tạo bởi tiếp tuyến và dây cung và góc nội tiếp cùng chắn cung $BD$). Suy ra $\widehat{IMD}=\widehat{IBM}$.\\
+Xét $\triangle IMD$ và $\triangle IBM$: chung $\widehat{MIB}$, $\widehat{IMD}=\widehat{IBM}$ nên $\triangle IMD\backsim\triangle IBM$ (g.g), suy ra $\dfrac{IM}{IB}=\dfrac{ID}{IM}$, tức $IM^2=ID\cdot IB$.\\
+c) Tam giác $MAC$ vuông tại $A$, $AD\perp MC$ ($\widehat{ADC}=90^\circ$) nên $MA^2=MD\cdot MC$; tam giác $MAO$ vuông tại $A$, $AH\perp MO$ nên $MA^2=MH\cdot MO$. Suy ra $MD\cdot MC=MH\cdot MO$, do đó $\triangle MHD\backsim\triangle MCO$ (c.g.c), $\widehat{MHD}=\widehat{MCO}=\widehat{DCA}=\widehat{DBA}$.\\
+Như vậy $\widehat{IHD}=\widehat{IBH}$, nên $\triangle IHD\backsim\triangle IBH$ (g.g), suy ra $IH^2=ID\cdot IB=IM^2$. Do đó $I$ là trung điểm của $MH$.\\
+Tứ giác $MHBC$ là hình thang ($MH\parallel BC$) có hai cạnh bên $MC$, $HB$ cắt nhau tại $K$. Gọi $L'$ là giao điểm hai đường chéo $MB$ và $HC$; đường thẳng $KL'$ cắt $MH$ tại $I'$ và cắt $BC$ tại $J$.\\
+Theo định lí Thalès: $\dfrac{I'M}{JC}=\dfrac{KI'}{KJ}=\dfrac{I'H}{JB}$ và $\dfrac{I'M}{JB}=\dfrac{L'I'}{L'J}=\dfrac{I'H}{JC}$. Nhân vế theo vế: $I'M^2=I'H^2$, nên $I'$ là trung điểm $MH$, tức $I'\equiv I$.\\
+Vậy $I$, $K$, $L'$ thẳng hàng, nên $L'$ là giao điểm của $IK$ và $HC$, tức $L'\equiv L$. Do đó $M$, $B$, $L$ thẳng hàng.
+
+\item %@ TH | Hình trụ và hình nón
+	Một trục lăn sơn nước có dạng một hình trụ. Đường kính của đường tròn đáy trục lăn là
+	 $5\text{ cm}$, chiều dài trục lăn là $23\text{ cm}$ (hình bên). Sau khi lăn trục lăn trọn $15$ vòng
+	  trên một bức tường phẳng thì diện tích phủ sơn là bao nhiêu $\text{cm}^2$ (giả sử các đường lăn không
+	   chồng lấn lên nhau, lấy $\pi \approx 3,14$).
+	    
+	\begin{center}\includegraphics{attach/nghiphu}\end{center}
+
+	\textbf{Lời giải.}
+Bán kính trục lăn $r=2{,}5$ cm. Diện tích xung quanh trục lăn: $S_{xq}=2\pi rh=2\pi\cdot2{,}5\cdot23=115\pi$ (cm$^2$).\\
+Lăn 15 vòng thì diện tích phủ sơn là $15\cdot115\pi=1725\pi\approx1725\cdot3{,}14=5416{,}5$ (cm$^2$).
+
+\item %@ VDC | Bất đẳng thức và tính chất
+	Một tấm bìa hình chữ nhật $ABCD$ có kích thước $30\text{ cm} \times 20\text{ cm}$. 
+	Người ta gấp tấm
+	 bìa theo đoạn thẳng $EF$ ($E \in CD, F \in AD$) sao cho đỉnh $D$ sau khi gấp chạm vào cạnh $AB$ tại 
+	 điểm $G$ (hình vẽ bên).
+	Tìm giá trị nhỏ nhất của độ dài đoạn thẳng $EF$.
+	    
+	\begin{center}\includegraphics{attach/abcd}\end{center}
+
+	\textbf{Lời giải.}
+Đặt $AG=a$ ($0<a\le30$), $DF=FG=x$, $DE=EG=y$ (tính chất gấp hình). Theo hình, $AB=30$ cm, $AD=20$ cm.\\
+Tam giác $AFG$ vuông tại $A$: $x^2=a^2+(20-x)^2\Rightarrow x=\dfrac{a^2+400}{40}$.\\
+Gọi $G'$ là hình chiếu của $G$ trên $CD$ thì $DG'=a$, $GG'=20$; tam giác $GG'E$ vuông: $y^2=(y-a)^2+400\Rightarrow y=\dfrac{a^2+400}{2a}$.\\
+Do đó $EF^2=x^2+y^2=(a^2+400)^2\left(\dfrac1{1600}+\dfrac1{4a^2}\right)=\dfrac{(a^2+400)^3}{1600a^2}$.\\
+Theo bất đẳng thức Cauchy: $a^2+400=a^2+200+200\ge3\sqrt[3]{40\,000a^2}$, suy ra $(a^2+400)^3\ge27\cdot40\,000\,a^2$.\\
+Vậy $EF^2\ge\dfrac{1\,080\,000}{1600}=675$, $EF\ge15\sqrt3\approx25{,}98$ (cm). Dấu ``='' xảy ra khi $a^2=200$, $a=10\sqrt2$; khi đó $x=15\le20$, $y=\dfrac{600}{20\sqrt2}=15\sqrt2\le30$ (thỏa mãn).\\
+Vậy giá trị nhỏ nhất của $EF$ là $15\sqrt3\approx25{,}98$ cm.
+
+\end{enumerate}

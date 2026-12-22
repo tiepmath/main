@@ -1,0 +1,182 @@
+%============================================================
+% Đề thi thử vào lớp 10 môn Toán – THCS Hưng Dũng – năm học 2025–2026
+% Toán 9 – Thi thử 9 lên 10. Phần tự luận (các ý được tách để phân loại theo bài).
+%============================================================
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*]
+
+	\item %@ NB | Bảng tần số, tần số tương đối ghép nhóm và biểu đồ
+	Học sinh lớp 9A của một trường THCS góp tiền ủng hộ các bạn có hoàn cảnh khó khăn nhân dịp Tết Đinh Ngọ 2026. Số tiền đóng góp của mỗi bạn được thống kê trong bảng dưới đây (đơn vị: nghìn đồng).
+	\begin{center}
+	\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+	\hline
+	20 & 25 & 25 & 35 & 20 & 45 & 20 & 30 & 40 & 45 \\ \hline
+	30 & 45 & 25 & 45 & 25 & 45 & 30 & 30 & 25 & 20 \\ \hline
+	40 & 20 & 35 & 40 & 45 & 30 & 20 & 25 & 40 & 25 \\ \hline
+	35 & 30 & 20 & 45 & 35 & 45 & 35 & 35 & 30 & 35 \\ \hline
+	\end{tabular}
+	\end{center}
+	Giáo viên chủ nhiệm chia thành ba nhóm $[20;30)$, $[30;40)$, $[40;50)$. Hãy tìm tần số ghép nhóm của nhóm $[30;40)$ và tần số tương đối ghép nhóm của nhóm $[40;50)$.
+
+	\textbf{Lời giải.}
+	Đếm trong bảng: có 14 giá trị thuộc nhóm $[30;40)$ (các giá trị 30 và 35), nên tần số của nhóm $[30;40)$ là $n=14$.\\
+	Có 12 giá trị thuộc nhóm $[40;50)$, nên tần số tương đối của nhóm này là $f=\dfrac{12}{40}\cdot100\%=30\%$.
+
+	\item %@ TH | Xác suất của biến cố liên quan tới phép thử
+	Hình bên mô tả một đĩa tròn cân đối bằng bìa cứng được chia làm tám phần bằng nhau và ghi các số $1;2;3;4;5;6;7;8$. Chiếc kim được gắn cố định vào trục quay ở tâm đĩa. Quay đĩa tròn một lần. Tính xác suất của biến cố: ``Mũi tên chỉ vào hình quạt ghi số chia 2 dư 1''.
+	\begin{center}
+	\begin{tikzpicture}[line width=1.2pt, scale=0.6]
+	\fill[orange!60] (0,0) circle (3cm);
+	\draw (0,0) circle (3cm);
+	\foreach \i in {1,...,8} {
+		\draw (0,0) -- ({90-(\i-1)*45}:3cm);
+		\draw[fill=white] ({90-(\i-1)*45}:3cm) circle (0.1cm);
+		\node at ({90-(\i-1)*45-22.5}:2cm) {\Large\textbf{\i}};
+	}
+	\draw[fill=darkgray] (0,0) circle (0.2cm);
+	\draw[line width=2pt, -stealth, red] (0,0) -- (80:2.8cm);
+	\end{tikzpicture}
+	\end{center}
+
+	\textbf{Lời giải.}
+	Không gian mẫu $\Omega=\{1;2;3;4;5;6;7;8\}$ gồm 8 kết quả đồng khả năng.\\
+	Số chia 2 dư 1 là số lẻ: $1;3;5;7$, có 4 kết quả thuận lợi.\\
+	Vậy xác suất cần tìm là $P=\dfrac48=0{,}5$.
+
+	\item %@ NB | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Tính giá trị biểu thức $A=\sqrt{27}-\sqrt{12}-\sqrt{(1-\sqrt3)^2}$.
+
+	\textbf{Lời giải.}
+	$A=3\sqrt3-2\sqrt3-|1-\sqrt3|$. Vì $1<\sqrt3$ nên $|1-\sqrt3|=\sqrt3-1$.\\
+	Do đó $A=\sqrt3-(\sqrt3-1)=1$.
+
+	\item %@ TH | Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai
+	Rút gọn biểu thức $B=\left(\dfrac{8-\sqrt x}{x-9}+\dfrac{2}{\sqrt x+3}\right):\dfrac{\sqrt x+2}{x-3\sqrt x}$ với $x>0$, $x\ne9$.
+
+	\textbf{Lời giải.}
+	\[B=\frac{8-\sqrt x+2(\sqrt x-3)}{(\sqrt x-3)(\sqrt x+3)}\cdot\frac{\sqrt x(\sqrt x-3)}{\sqrt x+2}=\frac{\sqrt x+2}{(\sqrt x-3)(\sqrt x+3)}\cdot\frac{\sqrt x(\sqrt x-3)}{\sqrt x+2}=\frac{\sqrt x}{\sqrt x+3}.\]
+
+	\item %@ TH | Hàm số y = ax² (a ≠ 0)
+	Xác định hệ số $a$ của hàm số bậc hai $y=f(x)=ax^2$, biết đồ thị của hàm số đã cho cắt đường thẳng $d\colon y=3$ tại điểm có hoành độ bằng $-5$.
+
+	\textbf{Lời giải.}
+	Giao điểm là $(-5;3)$. Thay vào $y=ax^2$: $3=a\cdot(-5)^2\Rightarrow25a=3\Rightarrow a=\dfrac{3}{25}$.
+
+	\item %@ VD | Giải bài toán bằng cách lập hệ phương trình
+	Nhân Ngày Quốc tế phụ nữ $8/3$, Nam mua hai món quà tặng mẹ và trả cho cửa hàng tổng cộng $274\,000$ đồng, trong đó đã tính $24\,000$ đồng là thuế giá trị gia tăng (VAT). Biết rằng thuế VAT cho món quà thứ nhất là $10\%$, cho món quà thứ hai là $9\%$. Hỏi nếu không tính thuế thì Nam đã bỏ ra bao nhiêu tiền cho mỗi món quà?
+
+	\textbf{Lời giải.}
+	Gọi giá hai món quà khi chưa tính thuế lần lượt là $x$, $y$ (đồng, $x,y>0$).\\
+	Giá gốc của hai món quà là $274\,000-24\,000=250\,000$ (đồng). Ta có hệ
+	\[\begin{cases}x+y=250\,000\\0{,}1x+0{,}09y=24\,000\end{cases}\Leftrightarrow\begin{cases}x=150\,000\\y=100\,000\end{cases}\ (\text{thỏa mãn}).\]
+	Vậy nếu không tính thuế, Nam bỏ ra 150\,000 đồng cho món thứ nhất và 100\,000 đồng cho món thứ hai.
+
+	\item %@ VD | Giải bài toán bằng cách lập phương trình
+	Một xe khách và một xe du lịch khởi hành đồng thời từ $A$ đến $B$. Biết tốc độ của xe du lịch lớn hơn tốc độ xe khách là $10$ km/h, do đó xe du lịch đến $B$ trước xe khách $36$ phút. Tính tốc độ của mỗi xe, biết quãng đường $AB$ dài $180$ km.
+
+	\textbf{Lời giải.}
+	Đổi 36 phút $=0{,}6$ giờ. Gọi vận tốc xe khách là $x$ (km/h, $x>0$), vận tốc xe du lịch là $x+10$ (km/h).\\
+	Thời gian xe khách đi là $\dfrac{180}{x}$ giờ, xe du lịch đi là $\dfrac{180}{x+10}$ giờ. Ta có phương trình
+	\[\frac{180}{x}-\frac{180}{x+10}=0{,}6\Leftrightarrow1800=0{,}6x(x+10)\Leftrightarrow x^2+10x-3000=0.\]
+	Giải được $x=50$ (thỏa mãn) hoặc $x=-60$ (loại).\\
+	Vậy vận tốc xe khách là 50 km/h, xe du lịch là 60 km/h.
+
+	\item %@ VDC | Định lí Viète và ứng dụng
+	Cho phương trình $2x^2-10x+3=0$ có hai nghiệm $x_1,x_2$ ($x_1>x_2$). Không giải phương trình, tính giá trị của biểu thức
+	\[A=\frac{\sqrt{24x_1-5}+2x_2+2026}{25-2x_1-8x_2}.\]
+
+	\textbf{Lời giải.}
+	Theo định lí Viète: $x_1+x_2=5$, $x_1x_2=\dfrac32$, nên $x_1,x_2>0$. Đặt $M=\sqrt{24x_1-5}+2x_2+2026$, $N=25-2x_1-8x_2$.\\
+	\textit{Tính $M$:} vì $2x_1^2-10x_1+3=0$ nên $4x_1^2+6=20x_1$, suy ra $24x_1-5=4x_1^2+4x_1+1=(2x_1+1)^2$. Do đó
+	\[M=|2x_1+1|+2x_2+2026=2(x_1+x_2)+2027=2037.\]
+	\textit{Tính $N$:} $(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=25-6=19$, mà $x_1>x_2$ nên $x_1-x_2=\sqrt{19}$.\\
+	Ta có $x_1+4x_2=\dfrac52(x_1+x_2)-\dfrac32(x_1-x_2)=\dfrac{25-3\sqrt{19}}{2}$, nên $N=25-2(x_1+4x_2)=3\sqrt{19}$.\\
+	Vậy $A=\dfrac{M}{N}=\dfrac{2037}{3\sqrt{19}}=\dfrac{679\sqrt{19}}{19}$.
+
+	\item %@ VDC | Tứ giác nội tiếp
+	Cho nửa đường tròn tâm $O$, đường kính $AB=2R$ và tia tiếp tuyến $Ax$ cùng phía với nửa đường tròn đối với $AB$. Từ điểm $M$ trên tia $Ax$ kẻ tiếp tuyến thứ hai $MC$ với nửa đường tròn ($C$ là tiếp điểm). $AC$ cắt $OM$ tại $E$; $MB$ cắt nửa đường tròn $(O)$ tại $D$ ($D\ne B$).\\
+	\textbf{a)} Chứng minh rằng tứ giác $ACOM$ là tứ giác nội tiếp.\\
+	\textbf{b)} Chứng minh $AM^2=MD\cdot MB$ và $\widehat{ADE}=\widehat{ACO}$.\\
+	\textbf{c)} Gọi $H$ là hình chiếu của $C$ trên $AB$, $K$ là trung điểm của $CH$. Chứng minh rằng $M$, $K$, $B$ thẳng hàng.
+
+	\textbf{Lời giải.}
+	\begin{center}
+\begin{tikzpicture}[scale=0.85,line join=round,font=\small]
+\draw (-3.000,0.000)--(3.000,0.000);
+\draw (-3.000,4.993)--(1.408,2.649);
+\draw (-3.000,4.993)--(0.000,0.000);
+\draw (-3.000,0.000)--(1.408,2.649);
+\draw (-3.000,4.993)--(3.000,0.000);
+\draw (1.408,2.649)--(1.408,0.000);
+\draw (0.000,0.000)--(1.408,2.649);
+\draw (-3.000,0.000)--(-0.545,2.950);
+\draw[dashed] (-0.545,2.950)--(-0.796,1.324);
+\draw[dashed] (-0.796,1.324)--(1.408,1.324);
+\draw[thick] (3,0) arc (0:180:3);
+\draw (-3,0)--(-3,5.693) node[above] {$x$};
+\fill (-3.000,0.000) circle (1.2pt) node[below left] {$A$};
+\fill (3.000,0.000) circle (1.2pt) node[below right] {$B$};
+\fill (0.000,0.000) circle (1.2pt) node[below] {$O$};
+\fill (1.408,2.649) circle (1.2pt) node[above right] {$C$};
+\fill (-3.000,4.993) circle (1.2pt) node[left] {$M$};
+\fill (-0.796,1.324) circle (1.2pt) node[below left] {$E$};
+\fill (-0.545,2.950) circle (1.2pt) node[above] {$D$};
+\fill (1.408,0.000) circle (1.2pt) node[below] {$H$};
+\fill (1.408,1.324) circle (1.2pt) node[right] {$K$};
+\end{tikzpicture}
+	\end{center}
+	a) $MA$, $MC$ là các tiếp tuyến nên $MA\perp OA$, $MC\perp OC$. Hai tam giác $MAO$, $MCO$ vuông tại $A$, $C$ có chung cạnh huyền $OM$ nên $M$, $A$, $O$, $C$ cùng thuộc đường tròn đường kính $OM$. Vậy tứ giác $ACOM$ nội tiếp.\\
+	b) $\widehat{ADB}=90^\circ$ (góc nội tiếp chắn nửa đường tròn) nên $\widehat{MDA}=90^\circ$. Xét $\triangle MAD$ và $\triangle MBA$: chung $\widehat{AMB}$, $\widehat{MDA}=\widehat{MAB}=90^\circ$. Do đó $\triangle MAD\backsim\triangle MBA$ (g.g), suy ra $\dfrac{MA}{MD}=\dfrac{MB}{MA}$, tức $MA^2=MD\cdot MB$.\\
+	$OA=OC$, $MA=MC$ (tính chất hai tiếp tuyến cắt nhau) nên $OM$ là trung trực của $AC$, suy ra $OM\perp AC$ tại $E$, $\widehat{AEM}=90^\circ$.\\
+	Tứ giác $AMDE$ có $\widehat{AEM}=\widehat{ADM}=90^\circ$ nên nội tiếp đường tròn đường kính $AM$. Do đó $\widehat{ADE}=\widehat{AME}$ (cùng chắn cung $AE$). Lại có $\widehat{AME}=\widehat{AMO}=\widehat{ACO}$ (cùng chắn cung $AO$ của tứ giác nội tiếp $ACOM$). Vậy $\widehat{ADE}=\widehat{ACO}$.\\
+	c) Gọi $K'$ là giao điểm của $MB$ và $CH$; ta chứng minh $K'$ là trung điểm của $CH$.\\
+	Tứ giác $AEDM$ nội tiếp nên $\widehat{DEC}=\widehat{AMD}$ (góc ngoài bằng góc trong đối diện). Mà $\widehat{AMD}=\widehat{DAB}$ (cùng phụ $\widehat{MAD}$) nên $\widehat{DEC}=\widehat{DAB}$. \hfill (1)\\
+	Ta có $\widehat{DK'C}=\widehat{BK'H}$ (đối đỉnh) và $\widehat{BK'H}=90^\circ-\widehat{K'BH}=\widehat{DAB}$ (tam giác $ADB$ vuông tại $D$). Suy ra $\widehat{DK'C}=\widehat{DAB}$. \hfill (2)\\
+	Từ (1), (2): $\widehat{DEC}=\widehat{DK'C}$, nên tứ giác $DEK'C$ nội tiếp (hai đỉnh kề $E$, $K'$ cùng nhìn cạnh $DC$ dưới các góc bằng nhau). Suy ra $\widehat{DK'E}=\widehat{DCE}$.\\
+	Mà $\widehat{DCE}=\widehat{DCA}=\widehat{DBA}$ (cùng chắn cung $DA$), nên $\widehat{DK'E}=\widehat{DBA}$; hai góc này ở vị trí đồng vị nên $EK'\parallel AB$, tức $EK'\parallel AH$.\\
+	$E$ là trung điểm $AC$, $EK'\parallel AH$ nên $K'$ là trung điểm của $CH$ (đường trung bình của tam giác $ACH$), tức $K'\equiv K$.\\
+	Vậy $M$, $K$, $B$ thẳng hàng.
+
+	\item %@ TH | Hình trụ và hình nón
+	Bác Quang vừa mới xây một bể chứa nước cạnh nhà có dạng hình hộp chữ nhật với thể tích là $4\,\text{m}^3$ (không tính thể tích thành bể). Hiện bể chưa có nước nên bác Quang phải ra sông lấy nước. Mỗi lần bác gánh được $2$ thùng đựng nước có dạng hình trụ bằng nhau có đường kính đáy là $0{,}4\,\text{m}$, chiều cao $0{,}5\,\text{m}$. Hỏi bác Quang phải gánh ít nhất bao nhiêu lần để đầy bể? Biết trong quá trình gánh nước về hao hụt khoảng $10\%$ và lượng nước trong hai thùng chênh lệch không đáng kể.
+
+	\textbf{Lời giải.}
+	Bán kính đáy thùng $r=0{,}2$ m. Thể tích 2 thùng nước: $V=2\pi r^2h\approx2\cdot3{,}14\cdot0{,}2^2\cdot0{,}5=0{,}1256$ (m$^3$).\\
+	Do hao hụt $10\%$, mỗi lần gánh về được $0{,}1256\cdot90\%=0{,}11304$ (m$^3$).\\
+	Ta có $\dfrac{4}{0{,}11304}\approx35{,}38$. Vì số lần gánh là số nguyên nên bác Quang phải gánh ít nhất 36 lần.
+
+	\item %@ VDC | Bất đẳng thức và tính chất
+	Người ta giăng lưới để nuôi riêng một loại cá trên một góc hồ. Biết rằng lưới được giăng theo một đường thẳng từ một vị trí trên bờ ngang đến một vị trí trên bờ dọc và phải đi qua một cái cọc đã cắm sẵn ở vị trí $A$. Hỏi diện tích nhỏ nhất có thể giăng là bao nhiêu, biết rằng khoảng cách từ cọc đến bờ ngang là $5\,\text{m}$ và khoảng cách từ cọc đến bờ dọc là $12\,\text{m}$.
+	\begin{center}
+	\begin{tikzpicture}[line width=1pt]
+	\fill[blue!30] (0,0) -- (0,3) -- (5,0) -- cycle;
+	\draw[line width=2pt] (0,4.5) -- (0,0) -- (6,0);
+	\draw (0,3) -- (5,0);
+	\fill (0,3) circle (2.5pt) (5,0) circle (2.5pt) (3,1.2) circle (2.5pt) node[above right] {$A$};
+	\node[left, align=center] at (0,2) {Bờ\\dọc};
+	\node[below] at (2.5,0) {Bờ ngang};
+	\end{tikzpicture}
+	\end{center}
+
+	\textbf{Lời giải.}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.28,line width=0.8pt]
+	\draw[line width=1.6pt] (0,13) -- (0,0) -- (27,0);
+	\draw (0,10) -- (24,0);
+	\draw[dashed] (0,5) -- (12,5) -- (12,0);
+	\fill (0,10) circle (6pt) node[right] {$C$} (12,5) circle (6pt) node[above right] {$A$} (24,0) circle (6pt) node[above] {$B$} (12,0) circle (6pt) node[below] {$H$} (0,5) circle (6pt) node[left] {$K$};
+	\node[below left] at (0,0) {$O$};
+	\node[above] at (6,5) {$12$}; \node[right] at (12,2.5) {$5$}; \node[below] at (18,0) {$x$};
+	\end{tikzpicture}
+	\end{center}
+	Gọi các điểm như hình vẽ: $O$ là góc hồ, lưới là đoạn $CB$ đi qua $A$; $AH\perp OB$, $AK\perp OC$ với $AH=5$ m, $AK=OH=12$ m. Diện tích nuôi cá là diện tích tam giác vuông $COB$.\\
+	Đặt $HB=x$ (m, $x>0$), thì $OB=x+12$. Vì $AH\parallel CO$, theo định lí Thalès: $\dfrac{BH}{BO}=\dfrac{AH}{CO}\Rightarrow CO=\dfrac{5(x+12)}{x}$.\\
+	Do đó
+	\[S_{COB}=\frac12CO\cdot OB=\frac{5(x+12)^2}{2x}=\frac12\left(5x+120+\frac{720}{x}\right).\]
+	Theo bất đẳng thức Cauchy: $5x+\dfrac{720}{x}\ge2\sqrt{5x\cdot\dfrac{720}{x}}=2\sqrt{3600}=120$, nên $S_{COB}\ge\dfrac12(120+120)=120$.\\
+	Dấu ``='' xảy ra khi $5x=\dfrac{720}{x}\Leftrightarrow x=12$.\\
+	Vậy diện tích nhỏ nhất có thể giăng là 120 m$^2$.
+
+\end{enumerate}
