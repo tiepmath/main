@@ -1,0 +1,1856 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{tkz-euclide}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\usetikzlibrary{angles, quotes}
+\usepackage{fancyhdr}
+\usepackage{lastpage} % Để tự động lấy tổng số trang
+\usepackage{array}
+\usetikzlibrary{intersections}
+\usepackage[dvipsnames]{xcolor}
+\usetikzlibrary{calc, intersections}
+\pgfplotsset{compat=1.18}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch các thiết lập mặc định
+\renewcommand{\headrulewidth}{0pt} % Xóa đường kẻ ngang ở đầu trang
+
+% Thiết lập nội dung Footer
+\lfoot{\textcolor{blue!60!black}{Trang }\textcolor{blue}{$\thepage$}} % Góc dưới bên trái [cite: 8]
+\rfoot{\textcolor{red!60!black}{Nguyễn Đức Tiệp - 0928968909 }} % Góc dưới bên phải 
+\cfoot{} % Bỏ trống phần giữa nếu không cần
+
+\noindent
+
+\chapter{Hàm số - phương trình bậc hai một ẩn}
+
+\textcolor{red}{\section{\textbf{HÀM SỐ $y=ax^2$}}}
+
+\textcolor{blue}{\subsection{Điều kiện xác định}}. Hàm số $y =ax^2 (x \neq 0)$ xác định với mọi giá trị của $x$ thuộc $\mathbb{R}$ .
+\textcolor{blue}{\subsection{Đồ thị}}. Đồ thị của hàm số $y =ax^2 (x \neq 0)$ là một đường cong, gọi là đường parabol, có các tính chất sau:
+\begin{itemize}
+    \item Có đỉnh là gốc tọa độ. 
+    \item Có trục đối xứng là Oy. 
+    \item Nằm phái bên trên trục hoành nếu $a > 0$ và nằm phái dưới trục hoành nếu $a < 0$.
+\end{itemize}
+
+\textcolor{blue}{\subsection{Các dạng toán thường gặp}}
+
+\textbf{a) Tìm hệ số $a$. } \\
+
+Với dạng toán tìm hệ số $a$ biết đồ thị hàm số đi qua điểm $M(x_0; y_0)$ (hoặc điểm $M(x_0;y_0)$ thuộc đồ thị hàm số).
+Ta thay tọa độ $x$ và $y$ tương ứng của điểm $M$ vào hàm số (lưu ý $x$ trước $y$ sau), sau đó giải phương trình tìm $a$. 
+\begin{equation*}
+    y_0 = a x_0^2 \Leftrightarrow a = \dfrac{y_0}{x_0^2}
+\end{equation*}
+
+\textbf{Ví dụ.} Cho hàm số $y = -2ax^2$. Tìm hệ số $a$ biết điểm $A(3;36)$ thuộc đồ thị hàm số \\
+
+\textbf{Giải.} Thay tọa độ điểm $A$ vào hàm số ta được 
+$$ 36 = -2a \cdot 3^2 \Rightarrow 36 = -18a \Rightarrow a = -2$$
+
+\textbf{b) Tìm điểm thuộc đồ thị hàm số thỏa mãn điều kiện cho trước. } \\
+
+Trong bài toán tìm tọa độ điểm $M$ thuộc vào đồ thị hàm số cho trước, nếu hoành độ $x_0$ của $M$ đã biết 
+thì ta thay $x_0$ vào hàm để tìm tung độ $y_0$ của $M$, ngược lại nếu biết $y_0$ thì thay vào hàm để tìm $x_0$. 
+Sau đó, kết luận tọa độ điểm cần tìm là $M(x_0; y_0)$. \\
+
+\textbf{Ví dụ. } Cho hàm số $y = 5x^2$. Tìm tọa độ điểm thuộc đồ thị hàm số có tung độ bằng $10$. \\
+
+\textbf{Giải. } Thay tung độ của điểm vào hàm số ta được 
+$$ 10 = 5x^2 \Rightarrow x^2 = 2 \Rightarrow \left[
+    \begin{aligned}
+    & x = \sqrt{2} \\ 
+    & x = -\sqrt{2} 
+    \end{aligned}
+    \right. $$
+Vậy các điểm cần tìm có tọa độ là $M(\sqrt{2}; 10)$ và $N(-\sqrt{2};10)$. \\
+
+\textbf{c) Kiểm tra một điểm bất kì có thuộc đồ thị hay không. } \\ 
+
+Để kiểm tra một điểm $M$ bất kì cho trước có thuộc đồ thị hàm số đã cho hay không, ta lần lượt thay hoành độ và tung độ 
+điểm $M$ vào tương ứng $x$ và $y$ ở hai vế của hàm số, nếu sau khi tính toán hai vế của hàm số bằng nhau thì điểm $M$ là một điểm thuộc đồ thị
+hàm số đã cho. \\
+
+\textbf{Ví dụ. } Cho hàm số $y = f(x) = 2x^2$ có đồ thị là parabol $(P)$. 
+Trong các điểm sau đây: $M(1; 2)$, $N\left(1; \dfrac{1}{2}\right)$, điểm nào thuộc đồ thị hàm số $(P)$?  \\
+
+\textbf{Giải. }
+
+Thay tọa độ điểm $M$ và tọa độ điểm $N$ vào phương trình $(P)$ ta được
+\begin{itemize}
+    \item $2 = 2 \cdot 1^2$ (vế trái bằng vế phải), do đó điểm $M$ thuộc đồ thị.
+    \item $\dfrac{1}{2} \neq 2 \cdot 1$ (vế trái khác vế phải), do đó điểm $N$ không thuộc đồ thị.
+\end{itemize}
+
+\textcolor{red}{\section{\textbf{PHƯƠNG TRÌNH BẬC HAI MỘT ẨN}}}
+\textcolor{blue}{\subsection{Định nghĩa phương trình bậc hai một ẩn}}
+Phương trình bậc hai một ẩn (nói gọn là phương trình bậc hai) là phương trình có dạng
+\begin{equation*} ax^2+bx+c=0 (a \neq 0) 
+\end{equation*} 
+trong đó $x$ là ẩn; $a, b, c$ là những số cho trước gọi là hệ số và $a \neq 0$.
+\textcolor{blue}{\subsection{Cách giải phương trình bậc hai một ẩn có dạng đặc biệt}}
+\begin{equation*} ax^2+bx=0; ax^2+c=0 \end{equation*}
+Dùng phương pháp đặt nhân tử chung hoặc dùng hằng đẳng thức để đưa vế trái về một bình
+phương.
+Lưu ý:
+\begin{itemize} 
+    \item Nếu $A \cdot B = 0$ thì $A = 0$ hoặc $B = 0$.
+    \item Nếu $A^2 = B(B \geq 0)$ thì $A= \sqrt{B}$ hoặc $A = -\sqrt{B}$.
+\end{itemize}
+\textcolor{blue}{\subsection{Công thức nghiệm của phương trình bậc hai}}
+\begin{enumerate}
+\item Công thức nghiệm đầy đủ \\
+Xét phương trình bậc hai một ẩn $ax^2 + bx + c = 0 \quad (a \neq 0)$. \\
+Tính biệt thức $\Delta = b^2 - 4ac$. \\
+\begin{itemize}
+    \item Nếu $\Delta > 0$ thì phương trình có hai nghiệm phân biệt:
+\begin{equation*} x_1 = \dfrac{-b + \sqrt{\Delta}}{2a}; \quad x_2 = \dfrac{-b - \sqrt{\Delta}}{2a}
+\end{equation*}
+    \item Nếu $\Delta = 0$ thì phương trình có nghiệm kép:$$x_1 = x_2 = -\dfrac{b}{2a}$$
+    \item Nếu $\Delta < 0$ thì phương trình vô nghiệm.
+\end{itemize}
+    \item Công thức nghiệm thu gọn \\
+    Xét phương trình bậc hai $ax^2 + bx + c = 0 \quad (a \neq 0)$, 
+với $b = 2b'$ và $\Delta' = b'^2 - ac$. \\
+\begin{itemize}
+    \item Nếu $\Delta' > 0$ thì phương trình có hai nghiệm phân biệt:
+        $$x_1 = \dfrac{-b' + \sqrt{\Delta'}}{a}, \quad x_2 = \dfrac{-b' - \sqrt{\Delta'}}{a}$$
+    \item Nếu $\Delta' = 0$ thì phương trình có nghiệm kép:$$x_1 = x_2 = -\dfrac{b'}{a}$$
+    \item Nếu $\Delta' < 0$ thì phương trình vô nghiệm.
+\end{itemize}
+\end{enumerate}
+
+\textcolor{blue}{\subsection{Các dạng toán thường gặp}}
+
+    \textbf{a) Giải phương trình dạng khuyết (dạng đặc biệt)} \\
+    
+    \begin{itemize}
+        \item Với phương trình dạng $ax^2+bx=0$, ta đặt nhân tử chung $x$, sau đó giải phương trình tích
+    \begin{equation*}
+        ax^2+bx=0 \Leftrightarrow x(ax+b) = 0 \Leftrightarrow \left[
+            \begin{aligned}
+                & x = 0 \\
+                & x = -\dfrac{b}{a} 
+            \end{aligned}
+        \right.
+    \end{equation*}
+        \item Với phương trình dạng $ax^2 + c = 0$ \\
+        Trong trường hợp $c > 0$ thì phương trình vô nghiệm. Ngược lại, ta chuyển vế hạng tử $c$, sau đó sử dụng khai căn hai vế
+        \begin{equation*}
+            ax^2+c = 0 \Leftrightarrow ax^2 = -c \Leftrightarrow \left[
+                \begin{aligned}
+                    & x = \sqrt{\dfrac{-c}{a}} \\
+                    & x = -\sqrt{\dfrac{-c}{a}}
+                \end{aligned}
+            \right.
+        \end{equation*} 
+    \end{itemize}
+
+    \textbf{Ví dụ 1: }
+Giải phương trình:
+\[ 3x^2 - 6x = 0 \]
+Đặt nhân tử chung là $3x$, ta được:
+\[ 3x(x - 2) = 0 \]
+Phương trình này tương đương với:
+\[
+\left[
+\begin{aligned}
+     & 3x= 0 \\
+    & x - 2= 0
+\end{aligned}
+\right.
+\iff
+\left[
+\begin{aligned}
+    x &= 0 \\
+    x &= 2
+\end{aligned}
+\right.
+\]
+Vậy tập nghiệm của phương trình là $S = \{0; 2\}$. \\
+
+\textbf{Ví dụ 2: }
+Giải phương trình:
+\[ 2x^2 - 18 = 0 \]
+Chuyển vế và chia cả hai vế cho $2$:
+\[
+\begin{aligned}
+    2x^2 &= 18 \\
+    x^2 &= \frac{18}{2} \\
+    x^2 &= 9
+\end{aligned}
+\]
+Lấy căn bậc hai hai vế, ta được:
+\[
+x = \pm \sqrt{9} \iff x = \pm 3
+\]
+Vậy phương trình có hai nghiệm phân biệt là $x_1 = 3$ và $x_2 = -3$. \\
+
+    \textbf{b) Giải phương trình dạng thường: }sử dụng các công thức nghiệm đầy đủ và thu gọn để giải quyết. \\
+
+\textbf{Ví dụ 1:}
+Giải phương trình $2x^2 + 5x + 3 = 0$ \\
+Ta tính biệt thức $\Delta$:
+\[
+\Delta = b^2 - 4ac = 5^2 - 4 \cdot 2 \cdot 3 = 25 - 24 = 1
+\]
+Vì $\Delta > 0$ nên phương trình có hai nghiệm phân biệt:
+\[
+\begin{aligned}
+x_1 &= \frac{-b + \sqrt{\Delta}}{2a} = \frac{-5 + \sqrt{1}}{2 \cdot 2} = \frac{-4}{4} = -1 \\
+x_2 &= \frac{-b - \sqrt{\Delta}}{2a} = \frac{-5 - \sqrt{1}}{2 \cdot 2} = \frac{-6}{4} = -\frac{3}{2}
+\end{aligned}
+\]
+Vậy tập nghiệm của phương trình là $S = \left\{ -1; -\dfrac{3}{2} \right\}$. \\
+
+\textbf{Ví dụ 2:}
+Giải phương trình $3x^2 - 8x + 4 = 0$ \\
+Vì $b$ chẵn, ta tính $b' = \dfrac{b}{2} = -4$ và biệt thức thu gọn $\Delta'$:
+\[
+\Delta' = (b')^2 - ac = (-4)^2 - 3 \cdot 4 = 16 - 12 = 4
+\]
+Vì $\Delta' > 0$ nên phương trình có hai nghiệm phân biệt:
+\[
+\begin{aligned}
+x_1 &= \frac{-b' + \sqrt{\Delta'}}{a} = \frac{-(-4) + \sqrt{4}}{3} = \frac{4 + 2}{3} = 2 \\
+x_2 &= \frac{-b' - \sqrt{\Delta'}}{a} = \frac{-(-4) - \sqrt{4}}{3} = \frac{4 - 2}{3} = \frac{2}{3}
+\end{aligned}
+\]
+Vậy tập nghiệm của phương trình là $S = \left\{ 2; \dfrac{2}{3} \right\}$. \\
+
+    \textbf{c) Tìm giao điểm của hai đồ thị hàm số:} \\
+
+    Để tìm giao điểm của hai đồ thị hàm số $y=f(x)$ và $y=g(x)$, ta giải phương trình 
+        \begin{equation}\label{pt1} 
+            f(x) = g(x) 
+        \end{equation}
+        Sau khi đã giải phương trình \eqref{pt1}, ta thay các giá trị $x$ vừa tìm được vào hàm $f(x)$ hoặc $g(x)$ để 
+        tìm các giá trị $y$ tương ứng. Cuối cùng, kết luận tọa độ giao điểm chính là các bộ $(x;y)$ vừa tìm được\\
+
+        \textbf{Chú ý: }số nghiệm của phương trình \eqref{pt1} chính là số giao điểm của hai phương trình. \\
+    
+    \textbf{Ví dụ 1: }Cho parabol $(P): y = x^2 - 4x + 3$ và đường thẳng $(d): y = x - 1$. 
+    Tìm tọa độ giao điểm của $(P)$ và $(d)$. \\
+
+    \textbf{Giải:} Phương trình hoành độ giao điểm của $(P)$ và $(d)$ là:
+\[ x^2 - 4x + 3 = x - 1 \]
+\[ \iff x^2 - 5x + 4 = 0 \]
+Sử dụng công thức nghiệm để giải phương trình này thu được các nghiệm:
+\[
+\left[
+\begin{aligned}
+    x_1 &= 1 \\
+    x_2 &= 4
+\end{aligned}
+\right.
+\]
+\begin{itemize}
+    \item Với $x_1 = 1$, thay vào phương trình $(d)$ ta được: $y_1 = 1 - 1 = 0 \implies A(1; 0)$.
+    \item Với $x_2 = 4$, thay vào phương trình $(d)$ ta được: $y_2 = 4 - 1 = 3 \implies B(4; 3)$.
+\end{itemize}
+Vậy $(P)$ cắt $(d)$ tại hai điểm phân biệt là $A(1; 0)$ và $B(4; 3)$. \\
+
+\textbf{Ví dụ 2:} Tìm tọa độ giao điểm của hai đồ thị hàm số $(P_1): y = x^2 - 2x + 2$ và $(P_2): y = -x^2 + 4x - 2$. \\
+
+\textbf{Giải. }Phương trình hoành độ giao điểm của $(P_1)$ và $(P_2)$ là:
+\[ x^2 - 2x + 2 = -x^2 + 4x - 2 \]
+\[ \iff 2x^2 - 6x + 4 = 0 \]
+Chia cả hai vế cho $2$, ta được phương trình:
+\[ x^2 - 3x + 2 = 0 \]
+Giải phương trình này thu được các nghiệm
+\[
+\left[
+\begin{aligned}
+    x_1 &= 1 \\
+    x_2 &= 2
+\end{aligned}
+\right.
+\]
+\begin{itemize}
+    \item Với $x_1 = 1$, thay vào phương trình $(P_1)$ ta được: $y_1 = 1^2 - 2(1) + 2 = 1 \implies M(1; 1)$.
+    \item Với $x_2 = 2$, thay vào phương trình $(P_1)$ ta được: $y_2 = 2^2 - 2(2) + 2 = 2 \implies N(2; 2)$.
+\end{itemize}
+Vậy hai parabol cắt nhau tại hai điểm $M(1; 1)$ và $N(2; 2)$. \\
+
+    \textbf{d) Tìm $m$ để phương trình có hai nghiệm phân biệt, có nghiệm kép, vô nghiệm. } \\
+
+    Giả sử ta có phương trình bậc hai (ẩn $x$) $ax^2 + bx + c = 0 \quad (a \neq 0)$ có chứa tham số $m$. 
+    Để biện luận số nghiệm của phương trình, ta tính biệt thức $\Delta = b^2 - 4ac$ (hoặc $\Delta = b'^2 - ac$ theo 
+    công thức nghiệm thu gọn) theo $m$. (Lưu ý xác định đúng các hệ số $a, b, c$) \\
+
+    Tiếp theo, giải các phương trình, bất phương trình ẩn $m$ tương ứng cho các trường hợp
+    \begin{itemize}
+        \item Phương trình vô nghiệm thì $\Delta < 0$ 
+        \item Phương trình có nghiệm kép thì $\Delta = 0$
+        \item Phương trình có hai nghiệm phân biệt thì $\Delta > 0$
+    \end{itemize}
+
+    \textbf{Ví dụ 1: }Cho phương trình $x^2 - 2(m + 1)x + m^2 + 2 = 0$. 
+    Tìm các giá trị của tham số $m$ để phương trình có hai nghiệm phân biệt. \\
+
+    \textbf{Giải:} Xét phương trình $x^2 - 2(m + 1)x + m^2 + 2 = 0$ có các hệ số:
+$a = 1, b = -2(m + 1), c = m^2 + 2$.
+\\
+Vì $b$ là số chẵn, ta tính $b' = -(m + 1)$ và biệt thức thu gọn $\Delta'$:
+\[
+\begin{aligned}
+\Delta' &= (b')^2 - ac \\
+&= [-(m + 1)]^2 - 1 \cdot (m^2 + 2) \\
+&= m^2 + 2m + 1 - m^2 - 2 \\
+&= 2m - 1
+\end{aligned}
+\]
+Để phương trình có hai nghiệm phân biệt, ta cần:
+\[
+\Delta' > 0 \iff 2m - 1 > 0 \iff 2m > 1 \iff m > \frac{1}{2}
+\]
+Vậy với $m > \dfrac{1}{2}$, phương trình đã cho có hai nghiệm phân biệt. \\
+
+\textbf{Ví dụ 2: }Cho phương trình $mx^2 - 2x + 1 = 0$. Tìm các giá trị của tham số $m$ để phương trình vô nghiệm. \\
+
+\textbf{Giải:} \\
+
+\textbf{Trường hợp 1:} Với $m = 0$, phương trình trở thành: $-2x + 1 = 0 \iff x = \dfrac{1}{2}$.
+Khi đó phương trình có một nghiệm, vậy $m = 0$ không thỏa mãn yêu cầu vô nghiệm. \\
+
+\textbf{Trường hợp 2:} Với $m \neq 0$, phương trình là phương trình bậc hai có $a = m, b' = -1, c = 1$.
+Ta tính biệt thức thu gọn:
+\[
+\Delta' = (b')^2 - ac = (-1)^2 - m \cdot 1 = 1 - m
+\]
+Để phương trình vô nghiệm, ta cần:
+\[
+\Delta' < 0 \iff 1 - m < 0 \iff m > 1
+\]
+Kết hợp cả hai trường hợp, giá trị tham số cần tìm là $m > 1$. \\
+
+\textbf{e) Giải bài toán bằng cách lập phương trình} \\
+
+Các bước giải một bài toán băng cách lập phương trình:
+\begin{itemize}
+    \item Bước 1: Lập phương trình, chọn ẩn số và đặt điểu kiện thích hợp cho ẩn số.
+    Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết
+    và sau đó lập phương trình biểu thị mối quan hệ giữa các đại lượng. (\textcolor{red}{cực quan trọng, sai phương trình là 0 điểm})
+    \item Bước 2: Giải phương trình.
+    \item Bước 3: Trả lời: Kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thoả mãn điều
+kiện của ẩn, nghiệm nào không, rồi kết luận.
+\end{itemize}
+
+\textbf{Ví dụ 1: }Một ô tô đi từ A đến B với quãng đường dài $120$ km. 
+Khi từ B về A, ô tô tăng vận tốc thêm $10$ km/h nên thời gian về ít hơn thời gian đi là $24$ phút. 
+Tính vận tốc lúc đi của ô tô. \\
+
+\textbf{Giải: }Đổi 24 phút = $\dfrac{2}{5}$ giờ. \\
+Gọi vận tốc lúc đi của ô tô là $x$ (km/h, $x > 0$), vận tốc lúc về của ô tô là $x + 10$ (km/h). \\
+Thời gian ô tô đi từ A đến B là: $\dfrac{120}{x}$ (giờ). \\
+Thời gian ô tô đi từ B về A là: $\dfrac{120}{x + 10}$ (giờ). \\
+Vì thời gian về ít hơn thời gian đi là $\dfrac{2}{5}$ giờ nên ta có phương trình: \\
+\[ \frac{120}{x} - \frac{120}{x + 10} = \dfrac{2}{5} \]
+\[ \iff 120 \cdot 5(x + 10) - 120 \cdot 5x = 2x(x + 10) \]
+\[ \iff 600x + 6000 - 600x = 2x^2 + 20x \]
+\[ \iff 2x^2 + 20x - 6000 = 0 \iff x^2 + 10x - 3000 = 0 \]
+Giải phương trình ta được $x_1 = 50$ (thỏa mãn), $x_2 = -60$ (loại). \\
+Vậy vận tốc lúc đi của ô tô là $50$ km/h. \\
+
+\textbf{Ví dụ 2: }Một phòng họp có $120$ chỗ ngồi được xếp thành các dãy ghế, mỗi dãy có số chỗ ngồi bằng nhau. 
+Nếu bớt đi $2$ dãy ghế và mỗi dãy còn lại thêm $3$ chỗ ngồi thì số chỗ ngồi trong phòng không đổi. 
+Hỏi lúc đầu phòng họp có bao nhiêu dãy ghế? \\
+
+\textbf{Giải:} \\
+Gọi số dãy ghế lúc đầu là $x$ (dãy, $x \in \mathbb{N}, x > 2$), số ghế trên mỗi dãy lúc đầu là: $\dfrac{120}{x}$ (ghế). \\
+Số dãy ghế sau khi bớt là: $x - 2$ (dãy). \\
+Số ghế trên mỗi dãy sau khi thêm là: $\dfrac{120}{x} + 3$ (ghế). \\
+Vì tổng số ghế không đổi là $120$ nên ta có phương trình:
+\[ (x - 2) \left( \dfrac{120}{x} + 3 \right) = 120 \]
+\[ \iff 120 + 3x - \dfrac{240}{x} - 6 = 120 \]
+\[ \iff 3x - 6 - \dfrac{240}{x} = 0 \iff 3x^2 - 6x - 240 = 0 \]
+\[ \iff x^2 - 2x - 80 = 0 \]
+Giải phương trình ta được $x_1 = 10$ (thỏa mãn), $x_2 = -8$ (loại). \\
+Vậy lúc đầu phòng họp có $10$ dãy ghế. \\
+
+\textbf{Ví dụ 3: }Một món hàng có giá niêm yết là $500.000$ đồng. 
+Cửa hàng giảm giá lần thứ nhất một số phần trăm nhất định, sau đó lại giảm giá tiếp lần thứ hai cũng bằng số phần trăm đó. 
+Sau hai lần giảm giá, món hàng chỉ còn $405.000$ đồng. 
+Hỏi mỗi lần cửa hàng đã giảm giá bao nhiêu phần trăm?  \\
+
+\textbf{Giải. }
+Gọi tỉ lệ giảm giá mỗi lần là $x$ ($0 < x < 1$). \\
+Giá sau lần giảm thứ nhất là: $500.000(1 - x)$ (đồng). \\
+Giá sau lần giảm thứ hai là: $500.000(1 - x)(1 - x) = 500.000(1 - x)^2$ (đồng). \\
+Theo đề bài ta có phương trình:
+\[ 500.000(1 - x)^2 = 405.000 \]
+\[ \iff (1 - x)^2 = \frac{405.000}{500.000} = 0,81 \]
+\[ \iff \left[
+\begin{aligned}
+    1 - x &= 0,9 \\
+    1 - x &= -0,9 \text{ (loại vì } x < 1)
+\end{aligned}
+\right. \]
+\[ \iff x = 0,1 = 10\% \]
+Vậy mỗi lần cửa hàng giảm giá $10\%$.  \\
+
+\textcolor{red}{\section{\textbf{ĐỊNH LÝ VIET VÀ ỨNG DỤNG}}}
+
+\textcolor{blue}{\subsection{Định lí Vi-et. }}
+Nếu $x_1, x_2$ là hai nghiệm của phương trình $ax^2 + bx + c = 0 \ (a \neq 0)$ thì:
+\begin{equation}
+        \begin{cases} S = x_1 + x_2 = -\dfrac{b}{a}  \\
+            P = x_1 x_2 = \dfrac{c}{a}
+        \end{cases} \label{eq:vi-et}
+    \end{equation}
+
+\textcolor{blue}{\subsection{Các dạng toán thường gặp}}
+
+\textbf{a) Áp dụng định lí Vi-et để tính nhẩm nghiệm.} \\
+
+    Xét phương trình $ax^2 + bx + c = 0 \ (a \neq 0)$:
+    \begin{itemize}
+    \item Nếu $a + b + c = 0$ thì phương trình có một nghiệm là $x_1 = 1$, còn nghiệm kia là $x_2 = \dfrac{c}{a}$.
+    \item Nếu $a - b + c = 0$ thì phương trình có một nghiệm là $x_1 = -1$, còn nghiệm kia là $x_2 = -\dfrac{c}{a}$.
+    \end{itemize} 
+
+    \textbf{Ví dụ 1. }Giải phương trình $3x^2 - 5x + 2 = 0$ \\
+
+    \textbf{Giải:} Xét phương trình $3x^2 - 5x + 2 = 0$ có các hệ số:
+$a = 3, b = -5, c = 2$.
+\\
+Ta thấy: $a + b + c = 3 + (-5) + 2 = 0$.
+\\
+Theo định lý Vi-ét và tính chất nhẩm nghiệm, phương trình có hai nghiệm:
+\[
+\left[
+\begin{aligned}
+    x_1 &= 1 \\
+    x_2 &= \frac{c}{a} = \frac{2}{3}
+\end{aligned}
+\right.
+\]
+Vậy tập nghiệm của phương trình là $S = \left\{ 1; \frac{2}{3} \right\}$. \\
+    
+    \textbf{Ví dụ 2. }Giải phương trình: $x^2 + 7x + 6 = 0$. \\
+
+    \textbf{Giải:} Xét phương trình $x^2 + 7x + 6 = 0$ có các hệ số:
+$a = 1, b = 7, c = 6$.
+\\
+Ta thấy: $a - b + c = 1 - 7 + 6 = 0$.
+\\
+Theo định lý Vi-ét và tính chất nhẩm nghiệm, phương trình có hai nghiệm:
+\[
+\left[
+\begin{aligned}
+    x_1 &= -1 \\
+    x_2 &= -\frac{c}{a} = -\frac{6}{1} = -6
+\end{aligned}
+\right.
+\]
+Vậy tập nghiệm của phương trình là $S = \{-1; -6\}$. \\
+
+\textbf{b) Tìm hai số khi biết tổng và tích của chúng. } \\
+
+    Nếu hai số có tổng bằng $S$ và tích bằng $P$ thì hai số đó là hai nghiệm của phương trình bậc hai:
+     \begin{equation}
+        x^2 - Sx + P = 0 \label{eq:tim-hai-so}
+    \end{equation}
+
+    Điều kiện để tồn tại hai số đó là $S^2 - 4P \geq 0$. \\
+
+    \textbf{Ví dụ 1. }Tìm hai số $u$ và $v$ biết rằng tổng của chúng bằng $15$ và tích của chúng bằng $56$. \\
+    
+    \textbf{Giải. }Vì hai số $u$ và $v$ có tổng $S = 15$ và tích $P = 56$, nên $u$ và $v$ là hai nghiệm của phương trình:
+\[ x^2 - Sx + P = 0 \iff x^2 - 15x + 56 = 0 \]
+Ta tính biệt thức $\Delta$:
+\[ \Delta = (-15)^2 - 4 \cdot 1 \cdot 56 = 225 - 224 = 1 \]
+Vì $\Delta > 0$, phương trình có hai nghiệm phân biệt:
+\[
+x_1 = \frac{15 + \sqrt{1}}{2} = 8; \quad x_2 = \frac{15 - \sqrt{1}}{2} = 7
+\]
+Vậy hai số cần tìm là $8$ và $7$ (hoặc ngược lại). \\
+
+    \textbf{Ví dụ 2. }Một khu vườn hình chữ nhật có chu vi là $40$ m và diện tích là $96$ m$^2$. 
+    Tính chiều dài và chiều rộng của khu vườn đó. \\
+
+    \textbf{Giải. }Gọi chiều dài khu vườn là $D$ và chiều rộng là $R$ (m; $D, R > 0$).
+Nửa chu vi của khu vườn (tổng chiều dài và chiều rộng) là:
+\[ S = D + R = 40 : 2 = 20 \text{ (m)} \]
+Diện tích của khu vườn (tích chiều dài và chiều rộng) là:
+\[ P = D \cdot R = 96 \text{ (m}^2) \]
+Khi đó, $D$ và $R$ là hai nghiệm của phương trình:
+\[ x^2 - 20x + 96 = 0 \]
+Sử dụng công thức nghiệm thu gọn với $b' = -10$:
+\[ \Delta' = (-10)^2 - 1 \cdot 96 = 100 - 96 = 4 \]
+Nghiệm của phương trình là:
+\[
+x_1 = \frac{10 + \sqrt{4}}{1} = 12; \quad x_2 = \frac{10 - \sqrt{4}}{1} = 8
+\]
+Vậy chiều dài khu vườn là $12$ m và chiều rộng khu vườn là $8$ m. \\
+
+\textbf{c) Tính toán với biểu thức đối xứng. } \\
+
+Nếu đề bài yêu cầu tính toán với biểu thức đối xứng chứa hai nghiệm (VD: $x_1^2 + x_2^2; \quad \dfrac{1}{x_1}+\dfrac{1}{x_2}; \ldots$)
+trước tiên, ta kiểm tra phương trình đã cho có hai nghiệm phân biệt $x_1, x_2$ hay chưa (bằng $\Delta$). Sau đó, ta biến
+đổi biểu thức đối xứng đã cho để làm xuất hiện tổng và tích của chúng, khi đó ta có thể áp dụng được định lý Vi-et để tính toán. \\
+
+Một số phép biến đổi cơ bản thường dùng \label{eq:biendoi}
+        \begin{itemize}
+        \item $x_1^2+ x_2^2 = (x_1+x_2)^2 - 2x_1 x_2$
+        \item $|x_1 - x_2| = \sqrt{(x_1-x_2)^2} = \sqrt{(x_1+x_2)^2 -4x_1 x_2} $
+        \item $x_1^3 + x_2^3 = (x_1+x_2)^3 - 3x_1 x_2 (x_1 + x_2)$
+        \item $x_1^4 + x_2^4 = \left(x_1^2+x_2^2\right)^2 - 2(x_1 x_2)^2 = \left[(x_1+x_2)^2 - 2x_1 x_2\right]^2 - 2(x_1 x_2)^2$
+        \item $\sqrt{x_1} + \sqrt{x_2} = \sqrt{(\sqrt{x_1} + \sqrt{x_2})^2} = \sqrt{x_1+x_2 +2\sqrt{x_1 x_2}}$
+        \item $\dfrac{1}{x_1} +\dfrac{1}{x_2} = \dfrac{x_1 + x_2}{x_1 x_2}$
+        \item $\ldots$
+        \end{itemize}
+
+\textbf{Ví dụ. }Cho phương trình $x^2 - 5x + 3 = 0$. Gọi $x_1, x_2$ là hai nghiệm của phương trình. 
+Không giải phương trình, hãy tính giá trị của các biểu thức sau:
+\begin{multicols}{2}
+\begin{enumerate}[label=\textcolor{blue}{\textbf{\alph*)}}]
+
+\item $A = x_1^2 + x_2^2$
+\item $B = x_1^3 + x_2^3$ \\
+\item $C = \dfrac{1}{x_1} + \dfrac{1}{x_2}$
+\item $D = (x_1 - x_2)^2$
+\end{enumerate}
+\end{multicols}
+
+\textbf{Giải:} Vì $\Delta = (-5)^2 - 4 \cdot 1 \cdot 3 = 13 > 0$ nên phương trình luôn có hai nghiệm phân biệt $x_1, x_2$. \\
+Theo hệ thức Vi-ét, ta có:
+\[ 
+\begin{cases} 
+S = x_1 + x_2 = -\dfrac{b}{a} = 5 \\ 
+P = x_1 x_2 = \dfrac{c}{a} = 3 
+\end{cases} 
+\]
+\begin{enumerate}[label=\textcolor{blue}{\textbf{\alph*)}}]
+\item Ta có: $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$
+\[ A = S^2 - 2P = 5^2 - 2 \cdot 3 = 25 - 6 = 19 \]
+
+\item Ta có: $x_1^3 + x_2^3 = (x_1 + x_2)(x_1^2 - x_1x_2 + x_2^2) = (x_1 + x_2)\left[(x_1 + x_2)^2 - 3x_1x_2\right]$
+\[ B = S(S^2 - 3P) = 5(5^2 - 3 \cdot 3) = 5(25 - 9) = 5 \cdot 16 = 80 \]
+
+\item Quy đồng mẫu thức, ta được:
+\[ C = \dfrac{x_1 + x_2}{x_1x_2} = \dfrac{S}{P} = \dfrac{5}{3} \]
+
+\item Ta có: $(x_1 - x_2)^2 = x_1^2 - 2x_1x_2 + x_2^2 = (x_1 + x_2)^2 - 4x_1x_2$
+\[ D = S^2 - 4P = 5^2 - 4 \cdot 3 = 25 - 12 = 13 \]
+\end{enumerate}
+
+\textbf{d) Tìm $m$ để hàm số có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn biểu thức đối xứng. } \\
+
+Với dạng toán này, ta cần xác định đúng hệ số $a, b, c$ (theo tham số $m$), sau đó tính biệt thức $\Delta = b^2 - 4ac$ 
+(hoặc $\Delta' = b'^2- ac$). Để phương trình có hai nghiệm phân biệt thì ta cần tìm $m$ thỏa mãn 
+\begin{equation} \label{dieukien}
+    \Delta > 0 
+\end{equation}
+Với $\Delta > 0$ phương trình đã cho có hai nghiệm phân biệt $x_1, x_2$, khi đó áp dụng định lý Viet ta được 
+$$ x_1+x_2 = -\dfrac{b}{a}; \quad x_1 x_2 = \dfrac{c}{a} \quad (\text{biểu diễn theo } m)$$
+Sử dụng các phép biến đổi thường dùng ở mục c) để biến đổi biểu thức đề bài làm
+xuất hiện tổng và tích, sau đó giải $m$ và đối chiếu nghiệm tìm được với điều kiện \eqref{dieukien} \\
+
+\textbf{Ví dụ. }Cho phương trình bậc hai: $x^2 - 2x + m - 3 = 0$ (với $m$ là tham số).
+\begin{enumerate}[label=\textcolor{blue}{\textbf{\alph*)}}]
+\item Tìm $m$ để phương trình có hai nghiệm phân biệt $x_1, x_2$.
+\item Trong trường hợp phương trình có hai nghiệm phân biệt, tìm $m$ để thỏa mãn biểu thức:
+$$x_1^2 + x_2^2 - 3|x_1 - x_2| = 2$$
+\end{enumerate}
+\textbf{Giải:} \\
+
+\begin{enumerate}[label=\textcolor{blue}{\textbf{\alph*)}}]
+\item
+Xét phương trình $x^2 - 2x + m - 3 = 0$ có các hệ số: $a = 1, b' = -1, c = m - 3$.
+Biệt thức thu gọn $\Delta'$ là:
+\[ \Delta' = (b')^2 - ac = (-1)^2 - 1 \cdot (m - 3) = 1 - m + 3 = 4 - m \]
+Để phương trình có hai nghiệm phân biệt $x_1, x_2$, ta cần:
+\[ \Delta' > 0 \iff 4 - m > 0 \iff m < 4 \]
+Vậy với $m < 4$, phương trình luôn có hai nghiệm phân biệt.
+
+\item 
+Theo câu a), với $m < 4$, phương trình đã cho có hai nghiệm phân biệt, khi đó theo hệ thức Vi-ét ta có:
+\[ \begin{cases} S = x_1 + x_2 = 2 \\ P = x_1x_2 = m - 3 \end{cases} \]
+Biến đổi biểu thức bài cho: $x_1^2 + x_2^2 - 3|x_1 - x_2| = 2$
+\[ \iff (x_1 + x_2)^2 - 2x_1x_2 - 3\sqrt{(x_1 - x_2)^2} = 2 \]
+\[ \iff S^2 - 2P - 3\sqrt{S^2 - 4P} = 2 \]
+Thay $S = 2, P = m - 3$ vào ta được:
+\[ 2^2 - 2(m - 3) - 3\sqrt{2^2 - 4(m - 3)} = 2 \]
+\[ \iff 4 - 2m + 6 - 3\sqrt{4 - 4m + 12} = 2 \]
+\[ \iff 10 - 2m - 3\sqrt{16 - 4m} = 2 \]
+\[ \iff 8 - 2m = 3\sqrt{4(4 - m)} \]
+\[ \iff 2(4 - m) = 3 \cdot 2\sqrt{4 - m} \]
+\[ \iff 4 - m = 3\sqrt{4 - m} \]
+Đặt $t = \sqrt{4 - m}$ (điều kiện $t > 0$ vì $m < 4$), phương trình trở thành:
+\[ t^2 = 3t \iff t(t - 3) = 0 \]
+Vì $t > 0$ nên ta chỉ nhận $t = 3$.
+\[ \implies \sqrt{4 - m} = 3 \iff 4 - m = 9 \iff m = -5 \]
+Đối chiếu điều kiện $m < 4$, ta thấy $m = -5$ thỏa mãn. \\
+Vậy giá trị cần tìm là $m = -5$. \\
+\end{enumerate}
+
+\chapter{ĐƯỜNG TRÒN NGOẠI TIẾP VÀ ĐƯỜNG TRÒN NỘI TIẾP}
+
+\textcolor{red}{\section{GÓC NỘI TIẾP}}
+
+\textcolor{blue}{\subsection{Kiến thức cần nhớ}}
+
+\textbf{a) Định nghĩa} \\
+
+Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn
+đó. Cung nằm bên trong gọi là cung bị chắn. \\
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=0.8]
+    % 1. Định nghĩa tâm O và bán kính
+    \coordinate (O) at (0,0);
+    \def\r{2.5} % Bán kính đường tròn
+    
+    % 2. Vẽ đường tròn tâm O
+    \draw[thick] (O) circle (\r);
+    \fill (O) circle (1.5pt) node[below right] {$O$};
+    
+    % 3. Xác định tọa độ các đỉnh A, B, C dựa trên góc (độ)
+    % Bạn có thể thay đổi các góc này để xoay vị trí các điểm
+    \coordinate (A) at (110:\r);
+    \coordinate (B) at (230:\r);
+    \coordinate (C) at (340:\r);
+    
+    % 4. Vẽ tam giác ABC (hoặc các đoạn thẳng AB, AC)
+    \draw[thick] (B) -- (A) -- (C);
+    \draw[dashed, red] (B) -- (O) -- (C);
+    % 5. Vẽ các điểm mút và nhãn
+    \fill (A) circle (1.5pt) node[above left] {$A$};
+    \fill (B) circle (1.5pt) node[below left] {$B$};
+    \fill (C) circle (1.5pt) node[right] {$C$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+        \centering
+        Góc nội tiếp = $\dfrac{1}{2}$ Góc ở tâm
+        $$\widehat{BAC} = \dfrac{1}{2}\widehat{BOC}$$
+    \end{minipage}
+\end{figure}
+
+\textbf{b) Định lí: }Trong một đường tròn số đo của góc nội tiếp bằng nửa số đo của cung bị chắn.\\ 
+
+\textbf{c) Hệ quả: }Trong một đường tròn: 
+\begin{itemize}
+    \item Các góc nội tiếp bằng nhau chắn các cung bằng nhau.
+    \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+    \begin{tikzpicture}[scale=0.7, thick, >=stealth]
+
+    % 1. Định nghĩa tâm và vẽ đường tròn
+    \coordinate (O) at (0,0);
+    \draw (O) circle ({2*sqrt(2)});
+    \fill (O) circle (0.5pt) node[below] {$O$};
+
+    % 2. Xác định các điểm trên đường tròn (góc tính bằng độ)
+    \coordinate (A) at (0,{2*sqrt(2)});
+    \coordinate (B) at (-2,-2);
+    \coordinate (C) at (2,-2);
+    \coordinate (D) at ({sqrt(7)},1);
+
+    % 3. Vẽ các dây cung và đặt tên giao điểm X
+    \draw[name path=AC] (A) -- (C);
+    \draw[name path=BD] (B) -- (D);
+    
+    % Vẽ các đoạn còn lại
+    \draw (A) -- (B);
+    \draw (D) -- (C);
+
+    % 4. Vẽ các điểm nút
+    \fill (A) circle (0.1) node[above left] {$A$};
+    \fill (B) circle (0.1) node[above right] {$B$};
+    \fill (C) circle (0.1) node[below right] {$C$};
+    \fill (D) circle (0.1) node[left] {$D$};
+    % 5. Vẽ các vùng xám (shading) tại đỉnh D và B
+% Cú pháp: (Điểm đầu--Đỉnh--Điểm cuối)
+  \pic[
+    draw,
+    angle radius=0.6cm
+  ] {angle=B--A--C};
+  \pic[
+    draw,
+    angle radius=0.6cm
+  ] {angle=B--D--C};
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+        \centering
+        $$\widehat{BAC} = \widehat{BDC}$$ vì cùng chắn cung $BC$
+    \end{minipage}
+\end{figure}
+
+    \item Các góc nội tiếp cùng chắn một cung hoặc chắn chắn các cung bằng nhau thì bằng nhau.
+    \item Góc nội tiếp (nhỏ hơn hoặc bằng $90^\circ$ ) có số đo bằng nửa số đo của góc ở tâm cùng chắn một
+cung.
+    \item Góc nội tiếp chắn nửa đường tròn là góc vuông.
+    
+        \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+    \begin{tikzpicture}[scale=0.7, thick, >=stealth]
+
+    % 1. Định nghĩa tâm và vẽ đường tròn
+    \coordinate (O) at (0,0);
+    \draw (O) circle ({2*sqrt(2)});
+    \fill (O) circle (0.1) node[below] {$O$};
+
+    % 2. Xác định các điểm trên đường tròn (góc tính bằng độ)
+    \coordinate (B) at ({-2*sqrt(2)},0);
+    \coordinate (A) at (-1,{sqrt(7)});
+    \coordinate (C) at ({2*sqrt(2)},0);
+
+    % 3. Vẽ các dây cung và đặt tên giao điểm X
+    \draw[name path=AC] (A) -- (C);
+    
+    % Vẽ các đoạn còn lại
+    \draw (A) -- (B);
+        \draw (B) -- (C);
+
+    % 4. Vẽ các điểm nút
+    \fill (A) circle (0.1) node[above left] {$A$};
+    \fill (B) circle (0.1) node[above right] {$B$};
+    \fill (C) circle (0.1) node[below right] {$C$};
+    % 5. Vẽ các vùng xám (shading) tại đỉnh D và B
+% Cú pháp: (Điểm đầu--Đỉnh--Điểm cuối)
+  \pic[
+    draw,
+    angle radius=0.3cm
+  ] {right angle=B--A--C};
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+        \centering
+        $$\widehat{BAC} = 90^\circ$$ vì chắn nửa đường tròn đường kính $BC$
+    \end{minipage}
+\end{figure}
+\end{itemize}
+
+\textcolor{blue}{\subsection{Lời giải tham khảo một số bài tập trong SGK}}
+
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Cho các điểm như hình vẽ. Tính số đo các góc của tam giác $ABC$, biết rằng $\widehat{AOB}=120^\circ$, 
+    $\widehat{BOC}=80^\circ$. 
+
+    \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=2, line join=round, line cap=round]
+    % 1. Định nghĩa tâm O và vẽ đường tròn ngoại tiếp
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (1);
+
+    % 2. Xác định tọa độ các điểm A, B, C dựa trên góc ở tâm
+    % Giả sử B ở góc 60 độ để hình trông cân đối
+    \coordinate (B) at (60:1);
+    % Góc AOB = 120 độ => A ở góc 60 + 120 = 180 độ
+    \coordinate (A) at (180:1);
+    % Góc BOC = 80 độ => C ở góc 60 - 80 = -20 độ (hoặc 340 độ)
+    \coordinate (C) at (-20:1);
+
+    % 3. Vẽ tam giác ABC và các bán kính OA, OB, OC
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw (O) -- (A);
+    \draw (O) -- (B);
+    \draw (O) -- (C);
+
+    % 4. Đánh dấu các góc ở tâm
+    % Góc AOB = 120 độ
+    \draw[fill=gray, opacity=0.4] (O) -- (180:0.3) arc (180:60:0.3) -- cycle;
+    \node at (120:0.5) {$120^0$};
+
+    % Góc BOC = 80 độ
+    \draw[fill=gray, opacity=0.6] (O) -- (60:0.3) arc (60:-20:0.3) -- cycle;
+    \node at (20:0.5) {$80^0$};
+    
+    % Vẽ cung tròn nhỏ bên ngoài góc 80 độ để giống hình mẫu
+    \draw (60:0.35) arc (60:-20:0.35);
+
+    % 5. Hiển thị tên các điểm
+    \filldraw (O) circle (0.7pt) node[below] {$O$};
+    \filldraw (A) circle (0.7pt) node[left] {$A$};
+    \filldraw (B) circle (0.7pt) node[above right] {$B$};
+    \filldraw (C) circle (0.7pt) node[below right] {$C$};
+
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}
+        \centering
+        \raggedright
+
+        Xét đường tròn $(O)$, ta có:
+
+Vì góc nội tiếp $\widehat{BAC}$ và góc ở tâm $\widehat{BOC}$ cùng chắn cung nhỏ $BC$ 
+nên $$\widehat{BAC} = \frac{1}{2} \widehat{BOC} = \frac{1}{2} \cdot 80^\circ = 40^\circ.$$
+
+Vì góc nội tiếp $\widehat{ACB}$ và góc ở tâm $\widehat{AOB}$ cùng chắn cung nhỏ $AB$ 
+nên $$\widehat{ACB} = \frac{1}{2} \widehat{AOB} = \frac{1}{2} \cdot 120^\circ = 60^\circ$$.
+    \end{minipage}
+\end{figure}
+Xét tam giác $ABC$, ta có:
+$$\widehat{ABC} = 180^\circ - (\widehat{BAC} + \widehat{ACB})$$
+$$\widehat{ABC} = 180^\circ - (40^\circ + 60^\circ)$$
+$$\widehat{ABC} = 80^\circ$$
+
+\item Cho đường tròn $(O)$ và hai dây cung $AC, BD$ cắt nhau tại $X$ (hình vẽ). Tính số đo góc $\widehat{AXB}$, 
+biết rằng $\widehat{ADB}=30^\circ$ và $\widehat{DBC}=50^\circ$.
+
+\shorthandoff{"} % Tắt tính năng đặc biệt của dấu "
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=2.5, line join=round, line cap=round]
+    % 1. Định nghĩa tâm O và vẽ đường tròn
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (1);
+    \fill (O) circle (0.5pt) node[below] {$O$};
+
+    % 2. Xác định tọa độ các điểm trên đường tròn (đơn vị độ)
+    \coordinate (A) at (110:1);
+    \coordinate (B) at (40:1);
+    \coordinate (C) at (-70:1);
+    \coordinate (D) at (200:1);
+
+    % 3. Vẽ các dây cung AC và BD
+    \draw[thick] (A) -- (C);
+    \draw[thick] (B) -- (D);
+
+    % 4. Xác định giao điểm X
+% Tạo name path trước
+\path[name path=AC] (A) -- (C);
+\path[name path=BD] (B) -- (D);
+
+% Lấy giao điểm
+\path[name intersections={of=AC and BD, by=X}];
+    \fill (X) circle (0.5pt) node[above] {$X$};
+    
+    % 5. Vẽ đoạn nối AB, BC, CD, DA (nếu cần giống hình)
+    \draw (A) -- (D);
+    \draw (B) -- (C);
+
+    % 6. Vẽ vùng xám (shading) tại các đỉnh D và B
+    %\begin{scope}
+    %    \clip (D) circle (0.15);
+    %    \fill[gray, opacity=0.3] (D) -- (A) -- (X) -- cycle;
+    %\end{scope}
+    %\begin{scope}
+    %    \clip (B) circle (0.15);
+    %    \fill[gray, opacity=0.3] (B) -- (C) -- (X) -- cycle;
+    %\end{scope}
+
+    % 7. Đánh dấu góc và ghi số đo
+    % Góc ADX = 30 độ
+    %\pic [draw, angle radius=12pt, "$30^\circ$"] {angle = B--D--A};
+    
+    % Ghi chú góc tại B là 50 độ
+% 1. Vẽ kí hiệu góc tại D (Góc ADX = 30 độ)
+    % Cấu trúc: angle = điểm_đầu--đỉnh--điểm_cuối
+    \pic [draw, angle radius=15pt, "$30^\circ$", angle eccentricity=1.5] {angle = X--D--A};
+
+    % 2. Vẽ kí hiệu góc tại B (Góc XBC = 50 độ)
+    \pic [draw, angle radius=15pt, "$50^\circ$", angle eccentricity=1.5] {angle = X--B--C};
+% Ghi số đo góc
+    % 8. Tên các đỉnh
+    \node[above left] at (A) {$A$};
+    \node[above right] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[left] at (D) {$D$};
+    \end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}
+        \centering
+        \raggedright
+        Do hai góc nội tiếp $\widehat{CAD}$ và $\widehat{CBD}$ cùng chắn cung $CD$
+nên $\widehat{CAD} = \widehat{CBD} = 50^\circ$.
+
+Tương tự $\widehat{ADB}$ và $\widehat{ACB}$ cùng chắn cung $AB$
+nên $\widehat{ACB} = \widehat{ADB} = 30^\circ$.
+
+Xét tam giác $AXB$ có:
+$$\widehat{CAD} + \widehat{ADB} + \widehat{AXD} = 180^\circ$$
+$$ \Rightarrow \widehat{AXD} = 180^\circ - \left( \widehat{CAD} + \widehat{ADB} \right) $$
+$$\Rightarrow \widehat{AXD} = 180^\circ - (50^\circ + 30^\circ) = 100^\circ$$
+    \end{minipage}
+\end{figure}
+
+Ta có:
+$$\widehat{AXB} + \widehat{AXD} = 180^\circ \quad (\text{kề bù})$$
+$$ \Rightarrow \widehat{AXB} = 180^\circ - \widehat{AXD} = 180^\circ - 100^\circ = 80^\circ.$$
+
+\item Cho đường tròn $(O)$, đường kính $AB$ và điểm $S$ nằm ngoài $(O)$. Cho hai đường thẳng
+$SA, SB$ lần lượt cắt $(O)$ tại $M$ (khác $A$) và $N$ (khác $B$). Gọi $P$ là giao điểm của $BM$ và
+$AN$ (hình vē). Chứng minh rằng $SP$ vuông góc với $AB$.
+    \begin{center}
+    \begin{tikzpicture}[scale=3, line join=round, line cap=round]
+    % 1. Vẽ đường tròn tâm O
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (1);
+    \fill (O) circle (0.5pt) node[left] {$O$};
+
+    % 2. Xác định các điểm chính trên đường tròn
+    \coordinate (A) at (100:1);
+    \coordinate (B) at (250:1);
+    \coordinate (M) at (60:1);
+    \coordinate (N) at (-30:1);
+
+    % 3. Xác định điểm S là giao điểm của AM và BN
+    \coordinate (S) at (intersection of A--M and B--N);
+
+    % 4. Vẽ các dây cung và cát tuyến
+    \draw[thick] (A) -- (S);
+    \draw[thick] (B) -- (S);
+    \draw[thick] (A) -- (B);
+    \draw[thick] (M) -- (N);
+
+    % 5. Xác định điểm P là giao điểm của AN và BM
+    \coordinate (P) at (intersection of A--N and B--M);
+    
+    % Vẽ các đường chéo nối qua P
+    \draw[thick] (A) -- (N);
+    \draw[thick] (B) -- (M);
+    
+    % Vẽ đoạn nối SP
+    \draw[thick] (S) -- (P);
+
+    % 6. Hiển thị tên các điểm
+    \node[above left] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[above] at (M) {$M$};
+    \node[right] at (N) {$N$};
+    \node[right] at (S) {$S$};
+    \node[below] at (P) {$P$};
+
+    % Đánh dấu các điểm bằng chấm tròn nhỏ
+    \foreach \p in {A,B,M,N,S,P}
+        \fill (\p) circle (0.5pt);
+
+\end{tikzpicture}
+\end{center}
+Nối $O$ với $M$, $O$ với $N$.
+Ta có $OM = OA = OB$ hay 
+$$ OM = \dfrac{1}{2}AB.$$
+
+Chứng minh tương tự, ta có tam giác $ABN$ vuông tại $N$
+$\Rightarrow AN \perp SB$ hay $BM$ và $AN$ là hai đường cao của tam giác $SAB$.
+Mà $SA$ và $SB$ cắt nhau tại $P$ nên $P$ là trực tâm của tam giác $SAB$
+$\Rightarrow SP \perp AB$. \quad (đpcm)
+
+\item Cho đường tròn $(O)$ và hai dây cung $AB, CD$ cắt nhau tại điểm $I$ nằm trong $(O)$ (Hình vẽ)
+\begin{enumerate} 
+    \item Biết rằng $\widehat{AOC} = 60^\circ$, $\widehat{BOD} = 80^\circ$. 
+    Tính số đo của góc $\widehat{AID}$.
+    \item Chứng minh rằng $IA \cdot IB = IC \cdot ID$.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=2.5, line join=round, line cap=round]
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (1);
+    \fill (O) circle (0.6pt) node[below] {$O$};
+
+    \coordinate (A) at (140:1);
+    \coordinate (D) at (50:1);
+    \coordinate (C) at (210:1);
+    \coordinate (B) at (-20:1);
+
+    \coordinate (I) at (intersection of A--B and C--D);
+
+    \draw[thick] (A) -- (D) -- (B) -- (C) -- cycle;
+    \draw (A) -- (B) (C) -- (D);
+    \draw (O) -- (C) (O) -- (D) (O) -- (B) (O) -- (A);
+
+    % Góc
+
+    \draw (50:0.3) arc (50:-20:0.3);
+    \node at (15:0.4) {$80^\circ$};
+
+    \pic [draw, angle radius=15pt, "$60^\circ$", angle eccentricity=1.5] {angle = A--O--C};
+    \node[above left] at (A) {$A$};
+    \node[above right] at (D) {$D$};
+    \node[below right] at (B) {$B$};
+    \node[left] at (C) {$C$};
+    \node[above] at (I) {$I$};
+    \fill (I) circle (0.6pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+
+    Xét đường tròn $(O)$. Nối $B$ với $C$ ta có góc nội tiếp $\widehat{ABC}$ 
+và góc ở tâm $\widehat{AOC}$ cùng chắn cung nhỏ $AC$ nên
+$$
+\widehat{ABC}
+= \dfrac{1}{2}\widehat{AOC}
+= \dfrac{1}{2}\cdot 60^\circ
+= 30^\circ.
+$$
+Tương tự với góc nội tiếp $\widehat{BCD}$ và góc ở tâm $\widehat{BOD}$.
+
+Ta có:
+$$ \widehat{BCD}
+= \dfrac{1}{2}\widehat{BOD}
+= \dfrac{1}{2}\cdot 80^\circ
+= 40^\circ.
+$$
+\centering
+\end{minipage}
+\end{figure}
+
+Xét tam giác $BIC$, ta có:
+$$ \widehat{BIC}
+= 180^\circ - \left(\widehat{BCD} + \widehat{ABC}\right) = 180^\circ - (40^\circ + 30^\circ) 110^\circ.
+$$
+$$
+\Rightarrow \widehat{AID} = \widehat{BIC} = 110^\circ 
+\quad (\text{đối đỉnh})
+$$
+
+b) Nối $A$ với $C$, $B$ với $D$.
+
+Xét tam giác $AIC$ và tam giác $BID$ có 
+$\widehat{CAB}$ và $\widehat{CDB}$ là hai góc nội tiếp cùng chắn cung nhỏ $BC$ nên
+$$
+\widehat{CAB} = \widehat{CDB} \quad (*)
+$$
+Tương tự $\widehat{ACD}$ và $\widehat{ABD}$ là hai góc nội tiếp cùng chắn cung nhỏ $AD$ nên
+$$
+\widehat{ACD} = \widehat{ABD} \quad (**)
+$$
+Từ $(*)$ và $(**)$ suy ra
+$$
+\triangle ACI \sim \triangle DBI \quad (g.g)
+$$
+$$
+\Rightarrow \dfrac{IA}{IC} = \dfrac{ID}{IB}
+\Rightarrow IA \cdot IB = IC \cdot ID \quad (\text{đpcm})
+$$
+
+\item Trên sân bóng, khi trái được đặt tại điểm phạt đền thì có góc sút bằng $30^\circ$ và trái bóng cách
+mỗi cọc gôn $11,6$m. Hỏi khi trái bóng đặt ở vị trí cách điểm phạt đền $11,6$m thì góc sút bằng
+bao nhiêu? \\
+
+Gọi $A, B$ là chân hai cọc gôn và $O$ là điểm phạt đền.
+
+Ta có 
+$$ OA = OB = OC = 11{,}6\,\text{m}.$$
+    Vậy $A, B, C$ nằm trên đường tròn tâm $O$ bán kính $11{,}6\,\text{m}$ 
+và góc ở tâm $\widehat{AOB} = 36^\circ$.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+    \centering
+\begin{tikzpicture}[scale=1, line join=round, line cap=round, baseline=(current bounding box.center)]
+    % 1. Định nghĩa tâm O (Điểm phạt đền) và bán kính
+    
+    \coordinate (O) at (0,0);
+    \def\R{3cm} % Bán kính theo thông số hình vẽ
+
+    % 2. Vẽ đường tròn tâm O
+    \draw[thick] (O) circle (\R);
+    \node[below] at (O) {$O$};
+    \node[below=1.5cm] at (O) {Điểm phạt đền};
+
+    % 3. Xác định tọa độ A, B, C dựa trên góc
+    % Giả sử điểm B nằm ở góc 110 độ để hình cân đối
+    \coordinate (B) at (110:\R);
+    % Góc AOB = 36 độ => A ở góc 110 + 36 = 146 độ
+    \coordinate (A) at (146:\R);
+    % Điểm C nằm đối xứng hoặc tại vị trí hợp lý (ví dụ góc 30 độ)
+    \coordinate (C) at (30:\R);
+
+    % 4. Vẽ các dây cung và bán kính nối các điểm
+    \draw[thick] (A) -- (B) -- (C) -- cycle; % Tam giác ABC
+    \draw (O) -- (A);
+    \draw (O) -- (B);
+    \draw (O) -- (C);
+
+    % 5. Đánh dấu góc AOB = 36 độ
+    \pic [draw, angle radius=1cm, "$36^\circ$", angle eccentricity=1.5] {angle = B--O--A};
+
+    % 6. Ghi chú các kích thước bán kính 11.6
+    \node at ($(O)!0.5!(A) + (-0.8, -0.5)$) {$11.6$};
+    \node at ($(O)!0.5!(C) + (0.5, -0.8)$) {$11.6$};
+
+    % 7. Tên các đỉnh
+    \node[left] at (A) {$A$};
+    \node[above] at (B) {$B$};
+    \node[right] at (C) {$C$};
+
+    % Đánh dấu điểm O bằng chấm tròn nhỏ
+    \fill (O) circle (3pt);
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \raggedright
+Do đó, góc nội tiếp 
+$$
+\widehat{ACB} = \dfrac{1}{2} \cdot 36^\circ = 18^\circ.
+$$
+Vậy góc sút bằng $18^\circ$.
+\end{minipage}
+\end{figure}
+\end{enumerate}
+
+\textcolor{red}{\section{\textbf{ĐƯỜNG TRÒN NGOẠI TIẾP VÀ ĐƯỜNG TRÒN NỘI TIẾP CỦA MỘT TAM GIÁC}}}
+
+\textcolor{blue}{\subsection{Kiến thức cần nhớ}}
+
+\textbf{a) Đường tròn ngoại tiếp một tam giác. } \\
+
+Đường tròn đi qua ba đỉnh của một tam giác gọi là đường tròn ngoại tiếp tam giác. Khi đó tam
+giác gọi là tam giác nội tiếp đường tròn.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=0.9]
+
+    % 1. Định nghĩa các thông số cơ bản
+    \coordinate (O) at (0,0); % Tâm đường tròn
+    \def\R{3} % Bán kính đường tròn
+
+    % 2. Định nghĩa tọa độ 3 đỉnh tam giác (thay đổi độ để xoay tam giác)
+    \coordinate (A) at (100:\R);
+    \coordinate (B) at (210:\R);
+    \coordinate (C) at (330:\R);
+
+    % 3. Vẽ đường tròn ngoại tiếp
+    \draw[thick] (O) circle (\R);
+
+    % 4. Vẽ tam giác ABC
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+    % 5. Tính toán trung điểm các cạnh
+    \coordinate (M_AB) at ($(A)!0.5!(B)$);
+    \coordinate (M_BC) at ($(B)!0.5!(C)$);
+    \coordinate (M_AC) at ($(A)!0.5!(C)$);
+
+    % 6. Vẽ các đường trung trực (kéo dài qua tâm O)
+    \draw[thin] ($(M_AB)!-0.8!(O)$) -- ($(M_AB)!2.2!(O)$);
+    \draw[thin] ($(M_BC)!-0.8!(O)$) -- ($(M_BC)!2.2!(O)$);
+    \draw[thin] ($(M_AC)!-0.8!(O)$) -- ($(M_AC)!2.2!(O)$);
+
+    % 7. Vẽ ký hiệu góc vuông
+    \draw pic [draw, angle radius=0.3cm] {right angle = A--M_AB--O};
+    \draw pic [draw, angle radius=0.3cm] {right angle = B--M_BC--O};
+    \draw pic [draw, angle radius=0.3cm] {right angle = C--M_AC--O};
+
+    % 9. Ghi chú các điểm
+    \fill (O) circle (2pt) node[below left] {$O$};
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+    \begin{itemize}
+        \item Tâm đường tròn ngoại tiếp tam giác là giao điểm của ba đường trung trực của tam giác.
+        \item Bán kính là khoảng cách từ giao điểm của ba đường trung trực đến một điểm bất kì của tam
+    giác. 
+    \end{itemize}
+\end{minipage}
+\end{figure}
+
+
+
+\textbf{b) Đường tròn nội tiếp một tam giác. } \\
+
+Đường tròn tiếp xúc với ba cạnh của tam giác được gọi là đường tròn nội tiếp tam giác. Khi đó
+tam giác được gọi là tam giác ngoại tiếp đường tròn.
+
+\begin{figure}[H]
+    \vspace{-10pt} % Giảm bớt khoảng cách phía trên
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=0.8]
+
+    % 1. Định nghĩa tọa độ 3 đỉnh tam giác
+    \coordinate (A) at (2,5);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (7,0);
+
+    % 2. Tính toán độ dài các cạnh
+    \path let \p1 = ($(B)-(C)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sidea{\n1}};
+    \path let \p1 = ($(A)-(C)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sideb{\n1}};
+    \path let \p1 = ($(A)-(B)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sidec{\n1}};
+
+    % 3. Tính tọa độ tâm đường tròn nội tiếp (Incenter) I
+    % Công thức: I = (a*A + b*B + c*C) / (a + b + c)
+    % 4. Xác định tâm I dựa trên các hệ số đã tính
+    \tkzInCenter(A,B,C)
+    \tkzGetPoint{I}    % 4. Tính bán kính nội tiếp (Inradius) r
+    % Khoảng cách từ I đến cạnh BC (y=0) chính là tọa độ y của I
+    \path let \p1 = (I) in \pgfextra{\xdef\inradius{\y1}};
+
+    % 5. Tìm các hình chiếu (tiếp điểm) D, E, F
+
+    % 6. Vẽ tam giác và đường tròn
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (I) circle (\inradius);
+
+    % 7. Vẽ các đường phân giác và bán kính đến tiếp điểm
+    \draw (A) -- (I);
+    \draw (B) -- (I);
+    \draw (C) -- (I);
+
+    % 8. Vẽ ký hiệu góc vuông
+
+    % 9. Vẽ ký hiệu đường phân giác (cung tròn kép)
+    \draw pic [draw, angle radius=0.5cm] {angle = B--A--I};
+    \draw pic [draw, angle radius=0.6cm] {angle = B--A--I};
+    \draw pic [draw, angle radius=0.5cm] {angle = I--A--C};
+    \draw pic [draw, angle radius=0.6cm] {angle = I--A--C};
+
+    \draw pic [draw, angle radius=0.4cm] {angle = C--B--I};
+    \draw pic [draw, angle radius=0.5cm] {angle = C--B--I};
+    \draw pic [draw, angle radius=0.4cm] {angle = I--B--A};
+    \draw pic [draw, angle radius=0.5cm] {angle = I--B--A};
+    
+    \draw pic [draw, angle radius=0.5cm] {angle = I--C--B};
+    \draw pic [draw, angle radius=0.5cm] {angle = A--C--I};
+
+    % 10. Ghi chú nhãn điểm
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[below right] at (I) {$I$};
+\end{tikzpicture}
+\end{minipage}
+\vspace{-10pt} % Giảm bớt khoảng cách phía dưới (trước caption)
+\begin{minipage}{0.4\textwidth}
+    \begin{itemize}
+        \item Tâm đường tròn nội tiếp tam giác là giao điểm của ba đường phân giác trong.
+        \item Bán kính bằng khoảng cách từ giao điểm đó đến một cạnh bất kì của tam giác.
+    \end{itemize} 
+\end{minipage}
+\end{figure}
+
+\textcolor{blue}{\subsection{Các dạng toán thường gặp}}
+
+\textbf{a) Tính toán số đo góc nội tiếp, góc ở tâm} \\
+
+Sử dụng các tính chất của góc nội tiếp, góc ở tâm, quan hệ giữa hai loại góc này, sử dụng các công thức lượng giác
+trong tam giác vuông (nếu cần) \\
+
+\textbf{b) Tìm tâm, bán kính của các tam giác đặc biệt} \\
+
+       \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+    \begin{tikzpicture}[scale=0.8, thick, >=stealth]
+
+    % 1. Định nghĩa tâm và vẽ đường tròn
+    \coordinate (O) at (0,0);
+    \fill (O) circle (0.1) node[below] {$O$};
+
+    % 2. Xác định các điểm trên đường tròn (góc tính bằng độ)
+    \coordinate (B) at ({-2*sqrt(2)},0);
+    \coordinate (A) at (-1,{sqrt(7)});
+    \coordinate (C) at ({2*sqrt(2)},0);
+
+    % 3. Vẽ các dây cung và đặt tên giao điểm X
+    \draw[name path=AC] (A) -- (C);
+    
+    % Vẽ các đoạn còn lại
+    \draw (A) -- (B);
+        \draw (B) -- (C);
+
+    \draw (A) -- (O);
+
+    % 4. Vẽ các điểm nút
+    \fill (A) circle (0.1) node[above left] {$A$};
+    \fill (B) circle (0.1) node[above right] {$B$};
+    \fill (C) circle (0.1) node[below right] {$C$};
+    % 5. Vẽ các vùng xám (shading) tại đỉnh D và B
+% Cú pháp: (Điểm đầu--Đỉnh--Điểm cuối)
+  \pic[
+    draw,
+    angle radius=0.3cm
+  ] {right angle=B--A--C};
+
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}
+        \centering
+        Trong tam giác $ABC$ vuông tại $A$, \textcolor{red}{tâm} đường tròn ngoại tiếp tam giác là \textcolor{red}{
+            trung điểm $O$ của cạnh huyền $BC$}
+        (chứng minh bằng việc sử dụng tính chất trung tuyến ứng với cạnh huyền = $1/2$ cạnh huyền), \textcolor{red}{
+            bán kính} của đường
+        tròn ngoại tiếp tam giác là \textcolor{red}{$R = \dfrac{1}{2} BC$}
+    \end{minipage}
+\end{figure}
+
+      \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+    \begin{tikzpicture}[scale=3, thick, >=stealth]
+    % 1. Định nghĩa tọa độ 3 đỉnh của tam giác đều
+    \coordinate (A) at (90:1);
+    \coordinate (B) at (210:1);
+    \coordinate (C) at (330:1);
+    \coordinate (O) at (0,0); % Tâm (trọng tâm, tâm nội/ngoại tiếp)
+
+    % 2. Vẽ tam giác đều
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+    % 3. Vẽ đường tròn ngoại tiếp (bán kính R = 1)
+    \draw[blue] (O) circle (1);
+
+    % 4. Vẽ đường tròn nội tiếp (bán kính r = R*cos(60) = 0.5)
+    \draw[red] (O) circle (0.5);
+
+    % 5. Vẽ các đường đặc biệt (đường cao/trung tuyến từ các đỉnh)
+    \draw[dashed, gray] (A) -- ($(B)!0.5!(C)$);
+    \draw[dashed, gray] (B) -- ($(A)!0.5!(C)$);
+    \draw[dashed, gray] (C) -- ($(A)!0.5!(B)$);
+
+    % Điểm tâm
+    \filldraw[black] (O) circle (0.5pt) node[anchor=south west] {$O$};
+    
+    % Chú thích các đỉnh
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}
+        \centering
+        Trong tam giác đều $ABC$, \textcolor{red}{tâm} đường tròn \textcolor{blue}{ngoại tiếp} tam giác 
+        và \textcolor{red}{tâm} đường tròn \textcolor{violet}{nội tiếp} tam giác trùng nhau, và là 
+        \textcolor{red}{trọng tâm} của tam giác (giao ba đường trung tuyến). \\
+
+        Bán kính đường tròn \textcolor{blue}{ngoại tiếp} tam giác tính bằng công thức \textcolor{blue}{$R = \text{cạnh} \cdot \dfrac{\sqrt{3}}{3}$} 
+        và bán kính đường tròn \textcolor{violet}{nội tiếp} tam giác là \textcolor{violet}{$r = \text{cạnh} \cdot \dfrac{\sqrt{3}}{6}$}
+        
+    \end{minipage}
+\end{figure}
+        \textcolor{red}{Ghi nhớ: }trong tam giác đều, ba đường cao $\equiv$ ba đường trung tuyến $\equiv$ ba đường phân giác $\equiv$ 
+        ba đường trung trực.
+
+\textcolor{blue}{\subsection{Lời giải tham khảo một số bài tập trong SGK}}
+
+
+
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Cho đường tròn $(O)$ ngoại tiếp tam giác $ABC$. Tính bán kính của $(O)$, biết rằng $\triangle ABC$
+vuông cân tại $A$ và có cạnh bằng $2\sqrt{2}$cm.
+
+    \begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+    \begin{tikzpicture}[scale=1, thick, >=stealth]
+
+    % 1. Định nghĩa tâm và vẽ đường tròn
+    \coordinate (O) at (0,0);
+    \draw (O) circle ({2*sqrt(2)});
+    \fill (O) circle (0.1) node[below] {$O$};
+
+    % 2. Xác định các điểm trên đường tròn (góc tính bằng độ)
+    \coordinate (B) at ({-2*sqrt(2)},0);
+    \coordinate (A) at (0,{2*sqrt(2)});
+    \coordinate (C) at ({2*sqrt(2)},0);
+
+    % 3. Vẽ các dây cung và đặt tên giao điểm X
+    \draw[name path=AC] (A) -- (C);
+    
+    % Vẽ các đoạn còn lại
+    \draw (A) -- (B);
+        \draw (B) -- (C);
+
+    % 4. Vẽ các điểm nút
+    \fill (A) circle (0.1) node[above left] {$A$};
+    \fill (B) circle (0.1) node[above right] {$B$};
+    \fill (C) circle (0.1) node[below right] {$C$};
+    \node at ($(B)!0.5!(A) + (0.6, 0.6)$) {$2\sqrt{2}$};
+
+    % 5. Vẽ các vùng xám (shading) tại đỉnh D và B
+% Cú pháp: (Điểm đầu--Đỉnh--Điểm cuối)
+  \pic[
+    draw,
+    angle radius=0.3cm
+  ] {right angle=B--A--C};
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+        \centering
+Ta có tam giác $ABC$ vuông cân tại $A$.
+
+Theo định lí Pythagore, ta có:
+$$
+BC^2 = AB^2 + AC^2 = (2\sqrt{2})^2 + (2\sqrt{2})^2 = 16
+$$
+$$\Rightarrow BC = \sqrt{16} = 4 \text{ (cm)}
+$$
+Vậy bán kính đường tròn ngoại tiếp tam giác $ABC$ vuông tại $A$ 
+có độ dài bằng nửa cạnh huyền $BC$ tức là $2 \text{ (cm)}$.    
+\end{minipage}
+\end{figure}
+
+\item  Cho tam giác đều ABC nội tiếp đường tròn $(O)$. Biết rằng đường tròn $(O)$ có bán kính bằng
+$3$cm. Tính diện tích tam giác $ABC$.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=2.5, line join=round, line cap=round]
+    % 1. Định nghĩa tâm O và vẽ đường tròn ngoại tiếp
+    \coordinate (O) at (0,0);
+    \draw[thick] (O) circle (1);
+    \node[right=2pt] at (O) {$O$};
+    \fill (O) circle (0.6pt);
+
+    % 2. Xác định tọa độ các điểm
+    % A nằm ở đỉnh cao nhất của đường tròn
+    \coordinate (A) at (90:1);
+    % D nằm trên trục đứng AD, dưới tâm O
+    \coordinate (D) at (270:1);
+    % B và C nằm đối xứng qua trục AD
+    % Ta chọn góc sao cho BC vuông góc với AD
+    \coordinate (B) at (210:1);
+    \coordinate (C) at (-30:1);
+    
+    % Xác định giao điểm H của BC và AD (chân đường cao)
+    \coordinate (H) at (intersection of A--D and B--C);
+
+    % 3. Vẽ các thành phần của hình
+    \draw[thick] (A) -- (B) -- (C) -- cycle; % Tam giác ABC
+    \draw[thick] (A) -- (D);                % Đường cao AD đi qua O
+    \draw[thick, blue!70!black] (H) -- (D); % Đoạn kéo dài màu xanh như trong hình
+    \draw[thick] (O) -- (B);                % Bán kính OB
+
+    % 4. Vẽ ký hiệu vuông góc tại H
+    \draw[thin] ($(H)+(0,0.15)$) -- ($(H)+(0.15,0.15)$) -- ($(H)+(0.15,0)$);
+
+    % 5. Hiển thị tên các đỉnh
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[below] at (D) {$D$};
+
+    % Đánh dấu các điểm đầu mút
+    \foreach \p in {A,B,C,D}
+        \fill (\p) circle (0.6pt);
+
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth}
+        \centering
+        \raggedright
+Kẻ đường cao $AH$ vì tam giác $ABC$ đều (gt) nên đường cao $AH$ đồng thời là đường phân giác 
+của góc $BAC$, ta có:
+$$
+\widehat{BAH} = \widehat{CAH} = \frac{\widehat{BAC}}{2} = \frac{60^\circ}{2} = 30^\circ.
+$$
+Kéo dài $AH$ cắt đường tròn $(O)$ tại $D$. Khi đó $\widehat{BOD}$ và $\widehat{BAD}$ lần lượt 
+là góc ở tâm và góc nội tiếp cùng chắn cung $BD$ nên
+$$
+\widehat{BOD} = 2\widehat{BAD} = 2 \cdot 30^\circ = 60^\circ.
+$$
+
+\end{minipage}
+\end{figure}
+Tam giác $BHO$ vuông tại $H$ có cạnh huyền $OB = 3$ cm (gt) và $\widehat{BOD} = 60^\circ$.
+
+Theo định lí về hệ thức lượng trong tam giác vuông, ta có:
+$$
+BH = OB \sin \widehat{BOH} = 3 \sin 60^\circ = \frac{3\sqrt{3}}{2}\,(\text{cm}).
+$$
+Vì $\triangle ABC$ đều nên đường cao $AH$ đồng thời là trung tuyến, hay $H$ là trung điểm của $BC$.
+Do đó:
+$$
+BC = 2BH = 2 \cdot \frac{3\sqrt{3}}{2} = 3\sqrt{3}\,(\text{cm}).
+$$
+Xét tam giác $AHB$ vuông tại $H$ có cạnh huyền $AB = BC = 3\sqrt{3}$ (cm) và 
+$\widehat{BAH} = 30^\circ$.
+
+Theo định lí về hệ thức lượng trong tam giác vuông, ta có:
+$$
+AH = AB \cos \widehat{BAH} = 3\sqrt{3} \cos 30^\circ = \frac{9}{2}\,(\text{cm}).
+$$
+Gọi $S_{ABC}$ là diện tích tam giác đều, ta có:
+$$
+S_{ABC} = \frac{1}{2} AH \cdot BC 
+= \frac{1}{2} \cdot \frac{9}{2} \cdot 3\sqrt{3}
+= \frac{27\sqrt{3}}{4}\,(\text{cm}^2).
+$$
+
+\item Cho tam giác $ABC$ nội tiếp đường tròn $(O)$. Gọi $H$ là trực tâm của tam giác $ABC$. 
+Chứng minh rằng ($\widehat{BAH} = \widehat{OAC}$).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+\begin{tikzpicture}[scale=2.5, line join=round, line cap=round]
+    % 1. Định nghĩa các đỉnh của tam giác nội tiếp đường tròn đơn vị
+    % Thay đổi các góc để tam giác trông tự nhiên hơn
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (100:1);
+    \coordinate (B) at (210:1);
+    \coordinate (C) at (-30:1);
+
+    % 2. Vẽ đường tròn ngoại tiếp (O)
+    \draw[thick] (O) circle (1);
+    \fill (O) circle (0.5pt) node[below right] {$O$};
+
+    % 3. Xác định trực tâm H
+    % H = A + B + C (hệ thức Euler cho đường tròn đơn vị)
+    \coordinate (H) at ($(A) + (B) + (C)$);
+    \fill (H) circle (0.5pt) node[below] {$H$};
+
+    % 4. Vẽ tam giác ABC
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \coordinate (D) at (280:1);
+
+    % 5. Vẽ các đường cao và bán kính để minh họa góc
+    \draw[blue] (A) -- (H); % Đường cao từ A (một phần)
+    \draw[red] (A) -- (D);  % Bán kính AO
+    \draw (D) -- (C);       % Bán kính OC
+    % 6. Kéo dài đường cao AH để thấy rõ góc
+    % Tìm chân đường cao K trên BC
+    \coordinate (K) at ($(B)!(A)!(C)$);
+    \draw[blue] (A) -- (K);
+    \fill (D) circle (0.5pt) node[below] {$D$};
+    % 7. Ký hiệu góc vuông tại chân đường cao
+    \draw[thin] ($(K)!4pt!(A)$) -- ($($(K)!4pt!(A)$)!4pt!90:(K)$) -- ($(K)!4pt!(C)$);
+    \shorthandoff{"}
+    % 8. Đánh dấu hai góc cần chứng minh bằng nhau
+    \pic [draw, orange, angle radius=15pt, ""] {angle = B--A--H};
+    \pic [draw, orange, angle radius=18pt, ""] {angle = O--A--C};
+
+    % 9. Tên các đỉnh
+    \node[above] at (A) {$A$};
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.4\textwidth}
+\centering
+\raggedright
+Gọi $E$ là giao điểm của $AH$ và $BC$.
+
+Ta có tam giác $AEB$ vuông tại $E$ nên
+$$
+\widehat{BAH} + \widehat{B} = 90^\circ \qquad (1)
+$$
+Gọi $AD$ là đường kính của đường tròn $(O)$.
+Khi đó tam giác $ADC$ vuông tại $C$ nên
+$$
+\widehat{OAC} + \widehat{D} = 90^\circ \qquad (2)
+$$
+\end{minipage} 
+\end{figure}
+Mặt khác, do $B, C, D, A$ cùng thuộc đường tròn $(O)$ nên
+$$
+\widehat{B} = \widehat{D} \qquad (3)
+$$
+Từ (1), (2), (3) suy ra:
+$$
+\widehat{BAH} = \widehat{OAC}.
+$$
+
+\item Cho đường tròn $(I)$ nội tiếp tam giác ABC với các tiếp điểm trên các cạnh $AB, AC$ lần lượt là $E, F$. 
+Chứng minh rằng $\widehat{EIF} + \widehat{BAC} = 180^\circ$
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth} 
+        \centering
+        \raggedright
+\shorthandoff{"} % Tránh lỗi với gói tiếng Việt (nếu có)
+\begin{tikzpicture}[scale=0.9, line join=round, line cap=round]
+    % 1. Định nghĩa tọa độ các đỉnh của tam giác ABC
+   % 1. Định nghĩa tọa độ 3 đỉnh tam giác
+    \coordinate (A) at (2,5);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (7,0);
+
+    % 2. Tính toán độ dài các cạnh
+    \path let \p1 = ($(B)-(C)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sidea{\n1}};
+    \path let \p1 = ($(A)-(C)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sideb{\n1}};
+    \path let \p1 = ($(A)-(B)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\sidec{\n1}};
+
+    % 3. Tính tọa độ tâm đường tròn nội tiếp (Incenter) I
+    % Công thức: I = (a*A + b*B + c*C) / (a + b + c)
+    % 4. Xác định tâm I dựa trên các hệ số đã tính
+    \tkzInCenter(A,B,C)
+    \tkzGetPoint{I}    % 4. Tính bán kính nội tiếp (Inradius) r
+    % Khoảng cách từ I đến cạnh BC (y=0) chính là tọa độ y của I
+    \path let \p1 = (I) in \pgfextra{\xdef\inradius{\y1}};
+
+    % 5. Tìm các hình chiếu (tiếp điểm) D, E, F
+
+    % 6. Vẽ tam giác và đường tròn
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (I) circle (\inradius);
+
+    % 7. Vẽ các đường phân giác và bán kính đến tiếp điểm
+
+    % 8. Vẽ ký hiệu góc vuông
+
+    % 9. Vẽ ký hiệu đường phân giác (cung tròn kép)
+
+
+    % 10. Ghi chú nhãn điểm
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+
+    % 4. Tìm tiếp điểm E (trên AB) và F (trên AC) bằng hình chiếu vuông góc
+    \coordinate (E) at ($(A)!(I)!(B)$);
+    \coordinate (F) at ($(A)!(I)!(C)$);
+    
+    % Tính bán kính r (khoảng cách từ I đến E)
+    \path let \p1 = ($(I)-(E)$), \n1 = {veclen(\x1,\y1)} in \pgfextra{\xdef\radius{\n1}};
+    
+    
+    % Vẽ các bán kính IE, IF
+    \draw (I) -- (E);
+    \draw (I) -- (F);
+
+    % 5. Ký hiệu vuông góc tại E và F
+    \draw[thin] ($(E)!5pt!(A)$) -- ($($(E)!5pt!(A)$)!5pt!90:(E)$) -- ($(E)!5pt!(I)$);
+    \draw[thin] ($(F)!5pt!(A)$) -- ($($(F)!5pt!(A)$)!5pt!-90:(F)$) -- ($(F)!5pt!(I)$);
+
+    % 6. Đánh dấu điểm và tên
+    \fill (A) circle (1pt) node[above] {$A$};
+    \fill (B) circle (1pt) node[below left] {$B$};
+    \fill (C) circle (1pt) node[below right] {$C$};
+    \fill (I) circle (1pt) node[below] {$I$};
+    \fill (E) circle (1pt) node[left] {$E$};
+    \fill (F) circle (1pt) node[right] {$F$};
+
+\end{tikzpicture}
+\end{minipage} 
+\begin{minipage}{0.4\textwidth}
+Ta có $E, F$ lần lượt là hai tiếp điểm trên các cạnh $AB, AC$ (gt) 
+suy ra 
+$$
+\widehat{AEI} = \widehat{AFI} = 90^\circ.
+$$
+Xét tứ giác $AEIF$ có
+$$
+\widehat{AEI} + \widehat{AFI} = 180^\circ.
+$$
+Suy ra
+\begin{equation*}
+\begin{aligned}
+\widehat{EIF} + \widehat{BAC}
+& = 360^\circ - \left(\widehat{AEI} + \widehat{AFI}\right) \\
+& = 360^\circ - 180^\circ
+= 180^\circ.
+\end{aligned} 
+\end{equation*}
+
+\end{minipage}
+\end{figure}
+
+\item Cho tam giác đều $ABC$ ngoại tiếp đường tròn $(I)$. Tính độ dài các cạnh của tam giác ABC biết rằng 
+bán kính của $(I)$ bằng $1$cm.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth} 
+        \centering
+        \raggedright
+\shorthandoff{"} % Tránh lỗi với gói tiếng Việt (nếu có)
+\begin{tikzpicture}[scale=3, line join=round, line cap=round]
+
+     \coordinate (A) at (90:1);
+    \coordinate (B) at (210:1);
+    \coordinate (C) at (330:1);
+    \coordinate (O) at (0,0); % Tâm (trọng tâm, tâm nội/ngoại tiếp)
+
+    % 2. Vẽ tam giác đều
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+
+    % 4. Vẽ đường tròn nội tiếp (bán kính r = R*cos(60) = 0.5)
+    \draw[red] (O) circle (0.5);
+
+    % 5. Vẽ các đường đặc biệt (đường cao/trung tuyến từ các đỉnh)
+    \draw[thick, blue] (A) -- ($(B)!0.5!(C)$);
+    \draw[thick, blue] (B) -- ($(A)!0.5!(C)$);
+    \draw[thick, blue] (C) -- ($(A)!0.5!(B)$);
+
+    % Điểm tâm
+    \filldraw[black] (O) circle (0.5pt) node[anchor=south west] {$O$};
+    
+    % Chú thích các đỉnh
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.4\textwidth} 
+    Vì tam giác ABC ngoại tiếp đường tròn $(I)$ và bán kính đường tròn $(I)$ nội tiếp tam giác đều $ABC$ bằng $1$cm 
+    nên ta có: $$\dfrac{\sqrt{3}}{6} AB = 1 \Rightarrow AB = 2\sqrt{3}$$
+    Vậy độ dài cạnh tam giác đều bằng $2\sqrt{3}$cm.
+\end{minipage}
+\end{figure}
+
+\item Người ta muốn làm một khung gỗ tam giác đều để đặt vừa khít một chiếc đồng hồ 
+hình tròn có đường kính $30$cm (H.9.23). Hỏi độ dài các cạnh (phía bên trong) của khung gỗ phải bằng bao nhiêu?
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.4\textwidth}
+        \centering
+        \includegraphics[scale=0.6]{Capture.PNG}
+    \end{minipage}
+    \begin{minipage}{0.4\textwidth}
+        Gọi khung gỗ hình tam giác đều là tam giác $ABC$.
+Đồng hồ là đường tròn tâm $I$, bán kính
+$$
+IH = \frac{30}{2} = 15\text{ cm}.
+$$
+Vì $(I; IH)$ nội tiếp tam giác đều $ABC$ nên
+$$
+IH = \frac{\sqrt{3}}{6}BC.
+$$
+Suy ra
+$$
+15 = \frac{\sqrt{3}}{6}BC
+$$
+$$
+\Rightarrow BC = 30\sqrt{3}\text{ (cm)}.
+$$
+    \end{minipage}
+\end{figure}
+Vậy độ dài cạnh khung gỗ phía bên trong bằng $30\sqrt{3}\text{ cm}$.
+
+\end{enumerate}
+
+\newpage 
+
+\begin{center}
+\textbf{ĐỀ ÔN TẬP TẾT 2026}
+\end{center}
+
+\textbf{Phần 1: Hàm số và Phương trình bậc hai}
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Cho hàm số $y = ax^2$. Xác định hệ số $a$ biết đồ thị hàm số đi qua điểm $M(2; -2)$. Với $a$ vừa tìm được, hãy tìm tung độ của điểm thuộc đồ thị có hoành độ bằng $-3$.
+    \item Giải các phương trình sau bằng công thức nghiệm hoặc công thức nghiệm thu gọn:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item $x^2 - 7x + 10 = 0$
+        \item $x^2 + 24x + 143 = 0$ 
+    \end{enumerate}
+    \item Giải các phương trình sau bằng phương pháp nhẩm nghiệm:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item $2026x^2 - x - 2025 = 0$
+        \item $x^2 + (1+\sqrt{3})x + \sqrt{3} = 0$
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{Phần 2: Hệ thức Vi-ét và Ứng dụng}
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Tìm hai số $u$ và $v$ biết:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item $u + v = 15, uv = 56$.
+        \item $u + v = 2, u^2 + v^2 = 20$.
+    \end{enumerate}
+    \item Cho phương trình $x^2 - 5x + 3 = 0$ có hai nghiệm $x_1, x_2$. Không giải phương trình, 
+    hãy tính giá trị biểu thức: $A = \dfrac{x_1}{x_2} + \dfrac{x_2}{x_1}$.
+    \item Cho phương trình $x^2 - 2(m-1)x + m^2 - 3m = 0$. Tìm $m$ để phương trình có hai nghiệm $x_1, x_2$ 
+    thỏa mãn: $x_1^2 + x_2^2 = 8$.
+\end{enumerate}
+
+\textbf{Phần 3: Giải bài toán bằng cách lập phương trình}
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Một tàu thủy chạy xuôi dòng một khúc sông dài $72$ km, sau đó chạy ngược dòng khúc sông đó $54$ km hết tất cả $6$ giờ. Tính vận tốc riêng của tàu thủy, biết vận tốc dòng nước là $3$ km/h.
+    \item Một khu vườn hình chữ nhật dự định trồng $300$ cây ăn quả theo các hàng và cột đều nhau. Nếu tăng thêm $1$ hàng và mỗi hàng giảm đi $2$ cây thì tổng số cây trồng được giảm đi $10$ cây. Hỏi lúc đầu vườn có bao nhiêu hàng?
+
+    \item Một cửa hàng giày niêm yết giá một đôi giày là $x$ đồng. 
+    Nhân dịp lễ, cửa hàng giảm giá lần một $10\%$. Vì vẫn chưa bán được, cửa hàng giảm tiếp lần hai thêm $5\%$ trên giá đã giảm. 
+    Biết sau hai lần giảm giá, người mua phải trả $684 000$ đồng. Tìm giá niêm yết của một đôi giày. 
+    
+    \item Hai đội công nhân cùng sửa một đoạn đường trong $12$ ngày thì xong. 
+    Họ làm chung với nhau được $4$ ngày thì đội I được điều động đi làm việc khác. 
+    Đội II tiếp tục làm một mình. Do cải tiến kỹ thuật, năng suất của đội II tăng gấp đôi nên đội II đã hoàn thành 
+    nốt phần việc còn lại trong $10$ ngày tiếp theo. 
+    Hỏi nếu làm riêng với năng suất ban đầu thì mỗi đội cần bao nhiêu ngày để hoàn thành đoạn đường đó?
+    \item Một mảnh đất hình chữ nhật có chu vi là $80$m. 
+    Nếu tăng chiều dài thêm $3$m và tăng chiều rộng thêm $5$m thì diện tích mảnh đất tăng thêm $195m^2$. 
+    Người ta dự định xây một bể bơi hình tròn nội tiếp trong mảnh đất này (tiếp xúc với hai chiều dài của mảnh đất). 
+    Tính diện tích phần đất còn lại sau khi làm bể bơi (Lấy $\pi \approx 3,14$).
+\end{enumerate}
+
+\textbf{Phần 4: Hình học}
+\begin{enumerate}[label=\textcolor{blue}{\textbf{Bài tập \arabic*.}},leftmargin=0pt, labelsep=*, itemindent=*]
+    \item Cho đường tròn $(O)$ có dây cung $BC$. Biết góc ở tâm $\widehat{BOC} = 100^\circ$. Tính số đo góc nội tiếp $\widehat{BAC}$ (với $A$ thuộc cung lớn $BC$). 
+    \item Cho tam giác $ABC$ nội tiếp $(O)$, biết cung $\text{AB} = 80^\circ$, cung $\text{AC} = 120^\circ$. Tính các góc của tam giác $ABC$.
+    \item Tính tâm và bán kính đường tròn ngoại tiếp các tam giác sau:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item Tam giác $ABC$ vuông tại $A$ có $AB = \sqrt{3}$ cm, $AC = \sqrt{7}$ cm.
+        \item Tam giác $ABC$ vuông cân tại $A$ có $AB = 3\sqrt{2}$
+    \end{enumerate}
+
+    \item Cho $\triangle ABC$ nội tiếp trong đường tròn $(O)$. Tia phân giác của góc $A$ cắt $BC$ ở $D$ và cắt đường tròn ở $E$. Chứng minh rằng:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item $AB \cdot AC = AD \cdot AE$;
+        \item $BE^2 = AE \cdot DE$.
+    \end{enumerate}
+
+    %%% Bài 3 %%%
+    \item Cho tam giác đều $ABC$ nội tiếp đường tròn $(O)$. Biết rằng đường tròn $(O)$ có bán kính $R = 4$\,cm.
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item Tìm tâm và tính bán kính đường tròn ngoại tiếp, đường tròn nội tiếp tam giác $ABC$.
+        \item Tính diện tích tam giác $ABC$.
+    \end{enumerate}
+
+    %%% Bài 4 %%%
+    \item Cho tam giác nhọn $ABC$ ($AB < AC$) nội tiếp đường tròn $(O)$ đường kính $AD = 2R$. Gọi $M$ là trung điểm của cạnh $BC$ và $H$ là trực tâm của tam giác $ABC$. Chứng minh rằng:
+    \begin{enumerate}[label=\textcolor{blue!60!black}{\alph*)}]
+        \item $DB \perp AB$ và $CD \perp AC$.
+        \item Tứ giác $BHCD$ là hình bình hành.
+        \item $AC^2 + BH^2 = 4R^2$.
+        \item Ba điểm $H, M, D$ thẳng hàng và $AH = 2OM$.
+    \end{enumerate}
+\end{enumerate}
+
+\bigskip 
+
+\begin{center}
+\textcolor{red}{\textbf{CHÚC CÁC EM ÔN TẬP TỐT VÀ ĂN TẾT VUI VẺ}}
+\end{center}
+\end{document}
+

@@ -1,0 +1,2635 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{amsfonts}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage{tabularx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{makecell}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{tocbibind}
+\usepackage{lastpage} % Để tự động lấy tổng số trang
+\usepackage{array}
+\usetikzlibrary{angles,quotes,decorations.pathmorphing}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns.meta}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{patterns}
+\pgfplotsset{compat=1.18}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhf{} % Xóa sạch các thiết lập mặc định
+\renewcommand{\headrulewidth}{0pt} % Xóa đường kẻ ngang ở đầu trang
+
+% Thiết lập nội dung Footer
+\lfoot{\textcolor{blue!60!black}{Trang }\textcolor{blue}{$\thepage$}} % Góc dưới bên trái [cite: 8]
+\rfoot{\textcolor{red!60!black}{Nguyễn Đức Tiệp - 0928968909 }} % Góc dưới bên phải 
+\cfoot{} % Bỏ trống phần giữa nếu không cần
+
+\tableofcontents
+
+
+\chapter{\color{red}{MỘT SỐ KIẾN THỨC NỀN TẢNG}}
+
+\section*{\color{blue}{I. HỆ THỨC LƯỢNG TRONG TAM GIÁC. DIỆN TÍCH}}
+
+\subsection*{1. Hệ thức lượng trong tam giác vuông. Tỉ số lượng giác}
+
+\begin{minipage}{0.45\textwidth}
+\begin{itemize}
+    \item $AB^2 + AC^2 = BC^2$ (Pytago)
+    \item $AB^2 = BH.BC$; $AC^2 = CH.BC$
+    \item $AH^2 = BH.CH$; $AH.BC = AB.AC$
+    \item $\boxed{\dfrac{1}{AH^2} = \dfrac{1}{AB^2} + \dfrac{1}{AC^2}} \Rightarrow AH = \dfrac{AB.AC}{\sqrt{AB^2 + AC^2}}$
+\end{itemize}
+\end{minipage}
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (H) at (0,0);
+    \coordinate (B) at (-1.5,0);
+    \coordinate (C) at (3.5,0);
+    \coordinate (A) at (0,2);
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[thick] (A) -- (H);
+    \draw (0,0.2) -- (0.2,0.2) -- (0.2,0); % Góc vuông tại H
+    \node[left] at (B) {$B$};
+    \node[right] at (C) {$C$};
+    \node[above] at (A) {$A$};
+    \node[below] at (H) {$H$};
+    \draw (-0.3,1.8) -- (0,1.6) -- (0.3,1.8); % Góc vuông tại A
+\end{tikzpicture}
+\end{minipage}
+
+\begin{itemize}
+    \item $\sin B = \dfrac{AC}{BC}$ (đối/huyền); \quad $\cos B = \dfrac{AB}{BC}$ (kề/huyền)
+    \item $\tan B = \dfrac{AC}{AB}$ (đối/kề); \quad $\cot B = \dfrac{AB}{AC}$ (kề/đối)
+\end{itemize}
+
+\subsection*{2. Định lý sin. Định lý côsin. Diện tích tam giác}
+Gọi $R, r, p$ lần lượt là bán kính đường tròn ngoại tiếp, nội tiếp và nửa chu vi của một tam giác.
+\begin{itemize}
+    \item \textbf{ĐL sin:} $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R$
+    \item \textbf{ĐL côsin:} $a^2 = b^2 + c^2 - 2bc.\cos A; \quad b^2 = a^2 + c^2 - 2ac\cos B;\quad 
+c^2 = a^2 + b^2 - 2ab\cos C.$
+
+    \textit{Hệ quả:}
+\[
+\cos A = \frac{b^2 + c^2 - a^2}{2bc};\quad
+\cos B = \frac{a^2 + c^2 - b^2}{2ac};\quad
+\cos C = \frac{a^2 + b^2 - c^2}{2ab}.
+\]
+    \item \textbf{Diện tích:}
+    \begin{equation*} 
+        \begin{aligned}
+        &S_{\Delta ABC} = \dfrac{1}{2}ah_a = \dfrac{1}{2}bh_b = \dfrac{1}{2}ch_c \\
+        &S_{\Delta ABC}= \dfrac{1}{2}bc\sin A = \dfrac{1}{2}ab\sin C = \dfrac{1}{2}ac\sin B \\
+        &S_{\Delta ABC}= \dfrac{abc}{4R} = pr = \sqrt{p(p-a)(p-b)(p-c)}
+        \end{aligned}
+    \end{equation*}
+\end{itemize}
+
+\subsection*{3. Công thức nhanh tính diện tích một số hình}
+\begin{itemize}
+
+\item $\triangle ABC$ vuông tại $A$:
+\[
+S_{\triangle ABC}=\frac{1}{2}AB\cdot AC=\frac{1}{2}AH\cdot BC.
+\]
+
+\begin{minipage}{0.45\textwidth}
+
+\item \textbf{Tam giác đều:}
+\begin{itemize}
+\item Đường cao:
+$
+h=\dfrac{(\text{cạnh})\sqrt{3}}{2}.
+$
+\item Diện tích:
+$
+S=\dfrac{(\text{cạnh})^2\sqrt{3}}{4}.
+$
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+\coordinate (A) at (0,3);
+\coordinate (B) at (-2,0);
+\coordinate (C) at (2,0);
+\coordinate (H) at (0,0);
+
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(H);
+
+\draw (H) rectangle +(0.25,0.25);
+
+\node[above] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[below] at (H) {$H$};
+
+\node[right] at (0.1,1.5) {$h$};
+
+\end{tikzpicture}
+\end{center}\end{minipage}
+
+\begin{minipage}{0.45\textwidth}
+\item \textbf{Hình vuông:}
+\begin{itemize}
+\item Đường chéo: $d=(\text{cạnh})\sqrt{2}.$
+\item Diện tích: $S=(\text{cạnh})^2.$
+\end{itemize}
+
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+
+\coordinate (A) at (0,2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (2,0);
+\coordinate (D) at (2,2);
+
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C);
+
+\draw (B) rectangle +(0.25,0.25);
+
+\node[left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+
+\node at (1,1) {$d$};
+
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\item \textbf{Hình chữ nhật $ABCD$:}
+
+\begin{minipage}{0.45\textwidth}
+
+\begin{itemize}
+\item Đường chéo: $d=\sqrt{AB^2+AD^2}.$
+\item Diện tích: $S=AB\cdot AD \quad (\text{dài} \times \text{rộng}).$
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+
+\coordinate (A) at (0,2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (3,0);
+\coordinate (D) at (3,2);
+
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(C);
+
+\draw (B) rectangle +(0.25,0.25);
+
+\node[left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+
+\node[below] at (1.5,0) {$a$};
+\node[left] at (0,1) {$b$};
+
+\node at (1.5,1) {$d$};
+
+\end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+
+\item \textbf{Hình bình hành:} 
+
+\begin{minipage}{0.45\textwidth}
+$S=a\cdot h$
+\textit{(cạnh đáy $\times$ đường cao tương ứng).}
+\end{minipage}
+
+\hfill
+
+\begin{minipage}{0.35\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+\coordinate (A) at (1,2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (4,0);
+\coordinate (D) at (5,2);
+\coordinate (H) at (1,0);
+
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(H);
+
+\draw (H) rectangle +(0.25,0.25);
+
+\node[left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[below] at (H) {$H$};
+
+\node[above] at (3,2) {$a$};
+\node[below] at (2,0) {$a$};
+\node[right] at (1,1) {$h$};
+
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\item \textbf{Hình thang:} $S=\dfrac{a+b}{2}\cdot h$
+\textit{(trung bình cộng hai đáy $\times$ chiều cao).}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+\coordinate (A) at (1,2);
+\coordinate (B) at (0,0);
+\coordinate (C) at (4,0);
+\coordinate (D) at (3,2);
+\coordinate (H) at (1,0);
+
+\draw (A)--(B)--(C)--(D)--cycle;
+\draw (A)--(H);
+
+\draw (H) rectangle +(0.25,0.25);
+
+\node[left] at (A) {$A$};
+\node[left] at (B) {$B$};
+\node[right] at (C) {$C$};
+\node[right] at (D) {$D$};
+\node[below] at (H) {$H$};
+
+\node[above] at (2,2) {$a$};
+\node[below] at (2,0) {$b$};
+\node[right] at (1,1) {$h$};
+
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{Hình thoi:} $S=\dfrac{1}{2}\times (\text{tích hai đường chéo}).$
+
+\textbf{Đặc biệt:} Hình thoi có một góc bằng $60^\circ$ hoặc $120^\circ$ được tạo bởi $2$ tam giác đều.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+
+\coordinate (A) at (0,2);
+\coordinate (B) at (4,0);
+\coordinate (C) at (0,-2);
+\coordinate (D) at (-4,0);
+\coordinate (O) at (0,0);
+
+\draw[blue,thick] (A)--(B)--(C)--(D)--cycle;
+
+\draw[blue,thick] (A)--(C);
+\draw[blue,thick] (D)--(B);
+
+% ký hiệu vuông góc
+\draw (0,0) rectangle +(0.25,0.25);
+
+% ký hiệu cạnh bằng nhau
+% tên điểm
+\node[above] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[below] at (C) {$C$};
+\node[left] at (D) {$D$};
+\node[below] at (O) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{Tứ giác có hai đường chéo vuông góc:} $S=\dfrac{1}{2}\times (\text{tích hai đường chéo}).$
+
+\end{itemize}
+
+\section*{II. CÔNG THỨC LƯỢNG GIÁC}
+\subsection*{1. Các hệ thức cơ bản}
+\begin{itemize}
+    \item $\sin^2\alpha + \cos^2\alpha = 1; \quad \tan \alpha = \dfrac{\sin \alpha}{\cos \alpha}; \quad 
+    \cot \alpha = \dfrac{\cos \alpha}{\sin \alpha}; \quad \tan \alpha \cdot \cot \alpha = 1$
+    \item $1 + \tan^2\alpha = \dfrac{1}{\cos^2\alpha}; \quad \quad 1 + \cot^2\alpha = \dfrac{1}{\sin^2\alpha}$
+\end{itemize}
+
+\subsection*{2. Các góc liên quan đặc biệt}
+
+\renewcommand{\arraystretch}{1.3}
+\setlength{\extrarowheight}{2pt}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Đối: $\alpha; -\alpha$} & \textbf{Bù: $\alpha; \pi-\alpha$} & \textbf{Phụ: $\alpha; \frac{\pi}{2}-\alpha$} & \textbf{Khác pi: $\alpha; \pi+\alpha$} \\ \hline
+$\sin(-\alpha) = -\sin\alpha$ & $\sin(\pi-\alpha) = \sin\alpha$ & $\sin(\frac{\pi}{2}-\alpha) = \cos\alpha$ & $\sin(\pi+\alpha) = -\sin\alpha$ \\ \hline
+$\cos(-\alpha) = \cos\alpha$ & $\cos(\pi-\alpha) = -\cos\alpha$ & $\cos(\frac{\pi}{2}-\alpha) = \sin\alpha$ & $\cos(\pi+\alpha) = -\cos\alpha$ \\ \hline
+$\tan(-\alpha) = -\tan\alpha$ & $\tan(\pi-\alpha) = -\tan\alpha$ & $\tan(\frac{\pi}{2}-\alpha) = \cot\alpha$ & $\tan(\pi+\alpha) = \tan\alpha$ \\ \hline
+$\cot(-\alpha) = -\cot\alpha$ & $\cot(\pi-\alpha) = -\cot\alpha$ & $\cot(\frac{\pi}{2}-\alpha) = \tan\alpha$ & $\cot(\pi+\alpha) = \cot\alpha$ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{3. Công thức cộng} 
+\begin{itemize}
+\item $\sin(a \pm b) = \sin a\cos b \pm \cos a\sin b$ 
+\item $\cos(a \pm b) = \cos a\cos b \mp \sin a\sin b$
+\end{itemize}
+
+\subsection*{4. Công thức nhân đôi. Hạ bậc}
+\begin{itemize}
+\item $\sin 2\alpha = 2\sin\alpha\cos\alpha; \quad \cos 2\alpha = 2\cos^2\alpha - 1 = 1-2\sin^2\alpha = \cos^2\alpha - \sin^2\alpha$ 
+\item $\tan 2\alpha = \dfrac{2\tan \alpha}{1-\tan^2\alpha}$
+\item $\sin^2\alpha = \dfrac{1-\cos 2\alpha}{2}; \quad \cos^2\alpha = \dfrac{1+\cos 2\alpha}{2}$
+\end{itemize}
+
+\subsection*{5. Công thức tổng thành tích}
+\begin{itemize}
+
+\item 
+$\cos a+\cos b=2\cos\dfrac{a+b}{2}\cdot\cos\dfrac{a-b}{2}; \qquad
+\sin a+\sin b=2\sin\dfrac{a+b}{2}\cdot\cos\dfrac{a-b}{2}.$
+
+\item 
+$\cos a-\cos b=-2\sin\dfrac{a+b}{2}\cdot\sin\dfrac{a-b}{2}; \qquad
+\sin a-\sin b=2\cos\dfrac{a+b}{2}\cdot\sin\dfrac{a-b}{2}.$
+
+\item 
+$\sin\alpha+\cos\alpha
+=\sqrt{2}\sin\!\left(\alpha+\dfrac{\pi}{4}\right)
+=\sqrt{2}\cos\!\left(\alpha-\dfrac{\pi}{4}\right).$
+
+\item 
+$\sin\alpha-\cos\alpha
+=\sqrt{2}\sin\!\left(\alpha-\dfrac{\pi}{4}\right)
+=-\sqrt{2}\cos\!\left(\alpha+\dfrac{\pi}{4}\right).$
+
+\end{itemize}
+
+\vspace{0.3cm}
+
+\subsection*{6. Công thức tích thành tổng}
+
+\begin{itemize}
+
+\item 
+$\cos a\cdot\cos b=
+\dfrac{1}{2}\big[\cos(a+b)+\cos(a-b)\big]; \qquad
+\sin a\cdot\sin b=
+\dfrac{1}{2}\big[\cos(a-b)-\cos(a+b)\big].$
+
+\item 
+$\sin a\cdot\cos b=
+\dfrac{1}{2}\big[\sin(a+b)+\sin(a-b)\big].$
+\end{itemize}
+
+\section*{III. CÔNG THỨC MŨ -- LOGARIT}
+\subsection*{1. Công thức lũy thừa}
+
+Cho các số dương $a,b$. Ta có:
+
+\begin{itemize}
+
+\item $a^0=1 \qquad
+a^n=\underbrace{a\cdot a\cdots a}_{n\text{ thừa số}},\; n\in\mathbb{N}^* 
+\qquad
+a^{-n}=\dfrac{1}{a^n}
+\qquad
+(a^m)^n=a^{mn}=(a^n)^m$
+
+\item $a^m\cdot a^n=a^{m+n}
+\qquad
+\dfrac{a^m}{a^n}=a^{m-n}
+\qquad
+a^n b^n=(ab)^n
+\qquad
+\dfrac{a^n}{b^n}=\left(\dfrac{a}{b}\right)^n$
+
+\item $\sqrt[m]{a^n}=a^{\frac{n}{m}},\; m,n\in\mathbb{N}^*$.
+
+\textbf{Đặc biệt:} 
+$\sqrt{a}=a^{\frac{1}{2}},\qquad
+\sqrt[3]{a}=a^{\frac{1}{3}}$.
+
+\end{itemize}
+
+\subsection*{2. Công thức logarit}
+
+Cho các số $a,b>0, a\neq 1$ và $m,n \in \mathbb{R}$. Ta có:
+\renewcommand{\arraystretch}{2} % Giãn khoảng cách dòng để công thức dễ nhìn
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+$\log_a b = \alpha \Leftrightarrow a^\alpha = b$ & $\lg b = \log b = \log_{10} b$ & $\ln b = \log_e b$ \\ \hline
+$\log_a 1 = 0$ & $\log_a a = 1$ & $\log_a a^n = n$ \\ \hline
+$\log_{a^m} b = \dfrac{1}{m} \log_a b$ & $\log_a b^n = n \log_a b$ & $\log_{a^m} b^n = \dfrac{n}{m} \log_a b$ \\ \hline
+$\log_a (bc) = \log_a b + \log_a c$ & $\log_a \left( \dfrac{b}{c} \right) = \log_a b - \log_a c$ & 
+$\begin{cases} a^{\log_a b} = b \\ a^{\log_b c} = c^{\log_b a} \end{cases}$ \\ \hline
+$\begin{aligned} &\log_a b \cdot \log_b c = \log_a c \\ &(b \neq 1) \end{aligned}$ & 
+$\begin{aligned} &\dfrac{\log_a c}{\log_a b} = \log_b c \\ &(b \neq 1) \end{aligned}$ & 
+$\begin{aligned} &\log_a b = \dfrac{1}{\log_b a} \\ &(b \neq 1) \end{aligned}$ \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{3. Đồ thị hàm số mũ và logarit}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5} % Tăng chiều cao dòng cho dễ nhìn
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Đặc điểm} & \textbf{Hàm số mũ } $y = a^x$ & \textbf{Hàm số logarit } $y = \log_a x$ \\ \hline
+\textbf{Điều kiện $a$} & \multicolumn{2}{c|}{$0 < a \neq 1$} \\ \hline
+\textbf{Tập xác định} & $D = \mathbb{R}$ & $D = (0; +\infty)$ \\ \hline
+\textbf{Tập giá trị} & $T = (0; +\infty)$ & $T = \mathbb{R}$ \\ \hline
+\textbf{Đạo hàm (sơ cấp)} & $y' = a^x \ln a$ & $y' = \dfrac{1}{x \ln a}$ \\ \hline
+\textbf{Đạo hàm (hàm hợp)} & $y' = u' \cdot a^u \ln a$ & $y' = \dfrac{u'}{u \ln a}$ \\ \hline
+\textbf{Tiệm cận} & Tiệm cận ngang $y = 0$ ($Ox$) & Tiệm cận đứng $x = 0$ ($Oy$) \\ \hline
+\textbf{Sự biến thiên} & \multicolumn{2}{c|}{$a > 1$: Đồng biến trên TXĐ} \\ 
+& \multicolumn{2}{c|}{$0 < a < 1$: Nghịch biến trên TXĐ} \\ \hline
+\textbf{Điểm đặc biệt} & Luôn đi qua $(0; 1)$ & Luôn đi qua $(1; 0)$ \\ \hline
+\textbf{Tính đối xứng} & \multicolumn{2}{c|}{Đối xứng nhau qua đường thẳng $y = x$} \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.7, >=stealth]
+    \draw[->] (-2,0) -- (3,0) node[below] {$x$};
+    \draw[->] (0,-0.5) -- (0,4) node[left] {$y$};
+    \draw[thick, red] plot[domain=-1.5:1.2] (\x, {3^(\x)}) node[right] {$a^x$};
+    \draw[thick, blue] plot[domain=-2:2.5] (\x, {0.5^(\x)}) node[above] {$b^x$};
+
+    \node[below left] at (0,0) {$O$};
+    \filldraw (0,1) circle (1.5pt) node[right] {$1$};
+\end{tikzpicture}
+\\ \small \textbf{Hàm số mũ}
+\end{minipage}
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.7, >=stealth]
+    \draw[->] (-0.5,0) -- (4,0) node[below] {$x$};
+    \draw[->] (0,-2) -- (0,3) node[left] {$y$};
+    \draw[thick, red] plot[domain=0.15:3.5] (\x, {ln(\x)/ln(3)}) node[right] {$\log_a x$};
+    \draw[thick, blue] plot[domain=0.2:3.5] (\x, {ln(\x)/ln(0.5)}) node[right] {$\log_b x$};
+    \node[below left] at (0,0) {$O$};
+    \filldraw (1,0) circle (1.5pt) node[below] {$1$};
+\end{tikzpicture}
+\\ \small \textbf{Hàm số Logarit}
+\end{minipage}
+
+\begin{center}
+\begin{tcolorbox}[width=0.8\textwidth, colback=yellow!10]
+\small \textbf{Ghi nhớ:} Để so sánh $a, b, c, d$: \\
+- Với hàm mũ: vẽ đường thẳng $x=1$. \\
+- Với hàm log: vẽ đường thẳng $y=1$.
+\end{tcolorbox}
+\end{center}
+
+\newpage
+
+\chapter{\color{red}PHƯƠNG TRÌNH VÀ BẤT PHƯƠNG TRÌNH}
+
+\section*{I. PHƯƠNG TRÌNH LƯỢNG GIÁC}
+
+\subsubsection*{1. Phương trình lượng giác cơ bản}
+
+\paragraph{a) Phương trình $\sin x = m$ (1)}
+\begin{itemize}
+    \item Với $|m| > 1$, phương trình (1) vô nghiệm.
+    \item Với $|m| \le 1$, gọi $\alpha$ là số thực thuộc đoạn $\left[ -\dfrac{\pi}{2}; \dfrac{\pi}{2} \right]$ sao cho $\sin \alpha = m$.
+\end{itemize}
+Khi đó, ta có: $\sin x = m \Leftrightarrow \sin x = \sin \alpha \Leftrightarrow \left[ \begin{aligned} x &= \alpha + k2\pi \\ x &= \pi - \alpha + k2\pi \end{aligned} \right. (k \in \mathbb{Z})$.
+
+\textbf{Chú ý:} Ta có một số trường hợp đặc biệt sau của phương trình $\sin x = m$
+\begin{itemize}
+    \item $\sin x = 1 \Leftrightarrow x = \dfrac{\pi}{2} + k2\pi (k \in \mathbb{Z})$;
+    \item $\sin x = -1 \Leftrightarrow x = -\dfrac{\pi}{2} + k2\pi (k \in \mathbb{Z})$;
+    \item $\sin x = 0 \Leftrightarrow x = k\pi (k \in \mathbb{Z})$.
+\end{itemize}
+Nếu $x$ là góc lượng giác có đơn vị đo là độ thì ta có thể tìm góc lượng giác $x$ sao cho $\sin x = \sin a^\circ$ như sau: $\sin x = \sin a^\circ \Leftrightarrow \left[ \begin{aligned} x &= a^\circ + k360^\circ \\ x &= 180^\circ - a^\circ + k360^\circ \end{aligned} \right. (k \in \mathbb{Z})$.
+
+\paragraph{b) Phương trình $\cos x = m$ (2)}
+\begin{itemize}
+    \item Với $|m| > 1$, phương trình (2) vô nghiệm.
+    \item Với $|m| \le 1$, gọi $\alpha$ là số thực thuộc đoạn $[0; \pi]$ sao cho $\cos \alpha = m$.
+\end{itemize}
+Khi đó, ta có: $\cos x = m \Leftrightarrow \cos x = \cos \alpha \Leftrightarrow \left[ \begin{aligned} x &= \alpha + k2\pi \\ x &= -\alpha + k2\pi \end{aligned} \right. (k \in \mathbb{Z})$.
+
+\textbf{Chú ý:} Ta có một số trường hợp đặc biệt sau của phương trình $\cos x = m$
+\begin{itemize}
+    \item $\cos x = 1 \Leftrightarrow x = k2\pi (k \in \mathbb{Z})$;
+    \item $\cos x = -1 \Leftrightarrow x = \pi + k2\pi (k \in \mathbb{Z})$;
+    \item $\cos x = 0 \Leftrightarrow x = \dfrac{\pi}{2} + k\pi (k \in \mathbb{Z})$.
+\end{itemize}
+Nếu $x$ là góc lượng giác có đơn vị đo là độ thì ta có thể tìm góc lượng giác $x$ sao cho $\cos x = \cos a^\circ$ như sau: $\cos x = \cos a^\circ \Leftrightarrow \left[ \begin{aligned} x &= a^\circ + k360^\circ \\ x &= -a^\circ + k360^\circ \end{aligned} \right. (k \in \mathbb{Z})$. 
+\\
+
+\textbf{c) Phương trình $\tan x = m$}  \\
+
+Gọi $\alpha$ là số thực thuộc khoảng $\left( -\dfrac{\pi}{2}; \dfrac{\pi}{2} \right)$ sao cho $\tan \alpha = m$.
+
+Khi đó, ta có: $\tan x = m \Leftrightarrow \tan x = \tan \alpha \Leftrightarrow x = \alpha + k\pi (k \in \mathbb{Z})$.
+
+Nếu $x$ là góc lượng giác có đơn vị đo là độ thì ta có thể tìm góc lượng giác $x$ sao cho $\tan x = \tan a^\circ$ như sau: $\tan x = \tan a^\circ \Leftrightarrow x = a^\circ + k180^\circ (k \in \mathbb{Z})$. \\
+
+\textbf{d) Phương trình $\cot x = m$} \\
+
+Gọi $\alpha$ là số thực thuộc đoạn $(0; \pi)$ sao cho $\cot \alpha = m$.
+
+Khi đó, ta có: $\cot x = m \Leftrightarrow \cot x = \cot \alpha \Leftrightarrow x = \alpha + k\pi (k \in \mathbb{Z})$.
+
+Nếu $x$ là góc lượng giác có đơn vị đo là độ thì ta có thể tìm góc lượng giác $x$ sao cho $\cot x = \cot a^\circ$ như sau: $\cot x = \cot a^\circ \Leftrightarrow x = a^\circ + k180^\circ (k \in \mathbb{Z})$.
+
+\subsection*{2. Phương trình lượng giác đưa về dạng cơ bản}
+\begin{itemize}
+    \item $\sin f(x) = \sin g(x) \Leftrightarrow \left[ \begin{aligned} f(x) &= g(x) + k2\pi \\ f(x) &= \pi - g(x) + k2\pi \end{aligned} \right. (k \in \mathbb{Z})$.
+    \item $\cos f(x) = \cos g(x) \Leftrightarrow \left[ \begin{aligned} f(x) &= g(x) + k2\pi \\ f(x) &= -g(x) + k2\pi \end{aligned} \right. (k \in \mathbb{Z})$.
+    \item Với phương trình có dạng: 
+    $$\sin^2 u(x) = \sin^2 v(x), \cos^2 u(x) = \cos^2 v(x), \sin^2 u(x) = \cos^2 v(x)$$
+    ta có thể dùng công thức hạ bậc để đưa về phương trình dạng $\cos f(x) = \cos g(x)$.
+    \item Với một số phương trình lượng giác khác, ta có thể dùng các công thức lượng giác và các biến đổi để đưa về phương trình dạng tích $A(x) \cdot B(x) = 0$.
+\end{itemize}
+
+\section*{II. PHƯƠNG TRÌNH, BẤT PHƯƠNG TRÌNH MŨ VÀ LÔGARIT}
+
+\subsection*{1. Phương trình mũ}
+Với $a > 0, a \neq 1$ thì:
+\begin{itemize}
+    \item $a^{f(x)} = b \Leftrightarrow f(x) = \log_a b$ với $b > 0$;
+    \item $a^{f(x)} = a^{g(x)} \Leftrightarrow f(x) = g(x)$.
+\end{itemize}
+
+\subsection*{2. Phương trình lôgarit}
+Với $a > 0, a \neq 1$ thì:
+\begin{itemize}
+    \item $\log_a f(x) = b \Leftrightarrow f(x) = a^b$.
+    \item $\log_a f(x) = \log_a g(x) \Leftrightarrow \left\{ \begin{aligned} &f(x) > 0 \text{ hoặc } g(x) > 0 \\ &f(x) = g(x) \end{aligned} \right.$.
+\end{itemize}
+
+\subsection*{3. Bất phương trình mũ}
+Với $a > 0, a \neq 1$ thì:
+\paragraph{a) Xét bất phương trình: $a^{f(x)} > b$.}
+\begin{itemize}
+    \item Nếu $b \le 0$, tập nghiệm của bất phương trình là tập xác định của $f(x)$;
+    \item Nếu $b > 0, a > 1$ thì bất phương trình đưa về: $f(x) > \log_a b$;
+    \item Nếu $b > 0, 0 < a < 1$ thì bất phương trình đưa về: $f(x) < \log_a b$.
+\end{itemize}
+
+\paragraph{b) Xét bất phương trình: $a^{f(x)} > a^{g(x)}$.}
+\begin{itemize}
+    \item Nếu $a > 1$ thì bất phương trình đưa về: $f(x) > g(x)$;
+    \item Nếu $0 < a < 1$ thì bất phương trình đưa về: $f(x) < g(x)$.
+    \item Các bất phương trình mũ khác cùng loại được giải tương tự.
+\end{itemize}
+
+\subsection*{4. Bất phương trình lôgarit}
+Với $a > 0, a \neq 1$ thì:
+\paragraph{a) Xét bất phương trình: $\log_a f(x) > b$.}
+\begin{itemize}
+    \item Nếu $a > 1$ thì bất phương trình đưa về: $f(x) > a^b$;
+    \item Nếu $0 < a < 1$ thì bất phương trình đưa về: $0 < f(x) < a^b$.
+\end{itemize}
+
+\paragraph{b) Xét bất phương trình: $\log_a f(x) > \log_a g(x)$.}
+\begin{itemize}
+    \item Nếu $a > 1$ thì bất phương trình đưa về: $f(x) > g(x) > 0$;
+    \item Nếu $0 < a < 1$ thì bất phương trình đưa về: $0 < f(x) < g(x)$.
+    \item Các bất phương trình lôgarit khác cùng loại được giải tương tự.
+\end{itemize}
+
+\chapter{CẤP SỐ CỘNG VÀ CẤP SỐ NHÂN}
+
+\section*{I. CẤP SỐ CỘNG}
+\begin{enumerate}
+    \item \textbf{Định nghĩa:} $(u_n)$ là cấp số cộng nếu $u_n = u_{n-1} + d$ với $n \ge 2$. ($d$: công sai).
+    \item \textbf{Số hạng tổng quát:} $u_n = u_1 + (n-1)d$ với $n \ge 2$.
+    \item \textbf{Tổng $n$ số hạng đầu:} $S_n = \dfrac{(u_1 + u_n)n}{2} = \dfrac{[2u_1 + (n-1)d]n}{2}$.
+    
+\end{enumerate}
+\textbf{Chú ý:} Ba số $a,b,c$ theo thứ tự lập thành CSC $\Leftrightarrow a+c=2b$.
+
+\section*{II. CẤP SỐ NHÂN}
+\begin{enumerate}
+    \item \textbf{Định nghĩa:} $(u_n)$ là cấp số nhân nếu $u_n = u_{n-1} \cdot q$ với $n \ge 2$. ($q$: công bội).
+    \item \textbf{Số hạng tổng quát:} $u_n = u_1 \cdot q^{n-1}$ với $n \ge 2$.
+    \item \textbf{Tổng $n$ số hạng đầu:} $S_n = \dfrac{u_1(1-q^n)}{1-q}$ với $q \neq 1$.
+    \item \textbf{Cấp số nhân lùi vô hạn:} $S = \dfrac{u_1}{1-q}$ với $|q| < 1$.
+\end{enumerate}
+    \textbf{Chú ý:} Ba số $a,b,c$ theo thứ tự lập thành CSN $\Leftrightarrow ac=b^2$.
+
+\newpage 
+
+\chapter{\color{red}ĐẠO HÀM VÀ KHẢO SÁT HÀM SỐ}
+
+\section*{I. ĐẠO HÀM}
+
+\subsection*{1. Định nghĩa}
+
+Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ và điểm $x_0\in(a;b)$. Nếu tồn tại giới hạn hữu hạn
+$$
+\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+$$
+thì giới hạn đó được gọi là đạo hàm của hàm số $y=f(x)$ tại $x_0$ và được kí hiệu là $f'(x_0)$ hoặc $y'(x_0)$.
+
+\[
+\boxed{
+f'(x_0)=y'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+}
+\]
+
+\textbf{b) Ý nghĩa vật lí của đạo hàm}
+
+Đạo hàm xuất hiện trong nhiều khái niệm vật lí. Chẳng hạn: xét chuyển động thẳng xác định bởi phương trình 
+$s=s(t)$, với $s=s(t)$ là một hàm số có đạo hàm. 
+\textbf{Vận tốc tức thời} của chuyển động tại thời điểm $t_0$ là đạo hàm của hàm số $s=s(t)$ tại $t_0$:
+
+\[
+\boxed{v(t_0)=s'(t_0)}
+\]
+
+\textbf{c) Ý nghĩa hình học của đạo hàm}
+
+\begin{itemize}
+\item Hệ số góc của tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm $M_0(x_0;f(x_0))$ là:
+\[
+\boxed{k=f'(x_0)}
+\]
+
+\item Phương trình tiếp tuyến của đồ thị hàm số $y=f(x)$ tại điểm $M_0(x_0;f(x_0))$ là:
+\[
+\boxed{y=f'(x_0)(x-x_0)+f(x_0)}
+\]
+\end{itemize}
+
+\textbf{d) Đạo hàm của hàm hợp}
+
+Nếu hàm số $u=g(x)$ có đạo hàm tại $x$ là $u'_x$ và hàm số $y=f(u)$ có đạo hàm tại $u$ là $y'_u$ thì hàm hợp
+$y=f(g(x))$ có đạo hàm tại $x$ là
+
+\[
+\boxed{y'_x=y'_u\cdot u'_x}
+\]
+
+\textbf{e) Đạo hàm của một số hàm số thường gặp}
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|}
+\hline
+$(x^n)' = n x^{n-1}$ 
+& $(u^n)' = n u^{n-1} u'$ \\ \hline
+
+$\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$ 
+& $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$ \\ \hline
+
+$(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$ 
+& $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$ \\ \hline
+
+$(\sin x)' = \cos x$ 
+& $(\sin u)' = u'\cos u$ \\ \hline
+
+$(\cos x)' = -\sin x$ 
+& $(\cos u)' = -u'\sin u$ \\ \hline
+
+$(\tan x)' = \dfrac{1}{\cos^2 x}$ 
+& $(\tan u)' = \dfrac{u'}{\cos^2 u}$ \\ \hline
+
+$(\cot x)' = -\dfrac{1}{\sin^2 x}$ 
+& $(\cot u)' = -\dfrac{u'}{\sin^2 u}$ \\ \hline
+
+$(e^x)' = e^x$ 
+& $(e^u)' = u'e^u$ \\ \hline
+
+$(a^x)' = a^x \ln a$ 
+& $(a^u)' = u'a^u \ln a$ \\ \hline
+
+$(\ln x)' = \dfrac{1}{x}$ 
+& $(\ln u)' = \dfrac{u'}{u}$ \\ \hline
+
+$(\log_a x)' = \dfrac{1}{x\ln a}$ 
+& $(\log_a u)' = \dfrac{u'}{u\ln a}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{g) Đạo hàm của tổng, hiệu, tích, thương}
+
+Giả sử $f=f(x), g=g(x)$ là các hàm số có đạo hàm tại điểm $x$ thuộc khoảng xác định. Ta có
+
+\[
+(f+g)' = f' + g', \qquad
+(f-g)' = f' - g'
+\]
+
+\[
+(fg)' = f'g + fg'
+\]
+
+\[
+\left(\frac{f}{g}\right)' =
+\frac{f'g - fg'}{g^2}
+\quad (g=g(x)\ne 0)
+\]
+
+\textbf{Hệ quả:} Cho $f=f(x)$ là hàm số có đạo hàm tại điểm $x$ thuộc khoảng xác định.
+
+\begin{itemize}
+\item Nếu $c$ là một hằng số thì
+\[
+(cf)' = cf'
+\]
+
+\item 
+\[
+\left(\frac{1}{f}\right)' =
+-\frac{f'}{f^2}
+\quad (f=f(x)\ne0)
+\]
+\end{itemize}
+
+\section*{II. TÍNH ĐƠN ĐIỆU CỦA HÀM SỐ}
+
+\subsection*{1. Định lí}
+
+Cho hàm số $y=f(x)$ có đạo hàm trên tập $K\subset\mathbb{R}$, trong đó $K$ là một khoảng,
+đoạn hoặc nửa khoảng. Nếu $f'(x)\ge0$ (hoặc $f'(x)\le0$) với mọi $x\in K$ và
+$f'(x)=0$ chỉ tại một số hữu hạn điểm của $K$ thì hàm số $f(x)$ đồng biến
+(hoặc nghịch biến) trên $K$.
+\subsection*{2. Các bước tìm khoảng đồng biến, nghịch biến của hàm số $f(x)$}
+
+\begin{tcolorbox}[colframe=red,colback=white]
+
+\textbf{Bước 1.} Tìm tập xác định của hàm số $y=f(x)$.
+
+\textbf{Bước 2.} Tính đạo hàm $f'(x)$. Tìm các điểm $x_i\,(i=1,2,\dots,n)$
+mà tại đó hàm số có đạo hàm bằng $0$ hoặc không tồn tại.
+
+\textbf{Bước 3.} Sắp xếp các điểm $x_i$ theo thứ tự tăng dần và lập bảng biến thiên.
+
+\textbf{Bước 4.} Căn cứ vào bảng biến thiên, nêu kết luận về các khoảng đồng biến,
+nghịch biến của hàm số.
+
+\end{tcolorbox}
+
+\textbf{Chú ý:}
+
+Ta cũng có thể nhận biết tính đơn điệu của hàm số bằng cách quan sát
+hình dáng của đồ thị hàm số đó:
+
+\begin{itemize}
+\item Khoảng đi lên (hàm số đồng biến trên khoảng đó);
+\item Khoảng đi xuống (hàm số nghịch biến trên khoảng đó).
+\end{itemize}
+
+\section*{III. ĐIỂM CỰC TRỊ, GIÁ TRỊ CỰC TRỊ CỦA HÀM SỐ}
+
+\subsection*{1. Định nghĩa}
+
+Cho hàm số $y=f(x)$ liên tục trên tập $K\subset\mathbb{R}$, trong đó $K$ là
+một khoảng, đoạn hoặc nửa khoảng và $x_0,x_1\in K$.
+
+\begin{itemize}
+
+\item $x_0$ được gọi là một \textbf{điểm cực đại} của hàm số đã cho nếu tồn tại
+một khoảng $(a;b)$ chứa $x_0$ sao cho $(a;b)\subset K$ và
+\[
+f(x)<f(x_0)\quad \forall x\in(a;b),\ x\ne x_0.
+\]
+
+Khi đó $f(x_0)$ được gọi là \textbf{giá trị cực đại} của hàm số.
+
+\item $x_1$ được gọi là một \textbf{điểm cực tiểu} của hàm số đã cho nếu tồn tại
+một khoảng $(c;d)$ chứa $x_1$ sao cho $(c;d)\subset K$ và
+\[
+f(x)>f(x_1)\quad \forall x\in(c;d),\ x\ne x_1.
+\]
+
+Khi đó $f(x_1)$ được gọi là \textbf{giá trị cực tiểu} của hàm số.
+
+\item Điểm cực đại và điểm cực tiểu được gọi chung là \textbf{điểm cực trị}.
+Giá trị cực đại và giá trị cực tiểu được gọi chung là \textbf{giá trị cực trị}.
+\end{itemize}
+
+\subsection*{2. Các bước tìm điểm cực trị của hàm số $f(x)$}
+
+\begin{tcolorbox}[colframe=red,colback=white]
+
+\textbf{Bước 1.} Tìm tập xác định của hàm số $f(x)$.
+
+\textbf{Bước 2.} Tính đạo hàm $f'(x)$. Tìm các điểm $x_i$ mà tại đó
+$f'(x)=0$ hoặc không tồn tại.
+
+\textbf{Bước 3.} Sắp xếp các điểm $x_i$ theo thứ tự tăng dần và lập bảng biến thiên.
+
+\textbf{Bước 4.} Căn cứ vào bảng biến thiên, nêu kết luận về các điểm cực trị
+của hàm số.
+
+\end{tcolorbox}
+
+\section*{IV. GIÁ TRỊ LỚN NHẤT VÀ GIÁ TRỊ NHỎ NHẤT CỦA HÀM SỐ}
+
+\subsection*{1. Định nghĩa}
+
+Cho hàm số $y=f(x)$ xác định trên tập $D$.
+
+\begin{itemize}
+
+\item Số $M$ được gọi là \textbf{giá trị lớn nhất} của hàm số trên $D$ nếu
+
+\[
+f(x)\le M,\quad \forall x\in D
+\]
+
+và tồn tại $x_0\in D$ sao cho $f(x_0)=M$.
+
+\item Số $m$ được gọi là \textbf{giá trị nhỏ nhất} của hàm số trên $D$ nếu
+
+\[
+f(x)\ge m,\quad \forall x\in D
+\]
+
+và tồn tại $x_1\in D$ sao cho $f(x_1)=m$.
+
+\end{itemize}
+
+\subsection*{2. Cách tìm giá trị lớn nhất, nhỏ nhất bằng đạo hàm}
+
+Giả sử hàm số $f(x)$ liên tục trên đoạn $[a;b]$ và có đạo hàm trên $(a;b)$.
+
+\begin{tcolorbox}[colframe=red,colback=white]
+
+\textbf{Bước 1.} Tìm các điểm $x_1,x_2,\dots,x_n\in(a;b)$ mà tại đó
+$f'(x)=0$ hoặc không tồn tại.
+
+\textbf{Bước 2.} Tính
+\[
+f(x_1),f(x_2),\dots,f(x_n),f(a),f(b).
+\]
+
+\textbf{Bước 3.} So sánh các giá trị tìm được.
+
+Số lớn nhất là \textbf{giá trị lớn nhất} của hàm số trên $[a;b]$,
+số nhỏ nhất là \textbf{giá trị nhỏ nhất} của hàm số trên $[a;b]$.
+
+\end{tcolorbox}
+
+\section*{V. ĐƯỜNG TIỆM CẬN CỦA ĐỒ THỊ HÀM SỐ}
+
+\subsection*{a) Đường tiệm cận ngang}
+
+Đường thẳng $y=m$ được gọi là \textbf{đường tiệm cận ngang}
+của đồ thị $y=f(x)$ nếu
+
+\[
+\lim_{x\to -\infty}f(x)=m
+\]
+
+hoặc
+
+\[
+\lim_{x\to +\infty}f(x)=m
+\]
+\subsection*{b) Đường tiệm cận đứng}
+
+Đường thẳng $x=x_0$ được gọi là \textbf{đường tiệm cận đứng}
+của đồ thị $y=f(x)$ nếu
+
+\[
+\lim_{x\to x_0^-}f(x)=\pm\infty
+\quad \text{hoặc}\quad
+\lim_{x\to x_0^+}f(x)=\pm\infty
+\]
+\subsection*{c) Đường tiệm cận xiên}
+
+Đường thẳng $y=ax+b\,(a\ne0)$ được gọi là tiệm cận xiên của
+đồ thị $y=f(x)$ nếu
+
+\[
+\lim_{x\to\pm\infty}[f(x)-(ax+b)]=0
+\]
+
+Ta xác định hệ số $a,b$ như sau:
+
+\begin{tcolorbox}[colframe=red,colback=white]
+
+1.
+\[
+a=\lim_{x\to+\infty}\frac{f(x)}{x},
+\qquad
+b=\lim_{x\to+\infty}[f(x)-ax]
+\]
+
+2.
+\[
+a=\lim_{x\to-\infty}\frac{f(x)}{x},
+\qquad
+b=\lim_{x\to-\infty}[f(x)-ax]
+\]
+
+\end{tcolorbox}
+
+\newpage
+
+\chapter{NGUYÊN HÀM VÀ TÍCH PHÂN}
+
+\section*{I. NGUYÊN HÀM} 
+
+\subsection*{1. Định nghĩa} 
+
+Cho $K$ là một khoảng, đoạn hoặc nửa khoảng của tập số thực $\mathbb{R}$. \\
+\begin{itemize}
+    \item Cho hàm số $f(x)$ xác định trên $K$. Hàm số $F(x)$ được gọi là nguyên hàm của hàm số $f(x)$ 
+    trên $K$ nếu $F^{\prime}(x)=f(x)$ với mọi $x$ thuộc $K$.
+    \item Nếu $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên $K$ thì mọi nguyên hàm của hàm số $f(x)$ 
+    trên $K$ đều có dạng $F(x)+C$ với $C$ là một hằng số. Vì vậy:
+        $$
+        \int f(x) \mathrm{d} x=F(x)+C .
+        $$
+    \item Mọi hàm số liên tục trên $K$ đều có nguyên hàm trên $K$. Ta có:
+        $$
+        \int F^{\prime}(x) \mathrm{d} x=F(x)+C .
+        $$
+\end{itemize}
+\subsection*{2. Tính chất} 
+
+Cho $f(x), g(x)$ là hai hàm số liên tục trên $K$. 
+\begin{itemize}
+    \item $\displaystyle \int k f(x) \mathrm{d} x=k . \displaystyle\int f(x) \mathrm{d} x$ với $k$ là hằng số khác $\mathbf{0}$;
+    \item $\displaystyle \int[f(x)+g(x)] \mathrm{d} x=\displaystyle\int f(x) \mathrm{d} x+\int g(x) \mathrm{d} x$;
+    \item $\displaystyle \int[f(x)-g(x)] \mathrm{d} x=\displaystyle\int f(x) \mathrm{d} x-\int g(x) \mathrm{d} x$.
+\end{itemize}
+
+\subsection*{3. Nguyên hàm của một hàm số sơ cấp} 
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Nguyên hàm cơ bản} & \textbf{Nguyên hàm mở rộng ($u = ax + b$)} \\ \hline
+
+$\displaystyle \int k \, dx = kx + C$ & $\displaystyle \int k \, d(ax+b) = k(ax+b) + C$ \\ \hline
+
+$\displaystyle \int x^n \, dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$ & $\displaystyle \int (ax + b)^n \, dx = \frac{1}{a} \cdot \frac{(ax + b)^{n+1}}{n+1} + C$ \\ \hline
+
+$\displaystyle \int \frac{1}{x} \, dx = \ln|x| + C$ & $\displaystyle \int \frac{1}{ax + b} \, dx = \frac{1}{a} \ln|ax + b| + C$ \\ \hline
+
+$\displaystyle \int \frac{1}{x^2} \, dx = -\frac{1}{x} + C$ & $\displaystyle \int \frac{1}{(ax + b)^2} \, dx = -\frac{1}{a} \cdot \frac{1}{ax + b} + C$ \\ \hline
+
+$\displaystyle \int \sqrt{x} \, dx = \frac{2}{3}x\sqrt{x} + C$ & $\displaystyle \int \sqrt{ax + b} \, dx = \frac{1}{a} \cdot \frac{2}{3}(ax+b)\sqrt{ax+b} + C$ \\ \hline
+
+$\displaystyle \int e^x \, dx = e^x + C$ & $\displaystyle \int e^{ax+b} \, dx = \frac{1}{a}e^{ax+b} + C$ \\ \hline
+
+$\displaystyle \int a^x \, dx = \frac{a^x}{\ln a} + C$ & $\displaystyle \int a^{\alpha x+\beta} \, dx = \frac{1}{\alpha} \cdot \frac{a^{\alpha x+\beta}}{\ln a} + C$ \\ \hline
+
+$\displaystyle \int \cos x \, dx = \sin x + C$ & $\displaystyle \int \cos(ax + b) \, dx = \frac{1}{a} \sin(ax + b) + C$ \\ \hline
+
+$\displaystyle \int \sin x \, dx = -\cos x + C$ & $\displaystyle \int \sin(ax + b) \, dx = -\frac{1}{a} \cos(ax + b) + C$ \\ \hline
+
+$\displaystyle \int \frac{1}{\cos^2 x} \, dx = \tan x + C$ & $\displaystyle \int \frac{1}{\cos^2(ax + b)} \, dx = \frac{1}{a} \tan(ax + b) + C$ \\ \hline
+
+$\displaystyle \int \frac{1}{\sin^2 x} \, dx = -\cot x + C$ & $\displaystyle \int \frac{1}{\sin^2(ax + b)} \, dx = -\frac{1}{a} \cot(ax + b) + C$ \\ \hline
+\end{tabular}
+\end{center}
+
+\section*{II. TÍCH PHÂN} 
+
+\subsection*{1. Định nghĩa} 
+
+Cho $f(x)$ là hàm số liên tục trên $[a;b]$. Giả sử $F(x)$ là một nguyên hàm của $f(x)$
+trên đoạn $[a;b]$. Khi đó
+$$
+\int_a^b f(x)\,dx = F(b) - F(a).
+$$
+
+\subsection*{2. Tính chất của tích phân} 
+
+Cho hai hàm số $f(x), g(x)$ liên tục trên đoạn $[a ; b]$. Khi đó:
+\begin{itemize}
+    \item $\displaystyle\int_a^b k f(x) d x=k \int_a^b f(x) d x$, với $k$ là hằng số.
+    \item $\displaystyle\int_a^b[f(x)\pm g(x)] d x=\int_a^b f(x) d x \pm \int_a^b g(x) d x$
+    \item $\displaystyle\int_a^b f(x) d x= -\int_b^a f(x) d x$
+
+    \item $\displaystyle\int_a^b f(x) d x=\int_a^c f(x) d x+\int_c^b f(x) d x$ với $c \in(a ; b)$.
+\end{itemize}
+
+
+\subsection*{3. Ứng dụng tích phân tính diện tích, thể tích} 
+
+\begin{itemize}
+
+\item \textbf{Diện tích giới hạn bởi hàm số $y=f(x)$}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth} 
+        \centering
+        \raggedright
+         Cho hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$. Khi đó, diện tích $S$ của hình phẳng
+giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành và hai đường thẳng $x=a,\;x=b$ là:
+$$
+S=\int_a^b |f(x)|\,dx.
+$$
+\end{minipage}
+\begin{minipage}{0.45\textwidth} 
+    \begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = $x$,
+    ylabel = $y$,
+    xmin = -0.5, xmax = 5,
+    ymin = -0.5, ymax = 4,
+    xtick = {1, 4},
+    xticklabels = {$a$, $b$},
+    ytick = \empty,
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+    every axis y label/.style={at={(current axis.above origin)},anchor=south east},
+    axis line style={-stealth},
+    clip=false
+]
+    % Vẽ hàm số f(x)
+    \addplot[domain=0.5:4.5, samples=100, smooth, ultra thick, purple, name path=F] 
+    {sin(deg(x-1)) + 2.5 + 0.2*(x-2)^2} node[pos=0.7, above] {$y=f(x)$};
+    
+    % Trục hoành làm đường biên dưới
+    \path[name path=G] (axis cs:1,0) -- (axis cs:4,0);
+    
+    % Tô màu diện tích
+    \addplot[pattern=north west lines, pattern color=gray!80] fill between[of=F and G, soft clip={domain=1:4}];
+    
+    % Vẽ các đường đứng x=a, x=b
+    \draw[dashed] (axis cs:1,0) -- (axis cs:1,2.7);
+    \draw[dashed] (axis cs:4,0) -- (axis cs:4,3.3);
+    
+    % Điểm O
+    \node at (axis cs:-0.2,-0.2) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{figure}
+
+\item \textbf{Diện tích giới hạn bởi hàm số $y=f(x)$ và $y=g(x)$}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth} 
+        \centering
+        \raggedright
+Cho các hàm số $y=f(x),\,y=g(x)$ liên tục trên đoạn $[a;b]$. Khi đó, diện tích hình
+phẳng giới hạn bởi đồ thị của các hàm số $y=f(x),\,y=g(x)$ và hai đường thẳng
+$x=a,\;x=b$ là:
+$$
+S=\int_a^b |f(x)-g(x)|\,dx.
+$$
+\end{minipage}
+\begin{minipage}{0.45\textwidth} 
+    \begin{tikzpicture}
+\begin{axis}[
+    axis lines = middle,
+    xlabel = $x$,
+    ylabel = $y$,
+    xmin = -0.5, xmax = 5,
+    ymin = -0.5, ymax = 5,
+    xtick = {1, 4},
+    xticklabels = {$a$, $b$},
+    ytick = \empty,
+    every axis x label/.style={at={(current axis.right of origin)},anchor=north west},
+    every axis y label/.style={at={(current axis.above origin)},anchor=south east},
+    axis line style={-stealth},
+    clip=false
+]
+    % Vẽ hàm f(x) phía trên
+    \addplot[domain=0.5:4.5, samples=100, smooth, ultra thick, purple, name path=F2] 
+    {sin(deg(x-1)) + 3 + 0.1*(x-2)^2} node[pos=0.5, above, sloped, black] {$y=f(x)$};
+    
+    % Vẽ hàm g(x) phía dưới
+    \addplot[domain=0.5:4.5, samples=100, smooth, ultra thick, blue, name path=G2] 
+    {0.5*cos(deg(x-1)) + 1} node[pos=0.6, below, black] {$y=g(x)$};
+    
+    % Tô màu diện tích giữa hai đường
+    \addplot[pattern=north west lines, pattern color=gray!80] fill between[of=F2 and G2, soft clip={domain=1:4}];
+    
+    % Vẽ các đường đứng x=a, x=b nối 2 đồ thị
+    \draw[dashed] (axis cs:1,0) -- (axis cs:1,3.1);
+    \draw[dashed] (axis cs:4,0) -- (axis cs:4,3.5);
+    
+    % Điểm O
+    \node at (axis cs:-0.2,-0.2) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{figure}
+
+\item \textbf{Thể tích vật thể có diện tích thiết diện $S(x)$}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth} 
+        \centering
+        \raggedright
+    Cắt một vật thể bởi hai mặt phẳng vuông góc với trục $Ox$ tại $x=a$ và $x=b$ $(a<b)$. 
+Một mặt phẳng tuỳ ý vuông góc với $Ox$ tại điểm $x$ $(a \le x \le b)$ cắt vật thể đó 
+theo hình phẳng có diện tích là $S(x)$. Giả sử hàm số $S(x)$ liên tục trên $[a;b]$. 
+Khi đó, thể tích $V$ của phần vật thể giới hạn bởi hai mặt phẳng trên được tính bởi công thức:
+\[
+V = \int_a^b S(x)\,dx.
+\]
+\end{minipage}
+\begin{minipage}{0.45\textwidth} 
+\begin{tikzpicture}[>=stealth]
+
+    % 1. Vẽ trục tọa độ Ox
+    \draw[->, thick] (-1,0) -- (10,0) node[below] {$x$};
+    \filldraw[red] (0,0) circle (1.5pt) node[below left, black] {$O$};
+
+    % 2. Định nghĩa các vị trí a, x, b trên trục Ox
+    \coordinate (a) at (1.5,0);
+    \coordinate (x) at (5,0);
+    \coordinate (b) at (8.5,0);
+
+    \node[below] at (a) {$a$};
+    \node[below] at (x) {$x$};
+    \node[below] at (b) {$b$};
+
+    % 3. Vẽ các mặt phẳng P và Q (hình chữ nhật nghiêng)
+    \def\plane[#1]#2{
+        \draw[blue, thick] (#2,-1.5) -- ++(1,1) -- ++(0,5) -- ++(-1,-1) -- cycle;
+        \node[blue] at (#2+0.7, 4) {#1};
+    }
+    \plane[P]{1}
+    \plane[Q]{8}
+
+    % 4. Vẽ các đường bao của vật thể (đường cong trên và dưới)
+    % Sử dụng tọa độ tương đối để tạo hình quả bầu/bình hoa
+    \draw[blue, very thick] (1.5, 2) .. controls (3, 4) and (4, 3.5) .. (5, 3) 
+                            .. controls (6.5, 2.5) and (7.5, 3) .. (8.5, 2.5);
+    \draw[blue, very thick] (1.5, 0.5) .. controls (3, -0.5) and (4, 0.5) .. (5, 1) 
+                            .. controls (6.5, 1.5) and (7.5, 0.5) .. (8.5, 1);
+
+    % 5. Vẽ các mặt cắt ellipse
+    % Mặt cắt tại a (nét đứt phía sau)
+    \draw[blue, thick, dashed] (1.5, 1.25) ellipse (0.3 and 0.75);
+    \draw[blue, thick] (1.5, 1.25) ++(0,-0.75) arc (-90:90:0.3 and 0.75);
+
+    % Mặt cắt tại b (nét đứt phía sau)
+    \draw[blue, thick, dashed] (8.5, 1.75) ellipse (0.3 and 0.75);
+    \draw[blue, thick] (8.5, 1.75) ++(0,-0.75) arc (-90:90:0.3 and 0.75);
+
+    % Mặt cắt tại x (Có tô màu S(x))
+    \draw[blue, thick, fill=green!20, fill opacity=0.5] (5, 2) ellipse (0.4 and 1);
+    \draw[blue, thick, dashed] (5, 2) ellipse (0.4 and 1);
+    
+    % Vẽ các đường sọc (hatching) cho S(x)
+    \begin{scope}
+        \clip (5, 2) ellipse (0.4 and 1);
+        \foreach \i in {-1.5,-1.3,...,1.5}
+            \draw[green!60!black, thin] (4.5,\i+1.5) -- (5.5,\i+2.5);
+    \end{scope}
+
+    % 6. Các đường dóng xuống trục Ox (nét đứt)
+    \draw[dashed] (1.5, 0.5) -- (1.5, 0);
+    \draw[dashed] (5, 1) -- (5, 0);
+    \draw[dashed] (8.5, 1) -- (8.5, 0);
+    
+    % Mặt phẳng tại x (không viền đậm để nhìn xuyên thấu)
+    \draw[gray, thin] (4.5,-1.5) -- ++(1,1) -- ++(0,5) -- ++(-1,-1) -- cycle;
+
+    % 7. Chú thích S(x)
+    \draw[<-] (5.1, 2.2) -- (6.5, 3.5) node[right] {$S(x)$};
+
+\end{tikzpicture}
+\end{minipage}
+\end{figure}
+
+
+\item \textbf{Thể tích khối tròn xoay giới hạn bởi hàm số $y=f(x)$}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth} 
+        \centering
+        \raggedright
+    Cho hàm số $y = f(x)$ liên tục, không âm trên đoạn $[a;b]$. 
+Hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = f(x)$, trục hoành và hai đường thẳng 
+$x = a$, $x = b$ quay quanh trục $Ox$ tạo thành một khối tròn xoay có thể tích bằng:
+\[
+V = \pi \int_a^b [f(x)]^2\,dx.
+\]
+\end{minipage}
+\begin{minipage}{0.45\textwidth} 
+\begin{tikzpicture}[>=stealth]
+
+    % 1. Hệ trục tọa độ Oxy
+    \draw[->, thick] (-0.5,0) -- (6,0) node[below] {$x$};
+    \draw[->, thick] (0,-2.5) -- (0,3) node[left] {$y$};
+    \node[below left] at (0,0) {$O$};
+
+    % 2. Định nghĩa hàm f(x) (đường cong phía trên)
+    % Sử dụng tọa độ cụ thể để dễ kiểm soát hình dáng
+    \coordinate (A) at (1.5, 2.2);
+    \coordinate (B) at (5, 1.8);
+    
+    % Vẽ phần hình phẳng được gạch chéo (Miền diện tích)
+    \fill[pattern=north west lines, pattern color=gray!60] 
+        (1.5,0) -- (A) .. controls (3, 1.5) and (4, 1.5) .. (B) -- (5,0) -- cycle;
+
+    % 3. Vẽ đường cong y = f(x) và đối xứng của nó qua Ox
+    \draw[very thick] (A) .. controls (3, 1.5) and (4, 1.5) .. (B) node[midway, above] {$y=f(x)$};
+    \draw[thick] (1.5, -2.2) .. controls (3, -1.5) and (4, -1.5) .. (5, -1.8);
+
+    % 4. Vẽ các đoạn thẳng giới hạn tại a và b
+    \draw[very thick] (1.5, 0) -- (1.5, 2.2);
+    \draw[very thick] (5, 0) -- (5, 1.8);
+    \node[below left] at (1.5, 0) {$a$};
+    \node[below] at (5, 0) {$b$};
+
+    % 5. Vẽ các elip mô phỏng hình khối tròn xoay (nét đứt)
+    % Elip tại đầu a
+    \draw[thick, dashed] (1.5, 0) ellipse (0.4 and 2.2);
+    % Elip tại đầu b
+    \draw[thick, dashed] (5, 0) ellipse (0.25 and 1.8);
+
+    % 6. Vẽ ký hiệu quay quanh trục Ox
+    \draw[->] (5.5, 0.4) arc (60:300:0.3 and 0.5);
+
+\end{tikzpicture}
+\end{minipage}
+\end{figure}
+
+\end{itemize}
+
+\chapter{\textcolor{red}{\textbf{HÌNH HỌC KHÔNG GIAN}}}
+
+\section*{I. QUAN HỆ VUÔNG GÓC TRONG KHÔNG GIAN}
+
+\subsection*{1. Hai đường thẳng vuông góc}
+
+Hai đường thẳng $a$ và $b$ được gọi là vuông góc với nhau nếu góc giữa chúng bằng $90^\circ$, kí hiệu $a \perp b$.
+
+\subsection*{2. Đường thẳng vuông góc với mặt phẳng}
+
+\textbf{a) Định nghĩa}
+
+Đường thẳng $d$ được gọi là vuông góc với mặt phẳng $(\alpha)$ nếu đường thẳng $d$ vuông góc với mọi đường thẳng trong mặt phẳng $(\alpha)$, kí hiệu 
+\[
+d \perp (\alpha) \quad \text{hoặc} \quad (\alpha) \perp d.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+    % Vẽ mặt phẳng (hình bình hành)
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (7,2);
+    \coordinate (D) at (2,2);
+    
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+    % Vẽ góc alpha ở góc dưới bên trái
+    \draw (0.8,0) arc (0:45:0.8);
+    \node at (0.5,0.25) {$\alpha$};
+
+    % Vẽ đường thẳng a nằm trong mặt phẳng
+    \draw[thick] (1.5,1.2) -- (4,0.3) node[midway, above] {$a$};
+
+    % Vẽ đường thẳng d vuông góc
+    % Phần d ở phía trên mặt phẳng
+    \draw[thick] (4.5,4) -- (4.5,1);
+    \node[right] at (4.5,3.5) {$d$};
+    
+    % Phần đứt đoạn của d bên trong mặt phẳng
+    \draw[dashed, thick] (4.5,1) -- (4.5,0);
+    
+    % Phần d ở phía dưới mặt phẳng
+    \draw[thick] (4.5,0) -- (4.5,-1);
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{b) Dấu hiệu nhận biết}
+
+Nếu một đường thẳng vuông góc với hai đường thẳng cắt nhau cùng thuộc một mặt phẳng thì nó vuông góc với mặt phẳng ấy.
+
+\textbf{c) Tính chất}
+
+\begin{itemize}
+\item Có duy nhất một mặt phẳng đi qua một điểm cho trước và vuông góc với một đường thẳng cho trước.
+
+\item Có duy nhất một đường thẳng đi qua một điểm cho trước và vuông góc với một mặt phẳng cho trước.
+
+\item Cho hai đường thẳng song song. Một mặt phẳng vuông góc với đường thẳng này thì cũng vuông góc với đường thẳng kia.
+
+\item Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau.
+
+\item Cho hai mặt phẳng song song. Một đường thẳng vuông góc với mặt phẳng này thì cũng vuông góc với mặt phẳng kia.
+
+\item Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.
+\end{itemize}
+
+\textbf{d) Định lí ba đường vuông góc}
+
+\begin{minipage}{0.45\textwidth} 
+Cho đường thẳng $a$ không vuông góc với mặt phẳng $(P)$ và đường thẳng $b$ nằm trong mặt phẳng $(P)$. 
+Khi đó, $b$ vuông góc với $a$ khi và chỉ khi $b$ vuông góc với hình chiếu vuông góc $a'$ của $a$ trên $(P)$.
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth} 
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+    % 1. Vẽ mặt phẳng (P)
+    \coordinate (P1) at (0,0);
+    \coordinate (P2) at (6,0);
+    \coordinate (P3) at (7.5,2);
+    \coordinate (P4) at (1.5,2);
+    
+    \draw[thick] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    \node at (0.4,0.3) {$(P)$};
+
+    % 2. Vẽ đường thẳng a' nằm trong mặt phẳng
+    \coordinate (Aprime) at (2.5,0.8);
+    \coordinate (Bprime) at (5,0.8);
+    \draw[thick] (1,0.8) -- (6.5,0.8) node[below right] {$a'$};
+    
+    % 3. Vẽ đường thẳng a nằm phía trên
+    \coordinate (A) at (2.5,4);
+    \coordinate (B) at (5,4.8);
+    \draw[thick] (2,3.84) -- (6,5.12) node[above] {$a$};
+
+    % 4. Các đường dóng dọc (A-A' và B-B')
+    % Đoạn nét đứt khi xuyên qua mặt sau (nếu có) hoặc để phân biệt
+    \draw[thick] (A) -- (Aprime);
+    \draw[thick] (B) -- (Bprime);
+    
+    % Nét đứt nằm ngang phía sau giữa hai đường dóng (như trong hình)
+    \draw[dashed] (2.5,2) -- (5,2);
+
+    % 5. Đường thẳng b nằm chéo trong mặt phẳng
+    \draw[thick] (3,0.2) -- (3.8,1);
+    \draw[dashed] (3.8,1) -- (4.5,1.8);
+    \node[right] at (3,0.2) {$b$};
+
+    % 6. Các điểm và nhãn (màu xanh dương)
+    \filldraw[blue] (A) circle (1pt) node[above left] {$A$};
+    \filldraw[blue] (B) circle (1pt) node[above left] {$B$};
+    \filldraw[blue] (Aprime) circle (1pt) node[above left] {$A'$};
+    \filldraw[blue] (Bprime) circle (1pt) node[above right] {$B'$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{3. Hai mặt phẳng vuông góc}
+
+\textbf{a) Định nghĩa}
+
+Hai mặt phẳng $(P),(Q)$ cắt nhau tạo nên bốn góc nhị diện. Nếu một trong các góc nhị diện đó là góc nhị diện vuông thì hai mặt phẳng $(P),(Q)$ gọi là vuông góc với nhau, kí hiệu 
+\[
+(P)\perp(Q).
+\]
+
+\textbf{b) Dấu hiệu nhận biết}
+
+Nếu mặt phẳng này chứa một đường thẳng mà đường thẳng đó vuông góc với mặt phẳng kia thì hai mặt phẳng đó vuông góc với nhau.
+
+\textbf{c) Tính chất}
+
+\begin{itemize}
+\item Nếu hai mặt phẳng vuông góc với nhau thì bất cứ đường thẳng nào nằm trong mặt phẳng này và vuông góc với giao tuyến (của hai mặt phẳng) cũng vuông góc với mặt phẳng còn lại.
+
+\item Nếu hai mặt phẳng cắt nhau và cùng vuông góc với mặt phẳng thứ ba thì giao tuyến của chúng vuông góc với mặt phẳng thứ ba đó.
+\end{itemize}
+
+\section*{II. GÓC TRONG KHÔNG GIAN}
+
+\subsection*{1. Góc giữa hai đường thẳng trong không gian}
+
+\begin{minipage}{0.45\textwidth}
+
+Góc giữa hai đường thẳng $a$ và $b$ trong không gian là góc giữa hai đường thẳng $a'$ và $b'$ cùng đi 
+qua một điểm $O$ và lần lượt song song (hoặc trùng) với $a$ và $b$, kí hiệu $(a,b)$ hoặc $\widehat{(a,b)}$. \\
+
+\textbf{Nhận xét:} Góc giữa hai đường thẳng trong không gian có số đo từ $0^\circ$ đến $90^\circ$.
+
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[>=stealth, line join=round, line cap=round]
+    % 1. Vẽ đường thẳng a và b ban đầu (phần trên)
+    \draw[thick] (0.5,3) -- (3,4) node[left, pos=0] {$a$};
+    \draw[thick] (2.5,3.2) -- (6,3.2) node[above, pos=0.1] {$b$};
+
+    % 2. Vẽ đường thẳng b' (nằm ngang, đi qua O)
+    \coordinate (O) at (2,1);
+    \draw[thick] (0.5,1) -- (6,1) node[above, pos=0.8] {$b'$};
+    
+    % 3. Vẽ đường thẳng a' (song song với a, đi qua O)
+    % Hệ số góc của a là (4-3)/(3-0.5) = 1/2.5 = 0.4
+    \draw[thick] (0.5,0.4) -- (5,2.2) node[above, pos=0.6] {$a'$};
+
+    % 4. Đánh dấu điểm O và góc
+    \filldraw (O) circle (1pt) node[below] {$O$};
+    
+    % Vẽ cung tròn ký hiệu góc giữa a' và b'
+    \draw (2.8,1) arc (0:21.8:0.8); % 21.8 độ tương ứng với hệ số góc 0.4
+
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Góc giữa đường thẳng và mặt phẳng}
+
+\begin{minipage}{0.45\textwidth}
+Cho đường thẳng $d$ và mặt phẳng $(P)$, ta có định nghĩa sau:
+
+\begin{itemize}
+\item Nếu đường thẳng $d$ vuông góc với mặt phẳng $(P)$ thì góc giữa $d$ và $(P)$ bằng $90^\circ$.
+
+\item Nếu đường thẳng $d$ không vuông góc với mặt phẳng $(P)$ thì góc giữa đường thẳng $d$ và mặt phẳng $(P)$ là 
+góc giữa $d$ và hình chiếu $d'$ của đường thẳng $d$ trên $(P)$, kí hiệu $(d,(P))$.
+\end{itemize}
+
+\textbf{Nhận xét:} Góc giữa đường thẳng và mặt phẳng có số đo từ $0^\circ$ đến $90^\circ$.
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \begin{tikzpicture}[>=stealth, line join=round, line cap=round, scale=1.2]
+    % 1. Định nghĩa các điểm chính
+    \coordinate (A) at (1.5,1);
+    \coordinate (H) at (4,1);
+    \coordinate (B) at (4,4);
+    \coordinate (P_corner) at (0,0);
+    
+    % 2. Vẽ mặt phẳng (P) - Hình bình hành
+    \draw[thick] (0,0) -- (6,0) -- (7.5,1.5) -- (1.5,1.5) -- cycle;
+    \node at (0.4,0.3) {$P$};
+    \draw (0.8,0) arc (0:45:0.8); % Ký hiệu góc ở góc mặt phẳng
+
+    % 3. Vẽ đường thẳng d' (hình chiếu) nằm trong mặt phẳng
+    \draw[thick, blue!70!black] (0.5,1) -- (6.5,1) node[above] {$d'$};
+
+    % 4. Vẽ đường thẳng d cắt mặt phẳng tại A
+    % Phần phía dưới mặt phẳng (nét liền)
+    \draw[thick, purple!80!black] (0.2,-0.8) -- (0.8,0.05);
+    % Phần bị che khuất (nét đứt)
+    \draw[thick, dashed, purple!80!black] (0.8,0.05) -- (A);
+    % Phần phía trên mặt phẳng (nét liền)
+    \draw[thick, purple!80!black] (A) -- (5,5.8) node[left] {$d$};
+
+    % 5. Vẽ đường dóng vuông góc BH
+    \draw[thick] (B) -- (H);
+
+    % 6. Vẽ ký hiệu góc vuông tại H
+    \draw (3.7,1) -- (3.7,1.3) -- (4,1.3);
+
+    % 7. Vẽ các điểm (A, B, H)
+    \filldraw[red] (A) circle (1.5pt) node[above left, black] {$A$};
+    \filldraw[red] (H) circle (1.5pt) node[below, black] {$H$};
+    \filldraw[magenta] (B) circle (1.5pt) node[above left, black] {$B$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{3. Góc nhị diện}
+
+\begin{minipage}{0.45\textwidth}
+\textbf{Góc nhị diện là hình gồm hai nửa mặt phẳng có chung bờ}; kí hiệu $[P,\Delta,Q]$ hoặc $[M,\Delta,N]$, 
+trong đó $(P),(Q)$ là hai nửa mặt phẳng có chung bờ là đường thẳng $\Delta$ và $M,N$ là các điểm lần lượt 
+thuộc hai nửa mặt phẳng $(P),(Q)$. Đường thẳng $\Delta$ gọi là cạnh của góc nhị diện, mỗi nửa mặt phẳng $(P),(Q)$ gọi
+ là một mặt của góc nhị diện. \\
+
+Cho góc nhị diện. Một góc có đỉnh thuộc cạnh của góc nhị diện, hai cạnh của góc đó lần lượt thuộc hai mặt 
+nhị diện và cùng vuông góc với cạnh của góc nhị diện, 
+được gọi là góc phẳng nhị diện của góc nhị diện đã cho. \\
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[line join=round, line cap=round, scale=1.0]
+    % 1. Định nghĩa các tọa độ gốc
+    \coordinate (O) at (0,0);
+    \coordinate (d_end) at (-1,-1); % Giao tuyến d kéo dài xuống
+    \coordinate (d_top) at (2,2);   % Giao tuyến d hướng lên
+    
+    % 2. Vẽ mặt phẳng Q (nằm ngang/nghiêng dưới)
+    \draw[thick] (d_end) -- (4,-1) -- (6.2,1.7) -- (d_top); 
+    \node at (5.9,1.3) {$Q$};
+
+    % 3. Vẽ mặt phẳng P (nghiêng đứng)
+    \draw[thick] (d_end) -- (0,2) -- (3,5) -- (d_top);
+    \node at (2.6,4.2) {$P$};
+
+    % 4. Vẽ giao tuyến d
+    \draw[thick] (d_end) -- (d_top) node[pos=0.1, below] {$d$};
+
+    % 5. Vẽ tia Ox và Oy vuông góc với d
+    \coordinate (X) at (0.8,2.4);
+    \coordinate (Y) at (3,0);
+    \draw[thick] (O) -- (X) node[left] {$x$};
+    \draw[thick] (O) -- (Y) node[below] {$y$};
+
+    % 6. Ký hiệu góc vuông tại O
+    % Góc vuông cho Ox và d
+    % Góc vuông cho Oy và d
+    % 7. Ký hiệu cung góc giữa Ox và Oy
+    \draw (0.5,0) arc (0:70:0.5);
+    \node at (0,0) [below right] {$O$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Số đo của một góc phẳng nhị diện được gọi là số đo của góc nhị diện đó.} \\
+
+Nếu số đo góc phẳng nhị diện bằng $90^\circ$ thì góc nhị diện đó gọi là góc nhị diện vuông. \\
+
+\textbf{Nhận xét:} Góc nhị diện có số đo từ $0^\circ$ đến $180^\circ$. 
+
+\section*{III. KHOẢNG CÁCH TRONG KHÔNG GIAN}
+
+\subsection*{1. Khoảng cách từ một điểm đến một đường thẳng}
+
+Khoảng cách từ điểm $M$ đến đường thẳng $\Delta$ là khoảng cách từ điểm $M$ đến 
+hình chiếu vuông góc $H$ của $M$ trên $\Delta$, kí hiệu $d(M,\Delta)$.
+
+\subsection*{2. Khoảng cách từ một điểm đến một mặt phẳng}
+
+Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ là khoảng cách từ điểm $M$ đến hình chiếu 
+vuông góc $H$ của $M$ trên $(P)$, kí hiệu $d(M,(P))$.
+
+\subsection*{3. Khoảng cách giữa hai đường thẳng song song}
+
+Khoảng cách giữa hai đường thẳng song song $\Delta$ và $\Delta'$ là khoảng cách từ một điểm 
+bất kì thuộc đường thẳng này đến đường thẳng kia, kí hiệu $d(\Delta,\Delta')$.
+
+\subsection*{4. Khoảng cách giữa đường thẳng và mặt phẳng song song}
+
+Cho đường thẳng $\Delta$ song song với mặt phẳng $(P)$. 
+Khoảng cách giữa đường thẳng $\Delta$ và mặt phẳng $(P)$ là khoảng cách từ một điểm bất kì thuộc đường thẳng $\Delta$ đến mặt phẳng $(P)$, kí hiệu $d(\Delta,(P))$.
+
+\subsection*{5. Khoảng cách giữa hai mặt phẳng song song}
+
+Khoảng cách giữa hai mặt phẳng song song $(P)$ và $(Q)$ là khoảng cách từ một điểm bất kì thuộc mặt phẳng này đến mặt phẳng kia, kí hiệu $d((P),(Q))$.
+\subsection*{6. Khoảng cách giữa hai đường thẳng chéo nhau}
+
+Cho hai đường thẳng $a,b$ chéo nhau.
+
+\begin{minipage}{0.45\textwidth}
+\begin{itemize}
+\item Có và chỉ có một đường thẳng $c$ vừa vuông góc, vừa cắt cả hai đường thẳng $a,b$, gọi là đường vuông góc chung của hai đường thẳng đó.
+
+\item Đoạn thẳng có hai đầu mút là giao điểm của đường thẳng $c$ với hai đường thẳng $a,b$ gọi là đoạn vuông góc chung của hai đường thẳng đó.
+
+\item Độ dài đoạn vuông góc chung của hai đường thẳng $a,b$ gọi là khoảng cách giữa hai đường thẳng đó, kí hiệu $d(a,b)$.
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[line join=round, line cap=round, scale=1.5]
+    % 1. Vẽ đường thẳng đứng c
+    \draw[thick, blue!50!black] (0,-1) -- (0,3) node[left] {$c$};
+    
+    % 2. Vẽ đường thẳng b (nằm ngang) đi qua N
+    \draw[thick, blue!50!black] (-1.5,0) -- (1.5,0) node[above left, pos=0.2] {$b$};
+    \coordinate (N) at (0,0);
+    
+    % 3. Vẽ đường thẳng a (nghiêng) đi qua M
+    \draw[thick, blue!50!black] (-2,1.2) -- (1.5,2.4) node[above left, pos=0.1] {$a$};
+    \coordinate (M) at (0,1.9); % Giao điểm của a và c
+
+    % 4. Vẽ các ký hiệu góc vuông
+    % Tại N
+    \draw (0,0.3) -- (0.3,0.3) -- (0.3,0);
+    % Tại M (nghiêng theo đường thẳng a)
+    \begin{scope}[shift={(M)}, rotate=18.9] % 18.9 là độ dốc của đường a
+        \draw (0,0) ++(0,-0.3) -- ++(0.3,0) -- ++(0,0.3);
+    \end{scope}
+
+    % 5. Vẽ các điểm M, N (chấm đỏ)
+    \filldraw[red] (M) circle (1.2pt) node[above left, black] {$M$};
+    \filldraw[red] (N) circle (1.2pt) node[below left, black] {$N$};
+
+\end{tikzpicture}
+\end{minipage}
+
+
+\textbf{Nhận xét}
+
+\begin{itemize}
+\begin{minipage}{0.45\textwidth}
+\item Gọi $(P)$ là mặt phẳng chứa $b$ và song song với $a$, hình chiếu của $a$ trên $(P)$ là $a'$, giao điểm của $a'$ và $b$ là $K$, hình chiếu của $K$ trên $a$ là $H$. Khi đó $HK$ là đoạn vuông góc chung của $a$ và $b$. Ngoài ra,
+\[
+d(a,b)=HK=d(a,(P)).
+\]
+\end{minipage} 
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[line join=round, line cap=round, scale=1.2]
+    % 1. Vẽ mặt phẳng (P)
+    \coordinate (P1) at (0,0);
+    \coordinate (P2) at (5,0);
+    \coordinate (P3) at (6.5,1.5);
+    \coordinate (P4) at (1.5,1.5);
+    \draw[thick] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    \node at (0.4,0.3) {$P$};
+    \draw (0.6,0) arc (0:50:0.5);
+
+    % 2. Định nghĩa các điểm chính
+    \coordinate (K) at (3.5,0.8);
+    \coordinate (H) at (3.5,3.5);
+
+    % 3. Vẽ đường thẳng b và a' trong mặt phẳng
+    \draw[thick] (1.5,0.8) -- (5.5,0.8) node[above] {$a'$};
+    \draw[thick] (2.2,1.3) -- (4.8,0.3) node[below] {$b$};
+
+    % 4. Vẽ đường thẳng a song song với a' qua H
+    \draw[thick] (2,3.5) -- (6,3.5) node[above] {$a$};
+
+    % 5. Vẽ đoạn vuông góc HK
+    \draw[thick] (H) -- (K);
+
+    % 6. Vẽ các ký hiệu góc vuông (tạo hiệu ứng 3D phẳng)
+    % Góc vuông tại H
+    \draw (3.5,3.2) -- (3.7,3.2) -- (3.7,3.5);
+    % Các góc vuông tại K
+    \draw (3.5,1.1) -- (3.8,1.1) -- (3.8,0.8); % Góc giữa HK và a'
+    \draw (3.3,0.95) -- (3.3,1.3) -- (3.5,1.1); % Góc giữa HK và b (nghiêng)
+
+    % 7. Gán nhãn điểm
+    \node[above left] at (H) {$H$};
+    \node[below left] at (K) {$K$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}{0.45\textwidth}
+\item Trong trường hợp đặc biệt $a \perp b$, ta có thể xác định như sau: 
+Gọi $(P)$ là mặt phẳng chứa $b$ và vuông góc với $a$, giao điểm của $a$ và $(P)$ là $H$, 
+hình chiếu của $H$ trên $b$ là $K$. Khi đó $HK$ là đoạn vuông góc chung của $a$ và $b$.
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{tikzpicture}[line join=round, line cap=round, scale=1.3]
+    % 1. Vẽ mặt phẳng (P)
+    \coordinate (P1) at (0,0);
+    \coordinate (P2) at (5,0);
+    \coordinate (P3) at (6.5,1.5);
+    \coordinate (P4) at (1.5,1.5);
+    \draw[thick] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+    \node at (0.4,0.3) {$P$};
+    \draw (0.6,0) arc (0:45:0.5);
+
+    % 2. Các điểm chính
+    \coordinate (H) at (2.5,1.1);
+    \coordinate (K) at (4.5,0.7);
+    
+    % 3. Đường thẳng a vuông góc mặt phẳng (P) tại H
+    \draw[thick] (2.5,3.5) node[left] {$a$} -- (H); % Phần trên
+    \draw[dashed, thick] (H) -- (2.5,0.4);         % Phần khuất
+    \draw[thick] (2.5,0.4) -- (2.5,-0.3);          % Phần dưới
+
+    % 4. Đường thẳng b (Chếch từ TRÁI sang PHẢI, hướng LÊN TRÊN)
+    % Đường này giờ sẽ song song với hướng phối cảnh của mặt phẳng
+    \draw[thick] (3.2,0.4) -- (5.8,1.1) node[right] {$b$};
+
+    % 5. Đoạn HK
+    \draw[thick] (H) -- (K);
+
+    % 6. Ký hiệu góc vuông tại H
+    \draw (2.5,1.35) -- (2.75,1.3) -- (2.75,1.05);
+    
+    % 7. Ký hiệu góc vuông tại K (Vẽ hình thoi khớp với độ nghiêng của b)
+    \draw (4.1,0.8) -- (4.45,0.9) -- (4.7,0.85);
+
+    % 8. Nhãn điểm
+    \node[left] at (H) {$H$};
+    \node[below] at (K) {$K$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\end{itemize}
+
+\section*{IV. THỂ TÍCH CỦA MỘT SỐ KHỐI ĐA DIỆN}
+
+\begin{itemize}
+\item Công thức tính thể tích của \textbf{khối lăng trụ}:
+\[
+\boxed{V = Sh}.
+\]
+
+Trong đó $V,S,h$ lần lượt là thể tích, diện tích đáy, chiều cao của khối lăng trụ.
+
+\item Công thức tính thể tích của \textbf{khối chóp}:
+\[
+\boxed{V=\frac{1}{3}Sh}.
+\]
+
+Trong đó $V,S,h$ lần lượt là thể tích, diện tích đáy, chiều cao của khối chóp.
+
+\item Công thức tính thể tích của \textbf{khối chóp cụt đều}:
+\[
+\boxed{V=\frac{1}{3}h\left(S_1+\sqrt{S_1S_2}+S_2\right)}.
+\]
+
+Trong đó $V,h,S_1,S_2$ lần lượt là thể tích, chiều cao, diện tích hai đáy của khối chóp cụt đều.
+\end{itemize}
+
+
+
+\chapter{VECTƠ VÀ PHƯƠNG PHÁP TỌA ĐỘ TRONG KHÔNG GIAN}
+
+\section*{I. VECTƠ}
+
+\subsection*{1. Vectơ và các phép toán vectơ}
+
+\textbf{a) Các khái niệm} \\
+
+Vectơ là một đoạn thẳng có hướng.
+
+\textbf{Giá} của vectơ là đường thẳng đi qua hai đầu mút của vectơ; 
+\textbf{độ dài} của vectơ là khoảng cách giữa hai đầu mút của vectơ; 
+hai vectơ \textbf{cùng phương} nếu giá của chúng song song hoặc trùng nhau; 
+hai vectơ \textbf{bằng nhau} nếu chúng cùng hướng và cùng độ dài; 
+\textbf{vectơ-không} (kí hiệu $\vec{0}$) là vectơ có điểm đầu và điểm cuối trùng nhau; 
+hai vectơ \textbf{đối nhau} nếu chúng ngược hướng và cùng độ dài. \\
+
+\textbf{b) Các phép toán vectơ trong không gian} \\
+
+\begin{itemize}
+\item Tổng và hiệu của hai vectơ
+
+Cho hai vectơ $\vec a,\vec b$. Lấy một điểm $A$ tùy ý, vẽ
+\[
+\overrightarrow{AB}=\vec a,\qquad \overrightarrow{BC}=\vec b.
+\]
+\begin{itemize}
+\item Vectơ $\overrightarrow{AC}$ được gọi là tổng của hai vectơ $\vec a$ và $\vec b$, kí hiệu
+\[
+\overrightarrow{AC}=\vec a+\vec b.
+\]
+
+\item Hiệu của vectơ $\vec a$ và vectơ $\vec b$ là tổng của vectơ $\vec a$ và vectơ đối của vectơ $\vec b$, kí hiệu
+\[
+\vec a-\vec b.
+\]
+\end{itemize}
+
+\textbf{Chú ý}
+
+\begin{itemize}
+\item Nếu $ABCD$ là hình bình hành thì $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.
+\item Nếu $ABCD.A'B'C'D'$ là hình hộp thì 
+\[
+\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}=\overrightarrow{AC'}.
+\]
+\item Với ba điểm $O,A,B$ trong không gian:
+\[
+\overrightarrow{OA}-\overrightarrow{OB}=\overrightarrow{BA}.
+\]
+\end{itemize}
+
+\item Tích của một số với một vectơ
+
+Cho số thực $k\ne 0$ và vectơ $\vec a\ne \vec 0$. Tích của $k$ với $\vec a$ là một vectơ, kí hiệu $k\vec a$, được xác
+định như sau:
+
+\begin{itemize}
+\item \textbf{Hướng}: cùng hướng với $\vec a$ nếu $k>0$, ngược hướng nếu $k<0$.
+\item \textbf{Độ dài}: $\lvert k\vec a\rvert=|k|\cdot|\vec a|$.
+\end{itemize}
+
+\textbf{Chú ý}
+
+\begin{itemize}
+    \item $k\vec a=\vec 0 \iff k=0 \ \text{hoặc}\ \vec a=\vec 0.$
+
+    \item Với hai vectơ bất kì $\vec a,\vec b$ và hai số thực $h,k$:
+\[
+k(\vec a+\vec b)=k\vec a+k\vec b;\quad
+k(\vec a-\vec b)=k\vec a-k\vec b;\quad
+(h+k)\vec a=h\vec a+k\vec a;
+\]
+\[
+h(k\vec a)=(hk)\vec a;\quad
+1\vec a=\vec a;\quad
+(-1)\vec a=-\vec a.
+\]
+
+\item Hai vectơ $\vec a,\vec b\ne \vec 0$ là cùng phương khi và chỉ khi tồn tại $k\ne 0$ sao cho
+\[
+\vec a=k\vec b.
+\]
+
+\item Nếu $I$ là trung điểm của $AB$ thì
+\[
+\overrightarrow{IA}+\overrightarrow{IB}=\vec 0.
+\]
+
+\item Nếu $G$ là trọng tâm tam giác $ABC$ thì
+\[
+\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0.
+\]
+
+\item Điều kiện cần và đủ để ba điểm $A,B,C$ thẳng hàng là tồn tại $k\ne 0$ sao cho
+\[
+\overrightarrow{AB}=k\overrightarrow{AC}.
+\]
+\end{itemize}
+
+\item Tích vô hướng của hai vectơ
+
+Cho hai vectơ $\vec a,\vec b\ne \vec 0$. Tích vô hướng của $\vec a$ và $\vec b$ là số thực:
+\[
+\vec a\cdot\vec b=|\vec a|\,|\vec b|\cos(\vec a,\vec b),
+\]
+trong đó $(\vec a,\vec b)$ là góc giữa hai vectơ.
+
+\textbf{Chú ý}
+
+Với các vectơ bất kì $\vec a,\vec b,\vec c$ và số thực $k$ tùy ý, ta có:
+\begin{itemize}
+\item $\vec a\cdot\vec b=\vec b\cdot\vec a,\quad
+\vec a\cdot(\vec b+\vec c)=\vec a\cdot\vec b+\vec a\cdot\vec c,
+$
+\item $
+(k\vec a)\cdot\vec b=k(\vec a\cdot\vec b)=\vec a\cdot(k\vec b),
+$
+\item $
+\vec a^{\,2}\ge 0,\quad \vec a^{\,2}=\vec a\cdot\vec a=|\vec a|^2,
+$
+\item $
+\vec a^{\,2}=0 \iff \vec a=\vec 0.
+$
+\end{itemize}
+\end{itemize}
+
+\section*{II. PHƯƠNG PHÁP TỌA ĐỘ TRONG KHÔNG GIAN}
+
+Xét không gian với hệ trục tọa độ $Oxyz$.
+
+\subsection*{1. Tọa độ của vectơ}
+
+\[
+\overrightarrow{OM}=(a;b;c)\iff M(a;b;c).
+\]
+
+Tọa độ của vectơ $\vec u$ là tọa độ của điểm $A$ sao cho $\overrightarrow{OA}=\vec u$.
+
+Nếu $\vec u=(a;b;c)$ thì
+$
+\vec u=a\vec i+b\vec j+c\vec k.
+$
+
+Ngược lại, nếu $\vec u=a\vec i+b\vec j+c\vec k$ thì $\vec u=(a;b;c)$.
+
+Với $\vec a=(x_1;y_1;z_1)$ và $\vec b=(x_2;y_2;z_2)$ ta có:
+$
+\vec a=\vec b \iff
+\begin{cases}
+x_1=x_2\\
+y_1=y_2\\
+z_1=z_2
+\end{cases}
+$
+
+Cho hai điểm $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$:
+\[
+\overrightarrow{AB}=(x_B-x_A;\ y_B-y_A;\ z_B-z_A).
+\]
+
+\subsection*{2. Biểu thức tọa độ của các phép toán vectơ}
+
+Cho $\vec u=(x_1;y_1;z_1)$ và $\vec v=(x_2;y_2;z_2)$. Khi đó:
+\begin{itemize}
+    \item 
+$
+\vec u+\vec v=(x_1+x_2;\ y_1+y_2;\ z_1+z_2),
+$
+    \item 
+$\vec u-\vec v=(x_1-x_2;\ y_1-y_2;\ z_1-z_2),
+$
+    \item 
+$m\vec u=(mx_1;\ my_1;\ mz_1),\quad m\in\mathbb R,
+$
+    \item 
+$\vec u\cdot\vec v=x_1x_2+y_1y_2+z_1z_2.
+$
+
+    \item $
+[\vec u,\vec v]
+=(y_1z_2-y_2z_1;\ z_1x_2-z_2x_1;\ x_1y_2-x_2y_1).
+$
+\end{itemize}
+
+\textbf{Chú ý}
+
+\begin{itemize}
+\item Hai vectơ $\vec u=(x_1;y_1;z_1)$ và $\vec v=(x_2;y_2;z_2)$ cùng phương khi và chỉ khi tồn tại $m$ sao cho
+\[
+\vec u=m\vec v \iff
+\begin{cases}
+x_1=mx_2\\
+y_1=my_2\\
+z_1=mz_2
+\end{cases}
+\]
+
+\item Nếu $\vec a=(x;y;z)$ thì
+\[
+|\vec a|=\sqrt{\vec a\cdot\vec a}=\sqrt{x^2+y^2+z^2}.
+\]
+
+\item Nếu $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$ thì
+\[
+AB=|\overrightarrow{AB}|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}.
+\]
+
+\item Với hai vectơ $\vec{u}, \vec{v}$ khác $\vec 0$, ta có:
+\[
+\cos(\vec u,\vec v)=\frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}
+=\frac{x_1x_2+y_1y_2+z_1z_2}
+{\sqrt{x_1^2+y_1^2+z_1^2}\sqrt{x_2^2+y_2^2+z_2^2}}.
+\]
+
+\item Cho hai điểm $A(x_A;y_A;z_A)$ và $B(x_B;y_B;z_B)$. Nếu $M(x_M;y_M;z_M)$ là trung điểm $AB$ thì
+\[
+x_M=\frac{x_A+x_B}{2},\quad
+y_M=\frac{y_A+y_B}{2},\quad
+z_M=\frac{z_A+z_B}{2}.
+\]
+
+\item Cho tam giác $ABC$ với $A(x_A;y_A;z_A)$, $B(x_B;y_B;z_B)$, $C(x_C;y_C;z_C)$. Nếu $G(x_G;y_G;z_G)$ là trọng tâm thì
+\[
+x_G=\frac{x_A+x_B+x_C}{3},\quad
+y_G=\frac{y_A+y_B+y_C}{3},\quad
+z_G=\frac{z_A+z_B+z_C}{3}.
+\]
+\end{itemize}
+
+\subsection*{3. Phương trình mặt phẳng}
+
+\textbf{a) Vectơ pháp tuyến và cặp vectơ chỉ phương của mặt phẳng}
+
+\begin{itemize}
+\item Nếu vectơ $\vec n \ne \vec 0$ và có giá vuông góc với mặt phẳng $(P)$ thì $\vec n$ được gọi là \textbf{vectơ pháp tuyến} của mặt phẳng $(P)$.
+\item Hai vectơ không cùng phương có giá song song hoặc thuộc mặt phẳng $(P)$ được gọi là \textbf{cặp vectơ chỉ phương} của mặt phẳng $(P)$.
+\end{itemize}
+
+\textbf{Chú ý:} Nếu $\vec a=(a_1;a_2;a_3)$, $\vec b=(b_1;b_2;b_3)$ là cặp vectơ chỉ phương của mặt phẳng $(P)$ thì
+\[
+\vec n=\left[\vec a,\vec b\right]
+\]
+là một vectơ pháp tuyến của mặt phẳng $(P)$.
+
+\bigskip
+\textbf{b) Phương trình mặt phẳng} \\
+
+Mặt phẳng $(P)$ đi qua điểm $I(x_0;y_0;z_0)$ và nhận $\vec n=(A;B;C)$ làm vectơ pháp tuyến có phương trình tổng quát:
+\[
+\boxed{x+By+Cz+D=0,\quad \text{với } D=-ax_0-by_0-cz_0}.
+\]
+
+Mặt phẳng đi qua ba điểm $A(a;0;0)$, $B(0;b;0)$, $C(0;0;c)$ với $abc\ne 0$ có phương trình chính tắc:
+\[
+\boxed{\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1}.
+\]
+
+\bigskip
+\textbf{c) Điều kiện song song và vuông góc của hai mặt phẳng} \\
+
+Cho hai mặt phẳng $(P_1),(P_2)$ có phương trình:
+\[
+A_1x+B_1y+C_1z+D_1=0;\quad
+A_2x+B_2y+C_2z+D_2=0.
+\]
+
+Gọi $\vec n_1=(A_1;B_1;C_1)$, $\vec n_2=(A_2;B_2;C_2)$ lần lượt là vectơ pháp tuyến của hai mặt
+phẳng $(P_1), (P_2)$
+
+\begin{itemize}
+\item $(P_1)\mathbin{//}(P_2) \Leftrightarrow$ Tồn tại số thực $k\neq 0$ sao cho
+$\begin{cases}
+\vec n_1=k\vec n_2\\
+D_1\ne kD_2
+\end{cases}$
+\item $(P_1)\perp(P_2) \Leftrightarrow \vec n_1\cdot\vec n_2=0 \Leftrightarrow
+A_1A_2+B_1B_2+C_1C_2=0.$
+\end{itemize}
+
+\subsection*{4. Phương trình đường thẳng}
+
+\textbf{a) Vectơ chỉ phương của đường thẳng} \\
+
+Nếu vectơ $\vec u\ne \vec 0$ và có giá song song hoặc trùng với đường thẳng $\Delta$ thì $\vec u$ là \textbf{vectơ chỉ phương} của $\Delta$.
+
+\bigskip
+\textbf{b) Phương trình đường thẳng} \\
+
+Hệ phương trình
+\[
+\boxed{\begin{cases}
+x=x_0+at\\
+y=y_0+bt\\
+z=z_0+ct
+\end{cases}}
+\]
+được gọi là \textbf{phương trình tham số} của đường thẳng $\Delta$ đi qua
+$M_0(x_0;y_0;z_0)$ và có vectơ chỉ phương $\vec u=(a;b;c)$.
+
+Nếu $abc\ne 0$ thì $\Delta$ có phương trình chính tắc:
+\[
+\boxed{\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}}.
+\]
+
+\bigskip
+\textbf{c) Vị trí tương đối của hai đường thẳng} \\
+
+Cho hai đường thẳng $\Delta_1,\Delta_2$ đi qua $M_1,M_2$ và có vectơ chỉ phương
+$\vec u_1,\vec u_2$.
+
+\begin{itemize}
+
+\item $\Delta_1$ và $\Delta_2$ trùng nhau $\Leftrightarrow$
+$\begin{cases}
+[\vec u_1,\vec u_2]=\vec 0\\
+[\vec u_1,\overrightarrow{M_1M_2}]= \vec 0
+\end{cases}$
+\item $\Delta_1\mathbin{//}\Delta_2 \Leftrightarrow
+\begin{cases}
+[\vec u_1,\vec u_2]=\vec 0\\
+[\vec u_1,\overrightarrow{M_1M_2}]\ne \vec 0
+\end{cases}$
+
+\item $\Delta_1$ cắt $\Delta_2 \Leftrightarrow
+\begin{cases}
+[\vec u_1,\vec u_2]\ne \vec 0\\
+[\vec u_1,\vec u_2]\cdot \overrightarrow{M_1M_2}=0
+\end{cases}$
+
+\item $\Delta_1$ và $\Delta_2$ chéo nhau
+$\Leftrightarrow
+[\vec u_1,\vec u_2]\cdot \overrightarrow{M_1M_2}\ne 0.$
+\end{itemize}
+
+\subsection*{5. Phương trình mặt cầu}
+
+Phương trình mặt cầu tâm $I(a;b;c)$ bán kính $R$:
+\[\boxed{(x-a)^2+(y-b)^2+(z-c)^2=R^2}.
+\]
+
+Phương trình
+$
+x^2+y^2+z^2-2ax-2by-2cz+d=0
+$
+xác định một mặt cầu khi và chỉ khi
+$
+a^2+b^2+c^2-d>0.
+$
+
+Khi đó mặt cầu có tâm $I(a;b;c)$ và bán kính
+$
+R=\sqrt{a^2+b^2+c^2-d}.
+$
+
+\subsection*{6. Góc}
+
+\textbf{a) Cosin của góc giữa hai đường thẳng}
+
+Cho hai đường thẳng $\Delta_1,\Delta_2$ có vectơ chỉ phương
+$\vec u_1=(a_1;b_1;c_1)$, $\vec u_2=(a_2;b_2;c_2)$.
+
+\[
+\boxed{\cos(\Delta_1,\Delta_2)=
+\frac{|a_1a_2+b_1b_2+c_1c_2|}
+{\sqrt{a_1^2+b_1^2+c_1^2} \cdot \sqrt{a_2^2+b_2^2+c_2^2}}}.
+\]
+
+Nhận xét:
+\[
+\Delta_1\perp\Delta_2 \Leftrightarrow a_1a_2+b_1b_2+c_1c_2=0.
+\]
+
+\textbf{b) Sin của góc giữa đường thẳng và mặt phẳng}
+
+Cho đường thẳng $\Delta$ có vectơ chỉ phương $\vec u=(a_1;b_1;c_1)$,
+mặt phẳng $(P)$ có vectơ pháp tuyến $\vec n=(a_2;b_2;c_2)$.
+
+\[
+\boxed{\sin(\Delta,(P))=
+\frac{|a_1a_2+b_1b_2+c_1c_2|}
+{\sqrt{a_1^2+b_1^2+c_1^2}\cdot\sqrt{a_2^2+b_2^2+c_2^2}}}.
+\]
+
+\textbf{c) Cosin của góc giữa hai mặt phẳng}
+
+Cho hai mặt phẳng $(P_1),(P_2)$ có vectơ pháp tuyến
+$\vec n_1=(A_1;B_1;C_1)$, $\vec n_2=(A_2;B_2;C_2)$.
+
+\[
+\boxed{\cos((P_1),(P_2))=
+\frac{|A_1A_2+B_1B_2+C_1C_2|}
+{\sqrt{A_1^2+B_1^2+C_1^2}\cdot\sqrt{A_2^2+B_2^2+C_2^2}}}.
+\]
+
+\subsection*{7. Khoảng cách}
+
+\textbf{a) Khoảng cách từ điểm đến mặt phẳng} \\
+
+Khoảng cách từ $M(x_0;y_0;z_0)$ đến mặt phẳng $(P):Ax+By+Cz+D=0$:
+\[
+\boxed{d(M,(P))=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}}.
+\]
+
+\textbf{b) Khoảng cách giữa hai mặt phẳng} \\
+
+Cho mặt phẳng $(P):Ax+By+Cz+D=0$ và $(Q): Ax+By+Cz+E=0$ 
+\[
+\boxed{d((P),(Q))=\frac{|D-E|}{\sqrt{A^2+B^2+C^2}}}.
+\]
+
+\textbf{c) Khoảng cách từ điểm đến đường thẳng} \\
+
+Cho đường thẳng $\Delta$ đi qua điểm $A$ và có VTCP $\vec{u_\Delta}$. Khoảng cách từ điểm $M$ đến đường thẳng $\Delta$ là
+$$
+\boxed{d(M,\Delta)=\frac{\left|[\vec{u_\Delta},\vec{AM}]\right|}{\left|\vec{u_\Delta}\right|}}
+$$
+
+\textbf{d) Khoảng cách giữa hai đường thẳng} \\
+
+Cho hai đường thẳng chéo nhau $\Delta_1, \Delta_2$ lần lượt đi qua các điểm $A, B$ và 
+có VTCP lần lượt là $\vec{u_1}, \vec{u_2}$. Khoảng cách giữa hai đường thẳng $\Delta_1, \Delta_2$ là
+$$
+\boxed{d(\Delta_1,\Delta_2)=
+\frac{\left|[\vec{u_1},\vec{u_2}]\cdot\overrightarrow{AB}\right|}
+{\left|[\vec{u_1},\vec{u_2}]\right|}}
+$$
+
+\chapter{\textcolor{red}{MỘT SỐ YẾU TỐ VỀ THỐNG KÊ}}
+
+\section*{I. CÁC SỐ ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM CHO MẪU SỐ LIỆU GHÉP NHÓM}
+
+\textit{(Nhắc lại kiến thức lớp 11)}
+
+\subsection*{1. Số trung bình của mẫu số liệu ghép nhóm}
+
+Cho mẫu số liệu ghép nhóm:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Số trung bình của mẫu số liệu ghép nhóm, kí hiệu $\bar{x}$, được tính như sau:
+$$\bar{x} = \dfrac{m_1x_1 + m_2x_2 + \dots + m_kx_k}{n}$$
+
+Trong đó:
+\begin{itemize}
+    \item $n = m_1 + m_2 + \dots + m_k$ là cỡ mẫu
+    \item $x_i = \dfrac{a_i + a_{i+1}}{2}$ (với $i = 1, 2, \dots, k$) là giá trị đại diện của nhóm $[a_i; a_{i+1})$
+\end{itemize}
+
+\textbf{Chú ý:} Đối với số liệu rời rạc, người ta thường cho các nhóm dưới dạng $k_1 - k_2$ trong đó $k_1, k_2 \in \mathbb{N}$. Nhóm $k_1 - k_2$ được hiểu là nhóm gồm các giá trị $k_1, k_1+1, \dots, k_2$. Khi đó, ta cần hiệu chỉnh mẫu số liệu ghép nhóm đưa về dạng bảng sau, trước khi thực hiện tính toán các số đặc trưng bằng cách hiệu chỉnh nhóm $k_1 - k_2$ với $k_1, k_2 \in \mathbb{N}$ thành nhóm $[k_1 - 0,5; k_2 + 0,5)$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Ý nghĩa:} Số trung bình của mẫu số liệu ghép nhóm là giá trị xấp xỉ cho số trung bình của mẫu gốc, nó cho biết vị trí trung tâm của mẫu số liệu và có thể dùng để đại diện cho mẫu số liệu. \\
+
+\subsection*{2. Trung vị của mẫu số liệu ghép nhóm} 
+
+Cho mẫu số liệu ghép nhóm như sau:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Để tính trung vị của mẫu số liệu ghép nhóm, ta làm các bước sau:
+
+\textbf{Bước 1:} Xác định nhóm chứa trung vị. Giả sử đó là nhóm thứ $p: [a_p; a_{p+1})$
+
+\textbf{Bước 2:} Trung vị là: $M_e = a_p + \dfrac{\dfrac{n}{2} - (m_1 + \dots + m_{p-1})}{m_p}(a_{p+1} - a_p)$
+
+Trong đó:
+\begin{itemize}
+    \item $n$ là cỡ mẫu.
+    \item $m_p$ là tần số của nhóm $p$, với $p=1$ ta quy ước $m_1 + \dots + m_{p-1} = 0$
+\end{itemize}
+
+\textbf{\textcolor{blue}{Ý nghĩa:}} Trung vị của mẫu số liệu ghép nhóm là giá trị xấp xỉ cho mẫu số liệu gốc, nó chia mẫu số liệu thành hai phần, mỗi phần chứa 50\% giá trị. \\
+
+\subsection*{3. Tứ phân vị của mẫu số liệu ghép nhóm} 
+
+Cho mẫu số liệu ghép nhóm như sau:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Để tìm \textbf{tứ phân vị thứ nhất} $Q_1$ của mẫu số liệu ghép nhóm, trước hết ta xác định nhóm chứa $Q_1$, giả sử đó là nhóm thứ $p: [a_p; a_{p+1})$. Khi đó:
+$$Q_1 = a_p + \dfrac{\dfrac{n}{4} - (m_1 + \dots + m_{p-1})}{m_p}(a_{p+1} - a_p)$$
+
+Trong đó:
+\begin{itemize}
+    \item $n$ là cỡ mẫu.
+    \item $m_p$ là tần số của nhóm $p$, với $p=1$ ta quy ước $m_1 + \dots + m_{p-1} = 0$
+\end{itemize}
+
+Để tìm \textbf{tứ phân vị thứ ba} $Q_3$ của mẫu số liệu ghép nhóm, trước hết ta xác định nhóm chứa $Q_3$, giả sử đó là nhóm thứ $p: [a_p; a_{p+1})$. Khi đó:
+$$Q_3 = a_p + \dfrac{\dfrac{3n}{4} - (m_1 + \dots + m_{p-1})}{m_p}(a_{p+1} - a_p)$$
+
+Trong đó:
+\begin{itemize}
+    \item $n$ là cỡ mẫu.
+    \item $m_p$ là tần số của nhóm $p$, với $p=1$ ta quy ước $m_1 + \dots + m_{p-1} = 0$
+\end{itemize}
+
+\textbf{Tứ phân vị thứ hai} $Q_2$ của mẫu số liệu ghép nhóm, cũng chính là trung vị $M_e$ của mẫu số liệu ghép nhóm.
+
+\textbf{\textcolor{blue}{Nhận xét:}} Ta có thể xác định nhóm chứa tứ phân vị thứ $r$ nhờ tính chất: có khoảng $\left( \dfrac{r \cdot n}{4} \right)$ giá trị nhỏ hơn tứ phân vị này.
+
+\textbf{\textcolor{blue}{Ý nghĩa:}} Các tứ phân vị của mẫu số liệu ghép nhóm là giá trị xấp xỉ cho các tứ phân vị của mẫu số liệu gốc, chúng chia mẫu số liệu thành 4 phần, mỗi phần chứa 25\% giá trị. \\
+
+\subsection*{4. Mốt của mẫu số liệu ghép nhóm} 
+
+Cho mẫu số liệu ghép nhóm như sau:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Để tìm \textbf{mốt} của mẫu số liệu ghép nhóm, ta làm các bước sau:
+
+\textbf{Bước 1:} Xác định nhóm có chứa tần số lớn nhất (gọi là nhóm chứa mốt), giả sử là nhóm $j: [a_j; a_{j+1})$
+
+\textbf{Bước 2:} Mốt được xác định là: $M_o = a_j + \dfrac{m_j - m_{j-1}}{(m_j - m_{j-1}) + (m_j - m_{j+1})} \cdot h$
+
+Trong đó:
+\begin{itemize}
+    \item $m_j$ là tần số của nhóm $j$ (quy ước $m_0 = m_{k+1} = 0$).
+    \item $h$ là độ dài của nhóm.
+\end{itemize}
+
+\textbf{\textcolor{blue}{Chú ý:}}
+\begin{itemize}
+    \item Người ta chỉ định nghĩa mốt cho mẫu ghép nhóm có độ dài các nhóm bằng nhau. Một mẫu có thể không có mốt hoặc có nhiều hơn một mốt.
+    \item Khi tần số của các nhóm số liệu bằng nhau thì mẫu số liệu ghép nhóm không có mốt.
+\end{itemize}
+
+\textbf{\textcolor{blue}{Ý nghĩa:}} Mốt của mẫu số liệu ghép nhóm là giá trị xấp xỉ cho mốt của mẫu gốc, nó được dùng để đo xu thế trung tâm của mẫu số liệu.
+
+\section*{II. CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHÂN TÁN CHO MẪU SỐ LIỆU GHÉP NHÓM}
+
+\subsection*{1. Khoảng biến thiên của mẫu số liệu ghép nhóm} 
+
+Cho mẫu số liệu ghép nhóm:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Trong đó các tần số $m_1 > 0, m_k > 0$ và $n = m_1 + \dots + m_k$ là cỡ mẫu.
+
+Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $R = a_{k+1} - a_1$
+
+\textbf{\textcolor{blue}{Ý nghĩa}}
+\begin{itemize}
+    \item Khoảng biến thiên của mẫu số liệu ghép nhóm xấp xỉ cho khoảng biến thiên của mẫu số liệu gốc.
+    \item Khoảng biến thiên được dùng để đo mức độ phân tán của mẫu số liệu ghép nhóm.
+    \item Khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.
+\end{itemize}
+
+\subsection*{2. Khoảng tứ phân vị của mẫu số liệu ghép nhóm}
+
+Xét mẫu số liệu ghép nhóm cho bởi bảng sau:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+Khoảng tứ phân vị của mẫu số liệu ghép nhóm, kí hiệu $\Delta_Q$, là hiệu giữa tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm đó, tức là: $\Delta_Q = Q_3 - Q_1$
+
+\textbf{\textcolor{blue}{Chú ý:}}
+
+Tứ phân vị thứ $r$ là: $Q_r = a_p + \dfrac{\dfrac{rn}{4} - (m_1 + \dots + m_{p-1})}{m_p}(a_{p+1} - a_p)$
+
+Trong đó: $[a_p; a_{p+1})$ là nhóm chứa tứ phân vị thứ $r = 1, 2, 3$.
+
+\textbf{\textcolor{blue}{Ý nghĩa}}
+\begin{itemize}
+    \item Khoảng tứ phân vị của mẫu số liệu ghép nhóm xấp xỉ khoảng tứ phân vị của mẫu số liệu gốc.
+    \item Khoảng tứ phân vị cũng được dùng để đo mức độ phân tán của mẫu số liệu ghép nhóm.
+    \item Khoảng tứ phân vị càng lớn thì mẫu số liệu càng phân tán.
+    \item Khoảng tứ phân vị được dùng để xác định giá trị ngoại lệ trong mẫu số liệu. Giá trị $x$ trong mẫu số liệu là giá trị ngoại lệ (còn gọi giá trị bất thường) nếu $x > Q_3 + 1,5\Delta_Q$ hoặc $x < Q_1 - 1,5\Delta_Q$
+    \item Do khoảng tứ phân vị của mẫu số liệu ghép nhóm chỉ phụ thuộc vào nửa giữa của mẫu số liệu, nên không bị ảnh hưởng bởi các giá trị bất thường và có thể dùng đại lượng này để loại giá trị bất thường.
+\end{itemize}
+
+\subsection*{3. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm}
+
+Xét mẫu số liệu ghép nhóm cho bởi bảng sau:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nhóm} & $[a_1; a_2)$ & $\dots$ & $[a_i; a_{i+1})$ & $\dots$ & $[a_k; a_{k+1})$ \\ \hline
+\textbf{Tần số} & $m_1$ & $\dots$ & $m_i$ & $\dots$ & $m_k$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Phương sai} của mẫu số liệu ghép nhóm, kí hiệu $S^2$, được tính theo công thức sau:
+    $$S^2 = \dfrac{1}{n} \left[ m_1(x_1 - \bar{x})^2 + m_2(x_2 - \bar{x})^2 + \dots + m_k(x_k - \bar{x})^2 \right]$$
+    Trong đó:
+    \begin{itemize}
+        \item $n = m_1 + m_2 + \dots + m_k$; $x_i = \dfrac{a_i + a_{i+1}}{2}$ với $i=1,2,\dots,k$ là giá trị đại diện cho nhóm $[a_i; a_{i+1})$.
+        \item $\bar{x} = \dfrac{m_1x_1 + m_2x_2 + \dots + m_kx_k}{n}$ là số trung bình của mẫu số liệu ghép nhóm.
+    \end{itemize}
+    \item \textbf{Độ lệch chuẩn} của mẫu số liệu ghép nhóm, kí hiệu $S$, là căn bậc hai số học của phương sai, nghĩa là $S = \sqrt{S^2}$.
+\end{itemize}
+
+\textbf{\textcolor{blue}{Chú ý:}}
+\begin{itemize}
+    \item Phương sai của mẫu số liệu ghép nhóm có thể được tính theo công thức sau:
+    $$S^2 = \dfrac{1}{n} \left[ m_1x_1^2 + m_2x_2^2 + \dots + m_kx_k^2 \right] - \bar{x}^2$$
+    \item Trong thống kê, người ta còn dùng đại lượng sau để đo mức độ phân tán của mẫu số liệu ghép nhóm
+    $$\hat{s}^2 = \dfrac{1}{n-1} \left[ m_1(x_1 - \bar{x})^2 + m_2(x_2 - \bar{x})^2 + \dots + m_k(x_k - \bar{x})^2 \right]; \hat{s} = \sqrt{\hat{s}^2}$$
+\end{itemize}
+
+\textbf{\textcolor{blue}{Ý nghĩa}}
+\begin{itemize}
+    \item Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm xấp xỉ phương sai (độ lệch chuẩn) của mẫu số liệu gốc. Chúng được dùng để đo mức độ phân tán của mẫu số liệu ghép nhóm xung quanh số trung bình của mẫu số liệu.
+    \item Phương sai, độ lệch chuẩn càng lớn thì mẫu số liệu càng phân tán.
+\end{itemize}
+
+\textbf{\textcolor{blue}{Chú ý:}} Sử dụng phương sai, độ lệch chuẩn đo độ rủi ro:
+
+Trong tài chính, người ta có nhiều cách để đo độ rủi ro của một phương án đầu tư. Một trong các cách đó là sử dụng độ lệch chuẩn của lợi nhuận thu được theo phương án đầu tư. Độ lệch chuẩn càng lớn thì phương án đầu tư càng rủi ro.
+
+\chapter{MỘT SỐ YẾU TỐ VỀ XÁC SUẤT}
+
+\section*{I. ĐẠI SỐ TỔ HỢP}
+
+\subsection*{1. Quy tắc cộng}
+
+Một công việc \textbf{được hoàn thành bởi một trong hai hành động}.  
+Nếu hành động thứ nhất có $m$ cách thực hiện, hành động thứ hai có $n$ cách thực hiện (các cách thực hiện của hai hành động là khác nhau đôi một) thì công việc đó có $m+n$ cách hoàn thành.
+
+Quy tắc cộng có thể mở rộng cho một công việc được hoàn thành bởi một trong $k$ hành động $(k\in\mathbb{N},\,k>2)$.
+
+\subsection*{2. Quy tắc nhân}
+
+Một công việc \textbf{được hoàn thành bởi hai hành động liên tiếp}.  
+Nếu hành động thứ nhất có $m$ cách thực hiện và ứng với mỗi cách thực hiện hành động thứ nhất, có $n$ cách thực hiện hành động thứ hai thì công việc đó có $m\cdot n$ cách hoàn thành.
+
+Quy tắc nhân có thể mở rộng cho một công việc được hoàn thành bởi $k$ hành động liên tiếp $(k\in\mathbb{N},\,k>2)$.
+
+\subsection*{3. Hoán vị}
+
+Cho tập hợp $A$ gồm $n$ phần tử $(n\in\mathbb{N}^*)$.  
+\textbf{Mỗi kết quả của sự sắp xếp thứ tự $n$ phần tử của tập hợp $A$ được gọi là một hoán vị của $n$ phần tử đó.}
+
+Kí hiệu $P_n$ là số các hoán vị của $n$ phần tử. Ta có:
+\[
+\boxed{P_n = n(n-1)\cdots2\cdot1 = n!}.
+\]
+
+\subsection*{4. Chỉnh hợp}
+
+Cho tập hợp $A$ gồm $n$ phần tử và một số nguyên $k$ với $0\le k\le n$.  
+Mỗi kết quả của việc \textbf{lấy $k$ phần tử từ $n$ phần tử của tập hợp $A$ và sắp xếp chúng theo một thứ tự nào đó} được gọi là một chỉnh hợp chập $k$ của $n$ phần tử đã cho.
+
+Kí hiệu $A_n^k$ là số các chỉnh hợp chập $k$ của $n$ phần tử. Ta có:
+\[
+\boxed{A_n^k = n(n-1)\cdots(n-k+1)=\frac{n!}{(n-k)!}}.
+\]
+
+\subsection*{5. Tổ hợp}
+
+Cho tập hợp $A$ gồm $n$ phần tử và một số nguyên $k$ với $0\le k\le n$.  
+Mỗi \textbf{tập con gồm $k$ phần tử được lấy ra từ $n$ phần tử của $A$} được gọi là một tổ hợp chập $k$ của $n$ phần tử đó.
+
+Kí hiệu $C_n^k$ là số tổ hợp chập $k$ của $n$ phần tử với $0\le k\le n$. Ta có:
+\[
+\boxed{C_n^k=\frac{A_n^k}{k!}}.
+\]
+
+Quy ước: $0!=1,\quad C_n^0=1$. Khi đó:
+\[
+\boxed{C_n^k=\frac{n!}{k!(n-k)!}\quad (0\le k\le n)}.
+\]
+
+\vspace{1cm}
+
+\section*{II. XÁC SUẤT CỦA BIẾN CỐ}
+
+\subsection*{1. Một số khái niệm}
+
+\begin{itemize}
+\item \textbf{Không gian mẫu} $\Omega$ là tập hợp tất cả các kết quả có thể xảy ra của một phép thử.
+
+\item \textbf{Biến cố ngẫu nhiên} (gọi tắt là biến cố) là một tập con của không gian mẫu.  
+Tập rỗng $\varnothing$ là \textbf{biến cố không thể}, $\Omega$ là \textbf{biến cố chắc chắn},  
+$\overline{A}=\Omega\setminus A$ là \textbf{biến cố đối} của biến cố $A$.
+
+\item Xét phép thử chỉ có một số hữu hạn kết quả có thể xảy ra và khả năng xảy ra của từng kết quả là như nhau.  
+Gọi $\Omega$ là không gian mẫu của phép thử đó. Khi đó, với mỗi biến cố $A$, xác suất của biến cố $A$ là
+\[
+P(A)=\frac{n(A)}{n(\Omega)},
+\]
+trong đó $n(A),\,n(\Omega)$ lần lượt là số phần tử của hai tập hợp $A,\Omega$.
+\end{itemize}
+
+\subsection*{2. Tính chất của xác suất}
+
+Xét phép thử $T$ với không gian mẫu là $\Omega$. Khi đó:
+
+\begin{itemize}
+\item $P(\varnothing)=0,\quad P(\Omega)=1$;
+\item $0\le P(A)\le1$ với mọi biến cố $A$;
+\item $P(\overline{A})=1-P(A)$ với mọi biến cố $A$.
+\end{itemize}
+
+\subsection*{3. Biến cố hợp, biến cố giao. Hai biến cố xung khắc, hai biến cố độc lập}
+
+Cho hai biến cố $A$ và $B$ cùng liên quan đến phép thử $T$ và các kết quả của $T$ là đồng khả năng. Khi đó $A,B$ là các tập con của không gian mẫu.
+
+\begin{itemize}
+\item Đặt $C=A\cup B$. Khi đó $C$ là một biến cố và được gọi là \textbf{biến cố hợp} của hai biến cố $A$ và $B$, kí hiệu là $A\cup B$.
+
+\item Đặt $D=A\cap B$. Khi đó $D$ là một biến cố và được gọi là \textbf{biến cố giao} của hai biến cố $A$ và $B$, kí hiệu là $A\cap B$ hay $AB$.
+
+\item Nếu $A\cap B=\varnothing$ thì $A$ và $B$ gọi là \textbf{hai biến cố xung khắc}. Khi đó:
+\[
+P(A\cap B)=0.
+\]
+
+\item Hai biến cố $A$ và $B$ được gọi là \textbf{độc lập} nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng đến xác suất xảy ra của biến cố kia.
+\end{itemize}
+
+\textbf{Chú ý}
+\begin{itemize}
+\item $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+\item Nếu hai biến cố $A$ và $B$ độc lập thì $P(A\cap B)=P(A)\cdot P(B)$.
+\end{itemize}
+
+\section*{III. XÁC SUẤT CÓ ĐIỀU KIỆN}
+
+\begin{minipage}{0.45\textwidth}
+Cho hai biến cố $A$ và $B$. Xác suất của biến cố $A$ với điều kiện biến cố $B$ đã xảy ra được gọi là 
+\textbf{xác suất của $A$ với điều kiện $B$}, kí hiệu là $P(A\mid B)$.
+
+Nếu $P(B)>0$ thì:
+\[
+\fbox{$\displaystyle P(A\mid B)=\frac{P(A\cap B)}{P(B)}$}
+\]
+
+Khi đó suy ra:
+\[
+\fbox{$\displaystyle P(A\cap B)=P(B)\cdot P(A\mid B)$}
+\]
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+\centering
+\begin{tikzpicture}[line width=1.5pt]
+
+    % Định nghĩa màu sắc giống trong ảnh
+    \definecolor{myblue}{RGB}{70, 160, 240}
+    \definecolor{mymagenta}{RGB}{255, 0, 255}
+    \definecolor{myorange}{RGB}{255, 165, 0}
+
+    % Vẽ hình chữ nhật bao quanh (Không gian mẫu)
+    \draw[myblue] (-3.5,-2) rectangle (3.5,2);
+
+    % Định nghĩa tọa độ hai hình tròn
+    \coordinate (A) at (-0.8,0);
+    \coordinate (B) at (0.8,0);
+
+    % Vẽ hình tròn A và B
+    \draw[myblue] (A) circle (1.5);
+    \draw[myblue] (B) circle (1.5);
+
+    % Đổ màu gạch chéo cho tập B (màu cam)
+    \begin{scope}
+        \clip (B) circle (1.5);
+        \fill[pattern={Lines[angle=45, distance=5pt]}, pattern color=myorange] (B) circle (1.5);
+    \end{scope}
+
+    % Đổ màu gạch chéo cho phần giao A \cap B (màu hồng)
+    \begin{scope}
+        \clip (A) circle (1.5);
+        \clip (B) circle (1.5);
+        \fill[pattern={Lines[angle=-45, distance=5pt]}, pattern color=mymagenta] (B) circle (1.5);
+    \end{scope}
+
+    % Ghi nhãn A và B bên trong
+    \node[myblue, font=\sffamily\bfseries] at (-2.3, 1.3) {A};
+    \node[myblue, font=\sffamily\bfseries] at (2.3, 1.3) {B};
+
+    % Chú thích cho P(A \cap B)
+    \node[mymagenta, font=\sffamily\bfseries] (labcap) at (-0.5, 2.8) {$\oslash$ P(A $\cap$ B)};
+    \draw[mymagenta, -{Stealth[scale=1.2]}] (labcap.south) -- (0.2, 0.5);
+
+    % Chú thích cho P(B)
+    \node[myorange, font=\sffamily\bfseries] (labb) at (2.2, 3.5) {$\oslash$ P(B)};
+    \draw[myorange, -{Stealth[scale=1.2]}] (labb.south) -- (1.5, 0.8);
+
+    % Công thức toán học bên dưới
+    \node[myblue, font=\sffamily\bfseries\Large] at (0, -3) {P(A|B) = $\frac{\text{P(A} \cap \text{B)}}{\text{P(B)}}$};
+
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Chú ý}
+\begin{itemize}
+\item Với hai biến cố bất kì:
+\[
+P(A\cap B)=P(A)\,P(B\mid A)=P(B)\,P(A\mid B)
+\]
+(công thức nhân xác suất).
+\item Nếu $P(B)>0$ thì:
+\[
+P(A\mid B)=\frac{n(A\cap B)}{n(B)}.
+\]
+\item Với $0<P(A)<1,\;0<P(B)<1$, hai biến cố $A,B$ độc lập khi và chỉ khi
+\[
+P(A)=P(A\mid B)=P(A\mid \overline{B}),\qquad
+P(B)=P(B\mid A)=P(B\mid \overline{A}).
+\]
+\end{itemize}
+
+
+\section*{IV. CÔNG THỨC XÁC SUẤT TOÀN PHẦN. CÔNG THỨC BAYES}
+
+\subsection*{1. Công thức xác suất toàn phần}
+
+Cho hai biến cố $A,B$ với $0<P(B)<1$, ta có:
+\[
+\fbox{$\displaystyle 
+P(A)=P(A\cap B)+P(A\cap \overline{B})
+= P(B)\,P(A\mid B)+P(\overline{B})\,P(A\mid \overline{B})
+$}
+\]
+
+\subsection*{2. Công thức Bayes}
+
+Cho hai biến cố $A,B$ với $P(A)>0,\;P(B)>0$, ta có:
+\[
+\fbox{$\displaystyle 
+P(B\mid A)=\frac{P(B)\,P(A\mid B)}{P(A)}
+$}
+\]
+
+\textbf{Nhận xét.} Với $P(A)>0,\;0<P(B)<1$, công thức Bayes có dạng:
+\[
+\fbox{$\displaystyle 
+P(B\mid A)=
+\frac{P(B)\,P(A\mid B)}
+{P(B)\,P(A\mid B)+P(\overline{B})\,P(A\mid \overline{B})}
+$}
+\]
+
+\end{document}
