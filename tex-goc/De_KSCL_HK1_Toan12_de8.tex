@@ -1,0 +1,342 @@
+% Đề ôn tập học kì 1 – Toán 12 – Đề số 8
+% Nguồn: thầy Nguyễn Đức Tiệp. Có đáp án và hướng dẫn giải chi tiết.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=\dfrac{x-2}{x+3}$. Khẳng định nào sau đây đúng?
+	\begin{tn}(1)
+		\task Hàm số nghịch biến trên mỗi khoảng $(-\infty;-3)$ và $(-3;+\infty)$.
+		\task Hàm số đồng biến trên $\mathbb R$.
+		\task Hàm số nghịch biến trên $\mathbb R$.
+		\task Hàm số đồng biến trên mỗi khoảng $(-\infty;-3)$ và $(-3;+\infty)$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $y'=\frac5{(x+3)^2}>0$ với mọi $x\ne-3$.
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có đồ thị như hình dưới. Số điểm cực trị của hàm số là
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\draw[->] (-2.5,0)--(2.7,0) node[below] {$x$}; \draw[->] (0,-1.7)--(0,2.6) node[left] {$y$}; \node at (0.17,-0.2) {\scriptsize $O$};
+\draw[thick,violet,domain=-1.75:1.75,samples=80] plot (\x,{\x*\x*\x*\x-2.4*\x*\x+0.3*\x+0.4});
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $1$.
+		\task $3$.
+		\task $2$.
+		\task $4$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} Đồ thị có một điểm cực đại và hai điểm cực tiểu.
+
+	\item %@ NB | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Hàm số $y=f(x)$ liên tục trên đoạn $[-2;3]$ và có bảng biến thiên như hình dưới. Giá trị lớn nhất của hàm số trên đoạn $[-2;3]$ bằng
+	\begin{center}
+	\begin{tikzpicture}[]
+\tkzTabInit[lgt=1.5,espcl=2.2]{$x$/0.7,$y'$/0.7,$y$/1.7}{$-2$,$0$,$1$,$3$}
+\tkzTabLine{,+,0,-,0,+,}
+\tkzTabVar{-/$1$,+/$4$,-/$-1$,+/$2$}
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $4$.
+		\task $2$.
+		\task $3$.
+		\task $0$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} Giá trị lớn nhất đạt tại $x=0$.
+
+	\item %@ NB | Đường tiệm cận của đồ thị hàm số
+	Cho hàm số $y=f(x)$ có $\lim\limits_{x\to+\infty}f(x)=3$ và $\lim\limits_{x\to-\infty}f(x)=-1$. Khẳng định nào sau đây đúng?
+	\begin{tn}(1)
+		\task Đồ thị hàm số có hai tiệm cận đứng là $x=3$ và $x=-1$.
+		\task Đồ thị hàm số có đúng một tiệm cận ngang là $y=3$.
+		\task Đồ thị hàm số có hai tiệm cận ngang là $y=3$ và $y=-1$.
+		\task Đồ thị hàm số không có tiệm cận ngang.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} Theo định nghĩa tiệm cận ngang.
+
+	\item %@ TH | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	Đường cong trong hình dưới là đồ thị của hàm số nào sau đây?
+	\begin{center}
+	\begin{tikzpicture}[scale=0.52]
+\draw[->] (-3.9,0)--(4.1,0) node[below] {$x$}; \draw[->] (0,-4)--(0,4.3) node[left] {$y$}; \node[below right=-1pt] at (0,0) {\small $O$};
+\draw[thick,violet,domain=0.28:3.6,samples=80] plot (\x,{\x+1/\x}); \draw[thick,violet,domain=-3.6:-0.28,samples=80] plot (\x,{\x+1/\x}); \draw[dashed] (-3.6,-3.6)--(3.8,3.8); \draw[dashed] (1,0) node[below] {\small $1$}--(1,2)--(0,2) node[left] {\small $2$} (-1,0) node[above] {\small $-1$}--(-1,-2)--(0,-2) node[right] {\small $-2$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $y=x+\dfrac1x$.
+		\task $y=x-\dfrac1x$.
+		\task $y=\dfrac{x+1}x$.
+		\task $y=-x-\dfrac1x$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} Tiệm cận đứng $x=0$, tiệm cận xiên $y=x$, cực tiểu $(1;2)$, cực đại $(-1;-2)$.
+
+	\item %@ TH | Vectơ trong không gian
+	Cho hình lập phương $ABCD.A'B'C'D'$ (hình vẽ). Góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{A'C'}$ bằng
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (A) at (0.9,0.8); \coordinate (B) at (0,0); \coordinate (C) at (2.1,0); \coordinate (D) at (3.0,0.8);
+\foreach \p in {A,B,C,D} \coordinate (\p1) at ($(\p)+(0,2.1)$);
+\draw[dashed] (B)--(A)--(D) (A)--(A1); \draw[thick] (B)--(C)--(D)--(D1)--(A1)--(B1)--(C1)--(D1) (B)--(B1) (C)--(C1);
+\node[above left=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[right] at (D) {$D$};
+\node[above] at (A1) {$A'$}; \node[left] at (B1) {$B'$}; \node[below right=-1pt] at (C1) {$C'$}; \node[right] at (D1) {$D'$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $60^\circ$.
+		\task $90^\circ$.
+		\task $45^\circ$.
+		\task $135^\circ$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $\overrightarrow{A'C'}=\overrightarrow{AC}$ và $\widehat{BAC}=45^\circ$.
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;0;3)$, $B(2;4;-1)$, $C(3;2;4)$. Trọng tâm của tam giác có tọa độ là
+	\begin{tn}
+		\task $(6;6;6)$.
+		\task $(2;2;2)$.
+		\task $(3;3;3)$.
+		\task $\left(2;2;\dfrac83\right)$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\left(\frac{1+2+3}3;\frac{0+4+2}3;\frac{3-1+4}3\right)$.
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho $\vec a=(1;-2;3)$ và $\vec b=(4;0;-1)$. Tọa độ của vectơ $2\vec a-\vec b$ là
+	\begin{tn}
+		\task $(6;-4;5)$.
+		\task $(-2;-4;5)$.
+		\task $(-3;-2;4)$.
+		\task $(-2;-4;7)$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $(2-4;-4-0;6+1)$.
+
+	\item %@ NB | Hệ trục tọa độ trong không gian
+	Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3;-5;2)$ trên mặt phẳng $(Oxy)$ là điểm
+	\begin{tn}
+		\task $(0;0;2)$.
+		\task $(3;0;2)$.
+		\task $(3;-5;0)$.
+		\task $(-3;5;0)$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} Giữ nguyên hoành độ, tung độ; cao độ bằng $0$.
+
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Tuổi thọ (năm) của $20$ bóng đèn được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Tuổi thọ & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ \\ \hline
+	Số bóng đèn & $0$ & $5$ & $9$ & $6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu ghép nhóm trên là
+	\begin{tn}
+		\task $8$.
+		\task $4$.
+		\task $2$.
+		\task $6$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} Nhóm đầu tiên chứa số liệu là $[2;4)$ nên $R=8-2=6$.
+
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Quãng đường (km) đi làm mỗi ngày của $60$ nhân viên được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Quãng đường & $[0;5)$ & $[5;10)$ & $[10;15)$ & $[15;20)$ & $[20;25)$ \\ \hline
+	Số nhân viên & $8$ & $14$ & $20$ & $12$ & $6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Nhóm chứa tứ phân vị thứ ba của mẫu số liệu là
+	\begin{tn}
+		\task $[15;20)$.
+		\task $[10;15)$.
+		\task $[20;25)$.
+		\task $[5;10)$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $\frac{3n}4=45$; tần số tích lũy $8;22;42;54$ nên $Q_3$ thuộc nhóm thứ tư.
+
+	\item %@ NB | Phương sai và độ lệch chuẩn
+	Một mẫu số liệu ghép nhóm có độ lệch chuẩn bằng $1{,}2$. Phương sai của mẫu số liệu đó bằng
+	\begin{tn}
+		\task $2{,}4$.
+		\task $1{,}44$.
+		\task $0{,}6$.
+		\task $1{,}1$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $s^2=1{,}2^2=1{,}44$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=x^2-8\ln x$.
+
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $(0;+\infty)$.} % Đ
+		\yitem{$f'(x)=0$ có đúng một nghiệm trên khoảng $(0;+\infty)$.} % Đ
+		\yitem{Hàm số nghịch biến trên khoảng $(0;4)$.} % S
+		\yitem{Giá trị nhỏ nhất của hàm số trên đoạn $[1;\mathrm e]$ bằng $4-8\ln2$.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $\ln x$ xác định khi $x>0$.
+		\item \textbf{Đúng.} $f'(x)=2x-\frac8x=\frac{2(x^2-4)}x=0\Leftrightarrow x=2$.
+		\item \textbf{Sai.} $f'(x)<0$ trên $(0;2)$ nhưng $f'(x)>0$ trên $(2;4)$.
+		\item \textbf{Đúng.} $2\in[1;\mathrm e]$ và $f$ đạt giá trị nhỏ nhất tại $x=2$: $f(2)=4-8\ln2$.
+	\end{enumerate}
+
+	\item %@ TH | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Trong một lần chạy thử trên đường thẳng, quãng đường xe đua đi được sau $t$ giây kể từ lúc xuất phát là $s(t)=-t^3+12t^2$ (mét), cho đến khi xe dừng hẳn.
+	\begin{center}
+	\begin{tikzpicture}[]
+\fill[gray!25] (-0.6,-0.12) rectangle (8,0.12); \draw[dashed,white,thick] (-0.5,0)--(7.9,0); \draw[thick] (0,-0.25)--(0,0.25) node[above] {\small Xuất phát}; \draw[thick] (7.2,-0.25)--(7.2,0.25) node[above] {\small Dừng}; \node at (3.3,0.42) {\reflectbox{\includegraphics[width=1.3cm]{hk1s8-xedua.pdf}}}; \draw[very thick,violet,-{Stealth}] (4.05,0.45)--(5.4,0.45) node[above] {$\vec v$};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{dsaibang}
+		\yitem{Vận tốc của xe tại thời điểm $t$ là $v(t)=-3t^2+24t$ (m/s).} % Đ
+		\yitem{Tại thời điểm $t=2$ giây, vận tốc của xe là $24$ m/s.} % S
+		\yitem{Vận tốc lớn nhất của xe là $48$ m/s.} % Đ
+		\yitem{Từ lúc xuất phát đến khi dừng hẳn, xe đi được $256$ m.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $v(t)=s'(t)$.
+		\item \textbf{Sai.} $v(2)=-12+48=36$ (m/s).
+		\item \textbf{Đúng.} $v'(t)=-6t+24=0\Leftrightarrow t=4$; $v(4)=48$.
+		\item \textbf{Đúng.} $v(t)=0\Leftrightarrow t=8$ ($t>0$); $s(8)=-512+768=256$.
+	\end{enumerate}
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Một rạp xiếc có dạng hình chóp tứ giác đều $S.ABCD$, đáy có tâm $O$, $OA=6$ m và chiều cao $SO=8$ m. Chọn hệ trục $Oxyz$ có tia $Ox$ chứa $A$, tia $Oy$ chứa $B$, tia $Oz$ chứa $S$ (hình vẽ), đơn vị là mét.
+	\begin{center}
+	\begin{tikzpicture}[x={(-0.3cm,-0.27cm)},y={(0.72cm,-0.05cm)},z={(0cm,0.62cm)}]
+\coordinate (A) at (3,0,0); \coordinate (B) at (0,3,0); \coordinate (C) at (-3,0,0); \coordinate (D) at (0,-3,0); \coordinate (S) at (0,0,4); \fill[orange!20] (S)--(D)--(A)--cycle; \fill[red!15] (S)--(A)--(B)--cycle;
+\draw[dashed] (B)--(C)--(D) (S)--(C) (A)--(C) (B)--(D) (0,0,0)--(S); \draw[thick] (D)--(A)--(B)--(S)--(D) (S)--(A); \draw[->] (A)--(5.2,0,0) node[left] {$x$}; \draw[->] (B)--(0,4,0) node[below] {$y$}; \draw[->] (S)--(0,0,5) node[right] {$z$};
+\node[below right=-1pt] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above right=-2pt] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above left] at (S) {$S$}; \node[below right=-1pt] at (0,0,0) {$O$}; \node at (0,5.8,0.7) {\includegraphics[width=1.3cm]{hk1s8-leu.pdf}};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{dsaibang}
+		\yitem{Tọa độ của điểm $C$ là $(-6;0;0)$.} % Đ
+		\yitem{$\overrightarrow{SA}\cdot\overrightarrow{SB}=0$.} % S
+		\yitem{Góc $\widehat{ASB}$ bằng $60^\circ$.} % S
+		\yitem{Điểm $K$ thuộc đoạn $SO$ cách đều năm điểm $S,A,B,C,D$ thì cách mặt đất $1{,}75$ m.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $C$ đối xứng với $A(6;0;0)$ qua $O$.
+		\item \textbf{Sai.} $\overrightarrow{SA}=(6;0;-8)$, $\overrightarrow{SB}=(0;6;-8)$: tích vô hướng bằng $64$.
+		\item \textbf{Sai.} $SA=SB=10$, $\cos\widehat{ASB}=\frac{64}{100}=0{,}64$, góc $\approx50{,}2^\circ$.
+		\item \textbf{Đúng.} $K(0;0;k)$: $KS=KA\Leftrightarrow(8-k)^2=36+k^2\Leftrightarrow k=1{,}75$.
+	\end{enumerate}
+
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Chiều cao (cm) của $40$ cây giống trong một vườn ươm được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Chiều cao & $[20;30)$ & $[30;40)$ & $[40;50)$ & $[50;60)$ & $[60;70)$ \\ \hline
+	Số cây & $4$ & $10$ & $16$ & $8$ & $2$ \\ \hline
+	\end{tabular}
+	\end{center}
+
+
+	\begin{dsaibang}
+		\yitem{Giá trị đại diện của nhóm $[40;50)$ là $45$.} % Đ
+		\yitem{Số trung bình của mẫu số liệu ghép nhóm là $43{,}5$ cm.} % Đ
+		\yitem{Khoảng tứ phân vị của mẫu số liệu ghép nhóm là $16$ cm.} % S
+		\yitem{Phương sai của mẫu số liệu ghép nhóm nhỏ hơn $100$.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $\frac{40+50}2=45$.
+		\item \textbf{Đúng.} $\bar x=\frac{25\cdot4+35\cdot10+45\cdot16+55\cdot8+65\cdot2}{40}=\frac{1740}{40}=43{,}5$.
+		\item \textbf{Sai.} $Q_1=30+\frac{10-4}{10}\cdot10=36$; $Q_3=40+\frac{30-14}{16}\cdot10=50$; $\Delta_Q=14$.
+		\item \textbf{Sai.} $s^2=\frac{79800}{40}-43{,}5^2=102{,}75$.
+	\end{enumerate}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+
+	\item %@ VDC | Biểu thức tọa độ của các phép toán vectơ
+	Một cần cẩu nâng thùng hàng nặng $40$ kN đặt dưới một khung thép hình chữ nhật $ABCD$ nằm ngang, khung nặng $4$ kN. Khung được treo vào móc $E$ bởi bốn dây cáp $EA,EB,EC,ED$ dài bằng nhau và cùng tạo với mặt phẳng $(ABCD)$ một góc $60^\circ$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (A) at (-1.9,0.75); \coordinate (B) at (1.3,0.75); \coordinate (C) at (2.1,1.25); \coordinate (D) at (-1.1,1.25); \coordinate (E) at (0.1,3.4); \draw[line width=1.5pt,gray!70!black] (A)--(B)--(C)--(D)--cycle; \draw[thick] (E)--(A) (E)--(B) (E)--(C) (E)--(D);
+\node at (0.05,3.85) {\includegraphics[width=0.85cm]{hk1s8-moccau.pdf}}; \draw[thick,fill=orange!45] ($(A)+(0,-0.08)$) rectangle ($(B)+(0,-1.35)$); \draw[thick,fill=orange!65] ($(B)+(0,-0.08)$)--($(C)+(0,-0.08)$)--($(C)+(0,-1.35)$)--($(B)+(0,-1.35)$)--cycle; \foreach \i in {1,...,15} \draw[orange!70!black] ($(A)+(0.2*\i,-0.16)$)--($(A)+(0.2*\i,-1.27)$); \node[fill=white,inner sep=2pt] at (-0.3,0.05) {\small $40$ kN}; \node[left] at (A) {$A$}; \node[below right=-1pt] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below right=-1.5pt] at (D) {\footnotesize $D$}; \node[right=4pt] at (E) {$E$};
+	\end{tikzpicture}
+	\end{center}
+	Khi thùng hàng đứng yên, lực căng của bốn dây có độ lớn bằng nhau. Bỏ qua khối lượng dây, lực căng của mỗi dây bằng bao nhiêu kilôniutơn (làm tròn đến hàng phần mười)?
+	\dapan{12,7}
+	\textbf{Lời giải.} Gọi $O$ là tâm $ABCD$; $EO\perp(ABCD)$. Các lực $\vec{F_1},\ldots,\vec{F_4}$ hướng dọc theo dây, có cùng độ lớn $F$ nên tổng của chúng có phương thẳng đứng và độ lớn $4F\sin60^\circ=2\sqrt3F$. Cân bằng: $2\sqrt3F=44\Rightarrow F=\frac{22}{\sqrt3}\approx12{,}7$ (kN).
+
+	\item %@ VD | Phương sai và độ lệch chuẩn
+	Thời gian sử dụng mạng xã hội trong một ngày cuối tuần (đơn vị: giờ) của học sinh một trường được mô tả bằng biểu đồ tần số tương đối ghép nhóm dưới đây, gồm các nhóm $[0;2)$, $[2;4)$, $[4;6)$, $[6;8)$, $[8;10)$.
+	\begin{center}
+	\begin{tikzpicture}[]
+\draw[->] (0,0)--(6.6,0) node[below] {\small Giờ}; \draw[->] (0,0)--(0,3.4) node[above] {\small Tỉ lệ (\%)};
+\draw[fill=violet!30] (0.30,0) rectangle (1.40,0.80); \node[above] at (0.85,0.80) {\small $10$}; \node[below] at (0.30,0) {\small $0$};
+\draw[fill=violet!30] (1.40,0) rectangle (2.50,2.00); \node[above] at (1.95,2.00) {\small $25$}; \node[below] at (1.40,0) {\small $2$};
+\draw[fill=violet!30] (2.50,0) rectangle (3.60,2.80); \node[above] at (3.05,2.80) {\small $35$}; \node[below] at (2.50,0) {\small $4$};
+\draw[fill=violet!30] (3.60,0) rectangle (4.70,1.60); \node[above] at (4.15,1.60) {\small $20$}; \node[below] at (3.60,0) {\small $6$};
+\draw[fill=violet!30] (4.70,0) rectangle (5.80,0.80); \node[above] at (5.25,0.80) {\small $10$}; \node[below] at (4.70,0) {\small $8$};
+\node[below] at (5.8,0) {\small $10$};
+	\end{tikzpicture}
+	\end{center}
+	Độ lệch chuẩn của mẫu số liệu ghép nhóm bằng bao nhiêu giờ (làm tròn đến hàng phần trăm)?
+	\dapan{2,23}
+	\textbf{Lời giải.} $\bar x=1\cdot0{,}1+3\cdot0{,}25+5\cdot0{,}35+7\cdot0{,}2+9\cdot0{,}1=4{,}9$. $s^2=1\cdot0{,}1+9\cdot0{,}25+25\cdot0{,}35+49\cdot0{,}2+81\cdot0{,}1-4{,}9^2=29-24{,}01=4{,}99$; $s\approx2{,}23$.
+
+	\item %@ VDC | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một màn hình quảng cáo $AB$ cao $6$ m được gắn thẳng đứng trên tường, mép dưới $A$ cao hơn tầm mắt $M$ của người xem $2$ m (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (M) at (0,1.1); \coordinate (H) at (2.6,1.1); \coordinate (A) at (2.6,2.0); \coordinate (B) at (2.6,4.7); \draw[thick] (-0.8,0)--(3.4,0); \draw[gray] (2.6,0)--(2.6,4.9); \draw[line width=3pt,violet] (A)--(B); \fill[violet!10] (M)--(A)--(B)--cycle; \draw (A)--(M)--(B); \draw[dashed] (M)--(H);
+\node at (-0.12,0.62) {\includegraphics[width=1.25cm]{hk1s8-nguoi.pdf}}; \draw ($(M)+(19.1:0.75)$) arc (19.1:54.2:0.75); \node[right] at (B) {$B$}; \node[right] at (A) {$A$}; \node[right] at (H) {$H$}; \node[above left] at (M) {$M$}; \node[right=3pt] at (2.6,3.35) {\small $6$ m}; \node[right=3pt] at (2.6,1.55) {\small $2$ m}; \node[below] at (1.4,1.1) {\small $x$};
+	\end{tikzpicture}
+	\end{center}
+	Người đó phải đứng cách tường bao nhiêu mét để góc nhìn $\widehat{AMB}$ lớn nhất?
+	\dapan{4}
+	\textbf{Lời giải.} Đặt $MH=x>0$. $\tan\widehat{BMH}=\frac8x$, $\tan\widehat{AMH}=\frac2x$ nên $\tan\widehat{AMB}=\frac{\frac8x-\frac2x}{1+\frac{16}{x^2}}=\frac{6x}{x^2+16}=f(x)$. $f'(x)=\frac{6(16-x^2)}{(x^2+16)^2}=0\Leftrightarrow x=4$; $f$ đạt giá trị lớn nhất tại $x=4$. Góc nhìn nhọn nên lớn nhất khi $\tan$ lớn nhất. Vậy $x=4$ m.
+
+	\item %@ VDC | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$ (đơn vị trên mỗi trục là $100$ m), mặt hồ nằm trong mặt phẳng $(Oxy)$. Hai khinh khí cầu $A(4;1;3)$, $B(1;4;6)$ liên lạc với một thuyền $M$ trên mặt hồ (hình vẽ). Công suất phát tín hiệu của thuyền tỉ lệ với $T=MA^2+2MB^2$.
+	\begin{center}
+	\begin{tikzpicture}[]
+\fill[cyan!15] (-3.2,-1.1)--(3,-1.1)--(4,0.5)--(-2.2,0.5)--cycle; \coordinate (A) at (-1.4,2.0); \coordinate (B) at (1.9,2.7); \coordinate (M) at (0.5,-0.3); \draw[dashed,violet] (M)--(A) (M)--(B); \node at ($(A)+(0,0.45)$) {\includegraphics[width=1.0cm]{hk1s8-khinhkhicau.pdf}}; \node at ($(B)+(0,0.45)$) {\includegraphics[width=1.0cm]{hk1s8-khinhkhicau.pdf}}; \node at (0.5,-0.15) {\includegraphics[width=0.9cm]{hk1s8-thuyen.pdf}};
+\node[left=4pt] at (A) {$A$}; \node[right=4pt] at (B) {$B$}; \node[below=9pt] at (M) {$M$}; \node at (2.7,-0.75) {\small $(Oxy)$};
+	\end{tikzpicture}
+	\end{center}
+	Giá trị nhỏ nhất của $T$ bằng bao nhiêu?
+	\dapan{93}
+	\textbf{Lời giải.} Gọi $I$ thỏa mãn $\overrightarrow{IA}+2\overrightarrow{IB}=\vec0$: $I(2;3;5)$. $T=3MI^2+IA^2+2IB^2=3MI^2+12+2\cdot3=3MI^2+18$. $MI$ nhỏ nhất khi $M$ là hình chiếu của $I$ trên $(Oxy)$: $M(2;3;0)$, $MI=5$. $T_{\min}=75+18=93$.
+
+	\item %@ VDC | Tính đơn điệu và cực trị của hàm số
+	Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\left|x^3-12x+m\right|$ có đúng $5$ điểm cực trị?
+	\dapan{31}
+	\textbf{Lời giải.} Đặt $f(x)=x^3-12x+m$; $f'(x)=0\Leftrightarrow x=\pm2$, $f$ có hai điểm cực trị với $f(-2)=m+16$, $f(2)=m-16$. Số điểm cực trị của $|f(x)|$ bằng số điểm cực trị của $f$ cộng số nghiệm bội lẻ (khác điểm cực trị) của $f(x)=0$. Để có $5$ điểm cực trị, $f(x)=0$ phải có $3$ nghiệm phân biệt: $(m+16)(m-16)<0\Leftrightarrow-16<m<16$. Có $31$ giá trị nguyên.
+
+	\item %@ VDC | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét, mặt phẳng $(Oxy)$ là mặt đất), một drone bay từ $A(10;20;0)$ đến $B(50;100;120)$. Ở độ cao từ $30$ m đến $70$ m có một lớp không khí nhiễu động, drone bắt buộc phải bay thẳng đứng khi đi qua lớp này: nó đi vào lớp tại $M$ và ra khỏi lớp tại $N$ với $MN$ song song với trục $Oz$ (hình minh họa).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+\fill[orange!18] (-1.4,1.2) rectangle (5.2,2.8); \draw[dashed] (-1.4,1.2)--(5.2,1.2) node[right] {\small $z=30$} (-1.4,2.8)--(5.2,2.8) node[right] {\small $z=70$}; \draw[thick] (-1.4,0)--(5.2,0) node[right] {\small $z=0$};
+\coordinate (A) at (0,0); \coordinate (M) at (1.35,1.2); \coordinate (N) at (1.35,2.8); \coordinate (B) at (3.6,4.8); \draw[very thick,violet,-{Stealth}] (A)--(M)--(N)--(B); \foreach \p/\g in {A/250,M/315,N/135} \fill (\p) circle (1.7pt) node[shift={(\g:0.3)}] {$\p$}; \node at ($(B)+(0,0.1)$) {\includegraphics[width=0.75cm]{hk1s8-drone.pdf}}; \node[right=11pt] at (B) {$B$}; \node[align=center] at (3.5,2.0) {\small lớp không khí\\\small nhiễu động};
+	\end{tikzpicture}
+	\end{center}
+	Độ dài ngắn nhất của đường bay $AMNB$ bằng bao nhiêu mét?
+	\dapan{160}
+	\textbf{Lời giải.} $\overrightarrow{MN}=(0;0;40)$ không đổi. Lấy $B'$ sao cho $\overrightarrow{B'B}=\overrightarrow{MN}$, $B'(50;100;80)$. $MNBB'$ là hình bình hành nên $NB=MB'$. $AM+MN+NB=40+AM+MB'\ge40+AB'$. $\overrightarrow{AB'}=(40;80;80)$, $AB'=120$. Dấu bằng khi $M$ là giao điểm của $AB'$ với mặt phẳng ở độ cao $30$ m. Độ dài ngắn nhất là $160$ m.
+
+\end{enumerate}
+
