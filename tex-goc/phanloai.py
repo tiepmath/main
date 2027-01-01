@@ -171,6 +171,10 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
  'de-on-tap-hk1-toan9-de5': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
  'de-on-tap-hk1-toan9-de6': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
  'de-on-tap-hk1-toan9-de7': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027']},
+ 'de-on-tap-hk1-toan9-de8': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan9-de9': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan9-de10': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan9-de11': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
  'de-thi-thu-vao10-dangthaimai': {'t': ['thi-thu', 'vao-10', 'dang-thai-mai']},
  'de-thi-thu-vao10-hht': {'t': ['thi-thu', 'vao-10', 'ha-huy-tap']},
  'de-thi-thu-vao10-hloc': {'t': ['thi-thu', 'vao-10', 'hung-loc']},
@@ -205,6 +209,28 @@ PLACE = {  # (đề thi thử HHT: xem dòng bên dưới)
                                          'note': 'Đề kiểm tra chính thức của trường, mã đề 111. Đáp án do thầy Tiệp soạn.'},
  'de-kscl-hk1-toan12-de1': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có lời giải phần trả lời ngắn.'},
  'de-kscl-hk1-toan12-de2': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có lời giải phần trả lời ngắn.'},
+ 'de-kscl-hk1-toan12-de3': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn (đề chưa có đáp án).'},
+ 'de-kscl-hk1-toan12-de4': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn (đề chưa có đáp án).'},
+ 'de-kscl-hk1-toan12-de5': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn (đề chưa có đáp án).'},
+ 'de-kscl-hk1-toan12-de6': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-kscl-hk1-toan12-de7': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-kscl-hk1-toan12-de8': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de1': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de2': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de3': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de4': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de5': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de6': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de7': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan11-de8': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh1-ma201': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh1-ma202': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh1-ma203': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh1-ma204': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh2-ma101': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh2-ma102': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh2-ma103': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
+ 'de-on-tap-hk1-toan10-vinh2-ma104': {'t': ['thi-thu', 'on-tap-tiep', 'hoc-ki-1', '2026-2027'], 'note': 'Đề ôn tập học kì 1 do thầy Tiệp biên soạn, có đáp án và hướng dẫn giải chi tiết.'},
  'de-gk1-lvt-2025-2026-toan12':         {'t': ['giua-ki-1', 'le-viet-thuat', '2025-2026'],
                                          'note': 'Đề kiểm tra chính thức của trường, mã đề 111.'},
 }
@@ -225,6 +251,9 @@ def bai_of(q):
             for _b, _bn in _bs:
                 if sub == _bn: return 11, _b
     if g == 10:
+        for _c, _cn, _bs in SGK[10]:
+            for _b, _bn in _bs:
+                if sub == _bn: return 10, _b
         if 'giá trị lượng giác' in lo: return 10, 5
         if 'hệ bất phương trình' in lo: return 10, 4
         if 'bất phương trình' in lo: return 10, 3

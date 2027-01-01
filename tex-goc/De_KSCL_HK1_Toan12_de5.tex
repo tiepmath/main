@@ -1,0 +1,281 @@
+% Đề ôn tập học kì 1 – Toán 12 – Đề số 5
+% Nguồn: thầy Nguyễn Đức Tiệp. Đề chưa có đáp án.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9]
+			\draw (0,0) rectangle (6.7,-3.6) (1.2,0)--(1.2,-3.6) (0,-0.8)--(6.7,-0.8);
+			\node at (0.6,-0.4) {$x$}; \node at (0.6,-1.2) {$f'(x)$};
+			\draw (0,-1.6)--(6.7,-1.6); \node at (0.6,-2.6) {$f(x)$};
+			\node at (2,-0.4) {$-\infty$};
+			\node at (4,-0.4) {$2$};
+			\node at (6,-0.4) {$+\infty$};
+			\node at (3,-1.2) {$-$};
+			\node at (5,-1.2) {$-$};
+			\draw (3.96,-0.8)--(3.96,-3.6) (4.04,-0.8)--(4.04,-3.6);
+			\node (N0) at (2,-1.95) {$1$};
+			\node (L1) at (3.40,-3.25) {$-\infty$}; \node (R1) at (4.60,-1.95) {$+\infty$};
+			\draw[->] (N0)--(L1);
+			\node (N2) at (6,-3.25) {$1$};
+			\draw[->] (R1)--(N2);
+		\end{tikzpicture}
+	\end{center}
+	Hàm số đã cho nghịch biến trên khoảng nào dưới đây?
+	\begin{tn}
+		\task $(-\infty;+\infty)$.
+		\task $(1;+\infty)$.
+		\task $(-2;+\infty)$.
+		\task $(-\infty;2)$.
+	\end{tn}
+
+	\item %@ NB | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $y=f(x)$ liên tục trên $\mathbb R$ và có bảng xét dấu đạo hàm như sau:
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9]
+			\draw (0,0) rectangle (10.7,-1.6) (1.2,0)--(1.2,-1.6) (0,-0.8)--(10.7,-0.8);
+			\node at (0.6,-0.4) {$x$}; \node at (0.6,-1.2) {$f'(x)$};
+			\node at (2,-0.4) {$-\infty$};
+			\node at (4,-0.4) {$-1$};
+			\node at (6,-0.4) {$0$};
+			\node at (8,-0.4) {$2$};
+			\node at (10,-0.4) {$+\infty$};
+			\node at (3,-1.2) {$-$};
+			\node at (5,-1.2) {$+$};
+			\node at (7,-1.2) {$-$};
+			\node at (9,-1.2) {$+$};
+			\node at (4,-1.2) {$0$};
+			\node at (6,-1.2) {$0$};
+			\node at (8,-1.2) {$0$};
+		\end{tikzpicture}
+	\end{center}
+	Số điểm cực trị của hàm số đã cho là
+	\begin{tn}
+		\task $1$.
+		\task $2$.
+		\task $3$.
+		\task $4$.
+	\end{tn}
+
+	\item %@ NB | Đường tiệm cận của đồ thị hàm số
+	Tiệm cận xiên của đồ thị hàm số $y=2x-1+\dfrac{3}{x+2}$ là đường thẳng
+	\begin{tn}
+		\task $y=2x-1$.
+		\task $y=2x+3$.
+		\task $x=-2$.
+		\task $y=2x$.
+	\end{tn}
+
+	\item %@ NB | Khảo sát sự biến thiên và vẽ đồ thị của hàm số
+	Đường cong trong hình vẽ là đồ thị của hàm số nào dưới đây?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.75]
+			\draw[->] (-2.7,0)--(2.8,0) node[below] {$x$};
+			\draw[->] (0,-1.8)--(0,3.8) node[left] {$y$};
+			\node[below left] at (0,0) {$O$};
+			\draw[thick,smooth,samples=80,domain=-2.05:2.1] plot (\x,{(\x)^3-3*(\x)+1});
+			\draw[dashed] (-1,0) node[below left] {$-1$}--(-1,3)--(0,3) node[right] {$3$};
+			\draw[dashed] (1,0) node[above] {$1$}--(1,-1)--(0,-1) node[left] {$-1$};
+			\fill (-1,3) circle (1.3pt) (1,-1) circle (1.3pt);
+		\end{tikzpicture}
+	\end{center}
+	\begin{tn}(2)
+		\task $y=-x^3+3x+1$.
+		\task $y=x^3-3x+1$.
+		\task $y=x^3-3x^2+1$.
+		\task $y=x^3+3x+1$.
+	\end{tn}
+
+	\item %@ NB | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+	Giá trị lớn nhất của hàm số $y=x+\dfrac4x$ trên đoạn $[1;3]$ bằng
+	\begin{tn}
+		\task $4$.
+		\task $\dfrac{13}{3}$.
+		\task $6$.
+		\task $5$.
+	\end{tn}
+
+	\item %@ NB | Vectơ trong không gian
+	Trong không gian, cho tam giác $ABC$ có trọng tâm $G$. Khẳng định nào sau đây đúng?
+	\begin{tn}(2)
+		\task $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec 0$.
+		\task $\overrightarrow{GA}+\overrightarrow{GB}=\overrightarrow{GC}$.
+		\task $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AG}$.
+		\task $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{CA}$.
+	\end{tn}
+
+	\item %@ NB | Hệ trục tọa độ trong không gian
+	Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $A(2;-1;3)$ trên mặt phẳng $(Oxy)$ có tọa độ là
+	\begin{tn}
+		\task $(0;0;3)$.
+		\task $(2;0;3)$.
+		\task $(2;-1;0)$.
+		\task $(0;-1;3)$.
+	\end{tn}
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho hai vectơ $\vec a=(1;-1;2)$ và $\vec b=(3;0;-1)$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $5$.
+		\task $1$.
+		\task $-1$.
+		\task $4$.
+	\end{tn}
+
+	\item %@ NB | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho hai điểm $A(1;2;3)$ và $B(3;0;1)$. Điểm $M$ thoả mãn $\overrightarrow{AM}=2\overrightarrow{AB}$ có tọa độ là
+	\begin{tn}
+		\task $(4;-4;-4)$.
+		\task $(2;1;2)$.
+		\task $(-3;6;7)$.
+		\task $(5;-2;-1)$.
+	\end{tn}
+
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Quãng đường đi bộ mỗi ngày của một người trong $30$ ngày được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|l|c|c|c|c|c|}\hline
+			Quãng đường (km) & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$ & $[10;12)$\\ \hline
+			Số ngày & $3$ & $7$ & $10$ & $6$ & $4$\\ \hline
+		\end{tabular}
+	\end{center}
+	Khoảng biến thiên của mẫu số liệu ghép nhóm trên là
+	\begin{tn}
+		\task $2$.
+		\task $7$.
+		\task $10$.
+		\task $12$.
+	\end{tn}
+
+	\item %@ NB | Khoảng biến thiên và khoảng tứ phân vị
+	Điểm kiểm tra năng lực của $40$ thí sinh được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|l|c|c|c|c|c|}\hline
+			Điểm & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$ & $[40;50)$\\ \hline
+			Số thí sinh & $6$ & $8$ & $12$ & $10$ & $4$\\ \hline
+		\end{tabular}
+	\end{center}
+	Nhóm chứa tứ phân vị thứ ba của mẫu số liệu ghép nhóm trên là
+	\begin{tn}
+		\task $[10;20)$.
+		\task $[30;40)$.
+		\task $[20;30)$.
+		\task $[40;50)$.
+	\end{tn}
+
+	\item %@ NB | Phương sai và độ lệch chuẩn
+	Một mẫu số liệu ghép nhóm có độ lệch chuẩn bằng $1{,}2$. Phương sai của mẫu số liệu đó bằng
+	\begin{tn}
+		\task $1{,}44$.
+		\task $2{,}4$.
+		\task $0{,}6$.
+		\task $\sqrt{1{,}2}$.
+	\end{tn}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+
+	\item %@ TH | Tính đơn điệu và cực trị của hàm số
+	Cho hàm số $f(x)=x^2-8\ln x$.
+	\begin{dsaibang}
+		\yitem{Tập xác định của hàm số là $[0;+\infty)$.}
+		\yitem{$f'(x)=2x-\dfrac8x$ với mọi $x>0$.}
+		\yitem{Hàm số nghịch biến trên khoảng $(0;2)$.}
+		\yitem{Phương trình $f(x)=m$ có hai nghiệm phân biệt khi và chỉ khi $m>4-8\ln2$.}
+	\end{dsaibang}
+
+	\item %@ TH | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một chất điểm chuyển động trên trục số nằm ngang (chiều dương hướng sang phải), có tọa độ tại thời điểm $t$ giây là $s(t)=t^3-9t^2+24t$ (mét), với $t\ge0$.
+	\begin{dsaibang}
+		\yitem{Vận tốc của chất điểm tại thời điểm $t$ là $v(t)=3t^2-18t+24$ (m/s).}
+		\yitem{Chất điểm đứng yên tại các thời điểm $t=2$ giây và $t=4$ giây.}
+		\yitem{Trong khoảng thời gian từ $t=2$ giây đến $t=4$ giây, chất điểm chuyển động sang trái.}
+		\yitem{Tổng quãng đường chất điểm đi được trong $5$ giây đầu tiên là $20$ m.}
+	\end{dsaibang}
+
+	\item %@ TH | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là ki-lô-mét), mặt đất trùng với mặt phẳng $(Oxy)$, trục $Oz$ hướng thẳng đứng lên trên và một trạm ra đa đặt tại gốc $O$. Tại thời điểm bắt đầu theo dõi, một máy bay ở vị trí $A(-30;40;10)$ và bay thẳng với vận tốc không đổi, mỗi phút máy bay dịch chuyển theo vectơ $\vec v=(10;-5;0)$.
+	\begin{dsaibang}
+		\yitem{Tại thời điểm bắt đầu theo dõi, máy bay ở độ cao $10$ km so với mặt đất.}
+		\yitem{Sau $1$ phút, máy bay ở vị trí có tọa độ $(-20;35;10)$.}
+		\yitem{Tốc độ của máy bay lớn hơn $700$ km/h.}
+		\yitem{Máy bay ở gần trạm ra đa nhất sau $4$ phút kể từ khi bắt đầu theo dõi.}
+	\end{dsaibang}
+
+	\item %@ TH | Phương sai và độ lệch chuẩn
+	Thời gian tự học trong một tuần của $50$ học sinh được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|l|c|c|c|c|c|}\hline
+			Thời gian (giờ) & $[4;6)$ & $[6;8)$ & $[8;10)$ & $[10;12)$ & $[12;14)$\\ \hline
+			Số học sinh & $6$ & $14$ & $16$ & $10$ & $4$\\ \hline
+		\end{tabular}
+	\end{center}
+	\begin{dsaibang}
+		\yitem{Khoảng biến thiên của mẫu số liệu ghép nhóm trên là $10$ giờ.}
+		\yitem{Số trung bình của mẫu số liệu ghép nhóm trên là $8{,}5$ giờ.}
+		\yitem{Phương sai của mẫu số liệu ghép nhóm trên nhỏ hơn $5{,}1$.}
+		\yitem{Nhà trường khen thưởng $25\%$ số học sinh có thời gian tự học nhiều nhất. Ước lượng theo mẫu số liệu ghép nhóm trên, học sinh được khen thưởng phải có thời gian tự học ít nhất là $10{,}3$ giờ.}
+	\end{dsaibang}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(1;2;3)$, $B(4;0;3)$, $C(2;2;-1)$. Tính độ dài đường trung tuyến $AM$ của tam giác $ABC$.
+	\dapan
+
+	\item %@ VD | Phương sai và độ lệch chuẩn
+	Cân nặng của $30$ học sinh được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|l|c|c|c|c|c|}\hline
+			Cân nặng (kg) & $[40;45)$ & $[45;50)$ & $[50;55)$ & $[55;60)$ & $[60;65)$\\ \hline
+			Số học sinh & $2$ & $8$ & $10$ & $6$ & $4$\\ \hline
+		\end{tabular}
+	\end{center}
+	Tính phương sai của mẫu số liệu ghép nhóm trên \textit{(làm tròn kết quả đến hàng phần mười)}.
+	\dapan
+
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một bóng đèn được treo phía trên tâm của một mặt bàn tròn có bán kính $1{,}2$ m và có thể thay đổi độ cao. Cường độ chiếu sáng tại một điểm $M$ trên mép bàn được tính bởi công thức $E=k\cdot\dfrac{\sin\varphi}{r^2}$, trong đó $k$ là hằng số dương, $r$ là khoảng cách từ $M$ đến bóng đèn và $\varphi$ là góc giữa tia sáng chiếu tới $M$ và mặt bàn. Cần treo bóng đèn cách mặt bàn bao nhiêu mét để mép bàn được chiếu sáng mạnh nhất \textit{(làm tròn kết quả đến hàng phần trăm)}?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.95]
+			\draw (0,0) ellipse (2 and 0.55); \draw[dashed] (0,0)--(0,2) (0,0)--(2,0); \draw (0,2)--(2,0);
+			\fill (0,2) circle (2pt) (0,0) circle (1.3pt) (2,0) circle (1.3pt);
+			\draw (1.5,0) arc (180:135:0.5); \node at (1.3,0.24) {\small $\varphi$};
+			\node[left] at (0,1.1) {\small $h$}; \node[above right] at (1,1) {\small $r$}; \node[above] at (0.55,-0.03) {\small $1{,}2$ m}; \node[right] at (2,0) {$M$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan
+
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một flycam cần bay thẳng đều từ điểm $A(10;80;5)$ đến điểm $B(130;20;165)$ trong $20$ giây. Trong suốt thời gian đó, gió thổi với vận tốc không đổi $\vec w=(-2;1;0)$ (đơn vị: m/s). Biết vận tốc thực tế của flycam so với mặt đất bằng tổng của vận tốc riêng của flycam (vận tốc khi không có gió) và vận tốc gió. Độ lớn vận tốc riêng của flycam bằng bao nhiêu mét trên giây?
+	\dapan
+
+	\item %@ VD | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn
+	Một tờ giấy hình chữ nhật $ABCD$ có $AB=20$ cm, $AD=30$ cm. Người ta gấp tờ giấy sao cho đỉnh $A$ trùng với một điểm $A'$ nằm trên cạnh $BC$, nếp gấp là đoạn thẳng $EF$ với $E$ thuộc cạnh $AB$ và $F$ thuộc cạnh $AD$ (hình vẽ). Độ dài nhỏ nhất của nếp gấp $EF$ bằng bao nhiêu xăng-ti-mét \textit{(làm tròn kết quả đến hàng đơn vị)}?
+	\begin{center}
+		\begin{tikzpicture}[scale=0.65,line join=round]
+			\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,6); \coordinate (D) at (0,6);
+			\coordinate (E) at (3,0); \coordinate (F) at (0,4.243); \coordinate (G) at (4,2.828);
+			\fill[gray!30] (E)--(F)--(G)--cycle; \draw (E)--(B)--(C)--(D)--(F); \draw[dashed] (F)--(A)--(E); \draw[thick] (E)--(F); \draw (F)--(G)--(E);
+			\foreach \p in {A,B,C,D,E,F,G} \fill (\p) circle (1.3pt);
+			\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$}; \node[below] at (E) {$E$}; \node[left] at (F) {$F$}; \node[right] at (G) {$A'$};
+		\end{tikzpicture}
+	\end{center}
+	\dapan
+
+	\item %@ VD | Biểu thức tọa độ của các phép toán vectơ
+	Trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), mặt đất phẳng trùng với mặt phẳng $(Oxy)$. Một tấm bạt hình tam giác được căng tại ba điểm $A(1;2;4)$, $B(4;2;6)$, $C(2;7;4)$. Tại một thời điểm, các tia nắng chiếu song song theo hướng của vectơ $\vec u=(1;-1;-2)$. Diện tích bóng của tấm bạt trên mặt đất bằng bao nhiêu mét vuông?
+	\dapan
+
+\end{enumerate}
+
