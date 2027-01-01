@@ -1,0 +1,371 @@
+% Đề ôn tập học kì 1 Toán 11 – Đề số 4
+% Nguồn: thầy Nguyễn Đức Tiệp. Có đáp án và hướng dẫn giải chi tiết.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+
+	\item %@ NB | Phương trình lượng giác cơ bản
+	Phương trình nào sau đây vô nghiệm?
+	\begin{tn}
+		\task $\cos x=-\dfrac13$.
+		\task $\tan x=5$.
+		\task $\sin x=-1$.
+		\task $\sin x=\dfrac32$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\frac32>1$ nên $\sin x=\frac32$ vô nghiệm.
+
+	\item %@ TH | Cấp số cộng
+	Cho cấp số cộng $(u_n)$ có số hạng tổng quát $u_n=7-2n$. Số hạng đầu $u_1$ và công sai $d$ là
+	\begin{tn}(2)
+		\task $u_1=7$, $d=-2$.
+		\task $u_1=5$, $d=-2$.
+		\task $u_1=5$, $d=2$.
+		\task $u_1=7$, $d=2$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $u_1=7-2=5$; $u_{n+1}-u_n=-2$.
+
+	\item %@ TH | Cấp số nhân
+	Cho cấp số nhân $(u_n)$ có số hạng tổng quát $u_n=4\cdot\left(\dfrac12\right)^n$. Số hạng đầu $u_1$ và công bội $q$ là
+	\begin{tn}(2)
+		\task $u_1=4$, $q=\dfrac12$.
+		\task $u_1=2$, $q=2$.
+		\task $u_1=2$, $q=\dfrac12$.
+		\task $u_1=4$, $q=2$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $u_1=4\cdot\frac12=2$; $\frac{u_{n+1}}{u_n}=\frac12$.
+
+	\item %@ TH | Đường thẳng và mặt phẳng song song
+	Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $ABD$; điểm $M$ thuộc cạnh $BC$ sao cho $MB=2MC$ (hình vẽ). Đường thẳng $MG$ song song với mặt phẳng nào sau đây?
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (B) at (0,0); \coordinate (C) at (1.7,-1.3); \coordinate (D) at (4.4,0); \coordinate (A) at (1.9,2.9); \coordinate (N) at ($(A)!0.5!(D)$); \coordinate (G) at ($(B)!2/3!(N)$); \coordinate (M) at ($(B)!2/3!(C)$);
+\draw[dashed] (B)--(D) (B)--(N); \draw[thick] (A)--(B)--(C)--(D)--(A)--(C)--(N); \draw[violet,dashed,thick] (M)--(G);
+\fill (A) circle (1.3pt) node[shift={(90:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(180:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(270:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (N) circle (1.3pt) node[shift={(40:0.3)}] {$N$};
+\fill (G) circle (1.3pt) node[shift={(100:0.3)}] {$G$};
+\fill (M) circle (1.3pt) node[shift={(220:0.3)}] {$M$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $(ACD)$.
+		\task $(ABC)$.
+		\task $(ABD)$.
+		\task $(BCD)$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} Gọi $N$ là trung điểm $AD$: $\frac{BG}{BN}=\frac{BM}{BC}=\frac23$ nên $MG\parallel CN$, $CN\subset(ACD)$.
+
+	\item %@ NB | Hai mặt phẳng song song
+	Hai mặt phẳng được gọi là song song với nhau nếu chúng
+	\begin{tn}(2)
+		\task có đúng một điểm chung.
+		\task có một đường thẳng chung.
+		\task cùng chứa hai đường thẳng song song.
+		\task không có điểm chung.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} Theo định nghĩa.
+
+	\item %@ NB | Phép chiếu song song
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SC$. Hình chiếu song song của điểm $M$ trên mặt phẳng $(ABCD)$ theo phương $SA$ là
+	\begin{tn}
+		\task điểm $C$.
+		\task điểm $A$.
+		\task điểm $O$.
+		\task trung điểm của $CD$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $MO\parallel SA$ và $O\in(ABCD)$.
+
+	\item %@ NB | Hai đường thẳng vuông góc
+	Trong không gian, hai đường thẳng vuông góc với nhau thì
+	\begin{tn}(2)
+		\task cắt nhau hoặc chéo nhau.
+		\task luôn cắt nhau.
+		\task luôn chéo nhau.
+		\task có thể song song với nhau.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} Hai đường thẳng vuông góc có thể đồng phẳng (cắt nhau) hoặc không đồng phẳng (chéo nhau).
+
+	\item %@ TH | Hai đường thẳng vuông góc
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=a\sqrt3$, $AA'=a$ (hình vẽ). Góc giữa hai đường thẳng $A'B$ và $C'D'$ bằng
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (3.1,0); \coordinate (C) at (4,0.75); \coordinate (D) at (0.9,0.75); \foreach \p in {A,B,C,D} \coordinate (\p1) at ($(\p)+(0,1.8)$);
+\draw[dashed] (A)--(D)--(C) (D)--(D1); \draw[thick] (A)--(B)--(C)--(C1)--(D1)--(A1)--(B1)--(C1) (A)--(A1) (B)--(B1); \draw[violet,very thick] (A1)--(B) (C1)--(D1);
+\fill (A) circle (0.9pt) node[shift={(200:0.3)}] {$A$};
+\fill (B) circle (0.9pt) node[shift={(300:0.3)}] {$B$};
+\fill (C) circle (0.9pt) node[shift={(0:0.3)}] {$C$};
+\fill (D) circle (0.9pt) node[shift={(60:0.3)}] {$D$};
+\fill (A1) circle (0.9pt) node[shift={(180:0.3)}] {$A'$};
+\fill (B1) circle (0.9pt) node[shift={(310:0.3)}] {$B'$};
+\fill (C1) circle (0.9pt) node[shift={(30:0.3)}] {$C'$};
+\fill (D1) circle (0.9pt) node[shift={(120:0.3)}] {$D'$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $60^\circ$.
+		\task $30^\circ$.
+		\task $45^\circ$.
+		\task $90^\circ$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $C'D'\parallel AB$; $\tan\widehat{A'BA}=\frac{AA'}{AB}=\frac1{\sqrt3}$ nên góc bằng $30^\circ$.
+
+	\item %@ NB | Mẫu số liệu ghép nhóm
+	Thời gian (phút) chạy bộ buổi sáng của một nhóm người được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Thời gian & $[15;22)$ & $[22;29)$ & $[29;36)$ & $[36;43)$ \\ \hline
+	Số người & $5$ & $8$ & $6$ & $3$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Độ dài của mỗi nhóm trong mẫu số liệu là
+	\begin{tn}
+		\task $22$.
+		\task $4$.
+		\task $28$.
+		\task $7$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $22-15=7$.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Số sản phẩm mỗi công nhân làm được trong ngày ở một phân xưởng gồm $50$ công nhân được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Số sản phẩm & $[20;30)$ & $[30;40)$ & $[40;50)$ & $[50;60)$ & $[60;70)$ \\ \hline
+	Số công nhân & $5$ & $9$ & $12$ & $16$ & $8$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Nhóm chứa tứ phân vị thứ ba của mẫu số liệu là
+	\begin{tn}
+		\task $[50;60)$.
+		\task $[40;50)$.
+		\task $[60;70)$.
+		\task $[30;40)$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $\frac{3n}4=37{,}5$; tần số tích lũy $5;14;26;42$ nên $Q_3$ thuộc nhóm thứ tư.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Số tiền (nghìn đồng) mua đồ uống trong tuần của $30$ sinh viên được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Số tiền & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ \\ \hline
+	Số sinh viên & $4$ & $8$ & $14$ & $4$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu ghép nhóm là
+	\begin{tn}
+		\task $40$.
+		\task $50$.
+		\task $42$.
+		\task $43{,}5$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $\bar x=\frac{10\cdot4+30\cdot8+50\cdot14+70\cdot4}{30}=42$.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Khối lượng (kg) của $40$ con lợn giống được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Khối lượng & $[5;10)$ & $[10;15)$ & $[15;20)$ & $[20;25)$ \\ \hline
+	Số con & $4$ & $12$ & $16$ & $8$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm là
+	\begin{tn}
+		\task $10$.
+		\task $14{,}2$.
+		\task $12{,}5$.
+		\task $11{,}25$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $Q_1=10+\frac{10-4}{12}\cdot5=12{,}5$.
+
+	\item %@ NB | Giới hạn của dãy số
+	$\lim\limits_{n\to+\infty}(n^3-2n^2+1)$ bằng
+	\begin{tn}
+		\task $-\infty$.
+		\task $+\infty$.
+		\task $1$.
+		\task $-2$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\lim n^3\left(1-\frac2n+\frac1{n^3}\right)=+\infty$.
+
+	\item %@ TH | Giới hạn của dãy số
+	$\lim\limits_{n\to+\infty}\dfrac{2^{n+2}+1}{2^n-3}$ bằng
+	\begin{tn}
+		\task $4$.
+		\task $1$.
+		\task $2$.
+		\task $-\dfrac13$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $\lim\frac{4+\frac1{2^n}}{1-\frac3{2^n}}=4$.
+
+	\item %@ NB | Giới hạn của hàm số
+	$\lim\limits_{x\to4}\sqrt{x+5}$ bằng
+	\begin{tn}
+		\task $9$.
+		\task $3$.
+		\task $\sqrt5$.
+		\task $-3$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\sqrt{4+5}=3$.
+
+	\item %@ TH | Giới hạn của hàm số
+	$\lim\limits_{x\to-\infty}(-2x^3+5x-1)$ bằng
+	\begin{tn}
+		\task $-\infty$.
+		\task $-2$.
+		\task $-1$.
+		\task $+\infty$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\lim\limits_{x\to-\infty}x^3\left(-2+\frac5{x^2}-\frac1{x^3}\right)$, với $x^3\to-\infty$ và ngoặc $\to-2$ nên bằng $+\infty$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+
+	\item %@ TH | Cấp số nhân
+	Một cấp số nhân $(u_n)$ có số hạng thứ hai bằng $15$ và số hạng thứ năm bằng $405$.
+
+	\begin{dsaibang}
+		\yitem{$u_4=45$.} % S
+		\yitem{Số hạng tổng quát của cấp số nhân là $u_n=5\cdot3^{n-1}$.} % Đ
+		\yitem{Số $3645$ là số hạng thứ $7$ của cấp số nhân.} % Đ
+		\yitem{Tổng $6$ số hạng đầu của cấp số nhân bằng $1820$.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Sai.} $q^3=\frac{405}{15}=27\Rightarrow q=3$, $u_1=5$, $u_4=5\cdot3^3=135$.
+		\item \textbf{Đúng.} $u_n=u_1q^{n-1}$.
+		\item \textbf{Đúng.} $5\cdot3^{n-1}=3645\Leftrightarrow3^{n-1}=729\Leftrightarrow n=7$.
+		\item \textbf{Đúng.} $S_6=\frac{5(1-3^6)}{1-3}=1820$.
+	\end{enumerate}
+
+	\item %@ TH | Hai đường thẳng vuông góc
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$ có các mặt bên là hình vuông. Gọi $E$, $F$ lần lượt là tâm của các hình vuông $ABB'A'$ và $ACC'A'$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0); \coordinate (B) at (1.4,-0.95); \coordinate (C) at (3.7,0); \foreach \p in {A,B,C} \coordinate (\p1) at ($(\p)+(0,3.0)$);
+\draw[dashed] (A)--(C); \draw[thick] (A)--(B)--(C)--(C1)--(A1)--(A) (B)--(B1) (A1)--(B1)--(C1);
+\coordinate (E) at ($(A)!0.5!(B1)$); \coordinate (F) at ($(A)!0.5!(C1)$); \draw (A1)--(B) (A)--(B1); \draw[dashed] (A1)--(C) (A)--(C1); \draw[violet,dashed,thick] (E)--(F);
+\fill (A) circle (1.3pt) node[shift={(180:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(260:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(0:0.3)}] {$C$};
+\fill (A1) circle (1.3pt) node[shift={(160:0.3)}] {$A'$};
+\fill (B1) circle (1.3pt) node[shift={(90:0.3)}] {$B'$};
+\fill (C1) circle (1.3pt) node[shift={(20:0.3)}] {$C'$};
+\fill (E) circle (1.3pt) node[shift={(180:0.3)}] {$E$};
+\fill (F) circle (1.3pt) node[shift={(0:0.3)}] {$F$};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{dsaibang}
+		\yitem{$AA'\parallel BC'$.} % S
+		\yitem{$A'B\perp AB'$.} % Đ
+		\yitem{$EF\parallel(A'B'C')$.} % Đ
+		\yitem{$(AEF)\parallel(BCC'B')$.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Sai.} $AA'\parallel BB'$ mà $BB'$ cắt $BC'$ nên $AA'$ không song song với $BC'$.
+		\item \textbf{Đúng.} $A'B$ và $AB'$ là hai đường chéo của hình vuông $ABB'A'$.
+		\item \textbf{Đúng.} $E,F$ là trung điểm của $A'B$ và $A'C$ nên $EF\parallel BC\parallel B'C'$.
+		\item \textbf{Sai.} Đường thẳng $AE$ đi qua $B'$ nên $(AEF)$ và $(BCC'B')$ có điểm chung $B'$.
+	\end{enumerate}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+
+	\item %@ VD | Cấp số cộng
+	Một cây thông Noel được trang trí bằng các tầng bóng đèn. Tầng trên cùng có $6$ bóng, mỗi tầng dưới nhiều hơn tầng ngay trên nó $4$ bóng và tầng dưới cùng có $62$ bóng (hình minh họa).
+	\begin{center}
+	\begin{tikzpicture}[]
+\node at (0,0) {\includegraphics[width=3.0cm]{hk1t11s4-caythong.pdf}}; \draw[->] (1.9,1.25)--(0.45,1.25); \node[right] at (1.9,1.25) {\small Tầng trên cùng: $6$ bóng đèn}; \draw[->] (1.9,-0.9)--(1.35,-0.9); \node[right] at (1.9,-0.9) {\small Tầng dưới cùng: $62$ bóng đèn}; \node[right] at (1.9,0.2) {\small Mỗi tầng dưới nhiều hơn tầng ngay trên $4$ bóng};
+	\end{tikzpicture}
+	\end{center}
+	Cây thông được trang trí tất cả bao nhiêu bóng đèn?
+	\dapan{510}
+	\textbf{Lời giải.} Số bóng ở các tầng (từ trên xuống) lập thành cấp số cộng $u_1=6$, $d=4$. $6+4(n-1)=62\Leftrightarrow n=15$. $S_{15}=\frac{15(6+62)}2=510$.
+
+	\item %@ VD | Đường thẳng và mặt phẳng song song
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Điểm $M$ thuộc cạnh $AB$ sao cho $AM=4MB$. Mặt phẳng $(\alpha)$ đi qua $M$, song song với hai đường thẳng $BD$ và $SA$, cắt cạnh $SC$ tại $K$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (1.9,2); \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (D) at (5.9,2); \coordinate (S) at (2.9,5); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\draw[dashed] (A)--(C) (B)--(D);
+\coordinate (M) at ($(A)!0.8!(B)$); \coordinate (N) at ($(A)!0.8!(D)$); \coordinate (I) at ($(A)!0.4!(C)$); \coordinate (K) at ($(S)!0.4!(C)$); \coordinate (P) at ($(S)!0.8!(B)$); \coordinate (Q) at ($(S)!0.8!(D)$); \fill[violet,opacity=0.12] (M)--(P)--(K)--(Q)--(N)--cycle; \draw[violet,dashed] (P)--(M)--(N)--(Q) (I)--(K); \draw[violet,thick] (P)--(K)--(Q);
+\fill (A) circle (1.3pt) node[shift={(150:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+\fill (O) circle (1.3pt) node[shift={(290:0.3)}] {$O$};
+\fill (M) circle (1.3pt) node[shift={(325:0.3)}] {$M$};
+\fill (N) circle (1.3pt) node[shift={(280:0.3)}] {$N$};
+\fill (I) circle (1.3pt) node[shift={(200:0.3)}] {$I$};
+\fill (K) circle (1.3pt) node[shift={(20:0.3)}] {$K$};
+	\end{tikzpicture}
+	\end{center}
+	Tính tỉ số $\dfrac{SK}{SC}$ (viết kết quả dưới dạng số thập phân).
+	\dapan{0,4}
+	\textbf{Lời giải.} Gọi $O=AC\cap BD$. $(\alpha)\parallel BD$ nên $(\alpha)$ cắt $(ABCD)$ theo $MN\parallel BD$ ($N\in AD$); gọi $I=MN\cap AC$: $\frac{AI}{AO}=\frac{AM}{AB}=\frac45\Rightarrow\frac{AI}{AC}=\frac25$. $(\alpha)\parallel SA$ nên $(\alpha)$ cắt $(SAC)$ theo $IK\parallel SA$. Suy ra $\frac{SK}{SC}=\frac{AI}{AC}=\frac25=0{,}4$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}
+
+	\item %@ VD | Hai mặt phẳng song song
+	\textit{(1,5 điểm)} Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $CD=SC=a$ và $SD=a\sqrt3$. Trên các cạnh $SA,SB,SC$ lần lượt lấy các điểm $M,N,P$ sao cho $\dfrac{SM}{SA}=\dfrac{SN}{SB}=\dfrac{SP}{SC}=\dfrac13$ (hình vẽ).
+	\begin{enumerate}[label=\alph*)]
+		\item \textit{(1,0 điểm)} Chứng minh $(MNP)\parallel(ABCD)$.
+		\item \textit{(0,5 điểm)} Tính góc giữa hai đường thẳng $MN$ và $SC$.
+	\end{enumerate}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (1.4,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3.6,0); \coordinate (D) at (5,1.2); \coordinate (S) at (1.7,4); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\foreach \p/\q in {M/A,N/B,P/C} \coordinate (\p) at ($(S)!1/3!(\q)$); \draw[violet,dashed,thick] (N)--(M)--(P); \draw[violet,thick] (N)--(P);
+\fill (A) circle (1.3pt) node[shift={(150:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+\fill (M) circle (1.3pt) node[shift={(20:0.3)}] {$M$};
+\fill (N) circle (1.3pt) node[shift={(170:0.3)}] {$N$};
+\fill (P) circle (1.3pt) node[shift={(20:0.3)}] {$P$};
+	\end{tikzpicture}
+	\end{center}
+	\textbf{Lời giải.} \begin{enumerate}[label=\alph*)]
+		\item Trong tam giác $SAB$: $\frac{SM}{SA}=\frac{SN}{SB}$ nên $MN\parallel AB$ (định lí Thalès đảo), suy ra $MN\parallel(ABCD)$. Tương tự, trong tam giác $SBC$: $NP\parallel BC$ nên $NP\parallel(ABCD)$. $MN$ và $NP$ cắt nhau trong $(MNP)$ nên $(MNP)\parallel(ABCD)$.
+		\item $MN\parallel AB\parallel CD$ nên $(MN,SC)=(CD,SC)$. Trong tam giác $SCD$: $\cos\widehat{SCD}=\frac{SC^2+CD^2-SD^2}{2\cdot SC\cdot CD}=\frac{a^2+a^2-3a^2}{2a^2}=-\frac12$ nên $\widehat{SCD}=120^\circ$. Góc giữa hai đường thẳng không vượt quá $90^\circ$, vậy góc cần tìm bằng $180^\circ-120^\circ=60^\circ$.
+	\end{enumerate}
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	\textit{(1,0 điểm)} Thời gian (phút) hoàn thành cự li $5$ km của $40$ vận động viên được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Thời gian & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & $[40;45)$ \\ \hline
+	Số vận động viên & $4$ & $8$ & $12$ & $10$ & $6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Tính số trung bình và tứ phân vị thứ ba của mẫu số liệu ghép nhóm.
+	\textbf{Lời giải.} $\bar x=\frac{22{,}5\cdot4+27{,}5\cdot8+32{,}5\cdot12+37{,}5\cdot10+42{,}5\cdot6}{40}=\frac{1330}{40}=33{,}25$ (phút).\\ $\frac{3n}4=30$ nên $Q_3$ thuộc nhóm $[35;40)$: $Q_3=35+\frac{30-24}{10}\cdot5=38$ (phút).
+
+	\item %@ TH | Giới hạn của hàm số
+	\textit{(0,5 điểm)} Tính $\lim\limits_{x\to-2}\dfrac{\sqrt{x+6}-2}{x^2+2x}$.
+	\textbf{Lời giải.} $\lim\limits_{x\to-2}\frac{x+2}{x(x+2)(\sqrt{x+6}+2)}=\lim\limits_{x\to-2}\frac1{x(\sqrt{x+6}+2)}=\frac1{-2\cdot4}=-\frac18$.
+
+\end{enumerate}
+

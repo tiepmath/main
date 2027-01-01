@@ -1,0 +1,316 @@
+% Bộ đề ôn tập học kì 1 Toán 10 (Vinh 2) – Mã đề 101
+% Nguồn: thầy Nguyễn Đức Tiệp. Có đáp án và hướng dẫn giải chi tiết.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+
+	\item %@ NB | Mệnh đề
+	Mệnh đề phủ định của mệnh đề “$\forall x\in\mathbb{R},\ x^2+2x+5>0$” là
+	\begin{tn}(2)
+		\task $\exists x\in\mathbb{R},\ x^2+2x+5<0$.
+		\task $\forall x\in\mathbb{R},\ x^2+2x+5\le 0$.
+		\task $\exists x\in\mathbb{R},\ x^2+2x+5\le 0$.
+		\task $\exists x\in\mathbb{R},\ x^2+2x+5>0$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} Phủ định của $\forall$ là $\exists$, phủ định của “$>$” là “$\le$”.
+
+	\item %@ NB | Giá trị lượng giác của một góc từ 0° đến 180°
+	Khẳng định nào sau đây đúng?
+	\begin{tn}
+		\task $\cos120^\circ=-\dfrac12$.
+		\task $\sin120^\circ=-\dfrac{\sqrt3}{2}$.
+		\task $\tan135^\circ=1$.
+		\task $\cot150^\circ=\sqrt3$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $\sin120^\circ=\frac{\sqrt3}2$, $\tan135^\circ=-1$, $\cot150^\circ=-\sqrt3$ nên chỉ có $\cos120^\circ=-\frac12$ đúng.
+
+	\item %@ NB | Các khái niệm mở đầu
+	Cho lục giác đều $ABCDEF$ tâm $O$ như hình vẽ. Vectơ nào sau đây bằng vectơ $\overrightarrow{AB}$?
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (C) at (0:1.6);
+\coordinate (B) at (60:1.6);
+\coordinate (A) at (120:1.6);
+\coordinate (F) at (180:1.6);
+\coordinate (E) at (240:1.6);
+\coordinate (D) at (300:1.6);
+
+\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw[dashed] (A)--(D) (B)--(E) (C)--(F);
+\draw[very thick,violet,-{Stealth}] (A)--(B);
+\foreach \p/\g in {A/120,B/60,C/0,D/300,E/240,F/180} \node at ($(\p)+(\g:0.28)$) {$\p$};
+\fill (0,0) circle (1.5pt); \node[fill=white,inner sep=1pt] at (270:0.4) {$O$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $\overrightarrow{DE}$.
+		\task $\overrightarrow{OF}$.
+		\task $\overrightarrow{CD}$.
+		\task $\overrightarrow{ED}$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $ED\parallel AB$, $ED=AB$ và $\overrightarrow{ED}$ cùng hướng với $\overrightarrow{AB}$.
+
+	\item %@ TH | Tổng và hiệu của hai vectơ
+	Cho năm điểm phân biệt $A,B,C,D,E$. Vectơ $\overrightarrow{AB}-\overrightarrow{CB}+\overrightarrow{CD}-\overrightarrow{ED}$ bằng
+	\begin{tn}
+		\task $\overrightarrow{EA}$.
+		\task $\overrightarrow{AE}$.
+		\task $\overrightarrow{AD}$.
+		\task $\overrightarrow{BE}$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CD}+\overrightarrow{DE}=\overrightarrow{AE}$.
+
+	\item %@ TH | Tích của một vectơ với một số
+	Cho đoạn thẳng $AB$ và điểm $M$ thuộc đoạn $AB$ sao cho $AM=\dfrac14AB$. Khẳng định nào sau đây đúng?
+	\begin{tn}
+		\task $\overrightarrow{MB}=-3\overrightarrow{MA}$.
+		\task $\overrightarrow{MB}=3\overrightarrow{MA}$.
+		\task $\overrightarrow{MB}=-4\overrightarrow{MA}$.
+		\task $\overrightarrow{MB}=-\dfrac13\overrightarrow{MA}$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $MB=3MA$ và $\overrightarrow{MA},\overrightarrow{MB}$ ngược hướng.
+
+	\item %@ NB | Vectơ trong mặt phẳng tọa độ
+	Trong mặt phẳng tọa độ $Oxy$, cho $A(-2;5)$ và $B(4;-3)$. Tọa độ của vectơ $\overrightarrow{AB}$ là
+	\begin{tn}
+		\task $(-6;8)$.
+		\task $(2;2)$.
+		\task $(6;-8)$.
+		\task $(6;2)$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $\overrightarrow{AB}=(4-(-2);-3-5)=(6;-8)$.
+
+	\item %@ NB | Tích vô hướng của hai vectơ
+	Trong mặt phẳng tọa độ $Oxy$, cho $\vec a=(3;-2)$ và $\vec b=(4;5)$. Tích vô hướng $\vec a\cdot\vec b$ bằng
+	\begin{tn}
+		\task $22$.
+		\task $2$.
+		\task $-2$.
+		\task $7$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $3\cdot4+(-2)\cdot5=2$.
+
+	\item %@ TH | Tích vô hướng của hai vectơ
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;2)$, $B(4;3)$, $C(2;4)$. Số đo góc $\widehat{BAC}$ bằng
+	\begin{tn}
+		\task $135^\circ$.
+		\task $60^\circ$.
+		\task $30^\circ$.
+		\task $45^\circ$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\overrightarrow{AB}=(3;1)$, $\overrightarrow{AC}=(1;2)$, $\cos A=\frac{5}{\sqrt{10}\cdot\sqrt5}=\frac{\sqrt2}2$.
+
+	\item %@ NB | Số gần đúng và sai số
+	Kết quả đo chiều dài một cây cầu được ghi là $152{,}0\pm0{,}2$ (m). Chiều dài đúng của cây cầu thuộc đoạn nào sau đây?
+	\begin{tn}
+		\task $[151{,}8;152{,}2]$.
+		\task $[151{,}9;152{,}1]$.
+		\task $[152{,}0;152{,}2]$.
+		\task $[150{,}0;154{,}0]$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $152{,}0-0{,}2\le\bar a\le152{,}0+0{,}2$.
+
+	\item %@ NB | Số gần đúng và sai số
+	Cho số gần đúng $a=37\,485\,261$ với độ chính xác $d=300$. Số quy tròn của $a$ là
+	\begin{tn}
+		\task $37\,485\,300$.
+		\task $37\,490\,000$.
+		\task $37\,486\,000$.
+		\task $37\,485\,000$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} Độ chính xác đến hàng trăm nên quy tròn đến hàng nghìn.
+
+	\item %@ NB | Các số đặc trưng đo xu thế trung tâm
+	Một cửa hàng thống kê cỡ giày của các đôi giày đã bán trong một ngày:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Cỡ giày & $36$ & $37$ & $38$ & $39$ & $40$ \\ \hline
+	Số đôi & $4$ & $9$ & $13$ & $8$ & $6$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Mốt của mẫu số liệu trên là
+	\begin{tn}
+		\task $13$.
+		\task $40$.
+		\task $38$.
+		\task $37$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} Cỡ $38$ có tần số lớn nhất ($13$).
+
+	\item %@ TH | Các số đặc trưng đo độ phân tán
+	Khoảng tứ phân vị của mẫu số liệu $5$; $7$; $8$; $10$; $12$; $13$; $15$; $18$ bằng
+	\begin{tn}
+		\task $13$.
+		\task $6{,}5$.
+		\task $11$.
+		\task $7$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $Q_1=\frac{7+8}2=7{,}5$; $Q_3=\frac{13+15}2=14$; $\Delta_Q=6{,}5$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+
+	\item %@ VD | Hệ bất phương trình bậc nhất hai ẩn
+	Một xưởng mộc sản xuất bàn học và giá sách. Mỗi chiếc bàn cần $2$ tấm gỗ và $1$ giờ hoàn thiện, lãi $300$ nghìn đồng. Mỗi chiếc giá sách cần $1$ tấm gỗ và $2$ giờ hoàn thiện, lãi $400$ nghìn đồng. Mỗi ngày xưởng có không quá $20$ tấm gỗ và $22$ giờ hoàn thiện. Gọi $x$, $y$ lần lượt là số bàn và số giá sách xưởng làm trong một ngày.
+
+	\begin{dsaibang}
+		\yitem{Các điều kiện ràng buộc của $x,y$ lập thành hệ $\begin{cases}2x+y\le20\\x+2y\le22\\x\ge0\\y\ge0.\end{cases}$} % Đ
+		\yitem{Cặp số $(8;5)$ là một nghiệm của hệ bất phương trình ràng buộc.} % S
+		\yitem{Miền nghiệm của hệ là miền tứ giác có các đỉnh $(0;0)$, $(10;0)$, $(6;8)$, $(0;11)$.} % Đ
+		\yitem{Tiền lãi lớn nhất xưởng thu được trong một ngày là $4{,}8$ triệu đồng.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} Số tấm gỗ là $2x+y$, số giờ hoàn thiện là $x+2y$.
+		\item \textbf{Sai.} $2\cdot8+5=21>20$.
+		\item \textbf{Đúng.} Hai đường $2x+y=20$ và $x+2y=22$ cắt nhau tại $(6;8)$.
+		\item \textbf{Sai.} $F=300x+400y$ tại các đỉnh: $0$; $3000$; $5000$; $4400$ (nghìn đồng). Lớn nhất là $5$ triệu đồng khi $x=6$, $y=8$.
+	\end{enumerate}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+\fill[violet!18] (0.000,0.000) -- (3.846,0.000) -- (2.308,3.077) -- (0.000,4.231) -- cycle;
+\draw[->] (-0.4,0) -- (5.50,0) node[below] {$x$};
+\draw[->] (0,-0.4) -- (0,5.50) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,violet] (1.346,5.000) -- (3.846,0.000);
+\draw[thick,violet] (0.000,4.231) -- (5.000,1.731);
+\fill (3.846,0.000) circle (1.5pt) node[below left] {\small $10$};
+\fill (2.308,3.077) circle (1.5pt) node[above right] {\small $(6;8)$};
+\fill (0.000,4.231) circle (1.5pt) node[left] {\small $11$};
+	\end{tikzpicture}
+	\end{center}
+
+	\item %@ VD | Tích của một vectơ với một số
+	Cho tam giác $ABC$ có $M$ là trung điểm của $BC$, $G$ là trọng tâm. Điểm $N$ thuộc cạnh $AC$ sao cho $AN=2NC$.
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (A) at (1.2,2.8); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (N) at ($(A)!2/3!(C)$); \coordinate (G) at ($(A)!2/3!(M)$);
+\draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(M)--(N);
+\foreach \p/\g in {A/90,B/200,C/340,M/270,N/40,G/200} \fill (\p) circle (1.3pt) node[shift={(\g:0.28)}] {$\p$};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{AB}+\overrightarrow{AC}=2\overrightarrow{AM}$.} % Đ
+		\yitem{$\overrightarrow{GB}+\overrightarrow{GC}=\overrightarrow{GA}$.} % S
+		\yitem{$\overrightarrow{MN}=-\dfrac12\overrightarrow{AB}+\dfrac16\overrightarrow{AC}$.} % Đ
+		\yitem{Nếu đường thẳng $MN$ cắt đường thẳng $AB$ tại $P$ thì $B$ là trung điểm của $AP$.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} Tính chất trung điểm.
+		\item \textbf{Sai.} $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec0$ nên $\overrightarrow{GB}+\overrightarrow{GC}=-\overrightarrow{GA}$.
+		\item \textbf{Đúng.} $\overrightarrow{MN}=\overrightarrow{AN}-\overrightarrow{AM}=\frac23\overrightarrow{AC}-\frac12\overrightarrow{AB}-\frac12\overrightarrow{AC}$.
+		\item \textbf{Đúng.} Lấy $P$ với $\overrightarrow{AP}=2\overrightarrow{AB}$ thì $\overrightarrow{MP}=2\overrightarrow{AB}-\frac12\overrightarrow{AB}-\frac12\overrightarrow{AC}=\frac32\overrightarrow{AB}-\frac12\overrightarrow{AC}=-3\overrightarrow{MN}$, nên $M,N,P$ thẳng hàng; $P$ chính là giao điểm và $B$ là trung điểm $AP$.
+	\end{enumerate}
+
+	\item %@ VD | Tích vô hướng của hai vectơ
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-1;2)$, $B(3;4)$, $C(1;-2)$.
+
+	\begin{dsaibang}
+		\yitem{$\overrightarrow{BC}=(2;6)$.} % S
+		\yitem{$\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.} % Đ
+		\yitem{$\widehat{ABC}=60^\circ$.} % S
+		\yitem{Điểm $M$ thuộc trục $Ox$ sao cho $MA^2+MB^2$ nhỏ nhất là $M(1;0)$.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Sai.} $\overrightarrow{BC}=(1-3;-2-4)=(-2;-6)$.
+		\item \textbf{Đúng.} $\overrightarrow{AB}=(4;2)$, $\overrightarrow{AC}=(2;-4)$, $4\cdot2+2\cdot(-4)=0$.
+		\item \textbf{Sai.} Tam giác vuông tại $A$ và $AB=AC=2\sqrt5$ nên $\widehat{ABC}=45^\circ$.
+		\item \textbf{Đúng.} Với $I(1;3)$ là trung điểm $AB$: $MA^2+MB^2=2MI^2+\frac{AB^2}2$, nhỏ nhất khi $M$ là hình chiếu của $I$ trên $Ox$.
+	\end{enumerate}
+
+	\item %@ TH | Các số đặc trưng đo độ phân tán
+	Số giờ tự học trong một tuần của $11$ học sinh được ghi lại như sau:\\ \centerline{$12$; $7$; $10$; $6$; $27$; $12$; $8$; $9$; $7$; $12$; $11$.}
+
+	\begin{dsaibang}
+		\yitem{Mốt của mẫu số liệu là $12$.} % Đ
+		\yitem{Số trung vị của mẫu số liệu là $11$.} % S
+		\yitem{Khoảng tứ phân vị của mẫu số liệu là $5$.} % Đ
+		\yitem{Mẫu số liệu không có giá trị bất thường.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} Giá trị $12$ xuất hiện $3$ lần, nhiều nhất.
+		\item \textbf{Sai.} Sắp xếp: $6;7;7;8;9;10;11;12;12;12;27$. Trung vị là số thứ $6$, bằng $10$.
+		\item \textbf{Đúng.} $Q_1=7$, $Q_3=12$, $\Delta_Q=5$.
+		\item \textbf{Sai.} $Q_3+1{,}5\Delta_Q=19{,}5<27$ nên $27$ là giá trị bất thường.
+	\end{enumerate}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+
+	\item %@ TH | Tập hợp và các phép toán trên tập hợp
+	Lớp 10A có $40$ học sinh, trong đó có $22$ học sinh thích bóng đá, $17$ học sinh thích cầu lông và $8$ học sinh không thích môn nào trong hai môn đó. Hỏi lớp 10A có bao nhiêu học sinh thích cả hai môn?
+	\dapan{7}
+	\textbf{Lời giải.} Số học sinh thích ít nhất một môn: $40-8=32$. Số học sinh thích cả hai môn: $22+17-32=7$.
+
+	\item %@ VD | Hệ bất phương trình bậc nhất hai ẩn
+	Một trang trại trộn hai loại cám cho đàn gà. Mỗi kg cám loại I chứa $3$ đơn vị đạm và $1$ đơn vị khoáng, giá $12$ nghìn đồng. Mỗi kg cám loại II chứa $1$ đơn vị đạm và $2$ đơn vị khoáng, giá $10$ nghìn đồng. Mỗi ngày đàn gà cần ít nhất $18$ đơn vị đạm và $16$ đơn vị khoáng. Chi phí mua cám mỗi ngày ít nhất là bao nhiêu nghìn đồng?
+	\dapan{108}
+	\textbf{Lời giải.} Gọi $x,y$ (kg) là lượng cám loại I, II: $3x+y\ge18$, $x+2y\ge16$, $x,y\ge0$; $F=12x+10y$. Miền nghiệm có các đỉnh $(0;18)$, $(4;6)$, $(16;0)$ với $F$ bằng $180$; $108$; $192$. Vì các hệ số của $F$ dương nên $F$ nhỏ nhất tại một đỉnh: $\min F=108$ khi $x=4$, $y=6$. 
+	\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+\fill[violet!18] (0.000,4.500) -- (1.000,1.500) -- (4.000,0.000) -- (5.000,0.000) -- (5.000,5.000) -- (0.000,5.000) -- cycle;
+\draw[->] (-0.4,0) -- (5.50,0) node[below] {$x$};
+\draw[->] (0,-0.4) -- (0,5.50) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[thick,violet] (0.000,4.500) -- (1.500,0.000);
+\draw[thick,violet] (0.000,2.000) -- (4.000,0.000);
+\fill (0.000,4.500) circle (1.5pt) node[left] {\small $18$};
+\fill (1.000,1.500) circle (1.5pt) node[above right] {\small $(4;6)$};
+\fill (4.000,0.000) circle (1.5pt) node[below] {\small $16$};
+	\end{tikzpicture}
+	\end{center}
+
+	\item %@ VD | Hệ thức lượng trong tam giác
+	Để đo khoảng cách giữa hai điểm $A$ và $B$ ở hai bên một hồ nước, người ta chọn điểm $C$ sao cho đo được $CA=120$ m, $CB=150$ m và $\widehat{ACB}=72^\circ$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (C) at (0,0); \coordinate (A) at (100:2.4); \coordinate (B) at (28:3);
+\draw[fill=cyan!20,draw=cyan!60!black] ($(A)!0.5!(B)$) ellipse [x radius=1.05,y radius=0.42,rotate=-17.6];
+\draw[thick] (A)--(C)--(B); \draw[dashed] (A)--(B);
+\draw (28:0.5) arc (28:100:0.5); \node at (64:0.8) {\small $72^\circ$};
+\node[left] at ($(A)!0.5!(C)$) {\small $120$ m}; \node[below right] at ($(B)!0.5!(C)$) {\small $150$ m};
+\node[above] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (C) {$C$};
+	\end{tikzpicture}
+	\end{center}
+	Khoảng cách $AB$ bằng bao nhiêu mét (làm tròn đến hàng đơn vị)?
+	\dapan{161}
+	\textbf{Lời giải.} $AB=\sqrt{120^2+150^2-2\cdot120\cdot150\cdot\cos72^\circ}\approx160{,}6$ (m).
+
+	\item %@ VD | Tích của một vectơ với một số
+	Hai người cùng kéo một thùng hàng đặt tại $O$ bằng hai lực $\vec{F_1}$, $\vec{F_2}$ có độ lớn lần lượt là $30$ N và $50$ N, góc giữa hai lực bằng $60^\circ$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[]
+\coordinate (O) at (0,0); \coordinate (P) at (0:3); \coordinate (Q) at (60:1.8); \coordinate (R) at ($(P)+(Q)$);
+\draw[dashed] (P)--(R)--(Q); \draw[very thick,-{Stealth}] (O)--(P) node[below] {$\vec{F_2}$}; \draw[very thick,-{Stealth}] (O)--(Q) node[above left] {$\vec{F_1}$};
+\draw[very thick,violet,-{Stealth}] (O)--(R) node[right] {$\vec F$};
+\draw (0.5,0) arc (0:60:0.5); \fill (O) circle (2pt) node[left] {$O$}; \node at (42:0.85) {\footnotesize $60^\circ$};
+	\end{tikzpicture}
+	\end{center}
+	Hợp lực tác dụng lên thùng hàng có độ lớn bằng bao nhiêu niutơn?
+	\dapan{70}
+	\textbf{Lời giải.} $|\vec F|^2=30^2+50^2+2\cdot30\cdot50\cdot\cos60^\circ=4900$ nên $|\vec F|=70$ (N).
+
+	\item %@ VD | Tích vô hướng của hai vectơ
+	Trong mặt phẳng tọa độ $Oxy$, cho $A(1;2)$, $B(3;-1)$, $C(2;5)$. Điểm $M$ di động trên trục $Ox$. Giá trị nhỏ nhất của biểu thức $MA^2+MB^2+MC^2$ bằng bao nhiêu?
+	\dapan{32}
+	\textbf{Lời giải.} Trọng tâm $G(2;2)$; $MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$, nhỏ nhất khi $M$ là hình chiếu của $G$ trên $Ox$, tức $M(2;0)$. Khi đó tổng bằng $5+2+25=32$.
+
+	\item %@ TH | Các số đặc trưng đo độ phân tán
+	Số sản phẩm lỗi trong $5$ lô hàng của một nhà máy là $4$; $6$; $7$; $9$; $14$. Phương sai của mẫu số liệu này bằng bao nhiêu?
+	\dapan{11,6}
+	\textbf{Lời giải.} $\bar x=8$; $s^2=\frac{(-4)^2+(-2)^2+(-1)^2+1^2+6^2}{5}=\frac{58}5=11{,}6$.
+
+\end{enumerate}
+

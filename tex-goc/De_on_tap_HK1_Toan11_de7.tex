@@ -1,0 +1,366 @@
+% Đề ôn tập học kì 1 Toán 11 – Đề số 7
+% Nguồn: thầy Nguyễn Đức Tiệp. Có đáp án và hướng dẫn giải chi tiết.
+\noindent\textbf{PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.}
+
+\begin{enumerate}
+
+	\item %@ NB | Phương trình lượng giác cơ bản
+	Số $x=\dfrac{2\pi}3$ là một nghiệm của phương trình nào sau đây?
+	\begin{tn}
+		\task $\sin x=\dfrac12$.
+		\task $\tan x=\sqrt3$.
+		\task $\cos x=\dfrac{\sqrt3}2$.
+		\task $\cos x=-\dfrac12$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\cos\frac{2\pi}3=-\frac12$; $\sin\frac{2\pi}3=\frac{\sqrt3}2$; $\tan\frac{2\pi}3=-\sqrt3$.
+
+	\item %@ TH | Cấp số cộng
+	Cho cấp số cộng $(u_n)$ có $u_1=10$ và công sai $d=-3$. Số hạng $u_8$ bằng
+	\begin{tn}
+		\task $-11$.
+		\task $-14$.
+		\task $31$.
+		\task $-8$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $u_8=10+7\cdot(-3)=-11$.
+
+	\item %@ TH | Cấp số nhân
+	Cho cấp số nhân $2;\ -6$; $18;\ -54;\ \ldots$ Số hạng tổng quát của cấp số nhân là
+	\begin{tn}
+		\task $u_n=2\cdot(-3)^{n}$.
+		\task $u_n=2\cdot3^{n-1}$.
+		\task $u_n=2\cdot(-3)^{n-1}$.
+		\task $u_n=-3\cdot2^{n-1}$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $u_1=2$, $q=\frac{-6}2=-3$.
+
+	\item %@ TH | Đường thẳng và mặt phẳng song song
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Trên các cạnh $SB$, $SD$ lần lượt lấy các điểm $E$, $F$ sao cho $\dfrac{SE}{SB}=\dfrac{SF}{SD}=\dfrac23$ (hình vẽ). Đường thẳng $EF$ song song với mặt phẳng nào sau đây?
+	\begin{center}
+	\begin{tikzpicture}[scale=0.72]
+\coordinate (A) at (1.4,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3.6,0); \coordinate (D) at (5,1.2); \coordinate (S) at (2.4,3.9); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\coordinate (E) at ($(S)!2/3!(B)$); \coordinate (F) at ($(S)!2/3!(D)$); \draw[dashed] (B)--(D); \draw[violet,thick,dashed] (E)--(F);
+\fill (A) circle (1.3pt) node[shift={(330:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+\fill (E) circle (1.3pt) node[shift={(160:0.3)}] {$E$};
+\fill (F) circle (1.3pt) node[shift={(30:0.3)}] {$F$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $(SAC)$.
+		\task $(ABCD)$.
+		\task $(SBC)$.
+		\task $(SCD)$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $EF\parallel BD$ (định lí Thalès đảo), $BD\subset(ABCD)$, $EF\not\subset(ABCD)$.
+
+	\item %@ NB | Hai mặt phẳng song song
+	Cho hai mặt phẳng song song $(P)$ và $(Q)$. Mặt phẳng $(R)$ cắt $(P)$ và $(Q)$ lần lượt theo hai giao tuyến $a$ và $b$. Khẳng định nào sau đây đúng?
+	\begin{tn}
+		\task $a$ cắt $b$.
+		\task $a$ và $b$ chéo nhau.
+		\task $a\parallel b$.
+		\task $a$ trùng với $b$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $a$, $b$ cùng nằm trong $(R)$ và không có điểm chung.
+
+	\item %@ NB | Phép chiếu song song
+	Cho hai đường thẳng song song $a$, $b$ không song song với phương chiếu $\ell$. Qua phép chiếu song song theo phương $\ell$, hình chiếu của $a$ và $b$ là hai đường thẳng
+	\begin{tn}(2)
+		\task cắt nhau.
+		\task song song hoặc trùng nhau.
+		\task chéo nhau.
+		\task vuông góc với nhau.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} Tính chất của phép chiếu song song.
+
+	\item %@ NB | Hai đường thẳng vuông góc
+	Trong không gian, góc giữa hai đường thẳng song song bằng
+	\begin{tn}
+		\task $90^\circ$.
+		\task $180^\circ$.
+		\task $45^\circ$.
+		\task $0^\circ$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} Theo quy ước.
+
+	\item %@ TH | Hai đường thẳng vuông góc
+	Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, $SA\perp AB$ và $SA=a$ (hình vẽ). Góc giữa hai đường thẳng $SB$ và $CD$ bằng
+	\begin{center}
+	\begin{tikzpicture}[scale=0.72]
+\coordinate (A) at (1.4,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3.6,0); \coordinate (D) at (5,1.2); \coordinate (S) at (1.4,3.8); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\draw[violet,very thick] (S)--(B) (C)--(D);
+\fill (A) circle (1.3pt) node[shift={(140:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+	\end{tikzpicture}
+	\end{center}
+	\begin{tn}
+		\task $45^\circ$.
+		\task $60^\circ$.
+		\task $30^\circ$.
+		\task $90^\circ$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $CD\parallel AB$ nên $(SB,CD)=\widehat{SBA}=45^\circ$ (tam giác $SAB$ vuông cân tại $A$).
+
+	\item %@ NB | Mẫu số liệu ghép nhóm
+	Cân nặng (tấn) hàng hóa trên các xe tải được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Cân nặng & $[0;4)$ & $[4;8)$ & $[8;12)$ & $[12;16)$ \\ \hline
+	Số xe & $3$ & $8$ & $7$ & $2$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Giá trị đại diện của nhóm $[12;16)$ là
+	\begin{tn}
+		\task $2$.
+		\task $4$.
+		\task $28$.
+		\task $14$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\frac{12+16}2=14$.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Số giờ nắng trong ngày của $40$ ngày được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Số giờ nắng & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$ \\ \hline
+	Số ngày & $6$ & $9$ & $14$ & $8$ & $3$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Nhóm chứa mốt và nhóm chứa số trung vị của mẫu số liệu là
+	\begin{tn}(2)
+		\task $[4;6)$ và $[2;4)$.
+		\task $[2;4)$ và $[4;6)$.
+		\task cùng là $[4;6)$.
+		\task cùng là $[2;4)$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} Tần số lớn nhất là $14$; $\frac n2=20$, tần số tích lũy $6;15;29$. Cả hai đều thuộc nhóm thứ ba.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Số bộ phim xem trong tháng của $25$ học sinh được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Số bộ phim & $[1;3)$ & $[3;5)$ & $[5;7)$ & $[7;9)$ \\ \hline
+	Số học sinh & $4$ & $6$ & $10$ & $5$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu ghép nhóm là
+	\begin{tn}
+		\task $5$.
+		\task $6$.
+		\task $4{,}28$.
+		\task $5{,}28$.
+	\end{tn} % ĐA: D
+	\textbf{Lời giải.} \textbf{Chọn D.} $\bar x=\frac{2\cdot4+4\cdot6+6\cdot10+8\cdot5}{25}=5{,}28$.
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	Huyết áp tâm thu (mmHg) của $40$ người được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	Huyết áp & $[100;120)$ & $[120;140)$ & $[140;160)$ & $[160;180)$ \\ \hline
+	Số người & $6$ & $10$ & $16$ & $8$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Số trung vị của mẫu số liệu ghép nhóm là
+	\begin{tn}
+		\task $150$.
+		\task $140$.
+		\task $145$.
+		\task $143$.
+	\end{tn} % ĐA: C
+	\textbf{Lời giải.} \textbf{Chọn C.} $M_e=140+\frac{20-16}{16}\cdot20=145$.
+
+	\item %@ NB | Giới hạn của dãy số
+	$\lim\limits_{n\to+\infty}\dfrac{(2n-1)(n+3)}{4n^2+1}$ bằng
+	\begin{tn}
+		\task $2$.
+		\task $\dfrac12$.
+		\task $-3$.
+		\task $+\infty$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\lim\frac{\left(2-\frac1n\right)\left(1+\frac3n\right)}{4+\frac1{n^2}}=\frac12$.
+
+	\item %@ TH | Giới hạn của dãy số
+	Tổng $S=1+\dfrac13+\dfrac1{3^2}+\cdots+\dfrac1{3^n}+\cdots$ bằng
+	\begin{tn}
+		\task $\dfrac32$.
+		\task $2$.
+		\task $\dfrac43$.
+		\task $+\infty$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $S=\frac{u_1}{1-q}=\frac1{1-\frac13}=\frac32$.
+
+	\item %@ NB | Giới hạn của hàm số
+	$\lim\limits_{x\to5}\sqrt{x^2-9}$ bằng
+	\begin{tn}
+		\task $4$.
+		\task $16$.
+		\task $2$.
+		\task $-4$.
+	\end{tn} % ĐA: A
+	\textbf{Lời giải.} \textbf{Chọn A.} $\sqrt{25-9}=4$.
+
+	\item %@ TH | Giới hạn của hàm số
+	$\lim\limits_{x\to-\infty}\left(\sqrt{x^2-4x}+x\right)$ bằng
+	\begin{tn}
+		\task $-2$.
+		\task $2$.
+		\task $0$.
+		\task $-\infty$.
+	\end{tn} % ĐA: B
+	\textbf{Lời giải.} \textbf{Chọn B.} $\lim\limits_{x\to-\infty}\frac{-4x}{\sqrt{x^2-4x}-x}=\lim\limits_{x\to-\infty}\frac{-4}{-\sqrt{1-\frac4x}-1}=2$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN II. Câu trắc nghiệm đúng sai.}
+
+\begin{enumerate}
+
+	\item %@ TH | Cấp số nhân
+	Một cấp số nhân $(u_n)$ có hai số hạng đầu tiên lần lượt là $243$ và $81$.
+
+	\begin{dsaibang}
+		\yitem{$u_4=9$.} % Đ
+		\yitem{Số hạng tổng quát của cấp số nhân là $u_n=3^{6-n}$.} % Đ
+		\yitem{Số $\dfrac13$ là số hạng thứ $7$ của cấp số nhân.} % Đ
+		\yitem{Tổng $6$ số hạng đầu của cấp số nhân bằng $363$.} % S
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $q=\frac13$; $u_4=243\cdot\frac1{27}=9$.
+		\item \textbf{Đúng.} $u_n=3^5\cdot3^{-(n-1)}=3^{6-n}$.
+		\item \textbf{Đúng.} $3^{6-n}=3^{-1}\Leftrightarrow n=7$.
+		\item \textbf{Sai.} $S_6=243+81+27+9+3+1=364$.
+	\end{enumerate}
+
+	\item %@ TH | Hai đường thẳng vuông góc
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$ có đáy là tam giác vuông tại $A$. Gọi $I$, $J$ lần lượt là tâm của các hình bình hành $ABB'A'$ và $BCC'B'$, $M$ là trung điểm của $AA'$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,0); \coordinate (B) at (1.4,-0.95); \coordinate (C) at (3.7,0); \foreach \p in {A,B,C} \coordinate (\p1) at ($(\p)+(0,2.9)$);
+\draw[dashed] (A)--(C); \draw[thick] (A)--(B)--(C)--(C1)--(A1)--(A) (B)--(B1) (A1)--(B1)--(C1);
+\coordinate (I) at ($(A)!0.5!(B1)$); \coordinate (J) at ($(C)!0.5!(B1)$); \coordinate (M) at ($(A)!0.5!(A1)$); \draw (A1)--(B) (A)--(B1) (C)--(B1) (B)--(C1); \draw[violet,thick] (M)--(I); \draw[violet,thick,dashed] (I)--(J)--(M);
+\fill (A) circle (1.3pt) node[shift={(180:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(260:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(0:0.3)}] {$C$};
+\fill (A1) circle (1.3pt) node[shift={(160:0.3)}] {$A'$};
+\fill (B1) circle (1.3pt) node[shift={(90:0.3)}] {$B'$};
+\fill (C1) circle (1.3pt) node[shift={(20:0.3)}] {$C'$};
+\fill (I) circle (1.3pt) node[shift={(270:0.3)}] {$I$};
+\fill (J) circle (1.3pt) node[shift={(0:0.3)}] {$J$};
+\fill (M) circle (1.3pt) node[shift={(180:0.3)}] {$M$};
+	\end{tikzpicture}
+	\end{center}
+
+	\begin{dsaibang}
+		\yitem{$AB\parallel A'B'$.} % Đ
+		\yitem{$BC\perp A'B'$.} % S
+		\yitem{$IJ\parallel(ABC)$.} % Đ
+		\yitem{$(MIJ)\parallel(ABC)$.} % Đ
+	\end{dsaibang}
+	\textbf{Lời giải.}
+	\begin{enumerate}[label=\alph*)]
+		\item \textbf{Đúng.} $ABB'A'$ là hình bình hành.
+		\item \textbf{Sai.} $A'B'\parallel AB$ mà góc $\widehat{ABC}$ nhọn nên góc giữa $BC$ và $A'B'$ khác $90^\circ$.
+		\item \textbf{Đúng.} $I$, $J$ là trung điểm của $AB'$ và $CB'$ nên $IJ\parallel AC$.
+		\item \textbf{Đúng.} $MI$ là đường trung bình của tam giác $AA'B$ nên $MI\parallel AB$; $IJ\parallel AC$; $MI$ cắt $IJ$.
+	\end{enumerate}
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN III. Câu trắc nghiệm trả lời ngắn.}
+
+\begin{enumerate}
+
+	\item %@ VD | Cấp số cộng
+	Một chiếc đồng hồ đánh chuông theo quy luật: vào đúng $k$ giờ ($k=1;2;\ldots;12$) đồng hồ đánh $k$ tiếng, và vào mỗi thời điểm giờ rưỡi ($1$ giờ $30$ phút, $2$ giờ $30$ phút, \ldots) đồng hồ đánh $1$ tiếng (hình minh họa).
+	\begin{center}
+	\begin{tikzpicture}[]
+\node at (0,0) {\includegraphics[width=2.6cm]{hk1t11s7-dongho.pdf}}; \node[right] at (1.9,0.8) {\small $1$ giờ: $1$ tiếng chuông}; \node[right] at (1.9,0.35) {\small $1$ giờ $30$ phút: $1$ tiếng chuông}; \node[right] at (1.9,-0.1) {\small $2$ giờ: $2$ tiếng chuông}; \node[right] at (1.9,-0.55) {\small $2$ giờ $30$ phút: $1$ tiếng chuông}; \node[right] at (1.9,-1) {\small $\cdots$};
+	\end{tikzpicture}
+	\end{center}
+	Trong một ngày ($24$ giờ), đồng hồ đánh tất cả bao nhiêu tiếng chuông?
+	\dapan{180}
+	\textbf{Lời giải.} Trong $12$ giờ, số tiếng chuông vào các giờ đúng là $1+2+\cdots+12=\frac{12(1+12)}2=78$; vào các giờ rưỡi là $12$. Một ngày có hai lượt $12$ giờ nên tổng số tiếng chuông là $2(78+12)=180$.
+
+	\item %@ VD | Đường thẳng và mặt phẳng song song
+	Cho hình chóp $S.ABCD$ có đáy là hình thang với $AB\parallel CD$ và $2AB=3CD$, $O$ là giao điểm của $AC$ và $BD$. Mặt phẳng $(\alpha)$ đi qua $O$, song song với hai đường thẳng $AB$ và $SA$, cắt cạnh $SC$ tại $K$ (hình vẽ).
+	\begin{center}
+	\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (2.1,2.1); \coordinate (B) at (0,0); \coordinate (C) at (4.2,0); \coordinate (D) at (5.6,1.4); \coordinate (S) at (2.7,5); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\coordinate (O) at ($(A)!0.6!(C)$); \coordinate (E) at ($(B)!0.6!(C)$); \coordinate (F) at ($(A)!0.6!(D)$); \coordinate (K) at ($(S)!0.6!(C)$); \coordinate (Q) at ($(S)!0.6!(D)$); \fill[violet,opacity=0.12] (E)--(F)--(Q)--(K)--cycle; \draw[dashed] (A)--(C) (B)--(D); \draw[violet,dashed] (E)--(F)--(Q) (O)--(K); \draw[violet,thick] (E)--(K)--(Q);
+\fill (A) circle (1.3pt) node[shift={(150:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+\fill (O) circle (1.3pt) node[shift={(270:0.3)}] {$O$};
+\fill (K) circle (1.3pt) node[shift={(170:0.3)}] {$K$};
+	\end{tikzpicture}
+	\end{center}
+	Tính tỉ số $\dfrac{CK}{CS}$ (viết kết quả dưới dạng số thập phân).
+	\dapan{0,4}
+	\textbf{Lời giải.} $AB\parallel CD$ nên $\frac{OC}{OA}=\frac{CD}{AB}=\frac23$, suy ra $\frac{CO}{CA}=\frac25$. $(\alpha)\parallel SA$ nên $(\alpha)$ cắt $(SAC)$ theo $OK\parallel SA$. Suy ra $\frac{CK}{CS}=\frac{CO}{CA}=\frac25=0{,}4$.
+
+\end{enumerate}
+
+\noindent\textbf{PHẦN IV. Tự luận.}
+
+\begin{enumerate}
+
+	\item %@ VD | Hai mặt phẳng song song
+	\textit{(1,5 điểm)} Cho hình chóp $S.ABCD$ có đáy là hình thang với $AD\parallel BC$, $AD=2BC$; $CD=a$, $SC=SD=2a$. Gọi $M$, $N$ lần lượt là trung điểm của $AD$ và $SA$ (hình vẽ).
+	\begin{enumerate}[label=\alph*)]
+		\item \textit{(1,0 điểm)} Chứng minh $(BMN)\parallel(SCD)$.
+		\item \textit{(0,5 điểm)} Tính góc giữa hai đường thẳng $BM$ và $SC$ (làm tròn đến hàng đơn vị của độ).
+	\end{enumerate}
+	\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (1.4,1.2); \coordinate (B) at (0,0); \coordinate (C) at (2.4,0); \coordinate (D) at (6.2,1.2); \coordinate (S) at (2.0,3.9); \coordinate (O) at ($(A)!0.5!(C)$);
+\draw[dashed] (S)--(A) (B)--(A)--(D); \draw[thick] (S)--(B)--(C)--(D)--(S)--(C);
+\coordinate (M) at ($(A)!0.5!(D)$); \coordinate (N) at ($(S)!0.5!(A)$); \draw[violet,dashed,thick] (B)--(M)--(N)--(B);
+\fill (A) circle (1.3pt) node[shift={(320:0.3)}] {$A$};
+\fill (B) circle (1.3pt) node[shift={(200:0.3)}] {$B$};
+\fill (C) circle (1.3pt) node[shift={(300:0.3)}] {$C$};
+\fill (D) circle (1.3pt) node[shift={(0:0.3)}] {$D$};
+\fill (S) circle (1.3pt) node[shift={(90:0.3)}] {$S$};
+\fill (M) circle (1.3pt) node[shift={(50:0.3)}] {$M$};
+\fill (N) circle (1.3pt) node[shift={(35:0.3)}] {$N$};
+	\end{tikzpicture}
+	\end{center}
+	\textbf{Lời giải.} \begin{enumerate}[label=\alph*)]
+		\item $MN$ là đường trung bình của tam giác $SAD$ nên $MN\parallel SD$, suy ra $MN\parallel(SCD)$. $MD=\frac12AD=BC$ và $MD\parallel BC$ nên $BCDM$ là hình bình hành, do đó $BM\parallel CD$, suy ra $BM\parallel(SCD)$. $MN$ và $BM$ cắt nhau trong $(BMN)$ nên $(BMN)\parallel(SCD)$.
+		\item $BM\parallel CD$ nên $(BM,SC)=(CD,SC)$. Trong tam giác $SCD$: $\cos\widehat{SCD}=\frac{SC^2+CD^2-SD^2}{2\cdot SC\cdot CD}=\frac{4a^2+a^2-4a^2}{2\cdot2a\cdot a}=\frac14$. Vậy góc cần tìm xấp xỉ $76^\circ$.
+	\end{enumerate}
+
+	\item %@ TH | Các số đặc trưng đo xu thế trung tâm
+	\textit{(1,0 điểm)} Số lượt đặt xe mỗi ngày của $40$ tài xế công nghệ được cho trong bảng sau:
+	\begin{center}
+	\begin{tabular}{|l|c|c|c|c|c|}
+	\hline
+	Số lượt & $[0;4)$ & $[4;8)$ & $[8;12)$ & $[12;16)$ & $[16;20)$ \\ \hline
+	Số tài xế & $6$ & $8$ & $10$ & $12$ & $4$ \\ \hline
+	\end{tabular}
+	\end{center}
+	Tính số trung bình, tứ phân vị thứ nhất và tứ phân vị thứ ba của mẫu số liệu ghép nhóm.
+	\textbf{Lời giải.} $\bar x=\frac{2\cdot6+6\cdot8+10\cdot10+14\cdot12+18\cdot4}{40}=\frac{400}{40}=10$.\\ $\frac n4=10$: $Q_1=4+\frac{10-6}8\cdot4=6$.\\ $\frac{3n}4=30$: $Q_3=12+\frac{30-24}{12}\cdot4=14$.
+
+	\item %@ TH | Giới hạn của hàm số
+	\textit{(0,5 điểm)} Tính $\lim\limits_{x\to2}\dfrac{x^3-8}{x^2-3x+2}$.
+	\textbf{Lời giải.} $\lim\limits_{x\to2}\frac{(x-2)(x^2+2x+4)}{(x-2)(x-1)}=\lim\limits_{x\to2}\frac{x^2+2x+4}{x-1}=12$.
+
+\end{enumerate}
+
