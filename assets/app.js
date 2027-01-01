@@ -64,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(
 
 /* ---------- router with directional transitions ---------- */
 let stack=[],ptr=-1;
-const routes={'huong-dan':vGuide,'xuat-word':vWord,'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'khoa-hoc':vCourse,'quan-ly':vManage,'tim-kiem':vSearch};
+const routes={'huong-dan':vGuide,'xuat-word':vWord,'thi-on-tap':()=>vTree('thi-on-tap','t','take'),'thi-phan-dang':()=>vTree('thi-phan-dang','p','take'),'lich-su':vHistory,'xep-hang':vRank,'gioi-thieu':vAbout,'lam-bai':vTake,'cham-thi':vGrade,'trang-chu':vHome,'de-thi':()=>{const ps=cur().split('/');vTree('de-thi',ps[1]==='p'?'p':'t','view')},'cau-hoi':vBank,'soan-de':vComp,'ma-tran':vMatrix,'de-cua-toi':vMine,'nhap-lieu':vImport,'tron-de':vShuffle,'chua-luu':vUnsaved,'tai-khoan':vAccount,'hoi-bai':vInbox,'khoa-hoc':vCourse,'ly-thuyet':()=>vDoc('ly-thuyet'),'cong-thuc':()=>vDoc('cong-thuc'),'quan-ly':vManage,'tim-kiem':vSearch};
 function cur(){return (location.hash||'#trang-chu').slice(1)||'trang-chu'}
 function render(){const r=cur(),base=r.split('/')[0];let f=routes[base];
   if(!f&&r.startsWith('de-'))f=()=>vExam(r.slice(3));
@@ -452,6 +452,21 @@ function teacherSVG(){return `<svg class="teach" viewBox="0 0 260 230" role="img
     <circle cx="51" cy="62" r="6" fill="none" stroke="#2a2320" stroke-width="2"/><circle cx="68" cy="62" r="6" fill="none" stroke="#2a2320" stroke-width="2"/><path d="M57 62h5" stroke="#2a2320" stroke-width="2"/>
     <circle cx="51" cy="62" r="1.8" fill="#2a2320" class="t-eye"/><circle cx="68" cy="62" r="1.8" fill="#2a2320" class="t-eye"/><path d="M53 73 Q59 78 66 73" stroke="#b5654a" stroke-width="2" fill="none" stroke-linecap="round"/></g>
   </g></svg>`}
+let DOCS=null,DOCSP=null;
+function loadDocs(){if(DOCS)return Promise.resolve(DOCS);if(!DOCSP)DOCSP=fetch('docs.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>DOCS=d);return DOCSP}
+function vDoc(kind){const name=kind==='ly-thuyet'?'Lý thuyết':'Công thức';const want=+(cur().split('/')[1])||0;
+  V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1 id="dttl">${name}</h1><p>${kind==='ly-thuyet'?'Tóm tắt lý thuyết trọng tâm theo từng lớp, có hình minh họa.':'Tóm tắt công thức, các dạng toán thường gặp và ví dụ có lời giải.'}</p></div></div>
+   <div class="ktabs" id="dtabs"></div><div id="dwrap"><div class="empty kempty"><p>Đang tải tài liệu…</p></div></div></div></section>`;
+  loadDocs().then(D=>{if(cur().split('/')[0]!==kind)return;const have=Object.keys(D[kind]||{}).map(Number);
+    const g=want||have[0]||12;const d=(D[kind]||{})[g];
+    $('#dttl').textContent=`${name} Toán ${g}`;
+    $('#dtabs').innerHTML=[9,10,11,12].map(x=>`<a href="#${kind}/${x}" class="${x===g?'on':''}">Toán ${x}${have.includes(x)?'':' <small>(sắp có)</small>'}</a>`).join('');
+    const w=$('#dwrap');
+    if(!d){w.innerHTML=`<div class="empty kempty"><h2>Đang cập nhật</h2><p>Tài liệu ${name.toLowerCase()} Toán ${g} đang được thầy Tiệp biên soạn.${have.length?` Hiện đã có: ${have.map(x=>`<a href="#${kind}/${x}">Toán ${x}</a>`).join(', ')}.`:''}</p></div>`;return}
+    w.innerHTML=`<div class="dlay"><nav class="dtoc"><b>Mục lục</b>${d.toc.map(t=>`<a data-go="${t[0]}" class="l${t[1]}">${esc(t[2])}</a>`).join('')}</nav><article class="doc"><h1 class="dtitle">${esc(d.title)}</h1>${d.html}</article></div>`;
+    $$('.dtoc a',w).forEach(a=>a.onclick=()=>{const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+    $$('.doc .fg img',w).forEach(im=>im.setAttribute('data-zoomimg',''));
+    typeset(w);zoomImgs(w)}).catch(()=>{$('#dwrap').innerHTML='<div class="empty kempty"><p>Không tải được tài liệu. Vui lòng tải lại trang.</p></div>'})}
 function vCourse(){const g=+(cur().split('/')[1])||12;
   V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>Khóa học Toán ${g}</h1><p>Các khóa học trực tuyến theo chương trình Toán ${g} của thầy Tiệp.</p></div></div>
    <div class="ktabs">${[9,10,11,12].map(x=>`<a href="#khoa-hoc/${x}" class="${x===g?'on':''}">Toán ${x}</a>`).join('')}</div>
@@ -522,7 +537,7 @@ const GUIDE=[
   p:['Bấm <b>Hỏi đáp</b> ở thanh trên cùng để gửi bài tập hoặc câu hỏi cho thầy, có thể chụp ảnh đề bài đính kèm.',
      'Khi thầy trả lời, <b>chuông thông báo</b> sẽ hiện số tin mới. Bấm chuông để xem.']},
  {id:'khoa-hoc',t:'Khóa học',img:'',cap:'',
-  p:['Mục <b>Khóa học</b> chia theo lớp 9, 10, 11, 12. Các khóa học trực tuyến đang được thầy chuẩn bị và sẽ cập nhật tại đây.']}
+  p:['Mục <b>Khóa học</b> gồm <b>Lý thuyết</b> (tóm tắt kiến thức theo lớp) và <b>Công thức</b> (công thức, dạng toán thường gặp, ví dụ có lời giải), mỗi trang có mục lục để chuyển nhanh giữa các phần.','Các khóa học trực tuyến theo lớp 9, 10, 11, 12 đang được thầy chuẩn bị và sẽ cập nhật tại đây.']}
 ];
 function vGuide(){
   V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>Hướng dẫn sử dụng Tiệp Math</h1><p>Tóm tắt cách dùng toàn bộ website: tạo tài khoản, tìm đề, ngân hàng câu hỏi, làm bài thi, soạn đề và chấm thi. Bấm một mục bên dưới để nhảy tới phần đó.</p></div></div>
@@ -629,6 +644,8 @@ function treeKids(tr,path){
     if(path.length===1){const k=(D.ky||[]).map(x=>({k:x.k,name:x.name,badge:KYB[x.k]||x.name.split(' ').pop()}));
       if(customE.some(e=>!e.tree&&e.grade===g))k.push({k:'khac',name:'Đề giáo viên tự nhập',badge:'+',sub:'Chưa phân loại kỳ thi, trường'});return k}
     if(path[1]==='khac')return null;
+    if(path.length===2&&path[1]==='thi-thu'&&g===9&&(D.vao10||[]).length){const t=(D.truong||[]).concat(extraTruong()).filter(x=>x.k!=='on-tap-tiep'||examsUnder(tr,[...path,x.k]).length).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));return [{k:'vao-10',name:'Thi thử 9 lên 10',badge:'9→10',sub:'Đề thi thử vào lớp 10 của các trường'},...t]}
+    if(path[1]==='thi-thu'&&path[2]==='vao-10'){if(path.length===3)return (D.vao10||[]).map(x=>({k:x.k,name:x.name,badge:x.name.replace(/^(THCS|Phường)\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));return null}
     if(path.length===2)return (D.truong||[]).concat(extraTruong()).filter(x=>x.k!=='on-tap-tiep'||examsUnder(tr,[...path,x.k]).length).map(x=>({k:x.k,name:x.name,badge:TRB[x.k]||x.name.replace(/^THPT\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3)}));
     const tt=path[1]==='thi-thu',NAM=()=>[...new Set((D.nam||[]).concat(allE().filter(e=>e.tree==='t'&&e.path).map(e=>String(e.path[e.path.length-1])).filter(n=>/^\d{4}-\d{4}$/.test(n))))].sort().map(n=>({k:n,name:'Năm học '+n.replace('-',' – '),badge:n.slice(2,4)+'–'+n.slice(7,9)}));
     if(path.length===3)return tt?(D.giaidoan||[]).filter(x=>!x.grades||x.grades.includes(g)).map(x=>({k:x.k,name:x.name,badge:GDB[x.k]||x.name[0]})):NAM();
@@ -653,7 +670,7 @@ function vTree(base,tr,mode){
   const kids=treeKids(tr,path),title=take?(tr==='t'?'Thi thử đề các trường':'Luyện đề phân dạng'):(tr==='t'?'Đề thi các trường':'Đề phân dạng');
   const desc=tr==='t'?'Chọn khối lớp, kỳ thi, trường và năm học. Mỗi đề mở ra như một tờ giấy thi, có đáp án và mã LaTeX gốc.':'Sắp xếp theo chương, bài của SGK Toán (bộ Kết nối tri thức) và theo mức độ: nhận biết, thông hiểu, vận dụng, vận dụng cao, tổng hợp.';
   const crumbs=[{n:tr==='t'?'Đề thi':'Phân dạng',h:treeHref(base,tr,[])}].concat(path.map((p,i)=>({n:nodeName(tr,path.slice(0,i+1)),h:treeHref(base,tr,path.slice(0,i+1))})));
-  const LV=(tr==='t'?['Khối lớp','Kỳ thi','Trường',path[1]==='thi-thu'?'Giai đoạn':'Năm học','Năm học']:['Khối lớp','Chương','Bài','Mức độ'])[path.length]||'';
+  const LV=(tr==='t'?['Khối lớp','Kỳ thi','Trường',path[1]==='thi-thu'?(path[2]==='vao-10'?'Trường':'Giai đoạn'):'Năm học','Năm học']:['Khối lớp','Chương','Bài','Mức độ'])[path.length]||'';
   V.innerHTML=`<section class="band"><div class="wrap"><div class="ph"><div><h1>${title}</h1><p>${desc}</p></div>
     ${base==='de-thi'?`<div class="chips ttabs"><a class="chip ${tr==='t'?'on':''}" href="#de-thi/t">Đề thi các trường</a><a class="chip ${tr==='p'?'on':''}" href="#de-thi/p">Đề phân dạng</a></div>`:''}</div>
    ${take?resumeBanner():''}
@@ -1336,6 +1353,7 @@ async function postScore(){if(!(db&&uid&&A?.meta?.exam&&A.result?.max))return;tr
 const fmtDT=t=>t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}):'';
 function examInfo(e){if(!e)return{kind:'Đề đã xóa',k:'x'};const p=ePath(e)||[],tr=eTree(e),nn=(t,n)=>{try{return nodeName(t,p.slice(0,n))}catch(_){return ''}};
   if(tr==='p'){const parts=[3,4].filter(n=>p.length>=n).map(n=>nn('p',n));return{kind:'Đề phân dạng',k:'p',dang:parts.join(' · ')}}
+  if(p[1]==='thi-thu'&&p[2]==='vao-10')return{kind:'Đề thi thử',k:'tt',truong:nn('t',4),ky:'Thi thử 9 lên 10',nam:''};
   if(p[1]==='thi-thu')return{kind:'Đề thi thử',k:'tt',truong:nn('t',3),ky:nn('t',4),nam:p[4]?'Năm học '+p[4]:''};
   if(p[1]==='khac'||!p[1])return{kind:'Đề giáo viên tự nhập',k:'x'};
   return{kind:'Đề thi chính thức',k:'ct',ky:nn('t',2),truong:nn('t',3),nam:p[3]?'Năm học '+p[3]:''}}
